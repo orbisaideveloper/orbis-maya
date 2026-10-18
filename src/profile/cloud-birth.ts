@@ -30,7 +30,7 @@ export async function cloudBirthRequest(userId:string,signal:AbortSignal,patch?:
  const result=parseCloudBirth(await requestCustomerData(()=>client.auth.getSession(),userId,signal,'/maya/profiles',patch))
  if(patch){
   const saved=result.profiles.find(p=>p.slot===patch.slot)
-  if(result.revision!==patch.expectedRevision+1||!saved||saved.relation!==patch.relation.trim()||
+  if(result.revision!==patch.expectedRevision+1||saved?.relation!==patch.relation.trim()||
      saved.profile.name!==patch.profile.name.trim()||saved.profile.birthDate!==patch.profile.birthDate||
      saved.profile.birthTime!==patch.profile.birthTime||saved.profile.birthPlace!==patch.profile.birthPlace.trim()||!sameLocation(saved.profile.birthLocation,patch.profile.birthLocation))throw new Error('CLOUD_PROFILE_INVALID')
  }

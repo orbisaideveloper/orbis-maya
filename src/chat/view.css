@@ -1,10 +1,12 @@
-
+/* Explicit cascade order preserves component overrides without priority flags. */
+@layer maya-base, maya-overrides;
+@layer maya-base {
 .maya-shell:has(.design-chat) .crystal-header>img {width:38px;height:38px;flex-basis:38px;object-fit:contain}
 .maya-shell:has(.design-chat) .crystal-header .icon-button {width:38px;height:38px;min-width:38px;padding:7px}
 .maya-shell:has(.design-chat) .header-brand strong {font-size:clamp(18px,5vw,23px);line-height:1.2}
 .maya-shell:has(.design-chat) .header-brand small {font-size:12px}
 .design-chat {gap:6px;min-height:0;flex:1;display:flex;flex-direction:column}
-.design-chat .chat-panel {flex:1;min-height:0;height:auto!important;margin:0;padding:10px;overflow:hidden}
+.design-chat .chat-panel {flex:1;min-height:0;margin:0;padding:10px;overflow:hidden}
 
 .design-chat .chat-message {flex-shrink:0;padding:12px;text-align:left}
 .design-chat .chat-message :is(p,output:where(.status-message)) {font-size:16px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
@@ -33,8 +35,6 @@
 .design-chat .message-prose :is(p,output:where(.status-message))+:is(p,output:where(.status-message)),.design-chat .message-prose ul {margin-top:12px}
 .design-chat .message-prose ul {margin-bottom:12px;padding-left:22px;text-align:left}
 .design-chat .message-prose li+li {margin-top:6px}
-
-.chat-tools-popover,.chat-tools-popover * {text-shadow:none!important}
 /* Keep attachments inside the existing input, with no permanent extra row. */
 .design-chat,.design-chat .chat-panel {min-width:0;max-width:100%;box-sizing:border-box}
 .design-chat .chat-composer.has-attachments {display:grid;grid-template-columns:34px minmax(0,1fr) 34px 34px;gap:4px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:6px 8px;position:relative;overflow:visible}
@@ -66,4 +66,8 @@ body:has(.design-chat) {position:fixed;inset:0;width:100%}
 .design-chat .chat-conversation {
  flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;overflow-anchor:none;justify-content:flex-start;
 }
-.design-chat .chat-conversation>h2:only-child {margin-block:auto}
+.design-chat .chat-conversation>h2:only-child {margin-block:auto}}
+@layer maya-overrides {
+.design-chat .chat-panel {height:auto}
+
+.chat-tools-popover,.chat-tools-popover * {text-shadow:none}}

@@ -22,18 +22,20 @@ function CloudEditor({userId,scope,language,reload}:Readonly<{userId:string;scop
   return()=>{active=false;operation.current?.abort()}
  },[userId,t.failed])
  function propose(action:Pending['action'],slot:1|2|3|4|5){setMessage('');setPending({action,slot,personId:person.id,local:JSON.stringify(person)})}
+ function restore(action:Pending,loaded:CloudBirthResult){
+  try{
+   if(action.action==='restore-all'){
+    restoreSavedFamily(scope,loaded.profiles);setMessage(t.familyRestored);return
+   }
+   const stored=loaded.profiles.find(p=>p.slot===action.slot)
+   if(!stored){throw new Error('MISSING_PROFILE')}
+   savePerson(scope,person.id,stored.profile,stored.relation);setMessage(t.restored)
+  }catch{setMessage(t.failed)}
+ }
  async function confirm(action:Pending,loaded:CloudBirthResult){
   setPending(null)
   if(person.id!==action.personId||JSON.stringify(person)!==action.local){setMessage(t.changed);return}
-  if(action.action==='restore-all'){
-   try{restoreSavedFamily(scope,loaded.profiles);setMessage(t.familyRestored)}catch{setMessage(t.failed)}
-   return
-  }
-  if(action.action==='restore'){
-   const stored=loaded.profiles.find(p=>p.slot===action.slot)
-   try{if(!stored)throw new Error('MISSING_PROFILE');savePerson(scope,person.id,stored.profile,stored.relation);setMessage(t.restored)}catch{setMessage(t.failed)}
-   return
-  }
+  if(action.action!=='save'){restore(action,loaded);return}
   setBusy(true);const controller=new AbortController();operation.current=controller
   try{
    const result=await cloudBirthRequest(userId,AbortSignal.any([controller.signal,AbortSignal.timeout(25000)]),{slot:action.slot,relation:person.relation,profile:person.profile,expectedRevision:loaded.revision})
@@ -41,6 +43,7 @@ function CloudEditor({userId,scope,language,reload}:Readonly<{userId:string;scop
   }catch(error){if(!controller.signal.aborted)setMessage(error instanceof Error&&error.message==='MAYA_PROFILE_CONFLICT'?t.conflict:t.failed)}
   finally{if(!controller.signal.aborted)setBusy(false)}
  }
+ const confirmation={save:t.saveConfirm,restore:t.restoreConfirm,'restore-all':t.allConfirm}
  return <section className="glass inner-panel" aria-label={t.title}><h2>{t.title}</h2>
   {busy&&<output>{t.loading}</output>}{data&&([1,2,3,4,5] as const).map(slot=>{
    const stored=data.profiles.find(p=>p.slot===slot)
@@ -50,7 +53,7 @@ function CloudEditor({userId,scope,language,reload}:Readonly<{userId:string;scop
    </section>
   })}
   {data&&<button type="button" disabled={busy||!data.profiles.length} onClick={()=>propose('restore-all',1)}>{t.restoreAll}</button>}
-  {pending&&<section aria-label={t.confirm}><p>{pending.action==='save'?t.saveConfirm:pending.action==='restore-all'?t.allConfirm:t.restoreConfirm}</p><button type="button" disabled={busy} onClick={()=>{void confirm(pending,data!)}}>{t.confirm}</button><button type="button" onClick={()=>setPending(null)}>{t.cancel}</button></section>}
+  {pending&&<section aria-label={t.confirm}><p>{confirmation[pending.action]}</p><button type="button" disabled={busy} onClick={()=>{void confirm(pending,data!)}}>{t.confirm}</button><button type="button" onClick={()=>setPending(null)}>{t.cancel}</button></section>}
   {message&&<output>{message}</output>}<button type="button" disabled={busy} onClick={reload}>{t.reload}</button>
  </section>
 }

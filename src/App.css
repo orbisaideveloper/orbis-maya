@@ -1,6 +1,7 @@
-#root { min-height:100svh; }
+/* Explicit cascade order preserves component overrides without priority flags. */
+@layer maya-base, maya-overrides;@layer maya-base {#root { min-height:100svh; }
 .maya-shell {
- --ink:#fff8ed;--muted:#e9ecff;--accent:#d9cdff;--gold:#ffdfa0;--surface:linear-gradient(135deg,#ced0ff69,#5c74c980 50%,#c6c1ff55);--line:#e9e3ffc9;--field:#e7e8ffed;--field-ink:#241a62;--bg-art:url('/art/astral-blue.png');width:min(100%,520px)!important;margin-inline:auto;min-height:100svh;min-height:100dvh;position:relative;isolation:isolate;display:flex;flex-direction:column;gap:10px;padding:max(12px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));color:var(--ink);background:#3d4c9a;max-width:100%!important;min-width:0!important;padding-inline:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))!important;
+ --ink:#fff8ed;--muted:#e9ecff;--accent:#d9cdff;--gold:#ffdfa0;--surface:linear-gradient(135deg,#ced0ff69,#5c74c980 50%,#c6c1ff55);--line:#e9e3ffc9;--field:#e7e8ffed;--field-ink:#241a62;--bg-art:url('/art/astral-blue.png');margin-inline:auto;min-height:100svh;min-height:100dvh;position:relative;isolation:isolate;display:flex;flex-direction:column;gap:10px;padding:max(12px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));color:var(--ink);background:#3d4c9a;
 }
 .maya-shell::before {content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg-art) center top/cover;max-width:520px;margin:auto;}
 .theme-astral-gold { --bg-art:url('/art/astral-gold.png'); --gold:#fff0c9;--accent:#fff0c9;--surface:linear-gradient(135deg,#fae1af88,#6a47757d 58%,#efc17480);background:#936c53; }
@@ -141,8 +142,7 @@ fieldset {min-width:0;}
   --muted:#34234e; color:#27164e; text-shadow:0 1px 2px #fff7e6,0 0 4px #fff7e6;
 }
 .theme-astral-gold .dashboard-brand h1 {color:#27164e;text-shadow:0 1px 2px #fff7e6,0 0 4px #fff7e6;}
-.preview-status {
- font-size:11px!important;text-align:center;padding:7px;background:transparent;border-radius:12px;color:var(--ink);text-shadow:0 1px 2px #182853;
+.preview-status {text-align:center;padding:7px;background:transparent;border-radius:12px;color:var(--ink);text-shadow:0 1px 2px #182853;
 }
 .theme-astral-gold .preview-status {color:#27164e;text-shadow:0 1px 2px #fff7e6;}
 .theme-plain-light .preview-status {
@@ -173,7 +173,7 @@ fieldset {min-width:0;}
 .design-astro .feature-hero h1 {font-size:21px;margin:4px 0;}
 .design-astro .feature-hero :is(p,output:where(.status-message)) {grid-column:1;font-size:12px;}
 
-.design-astro .preview-status {margin:4px 0;font-size:10px!important;}
+.design-astro .preview-status {margin:4px 0;}
 .design-astro .inner-panel {padding:14px;margin:8px 0;}
 .design-astro .inner-panel label+label {margin-top:10px;}
 .design-astro .inner-panel label {gap:4px;}
@@ -186,7 +186,7 @@ fieldset {min-width:0;}
  display:grid;gap:4px;align-items:end;width:100%;margin-top:auto;flex-wrap:wrap;position:relative;grid-template-columns:36px minmax(0,1fr) 36px;border:1px solid var(--line);border-radius:22px;padding:7px;background:var(--surface);box-shadow:inset 0 1px 0 #ffffff99;backdrop-filter:blur(12px);
 }
 .chat-composer textarea {
- flex:1;min-width:0;max-height:130px;resize:none;grid-column:2;grid-row:1;border:0;border-radius:0;background:transparent!important;min-height:38px;height:38px;padding:7px 2px;box-shadow:none;font-size:14px;line-height:22px;overflow:auto;
+ flex:1;min-width:0;max-height:130px;resize:none;grid-column:2;grid-row:1;border:0;border-radius:0;min-height:38px;height:38px;padding:7px 2px;box-shadow:none;font-size:14px;line-height:22px;overflow:auto;
 }
 .chat-composer button {
  border-radius:50%;padding:6px;border:1px solid transparent;background:transparent;color:var(--field-ink);width:36px;min-height:36px;display:grid;place-items:center;flex-shrink:0;grid-row:1;height:36px;
@@ -197,7 +197,7 @@ fieldset {min-width:0;}
 .chat-composer button[aria-pressed='true'] {background:#d6c9ff99;border-color:var(--field-ink);}
 .chat-composer .maya-icon {width:20px;height:20px;}
 .voice-status {
- width:100%;font-size:10px!important;margin:6px 2px 0;min-height:20px;line-height:1.4!important;
+ width:100%;margin:6px 2px 0;min-height:20px;
 }
 .chat-conversation:has(.chat-message) {justify-content:flex-start;text-align:left;gap:12px;}
 .chat-message {padding:10px;border-radius:16px;background:var(--surface);overflow-wrap:anywhere;}
@@ -216,7 +216,7 @@ fieldset {min-width:0;}
 .maya-shell:has(.design-dream),.maya-shell.conversation-shell {height:100dvh;min-height:0;}
 .maya-shell:has(.design-dream) #maya-content {min-height:0;}
 .design-dream {flex:1;min-height:0;display:flex;flex-direction:column;padding-bottom:0;}
-.conversation-heading {position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.conversation-heading {width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
 
 
 .design-settings .feature-hero {text-align:left;}
@@ -228,10 +228,8 @@ fieldset {min-width:0;}
 .design-astro .feature-hero {
  display:block;grid-template-columns:1fr 66px;align-items:center;text-align:left;column-gap:8px;
 }
-.astro-panel {padding:10px 14px!important;}
 .kundli-heading {display:flex;align-items:center;gap:10px;}
 .kundli-heading h2 {font-size:14px;white-space:nowrap;margin:0;}
-.kundli-heading :is(p,output:where(.status-message)) {font-size:10px!important;margin:0!important;line-height:1.4!important;}
 .kundli-chart {padding:0;border:0;min-inline-size:0;position:relative;width:180px;height:180px;margin:8px auto;color:#56320c;background:linear-gradient(135deg,#e2d6ff55,#ffe0a455);border-radius:8px;}
 .kundli-chart svg {width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.4;}
 .kundli-house {position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;min-height:34px;border:0;border-radius:50%;background:transparent;color:var(--field-ink);font-size:12px;padding:0;}
@@ -242,7 +240,7 @@ fieldset {min-width:0;}
 .design-astro .birth-fields label+label {margin-top:0;}
 .design-astro .birth-fields label {font-size:12px;}
 .astro-pending {text-align:center;}
-@media(max-height:700px) {.kundli-chart {padding:0;border:0;min-inline-size:0;width:150px;height:150px;} .design-astro .feature-hero :is(p,output:where(.status-message)) {display:none;} .design-astro .preview-status {font-size:9px!important;} .birth-fields {gap:6px;}}
+@media(max-height:700px) {.kundli-chart {padding:0;border:0;min-inline-size:0;width:150px;height:150px;} .design-astro .feature-hero :is(p,output:where(.status-message)) {display:none;} .birth-fields {gap:6px;}}
 
 /* One combined header; content stays above bottom navigation. */
 .header-brand {
@@ -255,8 +253,7 @@ fieldset {min-width:0;}
  border:1px solid var(--line);border-radius:18px;padding:5px 7px;background:var(--surface);box-shadow:inset 0 1px 0 #ffffff88,0 3px 12px #28154722;backdrop-filter:blur(10px);flex-shrink:0;margin:0;min-height:58px;
 }
 .design-screen>.feature-hero,
-.design-screen>.preview-status {
-  position:absolute!important;width:1px;height:1px;
+.design-screen>.preview-status {width:1px;height:1px;
   overflow:hidden;clip-path:inset(50%);white-space:nowrap;
 }
 .maya-shell:has(.design-screen) {
@@ -272,7 +269,7 @@ fieldset {min-width:0;}
 
 
 .design-astro .kundli-chart {padding:0;border:0;min-inline-size:0;width:150px;height:150px;margin:5px auto;}
-.design-astro .kundli-detail {margin:3px 0 5px!important;min-height:24px;}
+.design-astro .kundli-detail {min-height:24px;}
 .design-astro .birth-fields {gap:6px;}
 .design-astro .birth-fields input {min-height:40px;padding:7px;}
 .design-astro .inner-panel .primary-action {
@@ -297,17 +294,15 @@ fieldset {min-width:0;}
 .kundli-house[aria-pressed='true'] {
  background:transparent;box-shadow:none;font-weight:800;
 }
-.kundli-detail {
- font-size:10px!important;margin:4px 0 8px!important;min-height:62px!important;max-height:120px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:12px;background:#ffffff22;line-height:1.5!important;
+.kundli-detail {max-height:120px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:12px;background:#ffffff22;
 }
 .design-astro {
  padding-top:0;min-height:0;height:100%;display:flex;flex-direction:column;
 }
 .design-astro .astro-panel {
- margin:0;padding:10px 12px!important;flex:1;display:flex;flex-direction:column;
+ margin:0;flex:1;display:flex;flex-direction:column;
 }
-.design-astro .astro-pending {
- margin:5px 0 0!important;font-size:10px;margin-top:auto!important;padding-top:6px;
+.design-astro .astro-pending {font-size:10px;padding-top:6px;
 }
 .profile-section form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0;}
 .profile-section form label:first-child,.profile-section form label:nth-child(4),.profile-section form button,.profile-section form :is(p,output:where(.status-message)) {grid-column:1/-1;}
@@ -346,7 +341,7 @@ fieldset {min-width:0;}
 .password-field input {padding-right:48px;}
 .account-screen .password-toggle {position:absolute;right:3px;bottom:3px;min-height:40px;width:40px;padding:6px;background:transparent;border:0;border-radius:12px;}
 
-.account-boundary {font-size:10px!important;line-height:1.5;}
+.account-boundary {line-height:1.5;}
 
 @media(max-width:350px) {.app-header>img {width:38px;height:38px;flex-basis:38px;}.header-brand strong {font-size:18px;}.account-crystal {padding:13px;}.entry-brand img {width:66px;height:66px;}}
 @media(max-height:650px) {.welcome-orb {width:120px;}.welcome-features>div {padding:9px 4px;}.entry-brand img {width:60px;height:60px;}.welcome-screen,.account-screen {padding-top:6px;}}
@@ -524,15 +519,49 @@ body:has(.maya-shell:not(.entry-shell):not(.workspace-shell)) {height:100%;min-h
 
 /* ORBIS all-page frame v2 */
 html,body,#root {width:100%;max-width:100%;min-width:0;margin:0;padding:0;box-sizing:border-box;}
-.maya-shell,.maya-shell *,.maya-shell::before,.maya-shell::after,.maya-shell *::before,.maya-shell *::after {box-sizing:border-box!important;}
 
-html body #root .maya-shell:not(.entry-shell):not(.workspace-shell) {position:fixed;left:50%!important;right:auto!important;top:var(--chat-viewport-top,0px)!important;bottom:auto!important;transform:translateX(-50%)!important;margin:0!important;height:var(--chat-viewport-height,100dvh);min-height:0;max-height:100dvh;overflow:hidden;}
-.maya-shell.entry-shell {position:relative;left:auto!important;right:auto!important;transform:none!important;margin-inline:auto!important;}
-.maya-shell.workspace-shell {width:min(100%,1200px)!important;position:relative;left:auto!important;right:auto!important;transform:none!important;margin-inline:auto!important;}
+html body #root .maya-shell:not(.entry-shell):not(.workspace-shell) {position:fixed;height:var(--chat-viewport-height,100dvh);min-height:0;max-height:100dvh;overflow:hidden;}
+.maya-shell.entry-shell {position:relative;}
+.maya-shell.workspace-shell {position:relative;}
 .maya-shell > #maya-content,.maya-shell > .app-header,.maya-shell > .dashboard-bottom-nav {width:100%;max-width:100%;min-width:0;margin-inline:0;}
 .dashboard-home,.dashboard-topbar,.dashboard-brand,.dashboard-insight,.dashboard-grid {width:100%;max-width:100%;min-width:0;align-self:stretch;margin-inline:0;}
 
 /* Native status paragraphs retain their original block layout. */
 output:where(.status-message):where(:not([hidden])) {display:block;margin-block:1em;}
 .design-astro output.status-message:empty {display:none;}
-.report-chat-content>.status-message {font-size:13px;line-height:1.6;overflow-wrap:anywhere;}
+.report-chat-content>.status-message {font-size:13px;line-height:1.6;overflow-wrap:anywhere;} }@layer maya-overrides {
+.maya-shell {width:min(100%,520px);max-width:100%;min-width:0;padding-inline:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));
+}
+.preview-status {
+ font-size:11px;
+}
+
+.design-astro .preview-status {font-size:10px;}
+.chat-composer textarea {background:transparent;
+}
+.voice-status {font-size:10px;line-height:1.4;
+}
+.conversation-heading {position:absolute;}
+.astro-panel {padding:10px 14px;}
+.kundli-heading :is(p,output:where(.status-message)) {font-size:10px;margin:0;line-height:1.4;}
+@media(max-height:700px) { .design-astro .preview-status {font-size:9px;}}
+.design-screen>.feature-hero,
+.design-screen>.preview-status {
+  position:absolute;
+}
+.design-astro .kundli-detail {margin:3px 0 5px;}
+.kundli-detail {
+ font-size:10px;margin:4px 0 8px;min-height:62px;line-height:1.5;
+}
+.design-astro .astro-panel {padding:10px 12px;
+}
+.design-astro .astro-pending {
+ margin:5px 0 0;margin-top:auto;
+}
+
+.account-boundary {font-size:10px;}
+.maya-shell,.maya-shell *,.maya-shell::before,.maya-shell::after,.maya-shell *::before,.maya-shell *::after {box-sizing:border-box;}
+
+html body #root .maya-shell:not(.entry-shell):not(.workspace-shell) {left:50%;right:auto;top:var(--chat-viewport-top,0px);bottom:auto;transform:translateX(-50%);margin:0;}
+.maya-shell.entry-shell {left:auto;right:auto;transform:none;margin-inline:auto;}
+.maya-shell.workspace-shell {width:min(100%,1200px);left:auto;right:auto;transform:none;margin-inline:auto;} }
