@@ -458,3 +458,20 @@ The local candidate adds one exact upstream verified checksum, without changing
 dependency versions, product runtime, security or coverage gates. Native UTP
 dependency resolution and hosted instrumentation/Sonar certification are distinct
 acceptance checks; no push or release is implied by this candidate.
+
+## 2026-12-26 — AA-D015 optional-lock security and startup candidate
+
+Exact Main `43743d60b68f568eeaf505ab5a69c48f6af65124`, tree
+`e2e772b644a12d3a3dad66ed0fb30f51a54d6dab`. Quality #20 passed native
+instrumentation, genuine native 100% coverage, JS 844/844 with 100% on four
+metrics, 31/31 browser and PWA. Sonar analyzed that commit: new coverage 100%,
+duplication 0, one failed condition Security C required A; two actual new
+issues: java:S6288 SessionVault.java L34 (key requires user authentication)
+and typescript:S7785 main.tsx L13 (top-level await). Owner explicitly clarified
+that Astro must work without any compulsory device or app lock. Candidate
+uses real existing device-authenticated encrypted storage only where available;
+no lock or expired authentication allows memory-only login with no lock
+request. Startup renders before asynchronous native completion; top-level await
+handles registration without a promise wrapper. No quality threshold suppressed,
+no dependency version changed; actual hosted native and Sonar must certify
+the new source after the owner-authorized push. No deployment or release.

@@ -65,7 +65,7 @@
     {
       "path": "android/app/src/main/java/com/orbisaideveloper/astro/SessionVault.java",
       "domain": "android-native",
-      "sha256": "c122379221a52448ad089978ed02795369b5407a5e228963a2fbe2d2538fc320"
+      "sha256": "a2e6afd445929722bf0f727315b028e14e9b884d498bf06b5455a08402fc73e0"
     },
     {
       "path": "android/app/src/main/res/drawable-land-hdpi/splash.png",
@@ -305,7 +305,7 @@
     {
       "path": "docs/ANDROID-READINESS.md",
       "domain": "governance-build-release",
-      "sha256": "903839af66917ff76f0d0a329443f582d147e49725e1d84113a7b39fd2bb1456"
+      "sha256": "8d02fe93148b3d276e0dbf089c29d031a7f4d548814da76ab8dbac97285ca668"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -405,7 +405,7 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "5539febec7533c3a0989b9d206aed78c54d41cc38d663ff6a54bb5e803a95298"
+      "sha256": "d53874b3def78eaf477c8220bb184147cc7a34b257984408f3ba6da1ac1902f2"
     },
     {
       "path": "docs/QUALITY-GATES.md",
@@ -545,7 +545,7 @@
     {
       "path": "scripts/astro-android-coverage.sh",
       "domain": "governance-build-release",
-      "sha256": "6f344a9ea04491dbb5084b3ec91dd454404fe7d71dac8f82e4536a98a4f1fdca"
+      "sha256": "58f8a116ccb7c90b4aa97112f8a240c21c4d43111f946c36937e82a3570aaeb1"
     },
     {
       "path": "scripts/astro-mapping.mjs",
@@ -915,7 +915,7 @@
     {
       "path": "src/main.tsx",
       "domain": "shell-navigation",
-      "sha256": "74a5bd5d6320e0a2578ac3226699aab442727657d0fa51494cecdcdec680e7b8"
+      "sha256": "330600f6f562802d4b574cd53137b8ec7de909c08229ee443e6894e7ca0efc6c"
     },
     {
       "path": "src/navigation.ts",
@@ -3304,7 +3304,7 @@
   "tests": [
     {
       "path": "android/app/src/androidTest/java/com/orbisaideveloper/astro/InstalledTest.java",
-      "sha256": "95f241fd78f03b0874a18b9b5e1e993e25d11e0518e59a9683b2e3aaf22538e2",
+      "sha256": "21119de1872e115002687248e9981b52221cafdc40596b6c341a11705575cb3d",
       "explicitDomains": [
         "android-native"
       ],
@@ -3315,7 +3315,7 @@
     },
     {
       "path": "android/app/src/androidTest/java/com/orbisaideveloper/astro/NativeCoverageTest.java",
-      "sha256": "ccb117261f9c4778ae6c7f7ebbede2479028d55a77b9dfa10e70034d30850d1b",
+      "sha256": "1b3a9c4a5d3385e890c540e439460ef98e2e89971e695f119000e7f9fa2d9c06",
       "explicitDomains": [
         "android-native"
       ],
@@ -4567,7 +4567,7 @@
     },
     {
       "path": "tests/main.test.tsx",
-      "sha256": "e69f96a967a0c44f4067972f3ed0f5c15ffbb006a5ca9700beb3a11303c343b4",
+      "sha256": "8a67dd1859b053fb0b9db60147c5fb2eeae13958e9a65f557d3530d440457058",
       "explicitDomains": [
         "shell-navigation",
         "governance-build-release"

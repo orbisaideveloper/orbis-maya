@@ -30,7 +30,16 @@ qemu_boot="$("$adb" -s "$ANDROID_SERIAL" shell getprop ro.boot.qemu | tr -d '\r'
 "$adb" -s "$ANDROID_SERIAL" shell input keyevent 82
 npm run android:sync
 git diff --exit-code
-(cd android && ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:createDebugAndroidTestCoverageReport :app:writeAstroSonarClasspath) 2>&1 | tee astro-ci-evidence/android-native.log
+(cd android && ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest :app:writeAstroSonarClasspath) 2>&1 | tee astro-ci-evidence/android-native.log
+# The app never sets a real user's lock. Provision a random ephemeral device
+# credential only on this verified, fresh disposable CI emulator, then authenticate
+# immediately before the actual auth-bound AndroidKeyStore instrumentation.
+fixture_pin="$(python3 -c 'import secrets; print(100000 + secrets.randbelow(900000))')"
+printf '::add-mask::%s\n' "$fixture_pin"
+"$adb" -s "$ANDROID_SERIAL" shell locksettings set-pin "$fixture_pin" >/dev/null
+"$adb" -s "$ANDROID_SERIAL" shell locksettings verify --old "$fixture_pin" | grep -Fq 'Lock credential verified successfully'
+unset fixture_pin
+(cd android && ./gradlew --no-daemon :app:createDebugAndroidTestCoverageReport) 2>&1 | tee -a astro-ci-evidence/android-native.log
 # AGP 8.13 creates actual JaCoCo XML alongside the connected HTML report; fail
 # closed rather than substituting LCOV or constructing coverage counters.
 report='android/app/build/reports/coverage/androidTest/debug/connected/report.xml'

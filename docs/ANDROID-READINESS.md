@@ -55,3 +55,26 @@ API 36 instrumentation suite and fails closed on any missing production source,
 missed line or missed branch. Debug instrumentation is not a signed or published
 app; release builds remain blocked, and physical lifecycle/update/Play acceptance
 requires separate evidence and authorization.
+
+### AA-D015 optional device lock and authenticated session storage
+
+Astro remains usable without a device PIN, password, fingerprint or app lock.
+The app never requests a new device lock or displays its own compulsory lock.
+Where Android already has a secure screen lock and a recent OS authentication,
+the session vault uses a new authentication-bound AES-GCM AndroidKeyStore key
+with a five-minute key-use window. Older Android versions use the supported
+compatibility validity-duration API. Normal device unlock authorizes access;
+Astro does not launch a credential prompt. A phone without a secure lock or a
+recent device credential uses a process-memory-only session, not a cleartext
+persistent token; users can sign in and use all features. Closing/killing
+the process can require signing in again or requesting a fresh confirmation
+link. The retired v1 login vault alone is invalidated, requiring a one-time
+sign-in; charts, messages, profile and other data are not deleted. A rejected
+write or commit is not acknowledged. A stale persisted token is removed before
+memory-only replacement, and key invalidation clears only the auth vault.
+A fresh disposable CI emulator gets a random ephemeral test credential only
+after its emulator identity is verified. Actual tests cover hardware-backed
+AndroidKeyStore behavior where supported, secure-device and simulated no-lock
+paths, memory-only behavior, auth expiry, invalidation and legacy session
+retirement, along with existing storage and UI assertions. Physical device,
+live Central authentication and production readiness are independent.

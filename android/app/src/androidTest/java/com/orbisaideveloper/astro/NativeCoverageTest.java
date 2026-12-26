@@ -3,6 +3,10 @@ package com.orbisaideveloper.astro;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.SharedPreferences;
+import android.security.keystore.KeyPermanentlyInvalidatedException;
+import android.security.keystore.UserNotAuthenticatedException;
+import java.security.GeneralSecurityException;
+import java.security.KeyStore;
 import android.view.WindowManager;
 import android.webkit.WebSettings;
 import androidx.core.graphics.Insets;
@@ -19,7 +23,7 @@ import static org.junit.Assert.*;
 /** Executed only on a clean isolated debug emulator, never a live user's device. */
 public class NativeCoverageTest {
     private static final String FIXTURE_KEY = "orbis-maya-auth-v1-code-verifier";
-    private static final String STORE = "astro.session.v1";
+    private static final String STORE = "astro.session.v2";
     private static final String VALUE = "value";
 
     private static final class ResultCall extends PluginCall {
@@ -92,9 +96,10 @@ public class NativeCoverageTest {
             assertFalse(missing.result.has(VALUE));
             success(access(vault, FIXTURE_KEY, "set", "fixture-value"));
             assertNotEquals("fixture-value", prefs.getString(FIXTURE_KEY, null));
-            ResultCall found = access(vault, FIXTURE_KEY, "get", null);
+            ResultCall found = access(vault(context), FIXTURE_KEY, "get", null);
             success(found);
             assertEquals("fixture-value", found.result.getString(VALUE));
+            assertEquals("fixture-value", access(vault, FIXTURE_KEY, "get", null).result.getString(VALUE));
             assertEquals("Secure session storage unavailable", access(vault, FIXTURE_KEY, "set", null).failure);
             assertEquals("Secure session storage unavailable", access(vault, FIXTURE_KEY, "unexpected", null).failure);
             success(access(vault, FIXTURE_KEY, "remove", null));
@@ -117,10 +122,107 @@ public class NativeCoverageTest {
                 SharedPreferences.class.getClassLoader(), new Class<?>[]{SharedPreferences.class},
                 (proxy, method, args) -> { assertEquals("edit", method.getName()); return editor; });
         Context failingContext = new ContextWrapper(context) {
-            @Override public SharedPreferences getSharedPreferences(String name, int mode) { return failing; }
+            @Override public SharedPreferences getSharedPreferences(String name, int mode) {
+                return STORE.equals(name) ? failing : super.getSharedPreferences(name, mode);
+            }
         };
         ResultCall call = access(vault(failingContext), FIXTURE_KEY, "remove", null);
         assertNull(call.result);
         assertEquals("Secure session storage unavailable", call.failure);
+    }
+
+
+    @Test public void locklessSessionIsProcessOnlyAndLegacySessionIsRetired() {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        SharedPreferences prefs = context.getSharedPreferences(STORE, Context.MODE_PRIVATE);
+        SharedPreferences legacy = context.getSharedPreferences("astro.session.v1", Context.MODE_PRIVATE);
+        assertFalse(prefs.contains(FIXTURE_KEY));
+        assertTrue(legacy.edit().putString(FIXTURE_KEY, "legacy-session-fixture").commit());
+        SessionVault lockless = new SessionVault() {
+            @Override public Context getContext() { return context; }
+            @Override boolean secureDevice() { return false; }
+        };
+        try {
+            ResultCall empty = access(lockless, FIXTURE_KEY, "get", null);
+            success(empty);
+            assertFalse(empty.result.has(VALUE));
+            assertFalse(legacy.contains(FIXTURE_KEY));
+            success(access(lockless, FIXTURE_KEY, "set", "memory-fixture"));
+            assertFalse(prefs.contains(FIXTURE_KEY));
+            assertEquals("memory-fixture", access(lockless, FIXTURE_KEY, "get", null).result.getString(VALUE));
+            ResultCall cold = access(vault(context), FIXTURE_KEY, "get", null);
+            success(cold);
+            assertFalse(cold.result.has(VALUE));
+            success(access(lockless, FIXTURE_KEY, "remove", null));
+            ResultCall removed = access(lockless, FIXTURE_KEY, "get", null);
+            success(removed);
+            assertFalse(removed.result.has(VALUE));
+        } finally {
+            assertTrue(prefs.edit().remove(FIXTURE_KEY).commit());
+            assertTrue(legacy.edit().remove(FIXTURE_KEY).commit());
+        }
+    }
+
+    private static SessionVault unavailableVault(Context context, boolean invalidated) {
+        return new SessionVault() {
+            @Override public Context getContext() { return context; }
+            @Override String sealRecord(String name, String value) throws GeneralSecurityException {
+                if (invalidated) throw new KeyPermanentlyInvalidatedException();
+                throw new UserNotAuthenticatedException();
+            }
+            @Override String openRecord(String name, String value) throws GeneralSecurityException {
+                if (invalidated) throw new KeyPermanentlyInvalidatedException();
+                throw new UserNotAuthenticatedException();
+            }
+        };
+    }
+
+    @Test public void unavailableCredentialNeverPersistsAnUnprotectedOrStaleSession() {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        SharedPreferences prefs = context.getSharedPreferences(STORE, Context.MODE_PRIVATE);
+        assertFalse(prefs.contains(FIXTURE_KEY));
+        try {
+            for (boolean invalidated : new boolean[]{false, true}) {
+                SessionVault unavailable = unavailableVault(context, invalidated);
+                assertTrue(prefs.edit().putString(FIXTURE_KEY, "ciphertext-fixture").commit());
+                ResultCall read = access(unavailable, FIXTURE_KEY, "get", null);
+                success(read);
+                assertFalse(read.result.has(VALUE));
+                assertTrue(prefs.edit().putString(FIXTURE_KEY, "stale-ciphertext").commit());
+                success(access(unavailable, FIXTURE_KEY, "set", "active-session"));
+                assertFalse(prefs.contains(FIXTURE_KEY));
+                assertEquals("active-session", access(unavailable, FIXTURE_KEY, "get", null).result.getString(VALUE));
+                success(access(unavailable, FIXTURE_KEY, "remove", null));
+                assertFalse(prefs.contains(FIXTURE_KEY));
+            }
+        } finally {
+            assertTrue(prefs.edit().remove(FIXTURE_KEY).commit());
+        }
+    }
+
+
+    @Test public void missingKeystoreKeyRequiresFreshLoginWithoutErasingOtherData() throws Exception {
+        Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        SharedPreferences prefs = context.getSharedPreferences(STORE, Context.MODE_PRIVATE);
+        SharedPreferences unrelated = context.getSharedPreferences("astro-native-test-unrelated", Context.MODE_PRIVATE);
+        assertFalse(prefs.contains(FIXTURE_KEY));
+        assertTrue(unrelated.edit().putString("history-fixture", "retained").commit());
+        try {
+            success(access(vault(context), FIXTURE_KEY, "set", "secure-old-session"));
+            assertTrue(prefs.contains(FIXTURE_KEY));
+            KeyStore keys = KeyStore.getInstance("AndroidKeyStore");
+            keys.load(null);
+            keys.deleteEntry(STORE);
+            ResultCall lost = access(vault(context), FIXTURE_KEY, "get", null);
+            success(lost);
+            assertFalse(lost.result.has(VALUE));
+            assertFalse(prefs.contains(FIXTURE_KEY));
+            assertEquals("retained", unrelated.getString("history-fixture", null));
+            success(access(vault(context), FIXTURE_KEY, "set", "secure-new-session"));
+            assertEquals("secure-new-session", access(vault(context), FIXTURE_KEY, "get", null).result.getString(VALUE));
+        } finally {
+            assertTrue(prefs.edit().remove(FIXTURE_KEY).commit());
+            assertTrue(unrelated.edit().remove("history-fixture").commit());
+        }
     }
 }
