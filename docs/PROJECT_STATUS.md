@@ -430,3 +430,16 @@ source, dependencies, privacy/identity boundaries and release block remain
 unchanged. No cross-repo changes, production deployment, real data/account or
 Play release. Only actual hosted emulator/JaCoCo and Sonar can certify the gate;
 local tooling acceptance cannot substitute for it.
+
+## 2026-12-26 — AA-D013 fresh-cache candidate
+
+Exact Main baseline `10ad25dcb04d9a9502a68a50a57ac57ee0eb053b`, tree
+`cb9c797f548087c3d4b16a70f09bf6bb82a2085f`. Quality #18 passed the SDK
+bootstrap, KVM, actual emulator boot, mapping, lint, types and asset integrity;
+Gradle root classpath verification rejected Guava parent 33.3.1-jre POM and
+JUnit BOM 5.10.2 module. This candidate adds exact independently checked
+upstream artifact SHA-256 pins only; no dependency version, build behavior,
+application source, runtime tests, coverage threshold or release gate changes.
+A fresh-cache strict build and hosted native/JS/browser/Sonar acceptance are
+separate evidence gates. No push, release, deployment or database mutation
+is implied by this local candidate.

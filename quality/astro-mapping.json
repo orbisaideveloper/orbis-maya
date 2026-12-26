@@ -265,7 +265,7 @@
     {
       "path": "android/gradle/verification-metadata.xml",
       "domain": "android-native",
-      "sha256": "11bb4ff5f78af03e2607e74f6dc775360bd2f564809006e49197e5f373aa08d9"
+      "sha256": "45cae937a9d5ffb0fc7d6c2b9a59b0ae5dc0880aff00207b0f5aed054e263f42"
     },
     {
       "path": "android/gradle/wrapper/gradle-wrapper.jar",
@@ -405,12 +405,12 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "6cc9746e3591642f26de5471d1fd088a16d9292417dc322922dd5f9443b26c4c"
+      "sha256": "5d643e1aaf9a45085cd918b8284e9a65ce813db0a7768b5729d604cc1325d92c"
     },
     {
       "path": "docs/QUALITY-GATES.md",
       "domain": "governance-build-release",
-      "sha256": "f0f7ee9328ebd44d56277980f9964d99d34cf624c76cc06814f480a60bcbf046"
+      "sha256": "7c7ce39ff9a699fef394e926b68c9204ed598ed854f8d2d9e7b8428b937d95b3"
     },
     {
       "path": "docs/SECURITY-PRIVACY.md",

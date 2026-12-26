@@ -233,3 +233,17 @@ stop early. Android debug workflow shares the build-only bootstrap. Host tests
 cover rejection of bad mode, absent JDK, non-isolated full install, inherited
 SDK path, and corrupt archive. Do not change actual native/JS/Sonar coverage
 thresholds. Actual emulator boot and instrumentation remain hosted evidence.
+
+### AA-D013 fresh Gradle dependency verification
+
+Quality #18 booted the real emulator, then failed strict classpath verification
+for two Maven Central metadata files absent from the warm-cache-generated
+manifest: Guava parent 33.3.1-jre POM and JUnit BOM 5.10.2 Gradle module.
+Verify the actual published release bytes and upstream checksum sidecars before
+adding their exact SHA-256 entries. Do not disable metadata verification,
+trust whole groups, or regenerate and accept all checksums unreviewed.
+Before a future Android CI-related push, run the wrapper with a genuinely empty
+dedicated GRADLE_USER_HOME and the same pinned SDK/JDK, on the original
+repository definitions, for debug unit tests, lint, debug and instrumentation
+APK compilation and classpath resolution. A cached build is additional evidence
+only. Require real hosted instrumentation/JaCoCo and Sonar independently.
