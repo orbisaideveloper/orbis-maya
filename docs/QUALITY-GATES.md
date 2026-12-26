@@ -195,3 +195,24 @@ remains. Only synthetic browser data and explicit test flags may be used.
 Android debug remains independent and no release signing/publication occurs.
 Exact committed source recovery and artifacts accompany gate evidence;
 failure/missing results remain failures. Owner authorization before actual push.
+
+## Android source coverage (AA-D011)
+
+The browser/Vitest LCOV report does not cover the production Android Java sources.
+Classify JVM and Android instrumentation test directories as tests, not runtime.
+The Quality workflow must run the existing Android debug/unit/lint gates and the
+same-source instrumentation suite on a fresh disposable API 36 emulator. Import
+AGP's genuine JaCoCo XML alongside the JS LCOV report. The native report verifier
+requires every tracked production Java source with executable lines, zero missed
+lines and zero missed branches; missing or incomplete XML fails the job. No
+manual or synthetic coverage values are accepted. Host verification checks the
+gate's failure paths, Java compilation, local JVM tests, lint, and unsigned debug
+candidate packaging; actual Keystore, WebView/insets and plugin access are tested
+on the emulator. Physical Android acceptance, signed release, and live Central
+identity/account deletion/AI are still separate gates.
+
+Gradle dependency verification metadata is maintained from actual dependency
+resolution. It protects artifact integrity without adding dynamic dependency
+versions or relaxing the release block. Review checksum changes before commit.
+
+Local ESLint also ignores only generated Android Gradle build intermediates (no tracked paths); source rules and coverage thresholds are unchanged.

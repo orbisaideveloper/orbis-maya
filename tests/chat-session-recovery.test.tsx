@@ -39,3 +39,13 @@ it('retains the failed question and avoids duplicating it on retry',async()=>{
 it('stores clarification together with the original draft',()=>{
  const user=owner(),view=renderHook(()=>useChat(user,'self'));act(()=>setChatDraft(user,'self','Which person?'));act(()=>addClarification(user,'self','Please select a person'));expect(view.result.current.messages.map(m=>[m.role,m.text])).toEqual([['user','Which person?'],['assistant','Please select a person']]);expect(view.result.current.draft).toBe('')
 })
+
+it('keeps a shared conversation subscription alive until the last mounted listener leaves',()=>{
+ const user=owner()
+ const first=renderHook(()=>useChat(user,'self'))
+ const second=renderHook(()=>useChat(user,'self'))
+ first.unmount()
+ act(()=>setChatDraft(user,'self','still subscribed'))
+ expect(second.result.current.draft).toBe('still subscribed')
+ second.unmount()
+})

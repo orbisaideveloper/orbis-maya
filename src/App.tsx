@@ -70,22 +70,35 @@ function routeScreen(path:string,preview:boolean,auth:ScreenAuth){
 function frameClasses(path:string,theme:string,account:boolean,welcome:boolean){
  return ['maya-shell',`theme-${theme}`,path==='/workspace'?'workspace-shell':'',account||welcome?'entry-shell':'',(path==='/chat'||path==='/dream')&&!account?'conversation-shell':''].join(' ')
 }
-export default function App() {
-  const locale=useLocale(),auth=useAuth(),theme=useTheme(),copy=ui(locale)
-  const path=useSyncExternalStore(subscribeToLocation,readLocation)
-  const main=useRef<HTMLElement>(null)
-  const previousPhase=useRef(auth.phase)
+function useAuthRedirect(phase:ScreenAuth['phase'],path:string){
+  const previousPhase=useRef(phase)
   useEffect(()=>{
-    const loggedOut=previousPhase.current==='signed-in'&&auth.phase==='signed-out'
-    const loggedIn=auth.phase==='signed-in'&&(path==='/welcome'||(path==='/account'&&previousPhase.current==='signed-out'))
-    if(auth.phase==='signed-in'||auth.phase==='signed-out')previousPhase.current=auth.phase
+    const loggedOut=previousPhase.current==='signed-in'&&phase==='signed-out'
+    const loggedIn=phase==='signed-in'&&(path==='/welcome'||(path==='/account'&&previousPhase.current==='signed-out'))
+    if(phase==='signed-in'||phase==='signed-out')previousPhase.current=phase
     if(!loggedOut&&!loggedIn)return
     const url=new URL(window.location.href)
     if(loggedOut){url.searchParams.delete('maya-design');url.hash='/account'}
     else url.hash='/'
     window.history.replaceState(null,'',url)
     window.dispatchEvent(new HashChangeEvent('hashchange'))
-  },[auth.phase,path])
+  },[phase,path])
+ }
+function associationScreen(association:ReturnType<typeof useAstroAssociation>,auth:ScreenAuth,path:string,preview:boolean,fenced:boolean,locale:Locale){
+ if(association.value==='closed')return <AccountScreen key={auth.user?.id} privacyOnly/>
+ if(association.value==='checking')return <ScreenState kind="loading"/>
+ if(association.value==='error'){
+  const notice={bn:'Astro অ্যাকাউন্ট যাচাই করা যায়নি। আবার চেষ্টা করুন।',en:'Astro account association could not be verified. Try again.',hi:'Astro खाता संबंध सत्यापित नहीं हुआ। फिर प्रयास करें।'}[locale]
+  return <div role="alert"><p>{notice}</p><button type="button" onClick={association.retry}>{text(locale,'retry')}</button><a href="#/delete-account">{text(locale,'account')}</a></div>
+ }
+ if(fenced&&!preview&&!['/account','/delete-account'].includes(path))return <AccountScreen key={auth.user?.id}/>
+ return routeScreen(path,preview,auth)
+}
+export default function App() {
+  const locale=useLocale(),auth=useAuth(),theme=useTheme(),copy=ui(locale)
+  const path=useSyncExternalStore(subscribeToLocation,readLocation)
+  const main=useRef<HTMLElement>(null)
+  useAuthRedirect(auth.phase,path)
   const workspaceEnabled=import.meta.env.DEV || import.meta.env.VITE_MAYA_DESIGN_WORKSPACE==='1'
   const preview=workspaceEnabled&&new URLSearchParams(window.location.search).get('maya-design')==='1'
   useEffect(()=>{
@@ -101,8 +114,7 @@ export default function App() {
   const fenced=useAstroDeviceFenced(auth.user?.id)
   const association=useAstroAssociation(auth.phase==='signed-in'?auth.user?.id:undefined,fenced||preview||path==='/delete-account')
   const associationBlocked=association.value!=='associated'
-  const associationNotice={bn:'Astro অ্যাকাউন্ট যাচাই করা যায়নি। আবার চেষ্টা করুন।',en:'Astro account association could not be verified. Try again.',hi:'Astro खाता संबंध सत्यापित नहीं हुआ। फिर प्रयास करें।'}[locale]
-  const screen=association.value==='closed'?<AccountScreen key={auth.user?.id} privacyOnly/>:association.value==='checking'?<ScreenState kind="loading"/>:association.value==='error'?<div role="alert"><p>{associationNotice}</p><button type="button" onClick={association.retry}>{text(locale,'retry')}</button><a href="#/delete-account">{text(locale,'account')}</a></div>:fenced&&!preview&&!['/account','/delete-account'].includes(path)?<AccountScreen key={auth.user?.id}/>:routeScreen(path,preview,auth)
+  const screen=associationScreen(association,auth,path,preview,fenced,locale)
   const accountView=associationBlocked||fenced||path==='/delete-account'||path==='/account'||path==='/reset-password'||(!preview&&authenticatedPaths.has(path)&&auth.phase!=='signed-in')
   const welcomeView=path==='/welcome'||(path==='/'&&!preview&&auth.phase!=='signed-in')
   return <div className={frameClasses(path,theme,accountView,welcomeView)}>

@@ -15,7 +15,7 @@
     {
       "path": ".github/workflows/quality.yml",
       "domain": "governance-build-release",
-      "sha256": "01714ffe010ef9cd406dc4ff59e39e042b4e4a121c669735514279ccdbfbfd8d"
+      "sha256": "58d67f0741a338bd81d6a22b699d808b0d9f3dc07c7193bf9b4c5708c59c9990"
     },
     {
       "path": ".gitignore",
@@ -26,11 +26,6 @@
       "path": "AGENTS.md",
       "domain": "governance-build-release",
       "sha256": "0f363513770031149d52012cbac8d3a9af9aadcb9debc2de63843ee339284567"
-    },
-    {
-      "path": "README.md",
-      "domain": "governance-build-release",
-      "sha256": "235749e3a68ab7acbfb6121a8e3f51cd6dc8b49a21e3ce5f1a82065dd8473bdf"
     },
     {
       "path": "android/.gitignore",
@@ -45,7 +40,7 @@
     {
       "path": "android/app/build.gradle",
       "domain": "android-native",
-      "sha256": "27a250d91532f07bb3f32e4ec36684ae04a5c8452e95fc9cd73dd33e805e720f"
+      "sha256": "b397e2a009c7f739c3b1cb9364210759512209333cc3fbbcce45b017d6cadf42"
     },
     {
       "path": "android/app/capacitor.build.gradle",
@@ -65,12 +60,12 @@
     {
       "path": "android/app/src/main/java/com/orbisaideveloper/astro/MainActivity.java",
       "domain": "android-native",
-      "sha256": "ffe877d8f78c30273b8be7849648c9fb3652e61a191f8b078626aed33ec95c49"
+      "sha256": "e4e0a0d2b4acc46db5b986ddacac39c125e6f8878d002517f6f1fbc442571848"
     },
     {
       "path": "android/app/src/main/java/com/orbisaideveloper/astro/SessionVault.java",
       "domain": "android-native",
-      "sha256": "c050c6cad0c99cd398facdbe3f83fb58b6867d4b58fb4d2208495df700fbabe6"
+      "sha256": "c122379221a52448ad089978ed02795369b5407a5e228963a2fbe2d2538fc320"
     },
     {
       "path": "android/app/src/main/res/drawable-land-hdpi/splash.png",
@@ -143,19 +138,14 @@
       "sha256": "5d770feb791313b947020cbfc57e5c733c556dac5e9e49261a1190e527073253"
     },
     {
-      "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
-      "domain": "android-native",
-      "sha256": "9c3a7e0a6515c6e1a7ae834a9ae430311ebc3241f7b2e5e7f0460aa690709a7c"
-    },
-    {
       "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml",
       "domain": "android-native",
       "sha256": "9c3a7e0a6515c6e1a7ae834a9ae430311ebc3241f7b2e5e7f0460aa690709a7c"
     },
     {
-      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "path": "android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
       "domain": "android-native",
-      "sha256": "e18981727da878e3a21841fe01d22c8cffb9c038afb2c36b98cc50286d2de879"
+      "sha256": "9c3a7e0a6515c6e1a7ae834a9ae430311ebc3241f7b2e5e7f0460aa690709a7c"
     },
     {
       "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png",
@@ -168,9 +158,9 @@
       "sha256": "e18981727da878e3a21841fe01d22c8cffb9c038afb2c36b98cc50286d2de879"
     },
     {
-      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
       "domain": "android-native",
-      "sha256": "bae7620855c94669da6bb59fc63c3a51eb0b0ac2e75f4a87847d903dd5b115a3"
+      "sha256": "e18981727da878e3a21841fe01d22c8cffb9c038afb2c36b98cc50286d2de879"
     },
     {
       "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png",
@@ -183,9 +173,9 @@
       "sha256": "bae7620855c94669da6bb59fc63c3a51eb0b0ac2e75f4a87847d903dd5b115a3"
     },
     {
-      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
       "domain": "android-native",
-      "sha256": "d39f67b981afa0cb7b12f805a644669eec8ce121b68a7633471a4203e5a2efc6"
+      "sha256": "bae7620855c94669da6bb59fc63c3a51eb0b0ac2e75f4a87847d903dd5b115a3"
     },
     {
       "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png",
@@ -198,9 +188,9 @@
       "sha256": "d39f67b981afa0cb7b12f805a644669eec8ce121b68a7633471a4203e5a2efc6"
     },
     {
-      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
       "domain": "android-native",
-      "sha256": "c2ed785733406e2becd3a645f790f948452b47ccbbf85cf818abbf4e69782030"
+      "sha256": "d39f67b981afa0cb7b12f805a644669eec8ce121b68a7633471a4203e5a2efc6"
     },
     {
       "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png",
@@ -213,9 +203,9 @@
       "sha256": "c2ed785733406e2becd3a645f790f948452b47ccbbf85cf818abbf4e69782030"
     },
     {
-      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
       "domain": "android-native",
-      "sha256": "8e6efeeae9fc251fff2f2a2bd2bea970d97a9a2bca6db89661b4dd1add26329f"
+      "sha256": "c2ed785733406e2becd3a645f790f948452b47ccbbf85cf818abbf4e69782030"
     },
     {
       "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png",
@@ -224,6 +214,11 @@
     },
     {
       "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+      "domain": "android-native",
+      "sha256": "8e6efeeae9fc251fff2f2a2bd2bea970d97a9a2bca6db89661b4dd1add26329f"
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
       "domain": "android-native",
       "sha256": "8e6efeeae9fc251fff2f2a2bd2bea970d97a9a2bca6db89661b4dd1add26329f"
     },
@@ -268,6 +263,11 @@
       "sha256": "3bab15c5b8bc4c2f4b6cf525497d15ad4abca53a460e6dd2eb0f0135817d31e6"
     },
     {
+      "path": "android/gradle/verification-metadata.xml",
+      "domain": "android-native",
+      "sha256": "11bb4ff5f78af03e2607e74f6dc775360bd2f564809006e49197e5f373aa08d9"
+    },
+    {
       "path": "android/gradle/wrapper/gradle-wrapper.jar",
       "domain": "android-native",
       "sha256": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172"
@@ -305,7 +305,7 @@
     {
       "path": "docs/ANDROID-READINESS.md",
       "domain": "governance-build-release",
-      "sha256": "42993ea4e477a888d2ce7aa0924f684ad8e0df926be591ad4611380136b807f9"
+      "sha256": "903839af66917ff76f0d0a329443f582d147e49725e1d84113a7b39fd2bb1456"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -368,14 +368,14 @@
       "sha256": "d18c9be3ebae0ffdcb86a95f0b5de69a1ca39aaf0388525a1867dde7dbdb6738"
     },
     {
-      "path": "docs/LOCAL-HISTORY.md",
-      "domain": "governance-build-release",
-      "sha256": "5c9ba96447067d9ad4df66933ff6c81eac7fbd20741e1df8b64c4402bf640290"
-    },
-    {
       "path": "docs/LOCAL_DEVELOPMENT.md",
       "domain": "governance-build-release",
       "sha256": "6fd047c64b7f097b013c2573af61df50256366177e914e30e3577948570f8ce5"
+    },
+    {
+      "path": "docs/LOCAL-HISTORY.md",
+      "domain": "governance-build-release",
+      "sha256": "5c9ba96447067d9ad4df66933ff6c81eac7fbd20741e1df8b64c4402bf640290"
     },
     {
       "path": "docs/LOGIN-PROFILE-CHECKPOINT.md",
@@ -405,12 +405,12 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "5579d1a982bc3eab20301c6b7c51f594da65cfd4c698c83685c9f763542f92a7"
+      "sha256": "372845ab6e871706e97d579b00a968d45167183e616b85a9ad3f038626fd724c"
     },
     {
       "path": "docs/QUALITY-GATES.md",
       "domain": "governance-build-release",
-      "sha256": "0c14d0e85068b50a9d7fbea1bd00ab7becb00a14b1e7c9f4602d1d34ff3c5fe7"
+      "sha256": "94edf64f84394678cb900478dbee87d933f7251d744649d18e7ec6827bf9579a"
     },
     {
       "path": "docs/SECURITY-PRIVACY.md",
@@ -445,7 +445,7 @@
     {
       "path": "eslint.config.js",
       "domain": "governance-build-release",
-      "sha256": "5f335b13c72377220ccb5da4cb8f7ab5ba3efd5867d2151a3ba45a70b0a393a8"
+      "sha256": "4d0dc07a3f04881141b38ae66568b06fcb934fb1e09a0f360b45f72074db5486"
     },
     {
       "path": "index.html",
@@ -530,27 +530,42 @@
     {
       "path": "quality/astro-domain-registry.json",
       "domain": "governance-build-release",
-      "sha256": "2c63876759045e54f540a1a5ec5444aead170dbfdac0b23e2119953e85c13ad3"
+      "sha256": "2476bb977cad83ac45c7673687388f55eb9bbe5318e40096883ebfd22034fd43"
+    },
+    {
+      "path": "README.md",
+      "domain": "governance-build-release",
+      "sha256": "235749e3a68ab7acbfb6121a8e3f51cd6dc8b49a21e3ce5f1a82065dd8473bdf"
     },
     {
       "path": "scripts/android-assets.mjs",
       "domain": "governance-build-release",
-      "sha256": "6add2c36753b6b4a5a29a07bee1d753c5dfc55117553eac647b170fd7436392c"
+      "sha256": "ebc6dead64d1faca89c7079373fe7d521d68a7cb87a071aa47e996b3e2db3c2a"
+    },
+    {
+      "path": "scripts/astro-android-coverage.sh",
+      "domain": "governance-build-release",
+      "sha256": "50f447b488281bd2abd012c5504c7f3fccd023dd1f614a682843252e69ed7aac"
     },
     {
       "path": "scripts/astro-mapping.mjs",
       "domain": "governance-build-release",
-      "sha256": "6b96cbaa4a314a1ef30cc67ef7c0dc91645c0dcce6b21f6ea54b7c6cdb6d0fd8"
+      "sha256": "7ec3fbe1b7c78f18d0aa573b0fd2ef79201660b7ece7bbe033275321ac6f8ca7"
     },
     {
       "path": "scripts/astro-source-recovery.sh",
       "domain": "governance-build-release",
-      "sha256": "17c16c2ec9f9004fdd0ac9da52c957667daab4d5585de0e9ff0b6e02dd3802bb"
+      "sha256": "a4cb84c031f317633462d084e35a3962db5e9ff8799ea58a9e8aa2942ac5da74"
     },
     {
       "path": "scripts/check-android.py",
       "domain": "governance-build-release",
       "sha256": "1e5706036d207216e51fe4bb924f0b15cf8405881a8c343b7f27e7d5e8b79f52"
+    },
+    {
+      "path": "scripts/check-native-coverage.py",
+      "domain": "governance-build-release",
+      "sha256": "61fb98740020596983849eea6e706ee92a672098f89120d5132cef36acae1d26"
     },
     {
       "path": "scripts/maya-local-account.py",
@@ -585,22 +600,267 @@
     {
       "path": "sonar-project.properties",
       "domain": "governance-build-release",
-      "sha256": "532062e8b4608072453bebd155d5acb78577335a3c5952b45366bdba825e251a"
+      "sha256": "ee2479e0430d7f1e40c3d27a20aaafd84f4cfb6fd7ebac5344570d649bb00930"
+    },
+    {
+      "path": "src/ai/gateway.ts",
+      "domain": "ai-gateway-safety-report",
+      "sha256": "dd1e1a8eaa6b6b003f8a390ee487632ac0cf23ec1f7d6bfcb99b494f91162e27"
+    },
+    {
+      "path": "src/ai/report.ts",
+      "domain": "ai-gateway-safety-report",
+      "sha256": "4e03a7c2ba82b0fea7fd0689b5a131fa311f3195ac1213ff6049b3088d6cf053"
+    },
+    {
+      "path": "src/ai/ReportAction.tsx",
+      "domain": "ai-gateway-safety-report",
+      "sha256": "e12c30f18f4cf955e6a8578c63727d5d8d3b00fc2fb790b4cd9c593405dac4fc"
+    },
+    {
+      "path": "src/android.ts",
+      "domain": "android-native",
+      "sha256": "93037cea89b13a0406f6890f40f06af6c3cc9c9120f3a277f7d5e40b2f4c173a"
     },
     {
       "path": "src/App.css",
       "domain": "shell-navigation",
-      "sha256": "1a0faf509a691ea61e43161948aae289038ddb20595c5e20d3762f677031c5dc"
+      "sha256": "2098eb66e285b85097477e7907d7fe385908d554138b6ae27672a246fcd8ff63"
     },
     {
       "path": "src/App.tsx",
       "domain": "shell-navigation",
-      "sha256": "d24a2dffda1e38e17dadd8eb06b6165d15d2f0852909573c5e58753ebbff6759"
+      "sha256": "c3cf5ab77e265dc81c409a959f0a319cb2522904afad5aa2bc245159c9f7b4f9"
+    },
+    {
+      "path": "src/astro/astro.css",
+      "domain": "birth-chart",
+      "sha256": "cbe8da62fd81b332f1e46ba3a9938995f55ac28cc70e1330f3fd071a2fcaa05b"
+    },
+    {
+      "path": "src/astro/birth.ts",
+      "domain": "birth-chart",
+      "sha256": "83952a316ea4d3fd03da06106b96df2a6170f23ffa5dbbb1898041b776b72225"
+    },
+    {
+      "path": "src/astro/BirthLocationField.tsx",
+      "domain": "birth-chart",
+      "sha256": "579c9f5e54aac1008ed0a87054260cc4355204a2a4154f14f967c1560388323b"
+    },
+    {
+      "path": "src/astro/calculate.ts",
+      "domain": "birth-chart",
+      "sha256": "3c390299c47ba965fc927ae0c34f87fe10a6abd8f3d59aace9b0f74714bf3e67"
+    },
+    {
+      "path": "src/astro/chartReport.ts",
+      "domain": "birth-chart",
+      "sha256": "601c76b80874a6e281408332f77ac200e4725d15d96fcd855af255b9173b3299"
+    },
+    {
+      "path": "src/astro/ChartReport.tsx",
+      "domain": "birth-chart",
+      "sha256": "5235f741e8dfc05fcaec2e24b7833aa2957af829be34d40fba55bb9cf68fc5da"
+    },
+    {
+      "path": "src/astro/chartTime.ts",
+      "domain": "birth-chart",
+      "sha256": "a4355b5894be2881afae3a454a992b1dbadfc34364153b8ea803cad2a61f4b2c"
+    },
+    {
+      "path": "src/astro/earthOrientation.ts",
+      "domain": "birth-chart",
+      "sha256": "6ba435bbb8384840a830b7eedaefdd57c2f22b8fcdb2d3a6b67a11e1e90047d0"
+    },
+    {
+      "path": "src/astro/exportChart.ts",
+      "domain": "birth-chart",
+      "sha256": "ad0b3cfb3acc505f6e99d7b2481118e21174bcad9d781961a1a64d0bfd0d0b0a"
+    },
+    {
+      "path": "src/astro/interpretation.ts",
+      "domain": "birth-chart",
+      "sha256": "4c645c9d1a9dbcf05a6f3c4112c8e7c85f9d2c201c781f7a73d1fd362c8083d4"
+    },
+    {
+      "path": "src/astro/ReportPopup.tsx",
+      "domain": "birth-chart",
+      "sha256": "03f22a4e8b52198e7980362d4d27e5117d2035d6ee9e8609d7b5ac372b9be00a"
+    },
+    {
+      "path": "src/astro/savedChart.ts",
+      "domain": "birth-chart",
+      "sha256": "511881852e5d28387b1477a507821913b8b2bcd18f72a1c9c99a84b3e6166f6a"
+    },
+    {
+      "path": "src/auth/AccountScreen.tsx",
+      "domain": "central-auth-association",
+      "sha256": "54205f5a1ce47a9a75d6b841c28546df6a2a8887b24bf135c62f8e3e33f9861e"
+    },
+    {
+      "path": "src/auth/astro-association.ts",
+      "domain": "central-auth-association",
+      "sha256": "168c1c29b426b5bad150c38d95d67b1d19aa5f6b99edd9be01c6635a4132c37d"
+    },
+    {
+      "path": "src/auth/client.ts",
+      "domain": "central-auth-association",
+      "sha256": "1c69ca2c6b26762f06fb98e341530da7dd63fda5e9927e31258a11e3dec1711d"
+    },
+    {
+      "path": "src/auth/entry-copy.ts",
+      "domain": "central-auth-association",
+      "sha256": "d3d497d4e8e676aa181e28f527bd798882c1f320b0e32bbe127633d6eaedc9b4"
+    },
+    {
+      "path": "src/auth/orbis-identity.ts",
+      "domain": "central-auth-association",
+      "sha256": "44eed2e10664bf7aae426360d0c6407774d4d77b02410d64ae431139a78de884"
+    },
+    {
+      "path": "src/auth/OrbisIdentity.tsx",
+      "domain": "central-auth-association",
+      "sha256": "b380a7822cb18c10957b46346b1dbde7c8a57d6742830eaaba1f13358b557883"
+    },
+    {
+      "path": "src/auth/recovery.ts",
+      "domain": "central-auth-association",
+      "sha256": "d3d632f7e9294567374cc3618b527330d53e458f0e1156f6627c3e4b9302c5f9"
+    },
+    {
+      "path": "src/auth/store.ts",
+      "domain": "central-auth-association",
+      "sha256": "44a63d288d5ad783786ec3dbebc77eb94ffcd220f433f1c8d8d31abf5929a0d5"
+    },
+    {
+      "path": "src/auth/use-astro-association.ts",
+      "domain": "central-auth-association",
+      "sha256": "7352f3760de03324d7d3ff381a8ffcd81778ac61f1a42a9a01291e14d9d432ed"
+    },
+    {
+      "path": "src/auth/WelcomeScreen.tsx",
+      "domain": "central-auth-association",
+      "sha256": "712cde47d458ac04f393117c47ad5cb41fbeda6c383f62d9383d9ecb26dbd48c"
+    },
+    {
+      "path": "src/chat/AttachmentPicker.tsx",
+      "domain": "chat-attachments-voice",
+      "sha256": "f16746a703b8374509cb1ec9c1ce3b59927d9d113a83d57dde53855af933ff09"
+    },
+    {
+      "path": "src/chat/attachments.ts",
+      "domain": "chat-attachments-voice",
+      "sha256": "2c3943a329887a0b7491a3682d1b5759ed685e9dc44b15b276221c7cafd7955b"
+    },
+    {
+      "path": "src/chat/ChatTools.tsx",
+      "domain": "chat-attachments-voice",
+      "sha256": "c1323e1486b2f34943884343551450955d78ddd17e4462c9193cef027722be90"
+    },
+    {
+      "path": "src/chat/MessageText.tsx",
+      "domain": "chat-attachments-voice",
+      "sha256": "b3bd74328d0354f862b9697078ea9f7a4212147835f4a2a954740d481319953a"
+    },
+    {
+      "path": "src/chat/session.ts",
+      "domain": "chat-attachments-voice",
+      "sha256": "b6654c0b6a8083a9c76527ba3e1cddfdc5b7e1ad523648066e4310522cedf431"
+    },
+    {
+      "path": "src/chat/transcript.ts",
+      "domain": "chat-attachments-voice",
+      "sha256": "f10b5fe42a3bd6c0f1fcea5b1f2d67a018044c3fd97f19c91121beb440db898d"
+    },
+    {
+      "path": "src/chat/view.css",
+      "domain": "chat-attachments-voice",
+      "sha256": "a2351b3d1da120676f2a77b4e236af46d96e9729ef24d080b84b63dcdeaddef3"
     },
     {
       "path": "src/ChatScreen.tsx",
       "domain": "chat-attachments-voice",
       "sha256": "3b3616779b7358763efca0d9da9c4393e3200b5f27de34a04f40a5b1bba9db08"
+    },
+    {
+      "path": "src/design/Artwork.tsx",
+      "domain": "shell-navigation",
+      "sha256": "472dc94a0b344b2824514f122328a8875a05c6c5e358324356605a5769a53d3f"
+    },
+    {
+      "path": "src/design/AstroPanel.tsx",
+      "domain": "birth-chart",
+      "sha256": "cec2f461ba2db9825a132f7cc6a8d0c700a16f77d5885b14ffadfdc7d8d84dd2"
+    },
+    {
+      "path": "src/design/BottomNav.tsx",
+      "domain": "shell-navigation",
+      "sha256": "e4d95a15f0ed1655194b5e547fc56ba235e767afad3b6f1efc1265257987a180"
+    },
+    {
+      "path": "src/design/ChatComposer.tsx",
+      "domain": "chat-attachments-voice",
+      "sha256": "cf66ce30be00deaf0e6539cdb0fcef474fa40c6470087945d8ee7418fe092308"
+    },
+    {
+      "path": "src/design/copy.ts",
+      "domain": "locale-theme-visual",
+      "sha256": "20064d49dae39bdcb6ac4d246cd73166ffdae21758accb0c048b4d9d305be92d"
+    },
+    {
+      "path": "src/design/DesignScreen.tsx",
+      "domain": "shell-navigation",
+      "sha256": "f40f94c62524a546a6a3a57c97c2ae3b8458a2477aebbb86306d3ffd1b45ab87"
+    },
+    {
+      "path": "src/design/HomeScreen.tsx",
+      "domain": "shell-navigation",
+      "sha256": "166fda9f5b126c7dfd1c6a14e937cd308d98fa7846a444fee86c32da625cb6e7"
+    },
+    {
+      "path": "src/design/Icon.tsx",
+      "domain": "shell-navigation",
+      "sha256": "e9bee2050d0ae77977a6869962e5a077b71ae2a1e83be2785b851982d975e401"
+    },
+    {
+      "path": "src/design/Kundli.tsx",
+      "domain": "birth-chart",
+      "sha256": "d26f2749fdff5167ef333f3521481e22af6d107972ddd2c689e1f6617d6953a9"
+    },
+    {
+      "path": "src/design/speech-text.ts",
+      "domain": "chat-attachments-voice",
+      "sha256": "2231c244d4b068500bf53d236073c005d408dfbcb233e85659d11953f6f1f4bb"
+    },
+    {
+      "path": "src/design/theme.ts",
+      "domain": "locale-theme-visual",
+      "sha256": "704f6f7c7ecedc832f27a2fd877a025f0af4d0389f54d0920fcf904fd6e58cbe"
+    },
+    {
+      "path": "src/design/ThemeSelector.tsx",
+      "domain": "locale-theme-visual",
+      "sha256": "c15223025b11c8d3f96f416b871737d14d2a605534cbcb6706a93e5c7a05f75d"
+    },
+    {
+      "path": "src/design/Workspace.tsx",
+      "domain": "shell-navigation",
+      "sha256": "89358742290535d11df7549ac57ce913b0a72a2fa984d9b05b755ccca9a81938"
+    },
+    {
+      "path": "src/dream/input.ts",
+      "domain": "dream-analysis",
+      "sha256": "09b14b371d184548bb9549821db1f036de240ab343bdb1b9c047f74b76521854"
+    },
+    {
+      "path": "src/dream/record.ts",
+      "domain": "dream-analysis",
+      "sha256": "3064ef101d1caccc496e7f27c31a0cc78889a3f3b2b71f899ac4a4dee7784d3a"
+    },
+    {
+      "path": "src/dream/service.ts",
+      "domain": "dream-analysis",
+      "sha256": "373c2ccdbe7606603e2bfb4d55118b474799dc1f15e72fa01e2c8b40773365f3"
     },
     {
       "path": "src/DreamResultView.tsx",
@@ -628,271 +888,6 @@
       "sha256": "e7edb00787f6bbf1fc09617610b9938b2d5308a55ed9fc9f02453842b8e23704"
     },
     {
-      "path": "src/LanguagePicker.tsx",
-      "domain": "locale-theme-visual",
-      "sha256": "54895a1694f9464fe4402cb5dc91fc3fbde97bb8db5b20b73abd2be10e28bf83"
-    },
-    {
-      "path": "src/RouteBoundary.tsx",
-      "domain": "shell-navigation",
-      "sha256": "1153a2ee21786ab2fa213a115bc195da513ffc01d8507bb9f7a7ff0ca7e22246"
-    },
-    {
-      "path": "src/Safety.tsx",
-      "domain": "privacy-deletion-fence",
-      "sha256": "4f4646c507663a97caceda7d717f01c64b2979af376df871fe8070e0ead4de3e"
-    },
-    {
-      "path": "src/ScreenState.tsx",
-      "domain": "shell-navigation",
-      "sha256": "6198002571b85fa1d1f9653c640a7ba2e07752a6312bc38fa526e0f64c07724d"
-    },
-    {
-      "path": "src/ai/ReportAction.tsx",
-      "domain": "ai-gateway-safety-report",
-      "sha256": "e12c30f18f4cf955e6a8578c63727d5d8d3b00fc2fb790b4cd9c593405dac4fc"
-    },
-    {
-      "path": "src/ai/gateway.ts",
-      "domain": "ai-gateway-safety-report",
-      "sha256": "dd1e1a8eaa6b6b003f8a390ee487632ac0cf23ec1f7d6bfcb99b494f91162e27"
-    },
-    {
-      "path": "src/ai/report.ts",
-      "domain": "ai-gateway-safety-report",
-      "sha256": "4e03a7c2ba82b0fea7fd0689b5a131fa311f3195ac1213ff6049b3088d6cf053"
-    },
-    {
-      "path": "src/android.ts",
-      "domain": "android-native",
-      "sha256": "93037cea89b13a0406f6890f40f06af6c3cc9c9120f3a277f7d5e40b2f4c173a"
-    },
-    {
-      "path": "src/astro/BirthLocationField.tsx",
-      "domain": "birth-chart",
-      "sha256": "579c9f5e54aac1008ed0a87054260cc4355204a2a4154f14f967c1560388323b"
-    },
-    {
-      "path": "src/astro/ChartReport.tsx",
-      "domain": "birth-chart",
-      "sha256": "5235f741e8dfc05fcaec2e24b7833aa2957af829be34d40fba55bb9cf68fc5da"
-    },
-    {
-      "path": "src/astro/ReportPopup.tsx",
-      "domain": "birth-chart",
-      "sha256": "03f22a4e8b52198e7980362d4d27e5117d2035d6ee9e8609d7b5ac372b9be00a"
-    },
-    {
-      "path": "src/astro/astro.css",
-      "domain": "birth-chart",
-      "sha256": "cbe8da62fd81b332f1e46ba3a9938995f55ac28cc70e1330f3fd071a2fcaa05b"
-    },
-    {
-      "path": "src/astro/birth.ts",
-      "domain": "birth-chart",
-      "sha256": "83952a316ea4d3fd03da06106b96df2a6170f23ffa5dbbb1898041b776b72225"
-    },
-    {
-      "path": "src/astro/calculate.ts",
-      "domain": "birth-chart",
-      "sha256": "3c390299c47ba965fc927ae0c34f87fe10a6abd8f3d59aace9b0f74714bf3e67"
-    },
-    {
-      "path": "src/astro/chartReport.ts",
-      "domain": "birth-chart",
-      "sha256": "601c76b80874a6e281408332f77ac200e4725d15d96fcd855af255b9173b3299"
-    },
-    {
-      "path": "src/astro/chartTime.ts",
-      "domain": "birth-chart",
-      "sha256": "a4355b5894be2881afae3a454a992b1dbadfc34364153b8ea803cad2a61f4b2c"
-    },
-    {
-      "path": "src/astro/earthOrientation.ts",
-      "domain": "birth-chart",
-      "sha256": "6ba435bbb8384840a830b7eedaefdd57c2f22b8fcdb2d3a6b67a11e1e90047d0"
-    },
-    {
-      "path": "src/astro/exportChart.ts",
-      "domain": "birth-chart",
-      "sha256": "ad0b3cfb3acc505f6e99d7b2481118e21174bcad9d781961a1a64d0bfd0d0b0a"
-    },
-    {
-      "path": "src/astro/interpretation.ts",
-      "domain": "birth-chart",
-      "sha256": "4c645c9d1a9dbcf05a6f3c4112c8e7c85f9d2c201c781f7a73d1fd362c8083d4"
-    },
-    {
-      "path": "src/astro/savedChart.ts",
-      "domain": "birth-chart",
-      "sha256": "511881852e5d28387b1477a507821913b8b2bcd18f72a1c9c99a84b3e6166f6a"
-    },
-    {
-      "path": "src/auth/AccountScreen.tsx",
-      "domain": "central-auth-association",
-      "sha256": "54205f5a1ce47a9a75d6b841c28546df6a2a8887b24bf135c62f8e3e33f9861e"
-    },
-    {
-      "path": "src/auth/OrbisIdentity.tsx",
-      "domain": "central-auth-association",
-      "sha256": "b380a7822cb18c10957b46346b1dbde7c8a57d6742830eaaba1f13358b557883"
-    },
-    {
-      "path": "src/auth/WelcomeScreen.tsx",
-      "domain": "central-auth-association",
-      "sha256": "712cde47d458ac04f393117c47ad5cb41fbeda6c383f62d9383d9ecb26dbd48c"
-    },
-    {
-      "path": "src/auth/astro-association.ts",
-      "domain": "central-auth-association",
-      "sha256": "168c1c29b426b5bad150c38d95d67b1d19aa5f6b99edd9be01c6635a4132c37d"
-    },
-    {
-      "path": "src/auth/client.ts",
-      "domain": "central-auth-association",
-      "sha256": "1c69ca2c6b26762f06fb98e341530da7dd63fda5e9927e31258a11e3dec1711d"
-    },
-    {
-      "path": "src/auth/entry-copy.ts",
-      "domain": "central-auth-association",
-      "sha256": "d3d497d4e8e676aa181e28f527bd798882c1f320b0e32bbe127633d6eaedc9b4"
-    },
-    {
-      "path": "src/auth/orbis-identity.ts",
-      "domain": "central-auth-association",
-      "sha256": "44eed2e10664bf7aae426360d0c6407774d4d77b02410d64ae431139a78de884"
-    },
-    {
-      "path": "src/auth/recovery.ts",
-      "domain": "central-auth-association",
-      "sha256": "d3d632f7e9294567374cc3618b527330d53e458f0e1156f6627c3e4b9302c5f9"
-    },
-    {
-      "path": "src/auth/store.ts",
-      "domain": "central-auth-association",
-      "sha256": "44a63d288d5ad783786ec3dbebc77eb94ffcd220f433f1c8d8d31abf5929a0d5"
-    },
-    {
-      "path": "src/auth/use-astro-association.ts",
-      "domain": "central-auth-association",
-      "sha256": "7ec5149eb62c6decb8e878e27f441ff905b0e5c8f135d89159e7bff1aa5fe6d5"
-    },
-    {
-      "path": "src/chat/AttachmentPicker.tsx",
-      "domain": "chat-attachments-voice",
-      "sha256": "f16746a703b8374509cb1ec9c1ce3b59927d9d113a83d57dde53855af933ff09"
-    },
-    {
-      "path": "src/chat/ChatTools.tsx",
-      "domain": "chat-attachments-voice",
-      "sha256": "c1323e1486b2f34943884343551450955d78ddd17e4462c9193cef027722be90"
-    },
-    {
-      "path": "src/chat/MessageText.tsx",
-      "domain": "chat-attachments-voice",
-      "sha256": "b3bd74328d0354f862b9697078ea9f7a4212147835f4a2a954740d481319953a"
-    },
-    {
-      "path": "src/chat/attachments.ts",
-      "domain": "chat-attachments-voice",
-      "sha256": "2c3943a329887a0b7491a3682d1b5759ed685e9dc44b15b276221c7cafd7955b"
-    },
-    {
-      "path": "src/chat/session.ts",
-      "domain": "chat-attachments-voice",
-      "sha256": "15e420f85fe6404a55fa056cd85fb67bfdceabe259c09944b59c53fc3a7831f8"
-    },
-    {
-      "path": "src/chat/transcript.ts",
-      "domain": "chat-attachments-voice",
-      "sha256": "f10b5fe42a3bd6c0f1fcea5b1f2d67a018044c3fd97f19c91121beb440db898d"
-    },
-    {
-      "path": "src/chat/view.css",
-      "domain": "chat-attachments-voice",
-      "sha256": "a2351b3d1da120676f2a77b4e236af46d96e9729ef24d080b84b63dcdeaddef3"
-    },
-    {
-      "path": "src/design/Artwork.tsx",
-      "domain": "shell-navigation",
-      "sha256": "472dc94a0b344b2824514f122328a8875a05c6c5e358324356605a5769a53d3f"
-    },
-    {
-      "path": "src/design/AstroPanel.tsx",
-      "domain": "birth-chart",
-      "sha256": "cec2f461ba2db9825a132f7cc6a8d0c700a16f77d5885b14ffadfdc7d8d84dd2"
-    },
-    {
-      "path": "src/design/BottomNav.tsx",
-      "domain": "shell-navigation",
-      "sha256": "e4d95a15f0ed1655194b5e547fc56ba235e767afad3b6f1efc1265257987a180"
-    },
-    {
-      "path": "src/design/ChatComposer.tsx",
-      "domain": "chat-attachments-voice",
-      "sha256": "cf66ce30be00deaf0e6539cdb0fcef474fa40c6470087945d8ee7418fe092308"
-    },
-    {
-      "path": "src/design/DesignScreen.tsx",
-      "domain": "shell-navigation",
-      "sha256": "f40f94c62524a546a6a3a57c97c2ae3b8458a2477aebbb86306d3ffd1b45ab87"
-    },
-    {
-      "path": "src/design/HomeScreen.tsx",
-      "domain": "shell-navigation",
-      "sha256": "166fda9f5b126c7dfd1c6a14e937cd308d98fa7846a444fee86c32da625cb6e7"
-    },
-    {
-      "path": "src/design/Icon.tsx",
-      "domain": "shell-navigation",
-      "sha256": "e9bee2050d0ae77977a6869962e5a077b71ae2a1e83be2785b851982d975e401"
-    },
-    {
-      "path": "src/design/Kundli.tsx",
-      "domain": "birth-chart",
-      "sha256": "d26f2749fdff5167ef333f3521481e22af6d107972ddd2c689e1f6617d6953a9"
-    },
-    {
-      "path": "src/design/ThemeSelector.tsx",
-      "domain": "locale-theme-visual",
-      "sha256": "c15223025b11c8d3f96f416b871737d14d2a605534cbcb6706a93e5c7a05f75d"
-    },
-    {
-      "path": "src/design/Workspace.tsx",
-      "domain": "shell-navigation",
-      "sha256": "89358742290535d11df7549ac57ce913b0a72a2fa984d9b05b755ccca9a81938"
-    },
-    {
-      "path": "src/design/copy.ts",
-      "domain": "locale-theme-visual",
-      "sha256": "20064d49dae39bdcb6ac4d246cd73166ffdae21758accb0c048b4d9d305be92d"
-    },
-    {
-      "path": "src/design/speech-text.ts",
-      "domain": "chat-attachments-voice",
-      "sha256": "2231c244d4b068500bf53d236073c005d408dfbcb233e85659d11953f6f1f4bb"
-    },
-    {
-      "path": "src/design/theme.ts",
-      "domain": "locale-theme-visual",
-      "sha256": "704f6f7c7ecedc832f27a2fd877a025f0af4d0389f54d0920fcf904fd6e58cbe"
-    },
-    {
-      "path": "src/dream/input.ts",
-      "domain": "dream-analysis",
-      "sha256": "09b14b371d184548bb9549821db1f036de240ab343bdb1b9c047f74b76521854"
-    },
-    {
-      "path": "src/dream/record.ts",
-      "domain": "dream-analysis",
-      "sha256": "3064ef101d1caccc496e7f27c31a0cc78889a3f3b2b71f899ac4a4dee7784d3a"
-    },
-    {
-      "path": "src/dream/service.ts",
-      "domain": "dream-analysis",
-      "sha256": "373c2ccdbe7606603e2bfb4d55118b474799dc1f15e72fa01e2c8b40773365f3"
-    },
-    {
       "path": "src/i18n.ts",
       "domain": "locale-theme-visual",
       "sha256": "21a719d12781799113ef4f637ef89bb4a67b57a4ba58bfb7ce167b1522e29220"
@@ -903,6 +898,11 @@
       "sha256": "166b7e53c85a43f77166e28a8b88073e8c5746bddfc8eec0f8f715e6cb3a5fe0"
     },
     {
+      "path": "src/LanguagePicker.tsx",
+      "domain": "locale-theme-visual",
+      "sha256": "54895a1694f9464fe4402cb5dc91fc3fbde97bb8db5b20b73abd2be10e28bf83"
+    },
+    {
       "path": "src/listKeys.ts",
       "domain": "history-storage",
       "sha256": "23914f710d20427e415a7af796bda3420b5cf22f404e0532651b3bca1ea6fea6"
@@ -910,7 +910,7 @@
     {
       "path": "src/main.tsx",
       "domain": "shell-navigation",
-      "sha256": "2e6ab26a2db45a25596953d9adf065ff52f4fe69218cd4234196ae43a41a99d7"
+      "sha256": "74a5bd5d6320e0a2578ac3226699aab442727657d0fa51494cecdcdec680e7b8"
     },
     {
       "path": "src/navigation.ts",
@@ -918,14 +918,14 @@
       "sha256": "098e65761e6615759700249d0e9127bce36a1e8bfd6b43b0a0206918c79a7346"
     },
     {
-      "path": "src/privacy/DeletionPanel.tsx",
-      "domain": "privacy-deletion-fence",
-      "sha256": "8ac791d710ee2f7399de2a6a58e63bea0f1eafcb5f0ff442fbda476872654eae"
-    },
-    {
       "path": "src/privacy/deletion-api.ts",
       "domain": "privacy-deletion-fence",
-      "sha256": "95e766ba11ec4457857b428d8a33d7b71d03ea172eb4ce2acb3fe5c4b0a37607"
+      "sha256": "b89ca86274b29860043a00e4b7ea441b5870ee510019b1b2b3b749657b9619c7"
+    },
+    {
+      "path": "src/privacy/DeletionPanel.tsx",
+      "domain": "privacy-deletion-fence",
+      "sha256": "965471c7b17b51c936a84c494b3d8a5590f919354ea9c068011c326674f72ec9"
     },
     {
       "path": "src/privacy/device-account-cleanup.ts",
@@ -940,7 +940,7 @@
     {
       "path": "src/privacy/device-account-plan.ts",
       "domain": "privacy-deletion-fence",
-      "sha256": "5bee2afecc3a744043fbd953f54d9a1f473f9acb9d1331e41946f4a415c51e52"
+      "sha256": "99f235cb8e0822b5dfceaea8c1eb712b9219f28a3f6305acaceb4559b47c61eb"
     },
     {
       "path": "src/privacy/native-device-cleanup.ts",
@@ -958,9 +958,19 @@
       "sha256": "d6f1d49ecd64fca65f092ab149142f0aafbe3e768f2a1724ef57b439c38c5b9e"
     },
     {
+      "path": "src/profile/cloud-birth.ts",
+      "domain": "profile-family",
+      "sha256": "beb472e2a676713f17c32a65f7d81b8849a1e3387457c98cb132c39f9989344f"
+    },
+    {
       "path": "src/profile/CloudBirthProfiles.tsx",
       "domain": "profile-family",
       "sha256": "5d4252029719295eae5db7442d70b5f22b00c20c31b410fc1f4111be97c5cd59"
+    },
+    {
+      "path": "src/profile/common-profile.ts",
+      "domain": "profile-family",
+      "sha256": "56c3e0102c91c5a042bebc5b25b3980a2f3d83b32f7963d83aa35f84c40812ba"
     },
     {
       "path": "src/profile/CommonAccountProfile.tsx",
@@ -968,9 +978,19 @@
       "sha256": "35df699d1f849536c852bea1c2f9ab9dfb93827f9bf14e119f726c637da3ac1f"
     },
     {
+      "path": "src/profile/family.ts",
+      "domain": "profile-family",
+      "sha256": "e6cb94579812d42dde38d683960da4cecaf10f0e9ac758d0e1624111969ef295"
+    },
+    {
       "path": "src/profile/PersonPicker.tsx",
       "domain": "profile-family",
       "sha256": "c8b674a8195987fcd32b51073c8fc0d51085abd61896a75ba2f6ee49c34e39c6"
+    },
+    {
+      "path": "src/profile/photo.ts",
+      "domain": "profile-family",
+      "sha256": "28e6b956dd25ef0613d37c882a8c3a63a3cff4865aa1a7cd1bf4221aa1b8d220"
     },
     {
       "path": "src/profile/ProfilePanel.tsx",
@@ -983,29 +1003,24 @@
       "sha256": "7ccac6203d7e6c303630f17342c32f74cb2c890d4d4ded2473506207d4ec63bc"
     },
     {
-      "path": "src/profile/cloud-birth.ts",
-      "domain": "profile-family",
-      "sha256": "beb472e2a676713f17c32a65f7d81b8849a1e3387457c98cb132c39f9989344f"
-    },
-    {
-      "path": "src/profile/common-profile.ts",
-      "domain": "profile-family",
-      "sha256": "56c3e0102c91c5a042bebc5b25b3980a2f3d83b32f7963d83aa35f84c40812ba"
-    },
-    {
-      "path": "src/profile/family.ts",
-      "domain": "profile-family",
-      "sha256": "e6cb94579812d42dde38d683960da4cecaf10f0e9ac758d0e1624111969ef295"
-    },
-    {
-      "path": "src/profile/photo.ts",
-      "domain": "profile-family",
-      "sha256": "28e6b956dd25ef0613d37c882a8c3a63a3cff4865aa1a7cd1bf4221aa1b8d220"
-    },
-    {
       "path": "src/profile/store.ts",
       "domain": "profile-family",
       "sha256": "72cbf38fed23403913948f743eb3263efa97ebf0f6e09f095a159d0789f3ec43"
+    },
+    {
+      "path": "src/RouteBoundary.tsx",
+      "domain": "shell-navigation",
+      "sha256": "1153a2ee21786ab2fa213a115bc195da513ffc01d8507bb9f7a7ff0ca7e22246"
+    },
+    {
+      "path": "src/Safety.tsx",
+      "domain": "privacy-deletion-fence",
+      "sha256": "ed6ad1208edf67af41ce37a8fda0bb6e380aa18c88caef112cf83bc9cd9eedfa"
+    },
+    {
+      "path": "src/ScreenState.tsx",
+      "domain": "shell-navigation",
+      "sha256": "6198002571b85fa1d1f9653c640a7ba2e07752a6312bc38fa526e0f64c07724d"
     },
     {
       "path": "src/storage/history.ts",
@@ -1044,414 +1059,6 @@
     }
   ],
   "ui": [
-    {
-      "id": "src/App.tsx:1867698489f6cde8:1",
-      "file": "src/App.tsx",
-      "line": 105,
-      "tag": "button",
-      "domain": "shell-navigation",
-      "attributes": [
-        "onClick",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/App.tsx:678033cc436d62a1:1",
-      "file": "src/App.tsx",
-      "line": 105,
-      "tag": "a",
-      "domain": "shell-navigation",
-      "attributes": [
-        "href"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/App.tsx:735d56c24b46efb0:1",
-      "file": "src/App.tsx",
-      "line": 109,
-      "tag": "button",
-      "domain": "shell-navigation",
-      "attributes": [
-        "className",
-        "onClick",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/App.tsx:2f9af28b616bbeb8:1",
-      "file": "src/App.tsx",
-      "line": 110,
-      "tag": "a",
-      "domain": "shell-navigation",
-      "attributes": [
-        "aria-label",
-        "className",
-        "href"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/App.tsx:d64e995d9c2221ba:1",
-      "file": "src/App.tsx",
-      "line": 111,
-      "tag": "a",
-      "domain": "shell-navigation",
-      "attributes": [
-        "aria-label",
-        "className",
-        "href"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/ChatScreen.tsx:e80463f324e8e4ba:1",
-      "file": "src/ChatScreen.tsx",
-      "line": 37,
-      "tag": "ChatComposer",
-      "domain": "chat-attachments-voice",
-      "attributes": [
-        "attachmentControl",
-        "disabled",
-        "key",
-        "messages",
-        "onChange",
-        "onSend",
-        "progress",
-        "value"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/ChatScreen.tsx:ba45cfde21dc4dd8:1",
-      "file": "src/ChatScreen.tsx",
-      "line": 37,
-      "tag": "AttachmentPicker",
-      "domain": "chat-attachments-voice",
-      "attributes": [
-        "disabled",
-        "onBusy",
-        "onChange",
-        "value"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/DreamResultView.tsx:ffbaafa6f1041afb:1",
-      "file": "src/DreamResultView.tsx",
-      "line": 10,
-      "tag": "summary",
-      "domain": "dream-analysis",
-      "attributes": [],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/DreamScreen.tsx:960808e93a8b9897:1",
-      "file": "src/DreamScreen.tsx",
-      "line": 80,
-      "tag": "ChatComposer",
-      "domain": "dream-analysis",
-      "attributes": [
-        "disabled",
-        "inputLabel",
-        "key",
-        "mode",
-        "onChange",
-        "onSend",
-        "value"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/DreamScreen.tsx:eed0d253f022ca86:1",
-      "file": "src/DreamScreen.tsx",
-      "line": 86,
-      "tag": "select",
-      "domain": "dream-analysis",
-      "attributes": [
-        "disabled",
-        "onChange",
-        "value"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/DreamScreen.tsx:fa6ae7fe2e907762:1",
-      "file": "src/DreamScreen.tsx",
-      "line": 89,
-      "tag": "button",
-      "domain": "dream-analysis",
-      "attributes": [
-        "disabled",
-        "onClick",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/DreamScreen.tsx:e41da60ca1817a5d:1",
-      "file": "src/DreamScreen.tsx",
-      "line": 90,
-      "tag": "button",
-      "domain": "dream-analysis",
-      "attributes": [
-        "disabled",
-        "onClick",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/DreamScreen.tsx:79a2fd84c3b8d57f:1",
-      "file": "src/DreamScreen.tsx",
-      "line": 92,
-      "tag": "button",
-      "domain": "dream-analysis",
-      "attributes": [
-        "onClick",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/DreamScreen.tsx:9d00229eddf8d7fc:1",
-      "file": "src/DreamScreen.tsx",
-      "line": 97,
-      "tag": "button",
-      "domain": "dream-analysis",
-      "attributes": [
-        "disabled",
-        "onClick",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/DreamScreen.tsx:295e71f88bae6283:1",
-      "file": "src/DreamScreen.tsx",
-      "line": 98,
-      "tag": "a",
-      "domain": "dream-analysis",
-      "attributes": [
-        "href"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/DreamScreen.tsx:ffbaafa6f1041afb:1",
-      "file": "src/DreamScreen.tsx",
-      "line": 102,
-      "tag": "summary",
-      "domain": "dream-analysis",
-      "attributes": [],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/DreamScreen.tsx:7c355a6c514ebdef:1",
-      "file": "src/DreamScreen.tsx",
-      "line": 103,
-      "tag": "form",
-      "domain": "dream-analysis",
-      "attributes": [
-        "onSubmit"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/DreamScreen.tsx:30eb07df3097f13c:1",
-      "file": "src/DreamScreen.tsx",
-      "line": 105,
-      "tag": "textarea",
-      "domain": "dream-analysis",
-      "attributes": [
-        "maxLength",
-        "name",
-        "onChange",
-        "rows",
-        "value"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/DreamScreen.tsx:5e5407caf783cb2f:1",
-      "file": "src/DreamScreen.tsx",
-      "line": 106,
-      "tag": "button",
-      "domain": "dream-analysis",
-      "attributes": [
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/DreamScreen.tsx:975f36a1090d22ce:1",
-      "file": "src/DreamScreen.tsx",
-      "line": 107,
-      "tag": "button",
-      "domain": "dream-analysis",
-      "attributes": [
-        "onClick",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/DreamScreen.tsx:b74f550ed74f7297:1",
-      "file": "src/DreamScreen.tsx",
-      "line": 108,
-      "tag": "button",
-      "domain": "dream-analysis",
-      "attributes": [
-        "onClick",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/DreamScreen.tsx:adfd2d831fc6bbaa:1",
-      "file": "src/DreamScreen.tsx",
-      "line": 111,
-      "tag": "a",
-      "domain": "dream-analysis",
-      "attributes": [
-        "className",
-        "href"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/HistoryScreen.tsx:b8515a4de92e8d87:1",
-      "file": "src/HistoryScreen.tsx",
-      "line": 51,
-      "tag": "button",
-      "domain": "history-storage",
-      "attributes": [
-        "disabled",
-        "onClick",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/HistoryScreen.tsx:ffbaafa6f1041afb:1",
-      "file": "src/HistoryScreen.tsx",
-      "line": 57,
-      "tag": "summary",
-      "domain": "history-storage",
-      "attributes": [],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/HistoryScreen.tsx:bcea65c17f62da4a:1",
-      "file": "src/HistoryScreen.tsx",
-      "line": 58,
-      "tag": "button",
-      "domain": "history-storage",
-      "attributes": [
-        "aria-label",
-        "disabled",
-        "onClick",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/HistoryScreen.tsx:b80376dd324fefab:1",
-      "file": "src/HistoryScreen.tsx",
-      "line": 61,
-      "tag": "button",
-      "domain": "history-storage",
-      "attributes": [
-        "disabled",
-        "onClick",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/HistoryScreen.tsx:fae5d29c8872809f:1",
-      "file": "src/HistoryScreen.tsx",
-      "line": 64,
-      "tag": "button",
-      "domain": "history-storage",
-      "attributes": [
-        "disabled",
-        "onClick",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/HistoryScreen.tsx:ec660ba49856f388:1",
-      "file": "src/HistoryScreen.tsx",
-      "line": 65,
-      "tag": "button",
-      "domain": "history-storage",
-      "attributes": [
-        "disabled",
-        "onClick",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/HistoryScreen.tsx:adfd2d831fc6bbaa:1",
-      "file": "src/HistoryScreen.tsx",
-      "line": 67,
-      "tag": "a",
-      "domain": "history-storage",
-      "attributes": [
-        "className",
-        "href"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/LanguagePicker.tsx:92a4540812d6c678:1",
-      "file": "src/LanguagePicker.tsx",
-      "line": 6,
-      "tag": "select",
-      "domain": "locale-theme-visual",
-      "attributes": [
-        "onChange",
-        "value"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/Safety.tsx:ffbaafa6f1041afb:1",
-      "file": "src/Safety.tsx",
-      "line": 34,
-      "tag": "summary",
-      "domain": "privacy-deletion-fence",
-      "attributes": [],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/Safety.tsx:678033cc436d62a1:1",
-      "file": "src/Safety.tsx",
-      "line": 35,
-      "tag": "a",
-      "domain": "privacy-deletion-fence",
-      "attributes": [
-        "href"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/ScreenState.tsx:adfd2d831fc6bbaa:1",
-      "file": "src/ScreenState.tsx",
-      "line": 9,
-      "tag": "a",
-      "domain": "shell-navigation",
-      "attributes": [
-        "className",
-        "href"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
     {
       "id": "src/ai/ReportAction.tsx:36d1009f0c1aae6e:1",
       "file": "src/ai/ReportAction.tsx",
@@ -1516,6 +1123,68 @@
         "disabled",
         "onClick",
         "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/App.tsx:1867698489f6cde8:1",
+      "file": "src/App.tsx",
+      "line": 92,
+      "tag": "button",
+      "domain": "shell-navigation",
+      "attributes": [
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/App.tsx:678033cc436d62a1:1",
+      "file": "src/App.tsx",
+      "line": 92,
+      "tag": "a",
+      "domain": "shell-navigation",
+      "attributes": [
+        "href"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/App.tsx:735d56c24b46efb0:1",
+      "file": "src/App.tsx",
+      "line": 121,
+      "tag": "button",
+      "domain": "shell-navigation",
+      "attributes": [
+        "className",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/App.tsx:2f9af28b616bbeb8:1",
+      "file": "src/App.tsx",
+      "line": 122,
+      "tag": "a",
+      "domain": "shell-navigation",
+      "attributes": [
+        "aria-label",
+        "className",
+        "href"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/App.tsx:d64e995d9c2221ba:1",
+      "file": "src/App.tsx",
+      "line": 123,
+      "tag": "a",
+      "domain": "shell-navigation",
+      "attributes": [
+        "aria-label",
+        "className",
+        "href"
       ],
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
@@ -2308,6 +1977,38 @@
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
+      "id": "src/ChatScreen.tsx:e80463f324e8e4ba:1",
+      "file": "src/ChatScreen.tsx",
+      "line": 37,
+      "tag": "ChatComposer",
+      "domain": "chat-attachments-voice",
+      "attributes": [
+        "attachmentControl",
+        "disabled",
+        "key",
+        "messages",
+        "onChange",
+        "onSend",
+        "progress",
+        "value"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/ChatScreen.tsx:ba45cfde21dc4dd8:1",
+      "file": "src/ChatScreen.tsx",
+      "line": 37,
+      "tag": "AttachmentPicker",
+      "domain": "chat-attachments-voice",
+      "attributes": [
+        "disabled",
+        "onBusy",
+        "onChange",
+        "value"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
       "id": "src/design/AstroPanel.tsx:aca2cea06fe94281:1",
       "file": "src/design/AstroPanel.tsx",
       "line": 31,
@@ -2672,9 +2373,291 @@
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
+      "id": "src/DreamResultView.tsx:ffbaafa6f1041afb:1",
+      "file": "src/DreamResultView.tsx",
+      "line": 10,
+      "tag": "summary",
+      "domain": "dream-analysis",
+      "attributes": [],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/DreamScreen.tsx:960808e93a8b9897:1",
+      "file": "src/DreamScreen.tsx",
+      "line": 80,
+      "tag": "ChatComposer",
+      "domain": "dream-analysis",
+      "attributes": [
+        "disabled",
+        "inputLabel",
+        "key",
+        "mode",
+        "onChange",
+        "onSend",
+        "value"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/DreamScreen.tsx:eed0d253f022ca86:1",
+      "file": "src/DreamScreen.tsx",
+      "line": 86,
+      "tag": "select",
+      "domain": "dream-analysis",
+      "attributes": [
+        "disabled",
+        "onChange",
+        "value"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/DreamScreen.tsx:fa6ae7fe2e907762:1",
+      "file": "src/DreamScreen.tsx",
+      "line": 89,
+      "tag": "button",
+      "domain": "dream-analysis",
+      "attributes": [
+        "disabled",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/DreamScreen.tsx:e41da60ca1817a5d:1",
+      "file": "src/DreamScreen.tsx",
+      "line": 90,
+      "tag": "button",
+      "domain": "dream-analysis",
+      "attributes": [
+        "disabled",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/DreamScreen.tsx:79a2fd84c3b8d57f:1",
+      "file": "src/DreamScreen.tsx",
+      "line": 92,
+      "tag": "button",
+      "domain": "dream-analysis",
+      "attributes": [
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/DreamScreen.tsx:9d00229eddf8d7fc:1",
+      "file": "src/DreamScreen.tsx",
+      "line": 97,
+      "tag": "button",
+      "domain": "dream-analysis",
+      "attributes": [
+        "disabled",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/DreamScreen.tsx:295e71f88bae6283:1",
+      "file": "src/DreamScreen.tsx",
+      "line": 98,
+      "tag": "a",
+      "domain": "dream-analysis",
+      "attributes": [
+        "href"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/DreamScreen.tsx:ffbaafa6f1041afb:1",
+      "file": "src/DreamScreen.tsx",
+      "line": 102,
+      "tag": "summary",
+      "domain": "dream-analysis",
+      "attributes": [],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/DreamScreen.tsx:7c355a6c514ebdef:1",
+      "file": "src/DreamScreen.tsx",
+      "line": 103,
+      "tag": "form",
+      "domain": "dream-analysis",
+      "attributes": [
+        "onSubmit"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/DreamScreen.tsx:30eb07df3097f13c:1",
+      "file": "src/DreamScreen.tsx",
+      "line": 105,
+      "tag": "textarea",
+      "domain": "dream-analysis",
+      "attributes": [
+        "maxLength",
+        "name",
+        "onChange",
+        "rows",
+        "value"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/DreamScreen.tsx:5e5407caf783cb2f:1",
+      "file": "src/DreamScreen.tsx",
+      "line": 106,
+      "tag": "button",
+      "domain": "dream-analysis",
+      "attributes": [
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/DreamScreen.tsx:975f36a1090d22ce:1",
+      "file": "src/DreamScreen.tsx",
+      "line": 107,
+      "tag": "button",
+      "domain": "dream-analysis",
+      "attributes": [
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/DreamScreen.tsx:b74f550ed74f7297:1",
+      "file": "src/DreamScreen.tsx",
+      "line": 108,
+      "tag": "button",
+      "domain": "dream-analysis",
+      "attributes": [
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/DreamScreen.tsx:adfd2d831fc6bbaa:1",
+      "file": "src/DreamScreen.tsx",
+      "line": 111,
+      "tag": "a",
+      "domain": "dream-analysis",
+      "attributes": [
+        "className",
+        "href"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/HistoryScreen.tsx:b8515a4de92e8d87:1",
+      "file": "src/HistoryScreen.tsx",
+      "line": 51,
+      "tag": "button",
+      "domain": "history-storage",
+      "attributes": [
+        "disabled",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/HistoryScreen.tsx:ffbaafa6f1041afb:1",
+      "file": "src/HistoryScreen.tsx",
+      "line": 57,
+      "tag": "summary",
+      "domain": "history-storage",
+      "attributes": [],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/HistoryScreen.tsx:bcea65c17f62da4a:1",
+      "file": "src/HistoryScreen.tsx",
+      "line": 58,
+      "tag": "button",
+      "domain": "history-storage",
+      "attributes": [
+        "aria-label",
+        "disabled",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/HistoryScreen.tsx:b80376dd324fefab:1",
+      "file": "src/HistoryScreen.tsx",
+      "line": 61,
+      "tag": "button",
+      "domain": "history-storage",
+      "attributes": [
+        "disabled",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/HistoryScreen.tsx:fae5d29c8872809f:1",
+      "file": "src/HistoryScreen.tsx",
+      "line": 64,
+      "tag": "button",
+      "domain": "history-storage",
+      "attributes": [
+        "disabled",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/HistoryScreen.tsx:ec660ba49856f388:1",
+      "file": "src/HistoryScreen.tsx",
+      "line": 65,
+      "tag": "button",
+      "domain": "history-storage",
+      "attributes": [
+        "disabled",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/HistoryScreen.tsx:adfd2d831fc6bbaa:1",
+      "file": "src/HistoryScreen.tsx",
+      "line": 67,
+      "tag": "a",
+      "domain": "history-storage",
+      "attributes": [
+        "className",
+        "href"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/LanguagePicker.tsx:92a4540812d6c678:1",
+      "file": "src/LanguagePicker.tsx",
+      "line": 6,
+      "tag": "select",
+      "domain": "locale-theme-visual",
+      "attributes": [
+        "onChange",
+        "value"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
       "id": "src/privacy/DeletionPanel.tsx:0afd6da990a74845:1",
       "file": "src/privacy/DeletionPanel.tsx",
-      "line": 43,
+      "line": 52,
       "tag": "input",
       "domain": "privacy-deletion-fence",
       "attributes": [
@@ -2688,7 +2671,7 @@
     {
       "id": "src/privacy/DeletionPanel.tsx:e9bae8ea462f4e04:1",
       "file": "src/privacy/DeletionPanel.tsx",
-      "line": 44,
+      "line": 53,
       "tag": "button",
       "domain": "privacy-deletion-fence",
       "attributes": [
@@ -2701,7 +2684,7 @@
     {
       "id": "src/privacy/DeletionPanel.tsx:d2fc4efd301b38dd:1",
       "file": "src/privacy/DeletionPanel.tsx",
-      "line": 45,
+      "line": 54,
       "tag": "button",
       "domain": "privacy-deletion-fence",
       "attributes": [
@@ -2714,7 +2697,7 @@
     {
       "id": "src/privacy/DeletionPanel.tsx:e2b5a0ae0220034a:1",
       "file": "src/privacy/DeletionPanel.tsx",
-      "line": 47,
+      "line": 56,
       "tag": "button",
       "domain": "privacy-deletion-fence",
       "attributes": [
@@ -3086,6 +3069,47 @@
         "type"
       ],
       "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/Safety.tsx:ffbaafa6f1041afb:1",
+      "file": "src/Safety.tsx",
+      "line": 33,
+      "tag": "summary",
+      "domain": "privacy-deletion-fence",
+      "attributes": [],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/Safety.tsx:ffbaafa6f1041afb:2",
+      "file": "src/Safety.tsx",
+      "line": 35,
+      "tag": "summary",
+      "domain": "privacy-deletion-fence",
+      "attributes": [],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/Safety.tsx:678033cc436d62a1:1",
+      "file": "src/Safety.tsx",
+      "line": 36,
+      "tag": "a",
+      "domain": "privacy-deletion-fence",
+      "attributes": [
+        "href"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/ScreenState.tsx:adfd2d831fc6bbaa:1",
+      "file": "src/ScreenState.tsx",
+      "line": 9,
+      "tag": "a",
+      "domain": "shell-navigation",
+      "attributes": [
+        "className",
+        "href"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
     }
   ],
   "apiAnchors": [
@@ -3127,7 +3151,7 @@
     },
     {
       "file": "src/privacy/deletion-api.ts",
-      "line": 23,
+      "line": 37,
       "domain": "privacy-deletion-fence",
       "path": "/api/v1/customer/maya/privacy/deletion-requests"
     },
@@ -3139,18 +3163,6 @@
     }
   ],
   "configAnchors": [
-    {
-      "file": "src/App.tsx",
-      "line": 89,
-      "domain": "shell-navigation",
-      "name": "DEV"
-    },
-    {
-      "file": "src/App.tsx",
-      "line": 89,
-      "domain": "shell-navigation",
-      "name": "VITE_MAYA_DESIGN_WORKSPACE"
-    },
     {
       "file": "src/ai/gateway.ts",
       "line": 13,
@@ -3176,15 +3188,15 @@
       "name": "VITE_ASTRO_LINK_HOST"
     },
     {
-      "file": "src/auth/WelcomeScreen.tsx",
-      "line": 16,
-      "domain": "central-auth-association",
+      "file": "src/App.tsx",
+      "line": 102,
+      "domain": "shell-navigation",
       "name": "DEV"
     },
     {
-      "file": "src/auth/WelcomeScreen.tsx",
-      "line": 16,
-      "domain": "central-auth-association",
+      "file": "src/App.tsx",
+      "line": 102,
+      "domain": "shell-navigation",
       "name": "VITE_MAYA_DESIGN_WORKSPACE"
     },
     {
@@ -3206,14 +3218,26 @@
       "name": "VITE_SUPABASE_ANON_KEY"
     },
     {
+      "file": "src/auth/WelcomeScreen.tsx",
+      "line": 16,
+      "domain": "central-auth-association",
+      "name": "DEV"
+    },
+    {
+      "file": "src/auth/WelcomeScreen.tsx",
+      "line": 16,
+      "domain": "central-auth-association",
+      "name": "VITE_MAYA_DESIGN_WORKSPACE"
+    },
+    {
       "file": "src/chat/session.ts",
-      "line": 48,
+      "line": 61,
       "domain": "chat-attachments-voice",
       "name": "VITE_MAYA_GATEWAY_URL"
     },
     {
       "file": "src/chat/session.ts",
-      "line": 58,
+      "line": 71,
       "domain": "chat-attachments-voice",
       "name": "VITE_MAYA_GATEWAY_URL"
     },
@@ -3255,7 +3279,7 @@
     },
     {
       "file": "src/privacy/deletion-api.ts",
-      "line": 40,
+      "line": 46,
       "domain": "privacy-deletion-fence",
       "name": "VITE_ORBIS_CUSTOMER_API_URL"
     },
@@ -3275,7 +3299,18 @@
   "tests": [
     {
       "path": "android/app/src/androidTest/java/com/orbisaideveloper/astro/InstalledTest.java",
-      "sha256": "caa5f9b89c88aae2e2ad312829a042b036e9a46af90074798be464098b323c65",
+      "sha256": "95f241fd78f03b0874a18b9b5e1e993e25d11e0518e59a9683b2e3aaf22538e2",
+      "explicitDomains": [
+        "android-native"
+      ],
+      "directSourceAnchors": [],
+      "domains": [
+        "android-native"
+      ]
+    },
+    {
+      "path": "android/app/src/androidTest/java/com/orbisaideveloper/astro/NativeCoverageTest.java",
+      "sha256": "ccb117261f9c4778ae6c7f7ebbede2479028d55a77b9dfa10e70034d30850d1b",
       "explicitDomains": [
         "android-native"
       ],
@@ -3387,23 +3422,6 @@
       ]
     },
     {
-      "path": "tests/App.test.tsx",
-      "sha256": "66bb142a011363cd1f85032084cd872dc4528a5810ed3d39334b9c8a42fad856",
-      "explicitDomains": [
-        "shell-navigation"
-      ],
-      "directSourceAnchors": [
-        "src/App.tsx",
-        "src/RouteBoundary.tsx",
-        "src/ScreenState.tsx",
-        "src/i18n.ts"
-      ],
-      "domains": [
-        "locale-theme-visual",
-        "shell-navigation"
-      ]
-    },
-    {
       "path": "tests/account-recovery-boundaries.test.tsx",
       "sha256": "89c97cfedc4353a309a15cf021fe76c48c71f71ae409aae175cd62d1accc38ff",
       "explicitDomains": [
@@ -3411,9 +3429,9 @@
       ],
       "directSourceAnchors": [
         "src/auth/AccountScreen.tsx",
-        "src/auth/WelcomeScreen.tsx",
         "src/auth/recovery.ts",
         "src/auth/store.ts",
+        "src/auth/WelcomeScreen.tsx",
         "src/i18n.ts"
       ],
       "domains": [
@@ -3446,13 +3464,13 @@
         "android-native"
       ],
       "directSourceAnchors": [
-        "src/Safety.tsx",
         "src/android.ts",
         "src/auth/client.ts",
         "src/auth/store.ts",
         "src/chat/ChatTools.tsx",
         "src/chat/session.ts",
-        "src/i18n.ts"
+        "src/i18n.ts",
+        "src/Safety.tsx"
       ],
       "domains": [
         "android-native",
@@ -3470,17 +3488,17 @@
       ],
       "directSourceAnchors": [
         "src/App.tsx",
-        "src/ChatScreen.tsx",
-        "src/DreamScreen.tsx",
-        "src/FeatureScreen.tsx",
-        "src/HistoryScreen.tsx",
         "src/auth/AccountScreen.tsx",
-        "src/auth/WelcomeScreen.tsx",
         "src/auth/store.ts",
+        "src/auth/WelcomeScreen.tsx",
         "src/chat/ChatTools.tsx",
+        "src/ChatScreen.tsx",
         "src/design/DesignScreen.tsx",
         "src/design/HomeScreen.tsx",
         "src/design/Workspace.tsx",
+        "src/DreamScreen.tsx",
+        "src/FeatureScreen.tsx",
+        "src/HistoryScreen.tsx",
         "src/i18n.ts",
         "src/profile/ProfilePanel.tsx"
       ],
@@ -3491,6 +3509,23 @@
         "history-storage",
         "locale-theme-visual",
         "profile-family",
+        "shell-navigation"
+      ]
+    },
+    {
+      "path": "tests/App.test.tsx",
+      "sha256": "66bb142a011363cd1f85032084cd872dc4528a5810ed3d39334b9c8a42fad856",
+      "explicitDomains": [
+        "shell-navigation"
+      ],
+      "directSourceAnchors": [
+        "src/App.tsx",
+        "src/i18n.ts",
+        "src/RouteBoundary.tsx",
+        "src/ScreenState.tsx"
+      ],
+      "domains": [
+        "locale-theme-visual",
         "shell-navigation"
       ]
     },
@@ -3531,9 +3566,9 @@
       "directSourceAnchors": [
         "src/App.tsx",
         "src/auth/AccountScreen.tsx",
-        "src/auth/WelcomeScreen.tsx",
         "src/auth/recovery.ts",
         "src/auth/store.ts",
+        "src/auth/WelcomeScreen.tsx",
         "src/design/theme.ts",
         "src/i18n.ts"
       ],
@@ -3554,8 +3589,8 @@
         "src/design/AstroPanel.tsx",
         "src/design/Kundli.tsx",
         "src/i18n.ts",
-        "src/profile/PersonPicker.tsx",
         "src/profile/family.ts",
+        "src/profile/PersonPicker.tsx",
         "src/profile/store.ts"
       ],
       "domains": [
@@ -3677,8 +3712,8 @@
       "sha256": "84fde4bd9b72f4ac8ca88a53e4c43210a65ac0bfabe9ad12edb6071c8b989b27",
       "explicitDomains": [],
       "directSourceAnchors": [
-        "src/astro/BirthLocationField.tsx",
         "src/astro/birth.ts",
+        "src/astro/BirthLocationField.tsx",
         "src/i18n.ts"
       ],
       "domains": [
@@ -3749,10 +3784,10 @@
       "sha256": "2a78bbc8409132e6bd12aa74d1d1dd5fe2022dfd1939b17b5466672b19a191b9",
       "explicitDomains": [],
       "directSourceAnchors": [
-        "src/ChatScreen.tsx",
         "src/ai/gateway.ts",
         "src/astro/calculate.ts",
         "src/astro/savedChart.ts",
+        "src/ChatScreen.tsx",
         "src/i18n.ts"
       ],
       "domains": [
@@ -3769,8 +3804,8 @@
         "birth-chart"
       ],
       "directSourceAnchors": [
-        "src/astro/ReportPopup.tsx",
         "src/astro/calculate.ts",
+        "src/astro/ReportPopup.tsx",
         "src/design/Kundli.tsx",
         "src/i18n.ts"
       ],
@@ -3796,8 +3831,8 @@
       "sha256": "cb44db73e9dc893aefffb345589a18979c032cece7064191e733c767be20df43",
       "explicitDomains": [],
       "directSourceAnchors": [
-        "src/astro/ChartReport.tsx",
         "src/astro/calculate.ts",
+        "src/astro/ChartReport.tsx",
         "src/i18n.ts"
       ],
       "domains": [
@@ -3810,8 +3845,8 @@
       "sha256": "c80ccdef58a5f5260992035683aa0bad841e4f737d8b256f0156dc9f36074090",
       "explicitDomains": [],
       "directSourceAnchors": [
-        "src/astro/ChartReport.tsx",
         "src/astro/calculate.ts",
+        "src/astro/ChartReport.tsx",
         "src/design/Kundli.tsx",
         "src/i18n.ts"
       ],
@@ -3842,9 +3877,9 @@
         "birth-chart"
       ],
       "directSourceAnchors": [
-        "src/astro/ChartReport.tsx",
         "src/astro/calculate.ts",
         "src/astro/chartReport.ts",
+        "src/astro/ChartReport.tsx",
         "src/astro/exportChart.ts",
         "src/i18n.ts"
       ],
@@ -3969,7 +4004,7 @@
     },
     {
       "path": "tests/chat-closure-receipt.test.tsx",
-      "sha256": "bfb6b9d877bf737b11eceaf94b36841e7a44a99307cbed05d1d4412c2d754c1c",
+      "sha256": "bf572f04ae41963a083a2a9ad13b5be0ee9f20b87144d9acee7f3597ef299d93",
       "explicitDomains": [
         "chat-attachments-voice",
         "ai-gateway-safety-report"
@@ -4001,9 +4036,9 @@
       "sha256": "2520df20a6f07c0b6579816deb381beea325a514575e63b70904736ecbc5395a",
       "explicitDomains": [],
       "directSourceAnchors": [
-        "src/ChatScreen.tsx",
         "src/chat/AttachmentPicker.tsx",
         "src/chat/session.ts",
+        "src/ChatScreen.tsx",
         "src/i18n.ts",
         "src/profile/family.ts"
       ],
@@ -4020,8 +4055,8 @@
         "chat-attachments-voice"
       ],
       "directSourceAnchors": [
-        "src/ChatScreen.tsx",
         "src/ai/gateway.ts",
+        "src/ChatScreen.tsx",
         "src/i18n.ts"
       ],
       "domains": [
@@ -4032,7 +4067,7 @@
     },
     {
       "path": "tests/chat-session-recovery.test.tsx",
-      "sha256": "32dc188052e777f5f9912ceee12b2798098e34bacca28f244743aea487302b82",
+      "sha256": "c918df97110da32a9e7153c9237cc86a5d724a465b546c93d51a16bd068c9051",
       "explicitDomains": [
         "chat-attachments-voice"
       ],
@@ -4059,8 +4094,8 @@
       ],
       "directSourceAnchors": [
         "src/chat/AttachmentPicker.tsx",
-        "src/chat/ChatTools.tsx",
         "src/chat/attachments.ts",
+        "src/chat/ChatTools.tsx",
         "src/chat/session.ts",
         "src/i18n.ts",
         "src/storage/history.ts"
@@ -4135,8 +4170,8 @@
       ],
       "directSourceAnchors": [
         "src/i18n.ts",
-        "src/profile/CloudBirthProfiles.tsx",
         "src/profile/cloud-birth.ts",
+        "src/profile/CloudBirthProfiles.tsx",
         "src/profile/family.ts"
       ],
       "domains": [
@@ -4167,8 +4202,8 @@
       ],
       "directSourceAnchors": [
         "src/auth/client.ts",
-        "src/profile/CommonAccountProfile.tsx",
-        "src/profile/common-profile.ts"
+        "src/profile/common-profile.ts",
+        "src/profile/CommonAccountProfile.tsx"
       ],
       "domains": [
         "central-auth-association",
@@ -4273,9 +4308,9 @@
       "sha256": "269cffa77e28d67c672949cd846b733c064ac2837d209c0e5f8e0d9088b5796b",
       "explicitDomains": [],
       "directSourceAnchors": [
-        "src/DreamScreen.tsx",
         "src/dream/input.ts",
         "src/dream/service.ts",
+        "src/DreamScreen.tsx",
         "src/i18n.ts"
       ],
       "domains": [
@@ -4324,12 +4359,12 @@
         "dream-analysis"
       ],
       "directSourceAnchors": [
-        "src/HistoryContent.tsx",
         "src/ai/gateway.ts",
         "src/auth/client.ts",
         "src/dream/input.ts",
         "src/dream/record.ts",
         "src/dream/service.ts",
+        "src/HistoryContent.tsx",
         "src/i18n.ts",
         "src/storage/history.ts"
       ],
@@ -4348,10 +4383,10 @@
         "dream-analysis"
       ],
       "directSourceAnchors": [
-        "src/DreamScreen.tsx",
         "src/ai/gateway.ts",
         "src/dream/input.ts",
         "src/dream/service.ts",
+        "src/DreamScreen.tsx",
         "src/i18n.ts"
       ],
       "domains": [
@@ -4367,9 +4402,9 @@
         "dream-analysis"
       ],
       "directSourceAnchors": [
-        "src/DreamScreen.tsx",
         "src/dream/input.ts",
         "src/dream/service.ts",
+        "src/DreamScreen.tsx",
         "src/i18n.ts"
       ],
       "domains": [
@@ -4396,8 +4431,8 @@
       "directSourceAnchors": [
         "src/App.tsx",
         "src/auth/AccountScreen.tsx",
-        "src/auth/WelcomeScreen.tsx",
         "src/auth/store.ts",
+        "src/auth/WelcomeScreen.tsx",
         "src/design/DesignScreen.tsx",
         "src/i18n.ts",
         "src/profile/store.ts"
@@ -4417,8 +4452,8 @@
       ],
       "directSourceAnchors": [
         "src/i18n.ts",
-        "src/profile/PersonPicker.tsx",
-        "src/profile/family.ts"
+        "src/profile/family.ts",
+        "src/profile/PersonPicker.tsx"
       ],
       "domains": [
         "locale-theme-visual",
@@ -4472,8 +4507,8 @@
       ],
       "directSourceAnchors": [
         "src/App.tsx",
-        "src/HistoryScreen.tsx",
         "src/auth/store.ts",
+        "src/HistoryScreen.tsx",
         "src/i18n.ts",
         "src/storage/history.ts"
       ],
@@ -4504,8 +4539,8 @@
         "locale-theme-visual"
       ],
       "directSourceAnchors": [
-        "src/LanguagePicker.tsx",
-        "src/i18n.ts"
+        "src/i18n.ts",
+        "src/LanguagePicker.tsx"
       ],
       "domains": [
         "locale-theme-visual"
@@ -4551,8 +4586,8 @@
       ],
       "directSourceAnchors": [
         "src/App.tsx",
-        "src/design/Workspace.tsx",
         "src/design/theme.ts",
+        "src/design/Workspace.tsx",
         "src/i18n.ts"
       ],
       "domains": [
@@ -4623,9 +4658,9 @@
         "central-auth-association"
       ],
       "directSourceAnchors": [
-        "src/auth/OrbisIdentity.tsx",
         "src/auth/client.ts",
         "src/auth/orbis-identity.ts",
+        "src/auth/OrbisIdentity.tsx",
         "src/i18n.ts"
       ],
       "domains": [
@@ -4659,8 +4694,8 @@
       "sha256": "5f85287c0df1cd03decd673eeee2fb4d825aabd06cb32d8e4fe464980395d6a9",
       "explicitDomains": [],
       "directSourceAnchors": [
-        "src/astro/BirthLocationField.tsx",
         "src/astro/birth.ts",
+        "src/astro/BirthLocationField.tsx",
         "src/i18n.ts"
       ],
       "domains": [
@@ -4677,8 +4712,8 @@
       ],
       "directSourceAnchors": [
         "src/App.tsx",
-        "src/auth/OrbisIdentity.tsx",
         "src/auth/astro-association.ts",
+        "src/auth/OrbisIdentity.tsx",
         "src/auth/store.ts",
         "src/i18n.ts",
         "src/privacy/device-account-fence.ts",
@@ -4734,13 +4769,13 @@
         "privacy-deletion-fence"
       ],
       "directSourceAnchors": [
-        "src/ai/ReportAction.tsx",
         "src/ai/report.ts",
+        "src/ai/ReportAction.tsx",
         "src/auth/store.ts",
         "src/chat/session.ts",
         "src/i18n.ts",
-        "src/privacy/DeletionPanel.tsx",
         "src/privacy/deletion-api.ts",
+        "src/privacy/DeletionPanel.tsx",
         "src/privacy/native-device-cleanup.ts"
       ],
       "domains": [
@@ -4758,15 +4793,15 @@
         "privacy-deletion-fence"
       ],
       "directSourceAnchors": [
-        "src/Safety.tsx",
-        "src/ai/ReportAction.tsx",
         "src/ai/report.ts",
+        "src/ai/ReportAction.tsx",
         "src/auth/store.ts",
         "src/chat/session.ts",
         "src/i18n.ts",
         "src/navigation.ts",
+        "src/privacy/deletion-api.ts",
         "src/privacy/DeletionPanel.tsx",
-        "src/privacy/deletion-api.ts"
+        "src/Safety.tsx"
       ],
       "domains": [
         "ai-gateway-safety-report",
@@ -4812,8 +4847,8 @@
       "explicitDomains": [],
       "directSourceAnchors": [
         "src/i18n.ts",
-        "src/profile/ProfilePhoto.tsx",
         "src/profile/photo.ts",
+        "src/profile/ProfilePhoto.tsx",
         "src/profile/store.ts"
       ],
       "domains": [
@@ -4829,8 +4864,8 @@
         "src/auth/store.ts",
         "src/i18n.ts",
         "src/profile/AccountSummary.tsx",
-        "src/profile/PersonPicker.tsx",
         "src/profile/family.ts",
+        "src/profile/PersonPicker.tsx",
         "src/profile/store.ts"
       ],
       "domains": [
@@ -4846,16 +4881,16 @@
       "directSourceAnchors": [
         "src/astro/BirthLocationField.tsx",
         "src/auth/store.ts",
-        "src/design/HomeScreen.tsx",
         "src/design/copy.ts",
+        "src/design/HomeScreen.tsx",
         "src/i18n.ts",
         "src/profile/AccountSummary.tsx",
         "src/profile/CloudBirthProfiles.tsx",
+        "src/profile/family.ts",
         "src/profile/PersonPicker.tsx",
+        "src/profile/photo.ts",
         "src/profile/ProfilePanel.tsx",
         "src/profile/ProfilePhoto.tsx",
-        "src/profile/family.ts",
-        "src/profile/photo.ts",
         "src/profile/store.ts"
       ],
       "domains": [
@@ -4898,11 +4933,11 @@
       "sha256": "13eccded9652b5fbdec7812ab7ef74170bcd711c4fe10cb00dd5548cf513ea51",
       "explicitDomains": [],
       "directSourceAnchors": [
-        "src/astro/ChartReport.tsx",
-        "src/astro/ReportPopup.tsx",
         "src/astro/calculate.ts",
         "src/astro/chartReport.ts",
+        "src/astro/ChartReport.tsx",
         "src/astro/exportChart.ts",
+        "src/astro/ReportPopup.tsx",
         "src/design/Kundli.tsx",
         "src/i18n.ts"
       ],
@@ -4980,8 +5015,8 @@
         "governance-build-release"
       ],
       "directSourceAnchors": [
-        "src/astro/ReportPopup.tsx",
         "src/astro/chartReport.ts",
+        "src/astro/ReportPopup.tsx",
         "src/chat/ChatTools.tsx",
         "src/chat/MessageText.tsx",
         "src/i18n.ts",
@@ -5006,6 +5041,17 @@
       ],
       "domains": [
         "chat-attachments-voice"
+      ]
+    },
+    {
+      "path": "tests/test_native_coverage.py",
+      "sha256": "339479deaf8c77918a191af09baf03e56838912d1724e021767ae42ff1d43b0c",
+      "explicitDomains": [
+        "governance-build-release"
+      ],
+      "directSourceAnchors": [],
+      "domains": [
+        "governance-build-release"
       ]
     },
     {
@@ -5265,7 +5311,8 @@
         "tests/android.test.tsx",
         "tests/native-device-cleanup.test.ts",
         "android/app/src/test/java/com/orbisaideveloper/astro/SessionVaultTest.java",
-        "android/app/src/androidTest/java/com/orbisaideveloper/astro/InstalledTest.java"
+        "android/app/src/androidTest/java/com/orbisaideveloper/astro/InstalledTest.java",
+        "android/app/src/androidTest/java/com/orbisaideveloper/astro/NativeCoverageTest.java"
       ],
       "contract": "Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; physical device and signed publishing separately required."
     },
@@ -5299,6 +5346,7 @@
       "tests": [
         "tests/main.test.tsx",
         "tests/sonar-behavior-regression.test.tsx",
+        "tests/test_native_coverage.py",
         "e2e/sonar-style-regression.spec.ts",
         "e2e/fixtures/cascade-baseline.spec.ts"
       ],

@@ -398,3 +398,20 @@ One central account/profile for Admin, Maya and Khata; Maya five cloud birth slo
 ## 2026-10-17 — Sonar corrective candidate prepared
 
 See [SONAR-CORRECTIONS-20261017.md](SONAR-CORRECTIONS-20261017.md) for every reported file/line and the source changes. Targeted and final Termux verification, new remote Sonar analysis and owner-controlled commit/push remain pending. No merge, deployment or database change is performed by this candidate.
+
+## 2026-12-26 — AA-D011 Sonar corrective batch
+
+Exact main baseline `3d3667ff39481c748221b0ef272bed6a734fc978`, source tree
+`93e684dd277a8633d4e53be96f4079aebc930690`. Hosted Quality #16 attempt 2
+successfully authenticated and uploaded analysis, but failed reliability D and
+security C, 28 new open issues / 29 overall. Vitest measured 100%; Sonar reported
+98.2%, with 56 uncovered production Java lines and 22 test lines mistakenly
+classified as production. This corrective candidate addresses those findings by
+explicit sorting, safer Git execution, verified Gradle dependency metadata,
+behavior-preserving refactors, and real native instrumentation coverage.
+Coverage gates stay at 100%, with explicit source/test classification; no runtime
+exclusions or accepted/suppressed issues. Native instrumentation executes only in
+a fresh isolated debug emulator and checks real Android Keystore, app activity,
+WebView settings, edge insets, preference access, rejected keys and commit/error
+paths. Actual CI/Sonar results must be verified after the authorized push; no
+production or Play release, database/real-account or other-repo mutation.

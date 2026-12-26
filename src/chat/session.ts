@@ -26,10 +26,23 @@ function read(user:string,person:string):State{
  }catch{/* A corrupt local record must not become model context. */}
  const state={messages,draft,busy:false,failure:null,storageFailed:false,signature,personId};sessions.set(k,state);return state
 }
-function update(user:string,person:string,patch:Partial<State>){if(isAstroDeviceFenced(user))return closedState;const k=key(user,person);let state={...read(user,person),...patch};try{requireAstroDeviceWritable(user);localStorage.setItem(k,JSON.stringify({...state,busy:false,failure:null}));state={...state,storageFailed:false}}catch{state={...state,storageFailed:true}}sessions.set(k,state);listeners.get(k)?.forEach(f=>f());return state}
+function update(user:string,person:string,patch:Partial<State>){
+ if(isAstroDeviceFenced(user))return closedState
+ const k=key(user,person)
+ let state={...read(user,person),...patch}
+ try{
+  requireAstroDeviceWritable(user)
+  localStorage.setItem(k,JSON.stringify({...state,busy:false,failure:null}))
+  state={...state,storageFailed:false}
+ }catch{state={...state,storageFailed:true}}
+ sessions.set(k,state)
+ listeners.get(k)?.forEach(f=>f())
+ return state
+}
 export function setChatDraft(user:string,person:string,draft:string){update(user,person,{draft})}
 export function clearChat(user:string,person:string){
- const k=key(user,person);requests.get(k)?.abort();requests.delete(k)
+ const k=key(user,person);requests.get(k)?.abort()
+ requests.delete(k)
  return !update(user,person,{messages:[],draft:'',signature:'',personId:'self',failure:null,busy:false}).storageFailed
 }
 export function clearAllChats(user:string){
@@ -100,7 +113,9 @@ export function addClarification(user:string,thread:string,reply:string){const s
 export function quiesceAstroChats(user:string){
  const prefix=`orbis-maya-chat-v1:${encodeURIComponent(user)}:`
  for(const [k,controller] of requests)if(k.startsWith(prefix)){controller.abort();requests.delete(k)}
- for(const k of [...sessions.keys()])if(k.startsWith(prefix)){
+ // Snapshot intentionally: subscriber notification can add a session during iteration.
+ const sessionKeys=new Set(sessions.keys())
+ for(const k of sessionKeys)if(k.startsWith(prefix)){
    sessions.delete(k)
    listeners.get(k)?.forEach(listener=>listener())
  }

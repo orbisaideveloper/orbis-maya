@@ -10,7 +10,7 @@ function hashes(dir) {
     .map(file=>{
       const path=join(file.parentPath,file.name)
       return path.slice(dir.length)+':'+createHash('sha256').update(readFileSync(path)).digest('hex')
-    }).sort()
+    }).sort((a,b)=>a.localeCompare(b,'en'))
 }
 if (process.argv.includes('--check')) {
   const expected = hashes('dist')

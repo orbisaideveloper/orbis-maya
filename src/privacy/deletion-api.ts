@@ -13,6 +13,20 @@ export function parseDeletion(value:unknown):DeletionReceipt|null {
  if(Object.keys(r).length!==3||typeof r.id!=='string'||!UUID.test(r.id)||(r.state!=='pending'&&r.state!=='completed')||r.clearLocalData!==(r.state==='completed'))throw new Error('DELETION_INVALID')
  return {id:r.id,state:r.state,clearLocalData:r.clearLocalData}
 }
+function isReauthResponse(status:number,raw:string){
+ if(status!==401)return false
+ try{return JSON.parse(raw).error==='MAYA_REAUTH_REQUIRED'}catch{return false}
+}
+function verifiedReceipt(raw:string,response:Response,posting:boolean){
+ if(raw.length>8192)throw new Error('DELETION_INVALID')
+ if(!response.ok){
+  if(isReauthResponse(response.status,raw))throw new Error('MAYA_REAUTH_REQUIRED')
+  throw new Error('DELETION_UNAVAILABLE')
+ }
+ const receipt=parseDeletion(JSON.parse(raw))
+ if(posting&&(!receipt||response.status!==(receipt.state==='pending'?202:200)))throw new Error('DELETION_INVALID')
+ return receipt
+}
 export async function deletionRequest(options:Readonly<{origin:string|undefined;requestId?:string;getToken:()=>Promise<string|null>;signal?:AbortSignal;fetch?:typeof fetch}>){
  if(!options.origin||!/^https:\/\/[a-z0-9.-]+(?::\d+)?\/?$/i.test(options.origin))throw new Error('DELETION_UNAVAILABLE')
  const origin=new URL(options.origin).origin
@@ -23,15 +37,7 @@ export async function deletionRequest(options:Readonly<{origin:string|undefined;
  const response=await (options.fetch??fetch)(origin+'/api/v1/customer/maya/privacy/deletion-requests',{method:posting?'POST':'GET',credentials:'omit',redirect:'error',cache:'no-store',signal:options.signal,
  headers:{Authorization:'Bearer '+token,...(posting?{'Content-Type':'application/json'}:{})},
  ...(posting?{body:JSON.stringify({version,scope,confirm:true,requestId:options.requestId})}:{})})
- const raw=await response.text()
- if(raw.length>8192)throw new Error('DELETION_INVALID')
- if(!response.ok){
-  if(response.status===401){try{if(JSON.parse(raw).error==='MAYA_REAUTH_REQUIRED')throw new Error('MAYA_REAUTH_REQUIRED')}catch(e){if(e instanceof Error&&e.message==='MAYA_REAUTH_REQUIRED')throw e}}
-  throw new Error('DELETION_UNAVAILABLE')
- }
- const receipt=parseDeletion(JSON.parse(raw))
- if(posting&&(!receipt||(receipt.state==='pending'?response.status!==202:response.status!==200)))throw new Error('DELETION_INVALID')
- return receipt
+ return verifiedReceipt(await response.text(),response,posting)
 }
 export async function deletionForUser(userId:string,requestId?:string,signal?:AbortSignal){
  if(!deletionEnabled()||!authClient)throw new Error('DELETION_UNAVAILABLE')

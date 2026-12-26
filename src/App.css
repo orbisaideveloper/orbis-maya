@@ -505,7 +505,7 @@ body:has(.maya-shell:not(.entry-shell):not(.workspace-shell)) {height:100%;min-h
 
 /* ORBIS centered mobile frame v1 */
 .maya-shell:not(.entry-shell):not(.workspace-shell):not(:has(.design-chat)) {
- position:fixed;inset:auto;margin-inline:auto;height:100dvh;min-height:0;max-height:100dvh;overflow:hidden;top:0;bottom:0;left:0;right:0;transform:none;width:100%;max-width:520px;min-width:0;box-sizing:border-box;margin:0 auto;padding-inline:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));
+ position:fixed;inset:auto;height:100dvh;min-height:0;max-height:100dvh;overflow:hidden;top:0;bottom:0;left:0;right:0;transform:none;width:100%;max-width:520px;min-width:0;box-sizing:border-box;margin:0 auto;padding-inline:max(12px,env(safe-area-inset-left),env(safe-area-inset-right));
 }
 .maya-shell:not(.entry-shell):not(.workspace-shell) *,
 .maya-shell:not(.entry-shell):not(.workspace-shell) *::before,

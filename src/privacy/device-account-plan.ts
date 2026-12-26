@@ -17,7 +17,7 @@ export function planAstroDeviceAccount(userId: string, storageKeys: readonly str
   const prefixed = ['orbis-maya-chat-v1:' + user + ':', 'orbis-maya-chart-v1:' + scope + ':']
   const localStorageKeys = Array.from(new Set(storageKeys.filter(
     key => exact.has(key) || prefixed.some(prefix => key.startsWith(prefix)),
-  ))).sort()
+  ))).sort((a,b)=>a.localeCompare(b,'en'))
   return {
     localStorageKeys,
     indexedDbNames: ['orbis-maya-history-' + userId, 'orbis-maya-dream-draft-' + userId],

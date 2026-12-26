@@ -19,10 +19,10 @@ public class InstalledTest {
 
     @Test public void secureRoundTripAndBinding() throws Exception {
         String name = "orbis-maya-auth-v1";
-        String record = SessionVault.seal(name, "fixture");
-        assertNotEquals(record, SessionVault.seal(name, "fixture"));
-        assertEquals("fixture", SessionVault.open(name, record));
+        String sealedText = SessionVault.seal(name, "fixture");
+        assertNotEquals(sealedText, SessionVault.seal(name, "fixture"));
+        assertEquals("fixture", SessionVault.open(name, sealedText));
         assertThrows(java.security.GeneralSecurityException.class,
-                () -> SessionVault.open(name + "-code-verifier", record));
+                () -> SessionVault.open(name + "-code-verifier", sealedText));
     }
 }

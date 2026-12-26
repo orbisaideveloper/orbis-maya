@@ -2,17 +2,22 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {createHash} from 'node:crypto'
 import {execFileSync} from 'node:child_process'
+import {platform} from 'node:os'
 import ts from 'typescript'
 
 const [mode='--verify']=process.argv.slice(2)
 if(!['--write','--verify'].includes(mode))throw new Error('Use --write or --verify')
 const registry=JSON.parse(fs.readFileSync('quality/astro-domain-registry.json','utf8'))
-const paths=execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(Boolean).sort()
+const gitCandidates=platform()==='win32'?['C:/Program Files/Git/bin/git.exe']:['/usr/bin/git','/bin/git','/usr/local/bin/git','/data/data/com.termux/files/usr/bin/git']
+const git=gitCandidates.find(candidate=>fs.existsSync(candidate))
+if(!git)throw new Error('Trusted Git executable not installed in an approved location')
+const compare=(a,b)=>a.localeCompare(b,'en')
+const paths=execFileSync(git,['ls-files','-z'],{encoding:'utf8',env:{...process.env,PATH:'/usr/bin:/bin'}}).split('\0').filter(Boolean).sort(compare)
 const tracked=new Set(paths)
 const fail=(message)=>{throw new Error(message)}
 const hash=(bytes)=>createHash('sha256').update(bytes).digest('hex')
 const matches=(file,pattern)=>pattern.endsWith('/')?file.startsWith(pattern):file===pattern
-const isTest=(file)=>/^(tests|e2e)\/.*\.(test|spec)\.[tj]sx?$/.test(file)||/^android\/app\/src\/(androidTest|test)\/.+Test\.java$/.test(file)
+const isTest=(file)=>/^(tests|e2e)\/.*\.(test|spec)\.[tj]sx?$/.test(file)||/^tests\/test_.+\.py$/.test(file)||/^android\/app\/src\/(androidTest|test)\/.+Test\.java$/.test(file)
 const generatedOutputs=new Set(['quality/astro-mapping.json','docs/ASTRO-GENERATED-MAPPING.md'])
 const isTarget=(file)=>!isTest(file)&&!generatedOutputs.has(file)
 const sourcePaths=paths.filter(isTarget)
@@ -49,7 +54,7 @@ for(const entry of moduleMap){
  function walk(node){
   if(ts.isJsxOpeningElement(node)||ts.isJsxSelfClosingElement(node)){
    const tag=node.tagName.getText(source)
-   const attrs=node.attributes.properties.filter(ts.isJsxAttribute).map(a=>a.name.getText(source)).sort()
+   const attrs=node.attributes.properties.filter(ts.isJsxAttribute).map(a=>a.name.getText(source)).sort(compare)
    const isControl=['a','button','input','select','textarea','form','summary','audio','video'].includes(tag)||attrs.some(a=>/^on(?:Click|Change|Submit|KeyDown|Input|PointerDown)$/.test(a))
    if(isControl){
     const signature=hash(node.getText(source).replace(/\s+/g,' ')).slice(0,16)
@@ -57,7 +62,7 @@ for(const entry of moduleMap){
     ui.push({id:entry.path+':'+signature+':'+occurrence,file:entry.path,line:loc(node),tag,domain:entry.domain,attributes:attrs,evidence:'domain-linked; control-specific runtime proof not inferred'})
    }
   }
-  if(ts.isStringLiteralLike(node)&&(/(?:^|\/)api\/v\d+\//.test(node.text)||/^\/api\//.test(node.text)))apiAnchors.push({file:entry.path,line:loc(node),domain:entry.domain,path:node.text})
+  if(ts.isStringLiteralLike(node)&&(/(?:^|\/)api\/v\d+\//.test(node.text)||node.text.startsWith('/api/')))apiAnchors.push({file:entry.path,line:loc(node),domain:entry.domain,path:node.text})
   if(ts.isPropertyAccessExpression(node)&&node.expression.getText(source)==='import.meta.env')configAnchors.push({file:entry.path,line:loc(node),domain:entry.domain,name:node.name.getText(source)})
   ts.forEachChild(node,walk)
  }
@@ -78,7 +83,7 @@ const tests=paths.filter(isTest).map(file=>{
   }
   visit(source)
  }
- const imports=[...imported].sort(),domains=[...new Set([...explicit,...imports.map(f=>bySource.get(f))])].sort()
+ const imports=[...imported].sort(compare),domains=[...new Set([...explicit,...imports.map(f=>bySource.get(f))])].sort(compare)
  if(!domains.length)fail('Test lacks explicit or direct source mapping: '+file)
  return {path:file,sha256:hash(fs.readFileSync(file)),explicitDomains:explicit,directSourceAnchors:imports,domains}
 })

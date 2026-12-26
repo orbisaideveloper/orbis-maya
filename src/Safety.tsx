@@ -30,8 +30,9 @@ const words = {
 export default function Safety({report = false,reference}: Readonly<{report?: boolean;reference?:ResponseReference}>) {
   const copy = words[useLocale()]
   const valid=receiptEnabled()?parseResponseReference(reference):null
+  if(report)return <details className="settings-row"><summary>{copy.report}</summary>{valid?<ReportAction key={valid.responseId} reference={valid}/>:<p>{copy.unavailable}</p>}</details>
   return <details className="settings-row">
-    <summary>{report ? copy.report : copy.privacy}</summary>
-    {report ? (valid?<ReportAction key={valid.responseId} reference={valid}/>:<p>{copy.unavailable}</p>) : <><p>{copy.notice}</p>{deletionEnabled()?<a href="#/delete-account">{copy.deletionLink}</a>:<p>{copy.deletion}</p>}</>}
+    <summary>{copy.privacy}</summary>
+    <p>{copy.notice}</p>{deletionEnabled()?<a href="#/delete-account">{copy.deletionLink}</a>:<p>{copy.deletion}</p>}
   </details>
 }

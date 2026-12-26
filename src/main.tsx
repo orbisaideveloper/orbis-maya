@@ -6,9 +6,11 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 
-void connectAndroid(authClient, authStore.verify).catch(() => {
-  document.documentElement.dataset.nativeStatus = 'unavailable'
-})
+async function initializeNative(){
+  try { await connectAndroid(authClient, authStore.verify) }
+  catch { document.documentElement.dataset.nativeStatus = 'unavailable' }
+}
+void initializeNative()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

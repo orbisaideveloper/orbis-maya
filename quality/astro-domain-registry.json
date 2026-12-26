@@ -211,7 +211,8 @@
         "tests/android.test.tsx",
         "tests/native-device-cleanup.test.ts",
         "android/app/src/test/java/com/orbisaideveloper/astro/SessionVaultTest.java",
-        "android/app/src/androidTest/java/com/orbisaideveloper/astro/InstalledTest.java"
+        "android/app/src/androidTest/java/com/orbisaideveloper/astro/InstalledTest.java",
+        "android/app/src/androidTest/java/com/orbisaideveloper/astro/NativeCoverageTest.java"
       ],
       "contract": "Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; physical device and signed publishing separately required."
     },
@@ -245,6 +246,7 @@
       "tests": [
         "tests/main.test.tsx",
         "tests/sonar-behavior-regression.test.tsx",
+        "tests/test_native_coverage.py",
         "e2e/sonar-style-regression.spec.ts",
         "e2e/fixtures/cascade-baseline.spec.ts"
       ],

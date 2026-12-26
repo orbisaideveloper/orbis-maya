@@ -16,6 +16,6 @@ tar -xf "$out/astro-source.tar" -C "$tmp"
 git -C "$tmp" init -q
 git -C "$tmp" -c core.autocrlf=false add -f .
 restored="$(git -C "$tmp" write-tree)"
-test "$tree" = "$restored" || { echo "Source recovery mismatch: $tree != $restored" >&2; exit 1; }
+[[ "$tree" == "$restored" ]] || { echo "Source recovery mismatch: $tree != $restored" >&2; exit 1; }
 printf 'head=%s\ntree=%s\nrestored_tree=%s\nsource_recovery=PASS\n' "$head" "$tree" "$restored" > "$out/source-receipt.txt"
 cat "$out/source-receipt.txt"

@@ -21,6 +21,9 @@ android {
         }
     }
     buildTypes {
+        debug {
+            enableAndroidTestCoverage true
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
@@ -51,4 +54,18 @@ apply from: 'capacitor.build.gradle'
 // Local candidate only. Remove this guard in an independently reviewed readiness change.
 tasks.matching { it.name == "preReleaseBuild" }.configureEach {
     doFirst { throw new GradleException("Release blocked: see docs/ANDROID-READINESS.md") }
+}
+
+// This is analysis input only, generated from the exact compiled debug variant.
+tasks.register('writeAstroSonarClasspath') {
+    dependsOn 'compileDebugJavaWithJavac', 'compileDebugUnitTestJavaWithJavac', 'compileDebugAndroidTestJavaWithJavac'
+    doLast {
+        def report = layout.buildDirectory.file('reports/astro-sonar-java-libraries.txt').get().asFile
+        report.parentFile.mkdirs()
+        def jars = (android.bootClasspath + ['compileDebugJavaWithJavac', 'compileDebugUnitTestJavaWithJavac', 'compileDebugAndroidTestJavaWithJavac'].collectMany { taskName ->
+            tasks.named(taskName).get().classpath.files.toList()
+        }).findAll { file -> file.isFile() && file.name.endsWith('.jar') }.unique()
+        if (jars.isEmpty()) throw new GradleException('Missing Android Java analysis classpath')
+        report.text = jars.collect { file -> file.absolutePath }.join(',')
+    }
 }

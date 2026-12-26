@@ -9,6 +9,15 @@ const copy={
  bn:{title:'Orbis Astro অ্যাকাউন্ট মোছা',scope:'এই অনুরোধ শুধু Astro সদস্যপদ ও সংশ্লিষ্ট Astro ডেটা মোছার জন্য। Central ID ও অন্য Orbis অ্যাপ থাকবে। Pending মানে মোছা শেষ নয়। ডিভাইসের কপিও আলাদাভাবে যাচাই করে মুছতে হবে।',confirm:'আমি বুঝেছি এবং Astro ডেটা মোছার অনুরোধ করছি।',send:'অ্যাকাউন্ট মোছার অনুরোধ',check:'অনুরোধের অবস্থা দেখুন',pending:'অনুরোধ গৃহীত, এখনও মুছতে বাকি।',completed:'সার্ভারে মোছা শেষ। এই সংস্করণে ডিভাইসের ডেটা মোছা যাচাই হয়নি।',clean:'এই ডিভাইসের Astro ডেটা মুছুন',cleaned:'এই ডিভাইসের Astro ডেটা মুছে গেছে। অন্য ডিভাইস যাচাই হয়নি।',none:'কোনো অনুরোধ পাওয়া যায়নি।',error:'অনুরোধ বা অবস্থা যাচাই করা যায়নি। আবার চেষ্টা করার আগে অবস্থা দেখুন।',reauth:'সাইন আউট করে আবার সাইন ইন করুন, তারপর পাঁচ মিনিটের মধ্যে অনুরোধ করুন।'},
  hi:{title:'Orbis Astro खाता हटाएँ',scope:'यह अनुरोध केवल Astro सदस्यता और संबंधित Astro डेटा के लिए है। Central ID और अन्य Orbis उत्पाद सुरक्षित रहेंगे। लंबित का अर्थ हटाया नहीं है। डिवाइस की प्रतियाँ अलग से सत्यापित हटानी होंगी।',confirm:'मैं समझता हूँ और Astro डेटा हटाने का अनुरोध करता हूँ।',send:'खाता हटाने का अनुरोध',check:'अनुरोध की स्थिति',pending:'अनुरोध स्वीकार हुआ; हटाना लंबित है।',completed:'सर्वर पर हटाना पूरा हुआ। इस संस्करण में डिवाइस का डेटा हटाना सत्यापित नहीं है।',clean:'इस डिवाइस से Astro डेटा हटाएँ',cleaned:'इस डिवाइस से Astro डेटा हट गया। अन्य डिवाइस सत्यापित नहीं हैं।',none:'कोई अनुरोध नहीं मिला।',error:'अनुरोध या उसकी स्थिति सत्यापित नहीं हुई। फिर से प्रयास करने से पहले स्थिति जाँचें।',reauth:'साइन आउट करके फिर साइन इन करें और पाँच मिनट के भीतर अनुरोध करें।'}
 }
+function applyDeletionReceipt(userId:string,result:DeletionReceipt|null){
+ if(!result)return
+ fenceAstroDevice(userId,result)
+ quiesceAstroChats(userId)
+ window.dispatchEvent(new Event('maya-account-closure'))
+}
+function failureKind(error:unknown){
+ return error instanceof Error&&error.message==='MAYA_REAUTH_REQUIRED'?'reauth':'error'
+}
 export default function DeletionPanel({userId}:Readonly<{userId:string}>){
  const c=copy[useLocale()],[confirmed,setConfirmed]=useState(false),[busy,setBusy]=useState(false),[state,setState]=useState<DeletionReceipt|null|undefined>(undefined),[failure,setFailure]=useState<'error'|'reauth'|null>(null)
  const [cleaned,setCleaned]=useState(false)
@@ -22,10 +31,10 @@ export default function DeletionPanel({userId}:Readonly<{userId:string}>){
   try{
    const result=await deletionForUser(userId,submit?requestId.current:undefined,controller.signal)
    if(!controller.signal.aborted&&running.current===controller){
-    if(result){fenceAstroDevice(userId,result);quiesceAstroChats(userId);window.dispatchEvent(new Event('maya-account-closure'))}
+    applyDeletionReceipt(userId,result)
     setState(result)
    }
-  }catch(e){if(running.current===controller)setFailure(e instanceof Error&&e.message==='MAYA_REAUTH_REQUIRED'?'reauth':'error')}
+  }catch(e){if(running.current===controller)setFailure(failureKind(e))}
   finally{clearTimeout(timer);if(running.current===controller){running.current=null;setBusy(false)}}
  }
  async function cleanup(){

@@ -28,3 +28,14 @@ it('retains authentic report reference and interrupts only fenced account pendin
  expect(r.result.current.mine.messages).toHaveLength(0)
  expect(r.result.current.other.messages.at(-1)?.text).toBe('other reply')
 })
+
+it('quiesces a stable session-key snapshot even when mounted subscribers reread storage',()=>{
+ const account='01234567-1234-4123-8123-123456789aaa'
+ const first=renderHook(()=>useChat(account,'conversation'))
+ const second=renderHook(()=>useChat(account,'self'))
+ act(()=>{setChatDraft(account,'conversation','conversation fixture');setChatDraft(account,'self','self fixture')})
+ act(()=>quiesceAstroChats(account))
+ // Quiescing alone is not deletion; a verified fence is required for data removal.
+ expect(first.result.current.draft).toBe('conversation fixture')
+ expect(second.result.current.draft).toBe('self fixture')
+})

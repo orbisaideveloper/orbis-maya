@@ -47,3 +47,11 @@ On a dedicated authorized test device run connectedDebugAndroidTest and inspect 
 3. Admin must supply approved authenticated account deletion and external web request path. Specify product-only versus shared ID consequences, reauthentication, confirmation, idempotency, request receipt/status, retention exceptions, revocation and safe local cleanup. Do not delete other products. Publish accessible HTTPS policy and deletion pages with real contact, timelines and identity verification. Add actual links and in-app initiation only after approval.
 4. Foundation/Admin must supply a stable opaque output ID and authenticated report intake for chat, chart and dream replies. Require reason, optional consented excerpt, no raw history by default, duplicate protection, receipt, retry handling, moderation queue, response owner and retention policy. Add localized submission, abuse prevention and safety review before opening testing. No automatic paid generation.
 5. After device proof and independent quality review obtain separate signing, Play listing and track approval. Keep upload key and Play signing key distinct, securely recoverable and outside source. Verify Play-delivered split assets, signing association and page size support again. Internal first, then Closed after app content, reviewer and account checks. No production authorization implied.
+
+### AA-D011 native quality boundary
+
+The Sonar quality workflow imports actual Android JaCoCo XML from the isolated
+API 36 instrumentation suite and fails closed on any missing production source,
+missed line or missed branch. Debug instrumentation is not a signed or published
+app; release builds remain blocked, and physical lifecycle/update/Play acceptance
+requires separate evidence and authorization.

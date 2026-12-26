@@ -24,6 +24,7 @@ public class SessionVault extends Plugin {
     private static final String ALIAS = "astro.session.v1";
     private static final String PROVIDER = "AndroidKeyStore";
     private static final int IV_BYTES = 12;
+    private static final String VALUE = "value";
 
     private static SecretKey key() throws GeneralSecurityException, java.io.IOException {
         KeyStore store = KeyStore.getInstance(PROVIDER);
@@ -47,12 +48,12 @@ public class SessionVault extends Plugin {
         cipher.init(Cipher.ENCRYPT_MODE, key());
         cipher.updateAAD(name.getBytes(StandardCharsets.UTF_8));
         byte[] encrypted = cipher.doFinal(value.getBytes(StandardCharsets.UTF_8));
-        byte[] record = ByteBuffer.allocate(IV_BYTES + encrypted.length).put(cipher.getIV()).put(encrypted).array();
-        return Base64.encodeToString(record, Base64.NO_WRAP);
+        byte[] sealedBytes = ByteBuffer.allocate(IV_BYTES + encrypted.length).put(cipher.getIV()).put(encrypted).array();
+        return Base64.encodeToString(sealedBytes, Base64.NO_WRAP);
     }
 
-    static String open(String name, String record) throws GeneralSecurityException, java.io.IOException {
-        byte[] bytes = Base64.decode(record, Base64.NO_WRAP);
+    static String open(String name, String sealedText) throws GeneralSecurityException, java.io.IOException {
+        byte[] bytes = Base64.decode(sealedText, Base64.NO_WRAP);
         Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
         cipher.init(Cipher.DECRYPT_MODE, key(), new GCMParameterSpec(128, bytes, 0, IV_BYTES));
         cipher.updateAAD(name.getBytes(StandardCharsets.UTF_8));
@@ -70,13 +71,13 @@ public class SessionVault extends Plugin {
         JSObject result = new JSObject();
         try {
             if ("get".equals(op)) {
-                String record = prefs.getString(name, null);
-                if (record != null) result.put("value", open(name, record));
+                String sealedText = prefs.getString(name, null);
+                if (sealedText != null) result.put(VALUE, open(name, sealedText));
             } else {
                 SharedPreferences.Editor editor = prefs.edit();
                 if ("remove".equals(op)) editor.remove(name);
-                else if ("set".equals(op) && call.getString("value") != null)
-                    editor.putString(name, seal(name, call.getString("value")));
+                else if ("set".equals(op) && call.getString(VALUE) != null)
+                    editor.putString(name, seal(name, call.getString(VALUE)));
                 else throw new IllegalArgumentException();
                 if (!editor.commit()) throw new java.io.IOException();
             }
