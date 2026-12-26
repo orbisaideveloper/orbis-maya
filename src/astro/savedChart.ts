@@ -1,3 +1,4 @@
+import {requireAstroScopeWritable} from '../privacy/device-account-fence'
 import type {Profile} from '../profile/store'
 import type {BirthChart} from './calculate'
 export const birthSignature=(p:Profile)=>JSON.stringify(['iers-true-frame-v1',p.birthDate,p.birthTime,p.birthLocation])
@@ -10,7 +11,7 @@ export function readSavedChart(scope:string|null,person:string,profile:Profile):
   return c
  }catch{return null}
 }
-export function saveChart(scope:string,person:string,profile:Profile,chart:BirthChart){localStorage.setItem(key(scope,person),JSON.stringify({signature:birthSignature(profile),savedAt:new Date().toISOString(),chart}));window.dispatchEvent(new Event('maya-chart'))}
+export function saveChart(scope:string,person:string,profile:Profile,chart:BirthChart){requireAstroScopeWritable(scope);localStorage.setItem(key(scope,person),JSON.stringify({signature:birthSignature(profile),savedAt:new Date().toISOString(),chart}));window.dispatchEvent(new Event('maya-chart'))}
 export async function ensureChart(scope:string,person:string,profile:Profile){
  const saved=readSavedChart(scope,person,profile);if(saved)return saved
  if(!profile.birthLocation||!profile.birthDate||!profile.birthTime)return undefined

@@ -1,3 +1,4 @@
+import {requireAstroScopeWritable} from '../privacy/device-account-fence'
 import { useMemo, useSyncExternalStore } from 'react'
 import { validLocation,type BirthLocation } from '../astro/birth'
 import { useAuth } from '../auth/store'
@@ -30,6 +31,7 @@ export function validProfile(profile:Profile){
 }
 export function saveProfile(scope:string,profile:Profile){
   if(!scope||!validProfile(profile))throw new Error('INVALID_PROFILE')
+  requireAstroScopeWritable(scope)
   localStorage.setItem(keyFor(scope),JSON.stringify({...profile,name:profile.name.trim(),birthPlace:profile.birthPlace.trim()}))
   window.dispatchEvent(new Event('maya-profile'))
 }

@@ -1,17 +1,20 @@
+import {isAstroDeviceFenced,requireAstroDeviceWritable} from '../privacy/device-account-fence'
 import type {Attachment} from './attachments'
 import {useSyncExternalStore} from 'react'
 import {authClient} from '../auth/client'
-import {createMayaGateway,MayaGatewayError} from '../ai/gateway'
+import {createMayaGateway,MayaGatewayError,receiptEnabled,type ResponseReference} from '../ai/gateway'
 import {ensureChart,birthSignature} from '../astro/savedChart'
 import {readFamily} from '../profile/family'
 import type {BirthChart} from '../astro/calculate'
 import type {Locale} from '../i18n'
 import {responseLanguage} from '../dream/record'
-export type Message=Readonly<{id:string;role:'user'|'assistant';text:string}>
+export type Message=Readonly<{id:string;role:'user'|'assistant';text:string;reference?:ResponseReference}>
 type State=Readonly<{messages:readonly Message[];draft:string;busy:boolean;failure:MayaGatewayError['code']|null;storageFailed:boolean;signature:string;personId:string}>
 const sessions=new Map<string,State>(),listeners=new Map<string,Set<()=>void>>(),requests=new Map<string,AbortController>()
+const closedState:State={messages:[],draft:'',busy:false,failure:null,storageFailed:false,signature:'',personId:'self'}
 const key=(user:string,person:string)=>`orbis-maya-chat-v1:${encodeURIComponent(user)}:${encodeURIComponent(person)}`
 function read(user:string,person:string):State{
+ if(isAstroDeviceFenced(user))return closedState
  const k=key(user,person),current=sessions.get(k);if(current)return current
  try{if(person==='conversation'&&!localStorage.getItem(k)){const own=read(user,'self');if(own.messages.length||own.draft){const migrated={...own,busy:false};sessions.set(k,migrated);return migrated}}}catch{/* Device save failures are shown when publishing. */}
  let messages:Message[]=[],draft='',signature='',personId='self'
@@ -23,7 +26,7 @@ function read(user:string,person:string):State{
  }catch{/* A corrupt local record must not become model context. */}
  const state={messages,draft,busy:false,failure:null,storageFailed:false,signature,personId};sessions.set(k,state);return state
 }
-function update(user:string,person:string,patch:Partial<State>){const k=key(user,person);let state={...read(user,person),...patch};try{localStorage.setItem(k,JSON.stringify({...state,busy:false,failure:null}));state={...state,storageFailed:false}}catch{state={...state,storageFailed:true}}sessions.set(k,state);listeners.get(k)?.forEach(f=>f());return state}
+function update(user:string,person:string,patch:Partial<State>){if(isAstroDeviceFenced(user))return closedState;const k=key(user,person);let state={...read(user,person),...patch};try{requireAstroDeviceWritable(user);localStorage.setItem(k,JSON.stringify({...state,busy:false,failure:null}));state={...state,storageFailed:false}}catch{state={...state,storageFailed:true}}sessions.set(k,state);listeners.get(k)?.forEach(f=>f());return state}
 export function setChatDraft(user:string,person:string,draft:string){update(user,person,{draft})}
 export function clearChat(user:string,person:string){
  const k=key(user,person);requests.get(k)?.abort();requests.delete(k)
@@ -52,7 +55,7 @@ function modelHistory(full:readonly Message[],facts:unknown){
 }
 type ChatFacts=Pick<BirthChart,'utc'|'ascendant'|'ayanamsa'|'engine'|'method'|'timePolicy'|'planets'>
 function requestReply(user:string,language:Locale,messages:ReturnType<typeof modelHistory>,facts:ChatFacts|undefined,attachments:readonly Attachment[],signal:AbortSignal){
- const gateway=createMayaGateway({url:import.meta.env.VITE_MAYA_GATEWAY_URL,getToken:async()=>{
+ const gateway=createMayaGateway({receipt:receiptEnabled(),url:import.meta.env.VITE_MAYA_GATEWAY_URL,getToken:async()=>{
   if(!authClient){return null}
   const {data,error}=await authClient.auth.getSession()
   return !error&&data.session?.user.id===user?data.session.access_token:null
@@ -66,6 +69,7 @@ function publishFailure(user:string,person:string,cause:unknown,stage:string,sig
  update(user,person,{failure:cause instanceof MayaGatewayError?cause.code:'network'})
 }
 export async function sendChat(user:string,person:string,locale:Locale,targetPerson=person,attachments:readonly Attachment[]=[]){
+ if(isAstroDeviceFenced(user))return
  const k=key(user,person),initial=read(user,person);if(requests.has(k)||!initial.draft.trim())return
  const controller=new AbortController();requests.set(k,controller);update(user,person,{busy:true,failure:null})
  const auth=authClient?.auth.onAuthStateChange((_event,session)=>{if(session?.user.id!==user)controller.abort()})
@@ -83,7 +87,7 @@ export async function sendChat(user:string,person:string,locale:Locale,targetPer
   const messages=modelHistory(initial.signature===signature?full:[next],facts)
   stage='gateway'
   const result=await requestReply(user,responseLanguage(next.text,locale),messages,facts,attachments,controller.signal)
-  if(!controller.signal.aborted){update(user,person,{messages:[...full,{id:crypto.randomUUID(),role:'assistant',text:result.reply}],draft:'',signature});return true}
+  if(!controller.signal.aborted){update(user,person,{messages:[...full,{id:crypto.randomUUID(),role:'assistant',text:result.reply,...(result.reference?{reference:result.reference}:{})}],draft:'',signature});return true}
  }catch(cause){publishFailure(user,person,cause,stage,controller.signal)}
  finally{auth?.data.subscription.unsubscribe();if(requests.get(k)===controller){
    requests.delete(k)
@@ -92,3 +96,12 @@ export async function sendChat(user:string,person:string,locale:Locale,targetPer
 }
 
 export function addClarification(user:string,thread:string,reply:string){const s=read(user,thread);update(user,thread,{messages:[...s.messages,{id:crypto.randomUUID(),role:'user',text:s.draft},{id:crypto.randomUUID(),role:'assistant',text:reply}],draft:''})}
+
+export function quiesceAstroChats(user:string){
+ const prefix=`orbis-maya-chat-v1:${encodeURIComponent(user)}:`
+ for(const [k,controller] of requests)if(k.startsWith(prefix)){controller.abort();requests.delete(k)}
+ for(const k of [...sessions.keys()])if(k.startsWith(prefix)){
+   sessions.delete(k)
+   listeners.get(k)?.forEach(listener=>listener())
+ }
+}

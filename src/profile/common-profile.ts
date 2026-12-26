@@ -1,3 +1,4 @@
+import { customerOrigin } from '../android'
 export type AccountProfile = {
   name: string; address: string | null; alternatePhone: string | null;
   dateOfBirth: string | null; gender: 'male' | 'female' | 'other' | 'prefer-not-to-say' | null;
@@ -28,10 +29,7 @@ export function parseAccountProfile(value:unknown):ProfileResult {
 export async function requestCustomerData(readSession:SessionReader, userId:string, signal:AbortSignal, path:'/profile'|'/maya/profiles', patch?:unknown):Promise<unknown> {
   const initial=await readSession()
   if (signal.aborted || initial.error || initial.data.session?.user.id !== userId) throw new Error('PROFILE_SESSION_CHANGED')
-  const base=import.meta.env.VITE_ORBIS_CUSTOMER_API_URL || 'https://orbis-admin-staging.onrender.com'
-  const endpoint=new URL(base)
-  if (endpoint.protocol !== 'https:' || endpoint.username || endpoint.password || endpoint.pathname !== '/' || endpoint.search || endpoint.hash) throw new Error('PROFILE_ENDPOINT_INVALID')
-  const response=await fetch(endpoint.origin+'/api/v1/customer'+path,{
+  const response=await fetch(customerOrigin()+'/api/v1/customer'+path,{
     method:patch?'POST':'GET',headers:{authorization:`Bearer ${initial.data.session.access_token}`,'content-type':'application/json'},
     body:patch?JSON.stringify(patch):undefined,signal,credentials:'omit',cache:'no-store',redirect:'error',
   })

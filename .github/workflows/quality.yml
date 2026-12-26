@@ -18,17 +18,28 @@ jobs:
     name: Quality, Sonar & Safety
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      VITE_MAYA_DELETION: ''
+      VITE_MAYA_RESPONSE_REPORTS: ''
+      VITE_SUPABASE_URL: ''
+      VITE_SUPABASE_ANON_KEY: ''
+      VITE_MAYA_GATEWAY_URL: ''
+      VITE_ORBIS_CUSTOMER_API_URL: ''
+      VITE_ASTRO_LINK_HOST: ''
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Setup Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: '24'
       - name: Repository quality preflight
         run: bash scripts/quality-preflight.sh
+      - name: Exact source recovery proof
+        run: bash scripts/astro-source-recovery.sh astro-ci-evidence
       - name: Detect application scaffold
         id: app
         shell: bash
@@ -44,6 +55,9 @@ jobs:
       - name: Install dependencies
         if: steps.app.outputs.present == 'true'
         run: npm ci --ignore-scripts --no-fund
+      - name: Source, UI, API and test mapping gate
+        if: steps.app.outputs.present == 'true'
+        run: npm run mapping:verify
       - name: Dependency audit
         if: steps.app.outputs.present == 'true'
         run: npm audit --audit-level=high
@@ -90,7 +104,17 @@ jobs:
         run: ./node_modules/.bin/playwright install --with-deps chromium
       - name: Mobile E2E
         if: steps.app.outputs.present == 'true'
-        run: npm run test:e2e
+        env:
+          VITE_MAYA_DELETION: ''
+          VITE_MAYA_RESPONSE_REPORTS: ''
+          VITE_SUPABASE_URL: ''
+          VITE_SUPABASE_ANON_KEY: ''
+          VITE_MAYA_GATEWAY_URL: ''
+          VITE_ORBIS_CUSTOMER_API_URL: ''
+          VITE_ASTRO_LINK_HOST: ''
+        run: |
+          set -euo pipefail
+          npm run test:e2e 2>&1 | tee astro-ci-evidence/browser.log
       - name: Require Sonar token
         shell: bash
         env:
@@ -117,3 +141,18 @@ jobs:
         run: |
           echo 'ORBIS Maya governance-only quality foundation: PASS'
           echo 'Application gates activate when package.json and package-lock.json exist.'
+      - name: Preserve exact source, mapping and gate evidence
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: astro-quality-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            astro-ci-evidence/
+            quality/astro-mapping.json
+            docs/ASTRO-GENERATED-MAPPING.md
+            coverage/coverage-summary.json
+            coverage/lcov.info
+            test-results/
+            playwright-report/
+          if-no-files-found: warn
+          retention-days: 7

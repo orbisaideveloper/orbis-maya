@@ -1,3 +1,4 @@
+import Safety from "./Safety"
 import { text, useLocale } from './i18n'
 import type { DreamRecord } from './dream/record'
 
@@ -15,5 +16,6 @@ export default function DreamResultView({ record }: Readonly<{ record: DreamReco
       </section>)}
       <section className="journey-card"><h3>{text(locale, 'interpretation')}</h3><p className="history-content">{record.result.interpretation}</p></section>
     </div>
+    <Safety report reference={record.reference}/>
   </section>
 }

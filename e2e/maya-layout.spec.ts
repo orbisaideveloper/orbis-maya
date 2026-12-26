@@ -25,3 +25,20 @@ for(const width of [320,360,393,412,720]){
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
  })
 }
+
+for (const [width,height] of [[780,360],[800,1280],[1280,800],[1440,900]]) {
+  test(`Astro navigation and safety controls fit ${width}×${height}`,async({page})=>{
+    await page.setViewportSize({width,height})
+    for (const path of ['/','/astro','/chat','/account']) {
+      await page.goto('/?maya-design=1#'+path)
+      await expect(page.locator('.maya-shell')).toBeVisible()
+      if (path==='/account') {
+        await page.locator('.account-screen details summary').click()
+        await expect(page.locator('.account-screen details p').last()).toBeVisible()
+      } else {
+        await expect(page.locator('.dashboard-bottom-nav')).toBeVisible()
+      }
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path).toBe(true)
+    }
+  })
+}

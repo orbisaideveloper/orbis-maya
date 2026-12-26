@@ -1,3 +1,4 @@
+import {requireAstroScopeWritable} from '../privacy/device-account-fence'
 import {useMemo,useSyncExternalStore} from 'react'
 import {decodeProfile,saveProfile,validProfile,type Profile} from './store'
 type Person=Readonly<{id:string;relation:string;profile:Profile}>
@@ -14,7 +15,7 @@ function decode(value:string){
  return {active:people.some(p=>p.id===active)?active:'self',people}
 }
 export function readFamily(scope:string){return decode(raw(scope))}
-function write(scope:string,value:ReturnType<typeof decode>){localStorage.setItem(key(scope),JSON.stringify({active:value.active,people:value.people.filter(p=>p.id!=='self')}));window.dispatchEvent(new Event('maya-family'))}
+function write(scope:string,value:ReturnType<typeof decode>){requireAstroScopeWritable(scope);localStorage.setItem(key(scope),JSON.stringify({active:value.active,people:value.people.filter(p=>p.id!=='self')}));window.dispatchEvent(new Event('maya-family'))}
 export function selectPerson(scope:string,id:string){const f=readFamily(scope);if(!f.people.some(p=>p.id===id)){throw new Error('UNKNOWN_PERSON')}
  write(scope,{...f,active:id})}
 export function addPerson(scope:string){const f=readFamily(scope);if(f.people.length>=31){throw new Error('PROFILE_LIMIT')}

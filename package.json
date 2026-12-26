@@ -14,16 +14,25 @@
     "quality:knip": "knip",
     "quality:jscpd": "jscpd src --threshold 0 --reporters console",
     "test:e2e": "playwright test",
-    "build:pwa": "MAYA_PWA_BUILD=1 npm run build"
+    "build:pwa": "MAYA_PWA_BUILD=1 npm run build",
+    "android:sync": "tsc -b && vite build --mode android && node scripts/android-assets.mjs && cap sync android && node scripts/android-assets.mjs --check",
+    "mapping:update": "node scripts/astro-mapping.mjs --write",
+    "mapping:verify": "node scripts/astro-mapping.mjs --verify"
   },
   "dependencies": {
+    "@capacitor/android": "8.7.2",
+    "@capacitor/app": "8.1.3",
+    "@capacitor/core": "8.7.2",
+    "@capacitor/network": "8.0.2",
+    "@capacitor/share": "8.0.4",
     "@supabase/supabase-js": "2.112.0",
     "astronomy-engine": "2.1.19",
+    "pdfjs-dist": "5.4.296",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "pdfjs-dist": "5.4.296"
+    "react-dom": "^19.2.8"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.7.2",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.63.0",
     "@testing-library/jest-dom": "^7.0.1",

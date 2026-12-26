@@ -14,5 +14,5 @@ export function subscribeToLocation(onChange: () => void) {
 }
 
 export function readLocation() {
-  return window.location.hash.slice(1) || '/'
+  return window.location.hash.slice(1) || (window.location.pathname==='/delete-account'?'/delete-account':'/')
 }

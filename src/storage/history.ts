@@ -1,3 +1,4 @@
+import {requireAstroDeviceWritable} from '../privacy/device-account-fence'
 type Kind = 'dream' | 'astro' | 'chat'
 type Entry = { id: string; kind: Kind; createdAt: number; title: string; content: string }
 type Draft = { title: string; content: string }
@@ -76,7 +77,9 @@ export function createLocalHistory(userId: string, options: {
   async function run<T>(operation: (store: IDBObjectStore, complete: (value: T) => void) => void): Promise<T> {
     let db: IDBDatabase | undefined
     try {
+      requireAstroDeviceWritable(userId)
       db = await open(factory, database)
+      requireAstroDeviceWritable(userId)
       return await transact(db, operation)
     } catch (error) {
       throw error instanceof LocalHistoryError ? error : new LocalHistoryError('storage-failed')

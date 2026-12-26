@@ -1,3 +1,5 @@
+import Safety from "../Safety"
+import type {ResponseReference} from "../ai/gateway"
 import { useEffect, useRef, useState,type ReactNode } from 'react'
 import { useLocale } from '../i18n'
 import { ui } from './copy'
@@ -16,7 +18,7 @@ const labels={
   en:{mic:'Start microphone',stop:'Stop dictation',send:'Send',listening:'Listening… press Stop when finished.',unsupported:'Voice input is unavailable in this browser. You can type instead.',error:'Voice input failed. Check permission and connection, then try again.',ready:'Review and edit your text. Press Send when ready.'},
   hi:{mic:'माइक शुरू करें',stop:'बोलना रोकें',send:'भेजें',listening:'सुन रहे हैं… समाप्त होने पर Stop दबाएँ।',unsupported:'इस ब्राउज़र में वॉइस इनपुट उपलब्ध नहीं है। आप टाइप कर सकते हैं।',error:'वॉइस इनपुट शुरू नहीं हुआ। अनुमति और कनेक्शन जाँचकर फिर प्रयास करें।',ready:'टेक्स्ट जाँचें और सुधारें। तैयार होने पर भेजें दबाएँ।'},
 }
-type ChatMessage = Readonly<{id:string;text:string;role:'user'|'assistant'}>
+type ChatMessage = Readonly<{id:string;text:string;role:'user'|'assistant';reference?:ResponseReference}>
 export default function ChatComposer({messages=[],mode='chat',value,onChange,onSend,disabled=false,inputLabel,children,progress,attachmentControl}:Readonly<{messages?:readonly ChatMessage[];mode?:'chat'|'dream';value?:string;onChange?:(value:string)=>void;onSend?:()=>void;disabled?:boolean;inputLabel?:string;children?:ReactNode;progress?:ReactNode;attachmentControl?:ReactNode}>){
   const locale=useLocale(),copy=ui(locale),label=labels[locale]
   const [localDraft,setLocalDraft]=useState(''),[listening,setListening]=useState(false),[status,setStatus]=useState('')
@@ -77,7 +79,7 @@ export default function ChatComposer({messages=[],mode='chat',value,onChange,onS
     begin(draft.trim())
   }
   return <section className="glass inner-panel chat-panel" aria-label={mode==='dream'?copy.dream:copy.conversation}>
-    <div className="chat-conversation" ref={conversation}>{messages.length===0&&!children?<><h2>{mode==='dream'?copy.writeDream:copy.ask}</h2>{!onSend&&<p>{copy.pending}</p>}</>:messages.map(message=><article className="chat-message" key={message.id} data-question-id={message.role==='user'?message.id:undefined}>{message.role==='assistant'?<MessageText value={message.text}/>:<p>{message.text}</p>}{message.role==='assistant'&&<MessageActions value={message.text}/>}</article>)}{children}{progress&&<output className="maya-thinking">{progress}</output>}{mode==='chat'&&messages.length>0&&<div ref={turnSpace} className="chat-turn-space" aria-hidden="true"/>}</div>
+    <div className="chat-conversation" ref={conversation}>{messages.length===0&&!children?<><h2>{mode==='dream'?copy.writeDream:copy.ask}</h2>{!onSend&&<p>{copy.pending}</p>}</>:messages.map(message=><article className="chat-message" key={message.id} data-question-id={message.role==='user'?message.id:undefined}>{message.role==='assistant'?<MessageText value={message.text}/>:<p>{message.text}</p>}{message.role==='assistant'&&<><MessageActions value={message.text}/><Safety report reference={message.reference}/></>}</article>)}{children}{progress&&<output className="maya-thinking">{progress}</output>}{mode==='chat'&&messages.length>0&&<div ref={turnSpace} className="chat-turn-space" aria-hidden="true"/>}</div>
     <div className={`chat-composer${attachmentControl?' has-attachments':''}`}>
       {attachmentControl}
       <textarea ref={input} rows={1} maxLength={mode==='dream'?8000:4000} disabled={disabled} aria-label={inputLabel??(mode==='dream'?copy.writeDream:copy.ask)} placeholder={mode==='dream'?copy.dreamPlaceholder:copy.askPlaceholder} value={draft} readOnly={listening} onChange={event=>setDraft(event.target.value)}/>

@@ -1,3 +1,4 @@
+import { android, shareAndroid } from '../android'
 import {useEffect,useRef,useState} from 'react'
 import {useLocale} from '../i18n'
 import {createLocalHistory} from '../storage/history'
@@ -48,7 +49,8 @@ export default function ChatTools({userId}:Readonly<{userId:string}>){
    const content=chatTranscript(chat.messages,locale)
    if(action==='download')downloadChat(content)
    if(action==='share'){
-    if(navigator.share)await navigator.share({title:'Ask Maya',text:content})
+    if(android)await shareAndroid(content)
+    else if(navigator.share)await navigator.share({title:'Ask Maya',text:content})
     else{await navigator.clipboard.writeText(content);setStatus(c.copied);return}
    }
    setConfirmation(null);setStatus(action==='save'?c.savedNotice:c.done)

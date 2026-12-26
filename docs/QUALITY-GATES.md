@@ -179,3 +179,19 @@ Passing checks does not itself authorize:
 - deployment.
 
 The owner explicitly authorizes release transitions.
+
+## Astro living mapping and targeted hosted replay — local candidate addition
+
+The source/test/domain, static UI, API/data/security/native map is defined in
+`quality/astro-domain-registry.json`, `quality/astro-contract-map.json` and the generated
+`quality/astro-mapping.json`. See `docs/ASTRO-QUALITY-BLUEPRINT.md` and
+`docs/ASTRO-GENERATED-MAPPING.md`. Regenerate only after reviewed changes; the
+quality workflow verifies without writing or weakening any existing gate. A
+mapping pass proves inventory integrity and not real execution coverage.
+
+Browser Candidate is a manual, exact-source replay for the existing canonical
+main, without redundant full quality/Sonar execution; mandatory full quality
+remains. Only synthetic browser data and explicit test flags may be used.
+Android debug remains independent and no release signing/publication occurs.
+Exact committed source recovery and artifacts accompany gate evidence;
+failure/missing results remain failures. Owner authorization before actual push.

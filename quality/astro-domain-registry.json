@@ -1,0 +1,268 @@
+{
+  "schema": "orbis.astro.mapping.v1",
+  "domains": [
+    {
+      "id": "shell-navigation",
+      "sources": [
+        "src/App.tsx",
+        "src/App.css",
+        "src/main.tsx",
+        "src/index.css",
+        "src/navigation.ts",
+        "src/RouteBoundary.tsx",
+        "src/ScreenState.tsx",
+        "src/FeatureScreen.tsx",
+        "src/design/BottomNav.tsx",
+        "src/design/HomeScreen.tsx",
+        "src/design/DesignScreen.tsx",
+        "src/design/Artwork.tsx",
+        "src/design/Icon.tsx",
+        "src/design/Workspace.tsx"
+      ],
+      "tests": [
+        "tests/App.test.tsx",
+        "tests/app-route-boundaries.test.tsx",
+        "tests/main.test.tsx",
+        "tests/maya-design.test.tsx",
+        "tests/maya-workspaces.test.tsx",
+        "tests/workspace-release-boundaries.test.tsx",
+        "e2e/maya-home.spec.ts",
+        "e2e/maya-all-pages-layout.spec.ts"
+      ],
+      "contract": "Public preview is not an authenticated route; private navigation requires verified identity."
+    },
+    {
+      "id": "locale-theme-visual",
+      "sources": [
+        "src/i18n.ts",
+        "src/LanguagePicker.tsx",
+        "src/design/copy.ts",
+        "src/design/theme.ts",
+        "src/design/ThemeSelector.tsx",
+        "public/"
+      ],
+      "tests": [
+        "tests/i18n.test.tsx",
+        "tests/maya-design.test.tsx",
+        "e2e/maya-layout.spec.ts",
+        "e2e/sonar-style-regression.spec.ts",
+        "e2e/fixtures/cascade-baseline.spec.ts"
+      ],
+      "contract": "Three supported languages and responsive visual checks; static asset inventory is not pixel parity."
+    },
+    {
+      "id": "central-auth-association",
+      "sources": [
+        "src/auth/"
+      ],
+      "tests": [
+        "tests/auth-client.test.ts",
+        "tests/auth-store.test.ts",
+        "tests/account-screen.test.tsx",
+        "tests/account-recovery-boundaries.test.tsx",
+        "tests/orbis-identity.test.tsx",
+        "tests/astro-association.test.tsx",
+        "tests/privacy-app-route.test.tsx",
+        "e2e/maya-auth.spec.ts",
+        "e2e/astro-privacy.spec.ts"
+      ],
+      "contract": "Central verified session, explicit Astro association only, no AI grant or independent identity. Production issuer and actual signup require staging evidence."
+    },
+    {
+      "id": "privacy-deletion-fence",
+      "sources": [
+        "src/privacy/",
+        "src/Safety.tsx"
+      ],
+      "tests": [
+        "tests/privacy-contract.test.ts",
+        "tests/privacy-transport-boundaries.test.ts",
+        "tests/privacy-ui.test.tsx",
+        "tests/privacy-ui-cancellation.test.tsx",
+        "tests/privacy-app-route.test.tsx",
+        "tests/device-account-fence.test.ts",
+        "tests/device-account-plan.test.ts",
+        "tests/device-account-cleanup.test.ts",
+        "tests/device-account-write-boundaries.test.tsx",
+        "tests/native-device-cleanup.test.ts",
+        "e2e/astro-privacy.spec.ts"
+      ],
+      "contract": "Scoped deletion, authenticated status, account write fence, native-only local cleanup after actual completed receipt; no other app or identity erased."
+    },
+    {
+      "id": "dream-analysis",
+      "sources": [
+        "src/dream/",
+        "src/DreamScreen.tsx",
+        "src/DreamResultView.tsx"
+      ],
+      "tests": [
+        "tests/dream-input.test.ts",
+        "tests/dream-screen.test.tsx",
+        "tests/dream-result.test.tsx",
+        "tests/dream-validation-final-boundaries.test.tsx",
+        "tests/dream-receipt-boundaries.test.ts",
+        "e2e/maya-auth.spec.ts"
+      ],
+      "contract": "Validated input, authenticated server response, explicit local save, cancellation and private history."
+    },
+    {
+      "id": "birth-chart",
+      "sources": [
+        "src/astro/",
+        "src/design/AstroPanel.tsx",
+        "src/design/Kundli.tsx"
+      ],
+      "tests": [
+        "tests/astro-calculation.test.ts",
+        "tests/birth-data.test.ts",
+        "tests/birth-dropdown.test.tsx",
+        "tests/chart-display-boundaries.test.tsx",
+        "tests/chart-time-boundaries.test.ts",
+        "tests/chart-print-download.test.ts",
+        "tests/chart-report-actions.test.tsx",
+        "tests/saved-chart-boundaries.test.ts",
+        "e2e/maya-layout.spec.ts"
+      ],
+      "contract": "Deterministic calculations and reproducible date/time/place; separate interpretation; report export reviewed."
+    },
+    {
+      "id": "chat-attachments-voice",
+      "sources": [
+        "src/ChatScreen.tsx",
+        "src/chat/",
+        "src/design/ChatComposer.tsx",
+        "src/design/speech-text.ts"
+      ],
+      "tests": [
+        "tests/chat-runtime.test.tsx",
+        "tests/chat-auth-boundaries.test.tsx",
+        "tests/chat-session-recovery.test.tsx",
+        "tests/chat-closure-receipt.test.tsx",
+        "tests/chat-tool-cancellation-final-boundaries.test.tsx",
+        "tests/attachments.test.ts",
+        "tests/attachment-picker.test.tsx",
+        "tests/speech-text.test.ts",
+        "tests/voice-error-boundaries.test.tsx",
+        "tests/voice-locale-stop-recovery.test.tsx"
+      ],
+      "contract": "Bounded authenticated transport, attachments/voice, no pending write after logout or fence."
+    },
+    {
+      "id": "ai-gateway-safety-report",
+      "sources": [
+        "src/ai/"
+      ],
+      "tests": [
+        "tests/gateway.test.ts",
+        "tests/gateway-size-final-boundaries.test.ts",
+        "tests/privacy-contract.test.ts",
+        "tests/privacy-transport-boundaries.test.ts",
+        "tests/chat-closure-receipt.test.tsx",
+        "tests/dream-receipt-boundaries.test.ts"
+      ],
+      "contract": "Foundation server-only routing, validated receipts/report, explicit consent; actual moderator queue and provider acceptance separate."
+    },
+    {
+      "id": "history-storage",
+      "sources": [
+        "src/storage/",
+        "src/HistoryScreen.tsx",
+        "src/HistoryContent.tsx",
+        "src/listKeys.ts"
+      ],
+      "tests": [
+        "tests/history.test.ts",
+        "tests/history-screen.test.tsx",
+        "tests/device-account-write-boundaries.test.tsx",
+        "tests/native-device-cleanup.test.ts",
+        "e2e/maya-auth.spec.ts"
+      ],
+      "contract": "IndexedDB same-user scope, retention, deletion explicit, no cross-account leakage."
+    },
+    {
+      "id": "profile-family",
+      "sources": [
+        "src/profile/"
+      ],
+      "tests": [
+        "tests/common-profile.test.ts",
+        "tests/common-profile-ui.test.tsx",
+        "tests/cloud-birth.test.ts",
+        "tests/cloud-birth-ui.test.tsx",
+        "tests/family-boundaries.test.tsx",
+        "tests/family-cloud-restore.test.ts",
+        "tests/profile-persistence.test.tsx",
+        "tests/profile-photo-processing.test.tsx",
+        "tests/profile-validation-boundaries.test.ts",
+        "tests/device-account-write-boundaries.test.tsx",
+        "e2e/maya-auth.spec.ts"
+      ],
+      "contract": "Central common profile vs Astro birth slots; stable identity; local photo/profile and scoped writes."
+    },
+    {
+      "id": "android-native",
+      "sources": [
+        "src/android.ts",
+        "android/",
+        "capacitor.config.json"
+      ],
+      "tests": [
+        "tests/android.test.tsx",
+        "tests/native-device-cleanup.test.ts",
+        "android/app/src/test/java/com/orbisaideveloper/astro/SessionVaultTest.java",
+        "android/app/src/androidTest/java/com/orbisaideveloper/astro/InstalledTest.java"
+      ],
+      "contract": "Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; physical device and signed publishing separately required."
+    },
+    {
+      "id": "governance-build-release",
+      "sources": [
+        ".github/",
+        ".gitignore",
+        "AGENTS.md",
+        "README.md",
+        "docs/",
+        "eslint.config.js",
+        "index.html",
+        "knip.json",
+        "package.json",
+        "package-lock.json",
+        "playwright.config.ts",
+        "playwright.layout.config.ts",
+        "quality/astro-contract-map.json",
+        "quality/astro-domain-registry.json",
+        "scripts/",
+        "sonar-project.properties",
+        "tsconfig.app.json",
+        "tsconfig.json",
+        "tsconfig.node.json",
+        "vite.config.ts",
+        "vitest.config.ts",
+        "e2e/fixtures/sonar-style-baseline.json",
+        "tests/setup.ts"
+      ],
+      "tests": [
+        "tests/main.test.tsx",
+        "tests/sonar-behavior-regression.test.tsx",
+        "e2e/sonar-style-regression.spec.ts",
+        "e2e/fixtures/cascade-baseline.spec.ts"
+      ],
+      "contract": "Immutable CI pins, tracked dependency lock, build and source recovery, generated map drift check, living documents and fixtures. Approval before push/release; no secrets or data archive."
+    }
+  ],
+  "externalContracts": [
+    {
+      "owner": "orbis-admin",
+      "candidateTree": "84588cdc789caf4a1f52c6ec5a54ff39b2831d8f",
+      "scope": "Central session, account, Astro association/deletion status and scoped closure lifecycle",
+      "evidence": "117 targeted API tests and 8 synthetic SQL groups pass; no hosted schema or real deletion."
+    },
+    {
+      "owner": "orbis-foundation",
+      "candidateTree": "8e741e9e530294d2377fb362b7f4d0bb74233f6a",
+      "scope": "Maya gateway and AI report/receipt queue",
+      "evidence": "38 targeted tests pass; no hosted moderation or provider call."
+    }
+  ]
+}

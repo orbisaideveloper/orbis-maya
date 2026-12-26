@@ -4,6 +4,8 @@ import ScreenState from './ScreenState'
 import { destinations, readLocation, subscribeToLocation } from './navigation'
 import { text, useLocale,type Locale } from './i18n'
 import { useAuth } from './auth/store'
+import {useAstroDeviceFenced} from './privacy/use-device-account-fence'
+import {useAstroAssociation} from './auth/use-astro-association'
 import AccountScreen from './auth/AccountScreen'
 import WelcomeScreen from './auth/WelcomeScreen'
 import ProfilePanel from './profile/ProfilePanel'
@@ -57,6 +59,7 @@ function routeScreen(path:string,preview:boolean,auth:ScreenAuth){
   case '/astro':case '/settings':return <FeatureScreen path={path}/>
   case '/profile':return <ProfilePanel/>
   case '/today':case '/notifications':return <DesignScreen path={path}/>
+  case '/delete-account':return <AccountScreen key={path} privacyOnly/>
   case '/account':return <AccountScreen key={path}/>
   case '/reset-password':return <AccountScreen key={path} reset/>
   case '/workspace':return <Workspace/>
@@ -95,8 +98,12 @@ export default function App() {
     main.current?.focus()
   },[path,locale,theme,copy])
   const pageLabel=headerLabel(path,locale,copy)
-  const screen=routeScreen(path,preview,auth)
-  const accountView=path==='/account'||path==='/reset-password'||(!preview&&authenticatedPaths.has(path)&&auth.phase!=='signed-in')
+  const fenced=useAstroDeviceFenced(auth.user?.id)
+  const association=useAstroAssociation(auth.phase==='signed-in'?auth.user?.id:undefined,fenced||preview||path==='/delete-account')
+  const associationBlocked=association.value!=='associated'
+  const associationNotice={bn:'Astro অ্যাকাউন্ট যাচাই করা যায়নি। আবার চেষ্টা করুন।',en:'Astro account association could not be verified. Try again.',hi:'Astro खाता संबंध सत्यापित नहीं हुआ। फिर प्रयास करें।'}[locale]
+  const screen=association.value==='closed'?<AccountScreen key={auth.user?.id} privacyOnly/>:association.value==='checking'?<ScreenState kind="loading"/>:association.value==='error'?<div role="alert"><p>{associationNotice}</p><button type="button" onClick={association.retry}>{text(locale,'retry')}</button><a href="#/delete-account">{text(locale,'account')}</a></div>:fenced&&!preview&&!['/account','/delete-account'].includes(path)?<AccountScreen key={auth.user?.id}/>:routeScreen(path,preview,auth)
+  const accountView=associationBlocked||fenced||path==='/delete-account'||path==='/account'||path==='/reset-password'||(!preview&&authenticatedPaths.has(path)&&auth.phase!=='signed-in')
   const welcomeView=path==='/welcome'||(path==='/'&&!preview&&auth.phase!=='signed-in')
   return <div className={frameClasses(path,theme,accountView,welcomeView)}>
     <button className="skip-link" type="button" onClick={()=>main.current!.focus()}>{text(locale,'skip')}</button>

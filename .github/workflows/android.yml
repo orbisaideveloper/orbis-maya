@@ -1,0 +1,62 @@
+name: Orbis Astro Android debug
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: astro-android-candidate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      VITE_MAYA_DELETION: ''
+      VITE_MAYA_RESPONSE_REPORTS: ''
+      VITE_SUPABASE_URL: ''
+      VITE_SUPABASE_ANON_KEY: ''
+      VITE_MAYA_GATEWAY_URL: ''
+      VITE_ORBIS_CUSTOMER_API_URL: ''
+      VITE_ASTRO_LINK_HOST: ''
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - name: Verify toolchain and source
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          mkdir -p astro-android-evidence
+          git show -s --format='%H %T' | tee astro-android-evidence/source.txt
+          test -x "$JAVA_HOME_21_X64/bin/javac"
+          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Package shared source
+        run: |
+          bash scripts/quality-preflight.sh
+          npm ci --ignore-scripts
+          npm run mapping:verify
+          npm run android:sync
+          git diff --exit-code
+      - name: Android debug checks
+        run: |
+          cd android
+          ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest
+          cd ..
+          python3 scripts/check-android.py
+      - name: Preserve Android candidate evidence (not Play release)
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: astro-android-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            astro-android-evidence/
+            android/app/build/reports/
+            android/app/build/test-results/
+          if-no-files-found: warn
+          retention-days: 7

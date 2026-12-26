@@ -1,0 +1,61 @@
+name: ORBIS Astro Browser Candidate
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: astro-browser-candidate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser:
+    name: Exact source browser replay (mocked)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      VITE_MAYA_DELETION: ''
+      VITE_MAYA_RESPONSE_REPORTS: ''
+      VITE_SUPABASE_URL: ''
+      VITE_SUPABASE_ANON_KEY: ''
+      VITE_MAYA_GATEWAY_URL: ''
+      VITE_ORBIS_CUSTOMER_API_URL: ''
+      VITE_ASTRO_LINK_HOST: ''
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - name: Verify canonical source before replay
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          bash scripts/quality-preflight.sh
+          mkdir -p astro-browser-evidence
+          git show -s --format='%H %T' > astro-browser-evidence/source.txt
+      - name: Locked dependencies and map gate
+        run: |
+          npm ci --ignore-scripts --no-fund
+          npm run mapping:verify
+      - name: PWA build
+        run: npm run build:pwa
+      - name: Install matched Chromium
+        run: ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Browser test evidence
+        run: |
+          set -euo pipefail
+          npm run test:e2e 2>&1 | tee astro-browser-evidence/browser.log
+      - name: Preserve browser receipts (also on failure)
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: astro-browser-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            astro-browser-evidence/
+            test-results/
+            playwright-report/
+          if-no-files-found: warn
+          retention-days: 7

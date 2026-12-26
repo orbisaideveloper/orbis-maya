@@ -1,0 +1,49 @@
+# Orbis Astro • AS-20 / AS-21 local candidate
+
+26 December 2026 IST. Owner-approved identity **com.orbisaideveloper.astro**, **Orbis Astro**, **1 / 0.1.0**. Base main 037b6d6241ea484bb4de776bb4d32da1f6f2aa71, tree 720b32ebefcffefa949aac79249b063ca588f6a9. Local debug only. No Play listing, AAB, production signature, deployment or new backend. Release guard remains in app/build.gradle. Use accompanying receipts for measured results.
+
+## Architecture and controls
+
+One React application and route tree. Vite Android build → CSP and web inventory → Capacitor sync → Gradle → APK inspection. No external server URL, PWA worker, diagnostic HTML or duplicate frontend. Bundled HTTPS localhost is the app origin. All remote endpoints require separate approval. No credentials or customer data needed for an unconfigured build.
+
+|Feature / risk|Source and expected behavior|Proof and remaining acceptance|
+|---|---|---|
+|AS20-01 identity and install|capacitor.config.json, android/variables.gradle, app/build.gradle, scripts/check-android.py. API 24 minimum, 36 compile/target. Brand derived from existing public/brand/orbis-maya.png.|Check packaged identity, assets, debug signature and libraries. Physical install, launch, upgrade and 4/16 KB tests outstanding.|
+|AS20-02 layout and navigation|MainActivity fits bars, cutouts and IME. src/android.ts handles dialogs, hash history, Home and minimize. Existing responsive shell, theme and language remain shared.|e2e/maya-layout.spec.ts, maya-all-pages-layout, sonar-style-regression. Exercise gesture and button navigation, TalkBack, 200% text, rotation while composing, split screen and low-memory process death.|
+|AS20-03 credentials and resume|src/auth/client.ts, store.ts, recovery.ts, src/android.ts, SessionVault.java. PKCE and session records in app-private AES-GCM storage using AndroidKeyStore, record names authenticated. Browser uses its normal SDK storage. Foreground rechecks getUser. Local sign-out failure attempts secure cache eviction and returns failure.|tests/android.test.tsx, auth-store, SessionVaultTest, InstalledTest. Verify native key loss, refresh rotation, logout while offline, stale refresh races, user switch and revoked or deleted identity. Never present local logout as global revocation.|
+|AS20-04 origin and identity|orbis-identity.ts and common-profile.ts share customerOrigin. Android rejects absent Admin origin. Browser retains staging fallback. Admin owns customer session, common profile and Maya cloud birth slots. Foundation owns /api/maya/request, membership checks and model routing.|Run allowed and denied preflights and wrong issuer/subject tests with approved fixtures. Do not use a production account.|
+|AS20-05 continuity|History and drafts retain per-user IndexedDB and localStorage. No WebView origin change, auto-import, SQLite rewrite or automatic sync. Cloud profiles remain separate. Backup and transfer exclusions, FLAG_SECURE, restricted FileProvider.|Confirm app-private isolation, logout and switch, offline expiry, clear by kind, restore on upgrade, reinstall loss and no backup extraction. Existing personal records are not individually encrypted. Require owner review for interim storage. SQLite needs versioned transactional copy, counts/hash checks, resumable rollback and explicit browser export/import.|
+|AS20-06 tools|Network banner, existing keyboard and speech fallback, system file chooser, Capacitor text sharing only from user action. No broad files, camera, location or microphone permission. Check merged permissions in APK.|No promised native dictation. Test file return, cancellation, malformed PDF and image memory, history export, print and download on WebView, share refusal, keyboard voice input and background privacy.|
+|AS21-01 product parity|App.tsx, design/AstroPanel, astro/calculate, ChatScreen, chat/session, DreamScreen and HistoryContent. Sign-in still guards personal routes. No bypass in distributed debug. Today and notifications remain preexisting placeholder states.|Compare all three locales and themes, family switching, cities, date boundaries and independent chart references. Check dream review, saved results, chat attachments, redirects, offline and server errors. Unconfigured services cannot certify flows.|
+|AS21-02 user protection|Safety.tsx appears on Account, dream results and assistant replies. Localized notice only. No submission, invented endpoint, storage deletion or false success.|Block distribution on service integration and review below. Verify every generated surface including re-opened archives.|
+
+## Reproduce and recover
+
+Start with a clean isolated tree. Verify the external checksum manifest. Restore source ZIP into a new directory or apply the binary patch to the exact clean base using git apply --check followed by git apply --index. Compare git write-tree to the recorded tree. Git history, keys, private configuration, Gradle caches, SDK, node_modules and personal data are intentionally absent from the ZIP. Keep permission bits for android/gradlew. Owner Termux remains the only publication source. Do not overlay uncommitted work.
+
+Use Linux, Node 24, JDK 21, Android platform 36, platform tools, build-tools 36.0.0. AGP 8.13.0, wrapper 8.14.3 with distribution digest, Capacitor 8.7.2. Use ANDROID_HOME and JAVA_HOME. Keep private .env files out of the checkout. The default test build has no configured Supabase or gateway. Export approved public settings in one shell for the complete sync and Gradle sequence. Do not pass provider keys. Leave MAYA_PWA_BUILD unset for Android. Native sync and PWA builds share dist, so run sequentially.
+
+```sh
+npm ci --ignore-scripts
+npm audit --audit-level=high
+npm run lint
+npm run typecheck
+npm run test:coverage
+npm run quality:knip
+npm run quality:jscpd
+npm run build:pwa
+npm run test:e2e
+npm run android:sync
+(cd android && ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest)
+python3 scripts/check-android.py
+```
+
+On a dedicated authorized test device run connectedDebugAndroidTest and inspect actual WebView origin, link verification, keyboard, offline and package update behavior. Never run synthetic instrumentation on a customer's installation. The new Android workflow is manual only, separate from unchanged strict web quality. No remote workflow has run for this candidate. Record exact Git tree, artifact digest, command, device and expected/actual for every release gate.
+
+## External dependencies and order
+
+1. Approve a single non-production identity tenant, Admin and Foundation deployment set. Confirm active status and issuer. Export public VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_ORBIS_CUSTOMER_API_URL and VITE_MAYA_GATEWAY_URL. Never infer an endpoint from Render status. Keep VITE_MAYA_DESIGN_WORKSPACE disabled. Approve exact https://localhost in both product origin allowlists, test OPTIONS, GET and POST, Authorization and Content-Type. Reject unintended origins and enforce server authorization regardless of CORS. Confirm configured membership adapter, grants, disabled user denial, separate product limits, redacted logs, distributed quota, hard cost cap and kill switch.
+2. Select a verified HTTPS host. Set VITE_ASTRO_LINK_HOST to the bare host in both builds. Empty disables the alias. Publish /.well-known/assetlinks.json with handle_all_urls relation, android_app namespace, exact package and approved SHA-256 certificate. Keep test-domain debug and Play signing associations separate. Allowlist only the exact HTTPS /auth/astro return in Supabase. No wildcards or open redirects. Test cold and warm return, same-device verifier, duplicate, wrong host/path, expiry, replay, logged-in conflict and reset. Return must be a single code parameter. Check OS association and browser fallback. Google OAuth remains absent. If approved later use external browser, provider callback at Supabase and verified return, state/nonce and signing fingerprints.
+3. Admin must supply approved authenticated account deletion and external web request path. Specify product-only versus shared ID consequences, reauthentication, confirmation, idempotency, request receipt/status, retention exceptions, revocation and safe local cleanup. Do not delete other products. Publish accessible HTTPS policy and deletion pages with real contact, timelines and identity verification. Add actual links and in-app initiation only after approval.
+4. Foundation/Admin must supply a stable opaque output ID and authenticated report intake for chat, chart and dream replies. Require reason, optional consented excerpt, no raw history by default, duplicate protection, receipt, retry handling, moderation queue, response owner and retention policy. Add localized submission, abuse prevention and safety review before opening testing. No automatic paid generation.
+5. After device proof and independent quality review obtain separate signing, Play listing and track approval. Keep upload key and Play signing key distinct, securely recoverable and outside source. Verify Play-delivered split assets, signing association and page size support again. Internal first, then Closed after app content, reviewer and account checks. No production authorization implied.

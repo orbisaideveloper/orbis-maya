@@ -1,3 +1,4 @@
+import { android, sessionStorageAdapter } from '../android'
 import { createClient } from '@supabase/supabase-js'
 
 export function createAuthClient(url: string | undefined, key: string | undefined) {
@@ -8,7 +9,7 @@ export function createAuthClient(url: string | undefined, key: string | undefine
     const publicKey = key.startsWith('sb_publishable_') || JSON.parse(atob(key.split('.')[1])).role === 'anon'
     if (!publicKey) return null
     return createClient(endpoint.origin, key, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce', storageKey: 'orbis-maya-auth-v1' },
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: !android, ...(android ? {storage:sessionStorageAdapter} : {}), flowType: 'pkce', storageKey: 'orbis-maya-auth-v1' },
     })
   } catch {
     return null

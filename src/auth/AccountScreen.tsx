@@ -1,3 +1,7 @@
+import {useAstroDeviceFenced} from "../privacy/use-device-account-fence"
+import Safety from "../Safety"
+import DeletionPanel from "../privacy/DeletionPanel"
+import {deletionEnabled} from "../privacy/deletion-api"
 import { OrbisIdentity } from './OrbisIdentity'
 import { CommonAccountProfile } from '../profile/CommonAccountProfile'
 import { useRef, useState } from 'react'
@@ -12,10 +16,11 @@ function formText(value: FormDataEntryValue | null) {
   return typeof value === 'string' ? value : ''
 }
 
-export default function AccountScreen({reset=false}:Readonly<{reset?:boolean}>) {
+export default function AccountScreen({reset=false,privacyOnly=false}:Readonly<{reset?:boolean;privacyOnly?:boolean}>) {
   const locale = useLocale()
   const auth = useAuth()
-  const [mode, setMode] = useState<'login' | 'signup'>(()=>new URLSearchParams(window.location.search).get('account-mode')==='signup'?'signup':'login')
+  const fenced=useAstroDeviceFenced(auth.user?.id)
+  const [mode, setMode] = useState<'login' | 'signup'>(()=>!privacyOnly&&new URLSearchParams(window.location.search).get('account-mode')==='signup'?'signup':'login')
   const [visible,setVisible]=useState(false)
   const [recover,setRecover]=useState(false)
   const [recoveryMessage,setRecoveryMessage]=useState('')
@@ -87,7 +92,7 @@ export default function AccountScreen({reset=false}:Readonly<{reset?:boolean}>) 
     return <>
         <p className="entry-intro">{mode==='login'?entry.intro:entry.create}</p>
         <div className="auth-modes">
-          {(['login', 'signup'] as const).map((option) => <button type="button" key={option}
+          {(privacyOnly?(['login'] as const):(['login', 'signup'] as const)).map((option) => <button type="button" key={option}
             disabled={busy} aria-pressed={mode === option} onClick={() => { form.current!.reset(); setMode(option); setMessage(null); setVisible(false) }}>{t(option)}</button>)}
         </div>
         <form ref={form} noValidate onSubmit={(event) => { void submit(event) }}>
@@ -108,8 +113,8 @@ export default function AccountScreen({reset=false}:Readonly<{reset?:boolean}>) 
     if(reset||recover)return recoveryContent()
     if (auth.phase === 'signed-in') return <>
       <p>{t('signedIn')}</p><p className="account-email">{auth.user!.email}</p>
-      <OrbisIdentity key={auth.user!.id} userId={auth.user!.id} />
-      <CommonAccountProfile key={`profile:${auth.user!.id}`} userId={auth.user!.id} language={locale} />
+      {!fenced&&!privacyOnly&&<><OrbisIdentity key={auth.user!.id} userId={auth.user!.id} />
+      <CommonAccountProfile key={`profile:${auth.user!.id}`} userId={auth.user!.id} language={locale} /></>}
       <button type="button" disabled={busy} onClick={() => { void logout() }}>{busy ? t('busy') : t('logout')}</button>
     </>
     return loginContent()
@@ -127,6 +132,8 @@ export default function AccountScreen({reset=false}:Readonly<{reset?:boolean}>) 
     {message === 'confirmEmail' && <output>{t(message)}</output>}
     {message && message !== 'confirmEmail' && (auth.phase!=='signed-in'||recover||reset) && <p role="alert">{t(message)}</p>}
     <p className="account-boundary">{entry.identity}</p>
+    <Safety/>
+    {deletionEnabled()&&auth.phase==='signed-in'&&<DeletionPanel key={auth.user!.id} userId={auth.user!.id}/>}
     <a className="journey-action" href="#/">{t('back')}</a>
     </div>
   </section>

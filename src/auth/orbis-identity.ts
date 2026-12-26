@@ -1,6 +1,7 @@
+import { customerOrigin } from '../android'
 import { authClient } from './client'
 
-const endpoint = 'https://orbis-admin-staging.onrender.com/api/v1/customer/session'
+
 const identityId = /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/iu
 const displayId = /^ORB-U-[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{8}$/u
 export async function loadOrbisIdentity(userId: string, signal: AbortSignal): Promise<string> {
@@ -9,7 +10,7 @@ export async function loadOrbisIdentity(userId: string, signal: AbortSignal): Pr
   if (error || data.session?.user.id !== userId) throw new Error('ORBIS_ID_UNAVAILABLE')
   // The server verifies this live Auth session before creating/reusing the canonical ID.
   // No user metadata, local Auth ID or client-generated ID is presented as an Orbis ID.
-  const response = await fetch(endpoint, {
+  const response = await fetch(customerOrigin() + '/api/v1/customer/session', {
     headers: { authorization: `Bearer ${data.session.access_token}` },
     credentials: 'omit', redirect: 'error', cache: 'no-store', signal,
   })

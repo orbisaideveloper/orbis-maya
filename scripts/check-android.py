@@ -1,0 +1,36 @@
+"""Verify the actual debug APK. Only standard library and SDK build-tools required."""
+import hashlib
+import os
+from pathlib import Path
+import subprocess
+import zipfile
+
+root = Path(__file__).resolve().parents[1]
+apk = root / "android/app/build/outputs/apk/debug/app-debug.apk"
+tools = Path(os.environ["ANDROID_HOME"]) / "build-tools/36.0.0"
+output = subprocess.check_output([tools / "aapt", "dump", "badging", apk], text=True)
+identity = "package: name='com.orbisaideveloper.astro' versionCode='1' versionName='0.1.0'"
+if not output.startswith(identity) or "targetSdkVersion:'36'" not in output or "application-debuggable" not in output:
+    raise SystemExit("Wrong application identity, debug flag or target")
+for line in output.splitlines():
+    if line.startswith("uses-permission:") and line.split("'")[1] not in {
+        "android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE",
+        "com.orbisaideveloper.astro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    }:
+        raise SystemExit("Unexpected permission: " + line)
+subprocess.run([tools / "apksigner", "verify", apk], check=True)
+assets = root / "android/app/src/main/assets/public"
+with zipfile.ZipFile(apk) as archive:
+    files = set(archive.namelist())
+    expected = {"assets/public/" + f.relative_to(assets).as_posix(): f for f in assets.rglob("*") if f.is_file()}
+    if {name for name in files if name.startswith("assets/public/")} != expected.keys():
+        raise SystemExit("Packaged web inventory differs")
+    for name, file in expected.items():
+        if archive.read(name) != file.read_bytes():
+            raise SystemExit("Packaged bytes differ: " + name)
+    if any(name.endswith(".so") for name in files):
+        raise SystemExit("Native dependencies require 16 KB ELF and ZIP verification")
+    if "assets/public/index.html" not in files or any(name.endswith(("/sw.js", "/registerSW.js")) for name in files):
+        raise SystemExit("Wrong web build")
+print(identity, "target 36 | verified debug signature |", len(expected), "assets | no .so")
+print("SHA-256", hashlib.sha256(apk.read_bytes()).hexdigest())

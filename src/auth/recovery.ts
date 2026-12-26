@@ -1,3 +1,4 @@
+import { redirectFor } from '../android'
 import { authClient } from './client'
 async function withinDeadline(operation:PromiseLike<boolean>){
  let timer:ReturnType<typeof setTimeout>|undefined
@@ -5,7 +6,7 @@ async function withinDeadline(operation:PromiseLike<boolean>){
 }
 export async function requestRecovery(email:string){
  if(!authClient)return false
- return withinDeadline((async()=>{const {error}=await authClient.auth.resetPasswordForEmail(email,{redirectTo:`${window.location.origin}/#/reset-password`});return !error})())
+ return withinDeadline((async()=>{const {error}=await authClient.auth.resetPasswordForEmail(email,{redirectTo:redirectFor('reset-password')});return !error})())
 }
 export async function resetPassword(password:string){
  if(!authClient)return false

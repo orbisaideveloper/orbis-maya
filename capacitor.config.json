@@ -1,0 +1,8 @@
+{
+  "appId":"com.orbisaideveloper.astro",
+  "appName":"Orbis Astro",
+  "webDir":"dist",
+  "loggingBehavior":"none",
+  "server":{"hostname":"localhost","androidScheme":"https","cleartext":false},
+  "android":{"allowMixedContent":false,"webContentsDebuggingEnabled":false,"loggingBehavior":"none"}
+}

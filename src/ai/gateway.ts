@@ -8,7 +8,17 @@ type Request = { version: 'maya.v1'; language: Language } & (
   | { capability: 'general.chat'; input: { messages: { role: 'user' | 'assistant'; content: string }[];attachments?:Attachment[] } }
 )
 export type DreamResult = { symbols: string[]; themes: string[]; emotions: string[]; interpretation: string; reflectionQuestions: string[] }
-type Result = DreamResult | { reply: string }
+type ReportCapability = Request['capability']
+export type ResponseReference = Readonly<{responseId:string; capability:ReportCapability}>
+export const receiptEnabled = () => import.meta.env.VITE_MAYA_RESPONSE_REPORTS === 'enabled'
+export function parseResponseReference(value: unknown): ResponseReference | null {
+  if (!object(value) || !exactKeys(value,['responseId','capability']) ||
+    typeof value.responseId !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(value.responseId) ||
+    !['dream.analysis','astro.interpretation','general.chat'].includes(String(value.capability))) return null
+  return {responseId:value.responseId,capability:value.capability as ReportCapability}
+}
+type Reportable<T> = T & {reference?:ResponseReference}
+type Result = Reportable<DreamResult | { reply: string }>
 type Failure = 'unconfigured' | 'authentication' | 'authorization' | 'rate-limit' | 'unavailable' | 'invalid-response' | 'timeout' | 'cancelled' | 'network' | 'invalid-input'
 
 export class MayaGatewayError extends Error {
@@ -74,14 +84,15 @@ export function createMayaGateway(options: {
   getToken: () => Promise<string | null>
   fetch?: typeof fetch
   timeoutMs?: number
+  receipt?: boolean
 }) {
   const url = endpoint(options.url)
   const transport = options.fetch ?? fetch
   const timeoutMs = options.timeoutMs ?? 65000
 
-  function request(input: Extract<Request, { capability: 'dream.analysis' }>, signal?: AbortSignal): Promise<DreamResult>
-  function request(input: Extract<Request, { capability: 'astro.interpretation' }>, signal?: AbortSignal): Promise<{ reply: string }>
-  function request(input: Extract<Request, { capability: 'general.chat' }>, signal?: AbortSignal): Promise<{ reply: string }>
+  function request(input: Extract<Request, { capability: 'dream.analysis' }>, signal?: AbortSignal): Promise<Reportable<DreamResult>>
+  function request(input: Extract<Request, { capability: 'astro.interpretation' }>, signal?: AbortSignal): Promise<Reportable<{ reply: string }>>
+  function request(input: Extract<Request, { capability: 'general.chat' }>, signal?: AbortSignal): Promise<Reportable<{ reply: string }>>
   async function request(input: Request, signal?: AbortSignal): Promise<Result> {
     if (!url) throw new MayaGatewayError('unconfigured')
     if (signal?.aborted) throw new MayaGatewayError('cancelled')
@@ -103,7 +114,7 @@ export function createMayaGateway(options: {
       if (new TextEncoder().encode(body).byteLength > (input.capability==='general.chat'&&input.input.attachments?.length?2097152:32768)) throw new MayaGatewayError('invalid-input')
       const response = await transport(url!, {
         method: 'POST', credentials: 'omit', cache: 'no-store', redirect: 'error',
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', ...(options.receipt?{'X-Maya-Receipt':'v1'}:{}) },
         body, signal: controller.signal,
       })
       if (!response.ok) throw new MayaGatewayError(httpFailure(response.status))
@@ -111,7 +122,12 @@ export function createMayaGateway(options: {
       if (new TextEncoder().encode(content).byteLength > 65536) throw new MayaGatewayError('invalid-response')
       let decoded: unknown
       try { decoded = JSON.parse(content) } catch { throw new MayaGatewayError('invalid-response') }
-      return parseResult(input, decoded)
+      if (!options.receipt) return parseResult(input, decoded)
+      if (!object(decoded)) throw new MayaGatewayError('invalid-response')
+      const {responseId, ...legacy} = decoded
+      const reference = parseResponseReference({responseId,capability: input.capability})
+      if (!reference) throw new MayaGatewayError('invalid-response')
+      return {...parseResult(input, legacy),reference}
     }
     try { return await Promise.race([send(), interruption]) }
     catch (error) { throw error instanceof MayaGatewayError ? error : new MayaGatewayError('network') }

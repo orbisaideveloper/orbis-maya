@@ -1,3 +1,4 @@
+import { android, redirectFor, sessionStorageAdapter } from '../android'
 import type { SupabaseClient, User } from '@supabase/supabase-js'
 import { useSyncExternalStore } from 'react'
 import { authClient } from './client'
@@ -19,10 +20,12 @@ export function createAuthStore(client: SupabaseClient | null) {
   let scheduled: ReturnType<typeof setTimeout> | undefined
   const publish = (next: AuthState) => { state = next; listeners.forEach((listener) => listener()) }
 
-  async function verify() {
+  async function verify(resuming = false) {
     if (!client) return
     const current = ++revision
-    publish({ phase: 'checking', user: null })
+    // A picker or share sheet also pauses Android. Keep the composer mounted
+    // while the existing session is checked. Failure still closes protected routes.
+    if (!resuming) publish({ phase: 'checking', user: null })
     let next: AuthState
     try {
       const { data, error } = await bounded(client.auth.getUser())
@@ -67,7 +70,7 @@ export function createAuthStore(client: SupabaseClient | null) {
     try {
       const result = await bounded(mode === 'login'
         ? client.auth.signInWithPassword({ email, password })
-        : client.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/#/account`, data: { display_name: name } } }))
+        : client.auth.signUp({ email, password, options: { emailRedirectTo: redirectFor('account'), data: { display_name: name } } }))
       if (result.error) return 'failed'
       if (!result.data.session) return 'confirm'
       await verify()
@@ -82,9 +85,17 @@ export function createAuthStore(client: SupabaseClient | null) {
     publish({ phase: 'checking', user: null })
     try {
       const { error } = await bounded(client.auth.signOut({ scope: 'local' }))
-      publish({ phase: error ? 'error' : 'signed-out', user: null })
-      return error ? 'failed' : 'done'
-    } catch { publish({ phase: 'error', user: null }); return 'failed' }
+      if (error) throw error
+      publish({ phase: 'signed-out', user: null })
+      return 'done'
+    } catch {
+      // Remote revocation failed. Never claim success. Evict only this install's
+      // auth records, preserving saved conversations, charts and profiles.
+      if (android) await Promise.allSettled(['', '-user', '-code-verifier'].map(suffix =>
+        sessionStorageAdapter.removeItem('orbis-maya-auth-v1' + suffix)))
+      publish({ phase: 'error', user: null })
+      return 'failed'
+    }
   }
 
   return { subscribe, getSnapshot: () => state, verify, submit, logout }

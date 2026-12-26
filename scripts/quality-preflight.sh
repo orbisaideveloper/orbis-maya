@@ -18,8 +18,9 @@ branch="$(git branch --show-current)"
 [[ "$branch" == "main" ]] || fail "unexpected branch: $branch (Maya uses main only)"
 
 git diff --check
+git diff --cached --check
 
-required=(README.md AGENTS.md docs/ARCHITECTURE.md docs/DECISIONS.md docs/PRODUCT_SPEC.md docs/PROJECT_STATUS.md docs/QUALITY-GATES.md docs/SONAR-RUNBOOK.md docs/TERMUX-WORKFLOW.md sonar-project.properties scripts/quality-preflight.sh scripts/validate-workflows.mjs scripts/sonar-strict-gate.mjs .github/workflows/quality.yml)
+required=(README.md AGENTS.md docs/ARCHITECTURE.md docs/DECISIONS.md docs/PRODUCT_SPEC.md docs/PROJECT_STATUS.md docs/QUALITY-GATES.md docs/SONAR-RUNBOOK.md docs/TERMUX-WORKFLOW.md sonar-project.properties scripts/quality-preflight.sh scripts/validate-workflows.mjs scripts/sonar-strict-gate.mjs scripts/astro-source-recovery.sh scripts/astro-mapping.mjs quality/astro-domain-registry.json quality/astro-contract-map.json quality/astro-mapping.json docs/ASTRO-GENERATED-MAPPING.md .github/workflows/quality.yml .github/workflows/browser-candidate.yml)
 for file in "${required[@]}"; do [[ -s "$file" ]] || fail "required file missing or empty: $file"; done
 
 grep -Fxq 'sonar.projectKey=orbisaideveloper_orbis-maya' sonar-project.properties || fail 'Sonar project key mismatch'
@@ -36,13 +37,13 @@ if [[ -f package.json ]]; then
   node <<'NODE'
 const fs = require('fs')
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
-const required = ['lint','typecheck','test:coverage','quality:knip','quality:jscpd','build','build:pwa','test:e2e']
+const required = ['lint','typecheck','test:coverage','quality:knip','quality:jscpd','build','build:pwa','test:e2e','mapping:update','mapping:verify']
 const missing = required.filter((name) => !pkg.scripts?.[name])
 if (missing.length) { console.error(`ERROR: missing required package scripts: ${missing.join(', ')}`); process.exit(1) }
 console.log('Application quality contract: PASS')
 NODE
 else
-  echo 'Application scaffold: NOT PRESENT (governance-only mode)'
+  fail 'Astro application manifest missing; the app baseline must not silently fall back to governance-only'
 fi
 
 echo "Branch: $branch"
