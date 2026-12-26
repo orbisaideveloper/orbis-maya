@@ -405,7 +405,7 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "d53874b3def78eaf477c8220bb184147cc7a34b257984408f3ba6da1ac1902f2"
+      "sha256": "8e7641fc5de796b57b8421d241fd2e620df7d746c860d1a6cd52a695a01478b4"
     },
     {
       "path": "docs/QUALITY-GATES.md",
@@ -3315,7 +3315,7 @@
     },
     {
       "path": "android/app/src/androidTest/java/com/orbisaideveloper/astro/NativeCoverageTest.java",
-      "sha256": "1b3a9c4a5d3385e890c540e439460ef98e2e89971e695f119000e7f9fa2d9c06",
+      "sha256": "e6114edcc902f5cbb3d3a9bba15d708eb0efab03b1186c52065f326a3bb0604b",
       "explicitDomains": [
         "android-native"
       ],

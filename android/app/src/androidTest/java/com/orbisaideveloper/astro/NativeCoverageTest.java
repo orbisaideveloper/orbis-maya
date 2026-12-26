@@ -171,8 +171,8 @@ public class NativeCoverageTest {
                 throw new UserNotAuthenticatedException();
             }
             @Override String openRecord(String name, String value) throws GeneralSecurityException {
-                if (invalidated) throw new KeyPermanentlyInvalidatedException();
-                throw new UserNotAuthenticatedException();
+                // This unavailable-key fixture deliberately fails both cipher directions identically.
+                return sealRecord(name, value);
             }
         };
     }

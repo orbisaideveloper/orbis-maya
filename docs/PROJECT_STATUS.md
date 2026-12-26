@@ -475,3 +475,18 @@ request. Startup renders before asynchronous native completion; top-level await
 handles registration without a promise wrapper. No quality threshold suppressed,
 no dependency version changed; actual hosted native and Sonar must certify
 the new source after the owner-authorized push. No deployment or release.
+
+
+## 2026-12-26 — AA-D016 native fixture deduplication candidate
+
+Exact Main `2d6171f0a8b928df307f3ced4050574bde923fea`, tree
+`89b2f910db58d8abaa48d79759acc748e52b9ffb`. Quality #21 passed 9/9 actual
+Android emulator tests, native 112/112 lines and 40/40 branches, JS 845/845
+with 100% coverage, 31/31 browser tests, PWA and normal Sonar Quality Gate.
+Strict Sonar failed on one open test-only maintainability issue java:S4144,
+NativeCoverageTest.java line 173: the unavailable-key fake duplicated the
+seal and open exception logic. The open override now delegates to the seal
+override so both paths intentionally exercise the same failure behavior, with
+all assertions retained. No production source, lock policy, device credential,
+coverage threshold, test scope, workflow, dependency, backend or release
+changes. Hosted native and Sonar certification must verify the new source.
