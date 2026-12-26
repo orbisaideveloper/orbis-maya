@@ -4,11 +4,11 @@ This is a deterministic source inventory, not a claim of 100% product testing. N
 
 ## Inventory
 
-- 211 tracked source/config/asset/governance/document files mapped to one explicit domain.
+- 212 tracked source/config/asset/governance/document files mapped to one explicit domain.
 - 158 static interactive JSX anchors (dynamic/runtime controls and native interactions require separate acceptance).
 - 8 static API string anchors; computed/template URLs require review against the contract.
 - 22 public configuration references.
-- 112 test files inventoried; 112 domain-linked by explicit reference and/or direct source anchors, 0 unlinked.
+- 113 test files inventoried; 113 domain-linked by explicit reference and/or direct source anchors, 0 unlinked.
 
 ## Domain mapping
 
@@ -25,7 +25,7 @@ This is a deterministic source inventory, not a claim of 100% product testing. N
 | history-storage | 4 | 7 | 14 | IndexedDB same-user scope, retention, deletion explicit, no cross-account leakage. |
 | profile-family | 11 | 28 | 29 | Central common profile vs Astro birth slots; stable identity; local photo/profile and scoped writes. |
 | android-native | 56 | 0 | 6 | Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; physical device and signed publishing separately required. |
-| governance-build-release | 62 | 0 | 5 | Immutable CI pins, tracked dependency lock, build and source recovery, generated map drift check, living documents and fixtures. Approval before push/release; no secrets or data archive. |
+| governance-build-release | 63 | 0 | 6 | Immutable CI pins, tracked dependency lock, build and source recovery, generated map drift check, living documents and fixtures. Approval before push/release; no secrets or data archive. |
 
 ## Cross-repository contract anchors
 

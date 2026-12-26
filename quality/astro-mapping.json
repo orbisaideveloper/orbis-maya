@@ -5,7 +5,7 @@
     {
       "path": ".github/workflows/android.yml",
       "domain": "governance-build-release",
-      "sha256": "ac00349e972ae41a6cc449a0dfac28582372c15e669b0b8c3e7c0b16d2bfef23"
+      "sha256": "03aa4055696fd05e014e78a050d58da98f40033f1dc2d66abb317ee00e84476f"
     },
     {
       "path": ".github/workflows/browser-candidate.yml",
@@ -15,7 +15,7 @@
     {
       "path": ".github/workflows/quality.yml",
       "domain": "governance-build-release",
-      "sha256": "58d67f0741a338bd81d6a22b699d808b0d9f3dc07c7193bf9b4c5708c59c9990"
+      "sha256": "986a1c6b00a1824c3b65645d6a3da225e3c69b6a27a13dfafca6f2ada801b38f"
     },
     {
       "path": ".gitignore",
@@ -405,12 +405,12 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "372845ab6e871706e97d579b00a968d45167183e616b85a9ad3f038626fd724c"
+      "sha256": "6cc9746e3591642f26de5471d1fd088a16d9292417dc322922dd5f9443b26c4c"
     },
     {
       "path": "docs/QUALITY-GATES.md",
       "domain": "governance-build-release",
-      "sha256": "94edf64f84394678cb900478dbee87d933f7251d744649d18e7ec6827bf9579a"
+      "sha256": "f0f7ee9328ebd44d56277980f9964d99d34cf624c76cc06814f480a60bcbf046"
     },
     {
       "path": "docs/SECURITY-PRIVACY.md",
@@ -530,7 +530,7 @@
     {
       "path": "quality/astro-domain-registry.json",
       "domain": "governance-build-release",
-      "sha256": "2476bb977cad83ac45c7673687388f55eb9bbe5318e40096883ebfd22034fd43"
+      "sha256": "1ed2f2e12caa40ce8b92b8b2aefde3458e8c82c3ead15cca1ab997ff1499a5f4"
     },
     {
       "path": "README.md",
@@ -545,12 +545,17 @@
     {
       "path": "scripts/astro-android-coverage.sh",
       "domain": "governance-build-release",
-      "sha256": "50f447b488281bd2abd012c5504c7f3fccd023dd1f614a682843252e69ed7aac"
+      "sha256": "6f344a9ea04491dbb5084b3ec91dd454404fe7d71dac8f82e4536a98a4f1fdca"
     },
     {
       "path": "scripts/astro-mapping.mjs",
       "domain": "governance-build-release",
       "sha256": "7ec3fbe1b7c78f18d0aa573b0fd2ef79201660b7ece7bbe033275321ac6f8ca7"
+    },
+    {
+      "path": "scripts/astro-sdk-bootstrap.sh",
+      "domain": "governance-build-release",
+      "sha256": "6a5a3aa33fbce85fb6a2d5b5445010173a2b68d976af187a334b487667b7d84f"
     },
     {
       "path": "scripts/astro-source-recovery.sh",
@@ -600,7 +605,7 @@
     {
       "path": "sonar-project.properties",
       "domain": "governance-build-release",
-      "sha256": "ee2479e0430d7f1e40c3d27a20aaafd84f4cfb6fd7ebac5344570d649bb00930"
+      "sha256": "1027ac8072213444a3e68dd2c262339d3c23cc556c3d7c138aedf5be1d5cd8b2"
     },
     {
       "path": "src/ai/gateway.ts",
@@ -5055,6 +5060,17 @@
       ]
     },
     {
+      "path": "tests/test_sdk_bootstrap.py",
+      "sha256": "63072618f40cca5ff8ae3a1065088d0432fa147ac56909fa7d17b31c9213b964",
+      "explicitDomains": [
+        "governance-build-release"
+      ],
+      "directSourceAnchors": [],
+      "domains": [
+        "governance-build-release"
+      ]
+    },
+    {
       "path": "tests/voice-error-boundaries.test.tsx",
       "sha256": "056ca489e52026574d02bb6ec68f018f68d138f193fc6b11d1904930b69f3149",
       "explicitDomains": [
@@ -5347,6 +5363,7 @@
         "tests/main.test.tsx",
         "tests/sonar-behavior-regression.test.tsx",
         "tests/test_native_coverage.py",
+        "tests/test_sdk_bootstrap.py",
         "e2e/sonar-style-regression.spec.ts",
         "e2e/fixtures/cascade-baseline.spec.ts"
       ],

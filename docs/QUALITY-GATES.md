@@ -216,3 +216,20 @@ resolution. It protects artifact integrity without adding dynamic dependency
 versions or relaxing the release block. Review checksum changes before commit.
 
 Local ESLint also ignores only generated Android Gradle build intermediates (no tracked paths); source rules and coverage thresholds are unchanged.
+
+### AA-D012 runner toolchain preflight
+
+Quality #17 passed 844 JS tests/100% JS coverage and 31 browser tests but stopped
+before native execution because `sdkmanager` was absent from the runner PATH.
+CI now bootstraps a new isolated SDK root with the official Linux Android command
+line tools archive `commandlinetools-linux-15859902_latest.zip` (22.0), pinned
+SHA-256 `4e4c464f145a7512b57d088ac6c278c03c9eea610886b35a5e0804e74eedf583`
+from https://developer.android.com/studio/. It checks the archive, actual
+executables, SDK license status, API 36/build-tools/platform-tools, emulator
+version, API36 x86_64 image and KVM before expensive tests. The emulator uses
+explicit SDK tool paths and the supported SwiftShader renderer. Native coverage
+runs before expensive browser/full JS certification so infrastructure failures
+stop early. Android debug workflow shares the build-only bootstrap. Host tests
+cover rejection of bad mode, absent JDK, non-isolated full install, inherited
+SDK path, and corrupt archive. Do not change actual native/JS/Sonar coverage
+thresholds. Actual emulator boot and instrumentation remain hosted evidence.

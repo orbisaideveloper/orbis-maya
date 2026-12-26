@@ -52,6 +52,34 @@ jobs:
             echo 'present=false' >> "$GITHUB_OUTPUT"
             echo 'Governance-only baseline.'
           fi
+      - name: Verify fail-closed Android setup and coverage gates
+        if: steps.app.outputs.present == 'true'
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          [[ -x "$JAVA_HOME/bin/javac" ]]
+          python3 -m unittest discover -s tests -p test_native_coverage.py
+          python3 -m unittest discover -s tests -p test_sdk_bootstrap.py
+      - name: Bootstrap pinned Android SDK and emulator toolchain
+        if: steps.app.outputs.present == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -c /dev/kvm ]]
+          sudo chgrp "$(id -gn)" /dev/kvm
+          sudo chmod g+rw /dev/kvm
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          [[ -x "$JAVA_HOME/bin/javac" ]]
+          # Install only missing runner libraries needed by the headless emulator.
+          required=(curl unzip ca-certificates libgl1 libglu1-mesa libnss3 libx11-6 libx11-xcb1 libxcb1 libxcb-cursor0 libxkbcommon0 libxkbcommon-x11-0 libpulse0 libasound2t64 libgbm1 libvulkan1 libxi6 libxcursor1 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libxrender1 libxext6 libxtst6 libfontconfig1 libdrm2)
+          missing=()
+          for package in "${required[@]}"; do
+            if ! dpkg-query -W -f='${Status}' "$package" 2>/dev/null | grep -Eq '^install ok installed$'; then missing+=("$package"); fi
+          done
+          if (( ${#missing[@]} > 0 )); then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends "${missing[@]}"
+          fi
+          bash scripts/astro-sdk-bootstrap.sh "$RUNNER_TEMP/astro-android-sdk-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --emulator 2>&1 | tee astro-ci-evidence/android-sdk-bootstrap.log
       - name: Install dependencies
         if: steps.app.outputs.present == 'true'
         run: npm ci --ignore-scripts --no-fund
@@ -67,6 +95,9 @@ jobs:
       - name: TypeScript — zero errors
         if: steps.app.outputs.present == 'true'
         run: npm run typecheck
+      - name: Native Android instrumentation and coverage
+        if: steps.app.outputs.present == 'true'
+        run: bash scripts/astro-android-coverage.sh
       - name: Tests and coverage
         if: steps.app.outputs.present == 'true'
         run: npm run test:coverage
@@ -115,20 +146,6 @@ jobs:
         run: |
           set -euo pipefail
           npm run test:e2e 2>&1 | tee astro-ci-evidence/browser.log
-      - name: Verify fail-closed native coverage verifier
-        if: steps.app.outputs.present == 'true'
-        run: python3 -m unittest discover -s tests -p test_native_coverage.py
-      - name: Enable KVM on isolated runner
-        if: steps.app.outputs.present == 'true'
-        run: |
-          [[ -c /dev/kvm ]]
-          sudo chgrp "$(id -gn)" /dev/kvm
-          sudo chmod g+rw /dev/kvm
-          [[ -x "$JAVA_HOME_21_X64/bin/javac" ]]
-          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
-      - name: Native Android instrumentation and coverage
-        if: steps.app.outputs.present == 'true'
-        run: bash scripts/astro-android-coverage.sh
       - name: Require Sonar token
         shell: bash
         env:

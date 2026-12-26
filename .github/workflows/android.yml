@@ -30,12 +30,17 @@ jobs:
           node-version: '24'
       - name: Verify toolchain and source
         run: |
-          test "$GITHUB_REF" = refs/heads/main
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/main ]]
           mkdir -p astro-android-evidence
           git show -s --format='%H %T' | tee astro-android-evidence/source.txt
-          test -x "$JAVA_HOME_21_X64/bin/javac"
-          echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          [[ -x "$JAVA_HOME/bin/javac" ]]
+          if ! command -v curl >/dev/null || ! command -v unzip >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends curl unzip ca-certificates
+          fi
+          bash scripts/astro-sdk-bootstrap.sh "$RUNNER_TEMP/astro-android-sdk-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --build-only 2>&1 | tee astro-android-evidence/android-sdk-bootstrap.log
       - name: Package shared source
         run: |
           bash scripts/quality-preflight.sh

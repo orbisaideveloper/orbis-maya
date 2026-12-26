@@ -415,3 +415,18 @@ a fresh isolated debug emulator and checks real Android Keystore, app activity,
 WebView settings, edge insets, preference access, rejected keys and commit/error
 paths. Actual CI/Sonar results must be verified after the authorized push; no
 production or Play release, database/real-account or other-repo mutation.
+
+## 2026-12-26 — AA-D012 SDK runner correction
+
+Main baseline `2ae0eb9e6883653b12061b84c615b7a64283783a`, exact tree
+`61d584a2c5a818b871c54b5932c2dadfa02bbe44`. Hosted Quality #17 failed
+`astro-android-coverage.sh: line 7: sdkmanager: command not found` (exit 127);
+844/844 JS tests, all JS coverage 100%, 31/31 browsers, mapping and source-recovery
+passed. Sonar did not run. AA-D012 changes CI/toolchain setup only: verified
+pinned official SDK tools in an isolated SDK directory, explicit executable paths,
+finite license responses, early KVM/native preflight and instrumentation, and
+actual compatible GPU option. User application code, runtime tests, Java native
+source, dependencies, privacy/identity boundaries and release block remain
+unchanged. No cross-repo changes, production deployment, real data/account or
+Play release. Only actual hosted emulator/JaCoCo and Sonar can certify the gate;
+local tooling acceptance cannot substitute for it.

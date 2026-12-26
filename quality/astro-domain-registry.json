@@ -247,6 +247,7 @@
         "tests/main.test.tsx",
         "tests/sonar-behavior-regression.test.tsx",
         "tests/test_native_coverage.py",
+        "tests/test_sdk_bootstrap.py",
         "e2e/sonar-style-regression.spec.ts",
         "e2e/fixtures/cascade-baseline.spec.ts"
       ],

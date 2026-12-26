@@ -3,23 +3,31 @@ set -euo pipefail
 # On CI only: fresh disposable emulator, never a real connected device.
 [[ "${GITHUB_ACTIONS:-}" == true ]] || { echo 'Native coverage needs isolated CI emulator' >&2; exit 1; }
 [[ -c /dev/kvm && -w /dev/kvm ]] || { echo 'KVM is unavailable' >&2; exit 1; }
+[[ -n "${ANDROID_HOME:-}" ]] || { echo 'SDK bootstrap must pass first' >&2; exit 1; }
+avd="$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager"
+emulator="$ANDROID_HOME/emulator/emulator"
+adb="$ANDROID_HOME/platform-tools/adb"
+[[ -x "$avd" && -x "$emulator" && -x "$adb" ]] || { echo 'SDK bootstrap executables missing' >&2; exit 1; }
 image='system-images;android-36;google_apis;x86_64'
-sdkmanager 'platforms;android-36' 'build-tools;36.0.0' 'platform-tools' 'emulator' "$image"
 mkdir -p astro-ci-evidence
-printf 'no\n' | avdmanager create avd --force --name astro-quality-ci --package "$image"
-emulator -avd astro-quality-ci -port 5554 -wipe-data -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -accel on > astro-ci-evidence/android-emulator.log 2>&1 &
+printf 'no\n' | "$avd" create avd --force --name astro-quality-ci --package "$image"
+"$emulator" -avd astro-quality-ci -port 5554 -wipe-data -no-snapshot -no-window -no-audio -no-boot-anim -gpu swiftshader -accel on > astro-ci-evidence/android-emulator.log 2>&1 &
 emulator_pid=$!
-trap 'adb -s emulator-5554 emu kill >/dev/null 2>&1 || true; kill "$emulator_pid" 2>/dev/null || true' EXIT
+trap '"$adb" -s emulator-5554 emu kill >/dev/null 2>&1 || true; kill "$emulator_pid" 2>/dev/null || true' EXIT
 export ANDROID_SERIAL=emulator-5554
-timeout 240 adb -s "$ANDROID_SERIAL" wait-for-device
+"$adb" start-server
 booted=false
-for ((attempt=0;attempt<120;attempt++)); do
-  if [[ "$(adb -s "$ANDROID_SERIAL" shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]; then booted=true; break; fi
+deadline=$((SECONDS + 300))
+while (( SECONDS < deadline )); do
+  if ! kill -0 "$emulator_pid" 2>/dev/null; then tail -80 astro-ci-evidence/android-emulator.log >&2; echo 'Emulator exited before boot' >&2; exit 1; fi
+  if [[ "$(timeout 10 "$adb" -s "$ANDROID_SERIAL" get-state 2>/dev/null || true)" == 'device' && "$(timeout 10 "$adb" -s "$ANDROID_SERIAL" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" == 1 ]]; then booted=true; break; fi
   sleep 2
 done
-[[ "$booted" == true ]] || { echo 'Emulator boot timed out' >&2; exit 1; }
-[[ "$(adb -s "$ANDROID_SERIAL" shell getprop ro.kernel.qemu | tr -d '\r')" == 1 ]] || { echo 'Refusing non-emulator device' >&2; exit 1; }
-adb -s "$ANDROID_SERIAL" shell input keyevent 82
+[[ "$booted" == true ]] || { tail -80 astro-ci-evidence/android-emulator.log >&2; echo 'Emulator boot timed out' >&2; exit 1; }
+qemu_kernel="$("$adb" -s "$ANDROID_SERIAL" shell getprop ro.kernel.qemu | tr -d '\r')"
+qemu_boot="$("$adb" -s "$ANDROID_SERIAL" shell getprop ro.boot.qemu | tr -d '\r')"
+[[ "$qemu_kernel" == 1 || "$qemu_boot" == 1 ]] || { echo 'Refusing non-emulator device' >&2; exit 1; }
+"$adb" -s "$ANDROID_SERIAL" shell input keyevent 82
 npm run android:sync
 git diff --exit-code
 (cd android && ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:createDebugAndroidTestCoverageReport :app:writeAstroSonarClasspath) 2>&1 | tee astro-ci-evidence/android-native.log
