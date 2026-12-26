@@ -247,3 +247,16 @@ dedicated GRADLE_USER_HOME and the same pinned SDK/JDK, on the original
 repository definitions, for debug unit tests, lint, debug and instrumentation
 APK compilation and classpath resolution. A cached build is additional evidence
 only. Require real hosted instrumentation/JaCoCo and Sonar independently.
+
+### AA-D014 native test platform metadata review
+
+Quality #19 passed the previously failing classpath, produced both debug APKs,
+and passed JVM tests, but the connected test task first resolved the internal
+Unified Test Platform core configuration and rejected the unpublished-in-
+manifest JUnit BOM 5.9.2 Gradle module metadata. The upstream POM is pinned and
+declares Gradle metadata; pin only the independently verified upstream module
+SHA-256. Audit every known component lacking a module pin against its verified
+POM metadata marker. Before claiming full dependency readiness, explicitly
+resolve the app's resolvable internal Unified Test Platform configurations under
+strict verification with no device attached. This cannot certify actual
+instrumentation, coverage, or Sonar; these remain hosted gates.

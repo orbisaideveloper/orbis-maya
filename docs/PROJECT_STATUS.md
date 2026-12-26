@@ -443,3 +443,18 @@ application source, runtime tests, coverage threshold or release gate changes.
 A fresh-cache strict build and hosted native/JS/browser/Sonar acceptance are
 separate evidence gates. No push, release, deployment or database mutation
 is implied by this local candidate.
+
+## 2026-12-26 — AA-D014 native test platform metadata correction
+
+Exact Main baseline `a165517f8671a1a378354d698fe39fc9297f242c`, tree
+`2e8aa4a30eb1df6e2f6ca89b70afd3d412995b73`. Quality #19 passed the SDK,
+emulator bootstrap, root classpath and debug/instrumentation APK packaging;
+JVM 2/2 passed. Gradle failed during `connectedDebugAndroidTest` resolution of
+`_internal-unified-test-platform-core` because the JUnit BOM 5.9.2 module
+metadata was not pinned. The 291 components lacking module pins were reviewed
+using existing pinned POM bytes and official Maven Central POMs; only this
+component advertised a Gradle module marker.
+The local candidate adds one exact upstream verified checksum, without changing
+dependency versions, product runtime, security or coverage gates. Native UTP
+dependency resolution and hosted instrumentation/Sonar certification are distinct
+acceptance checks; no push or release is implied by this candidate.
