@@ -14,7 +14,7 @@ it('keeps the five functional route links and the forthcoming Palmistry card in 
     const grid=screen.getByRole('region',{name:'Maya experiences'})
     expect(within(grid).getAllByRole('link').map(link=>link.getAttribute('href'))).toEqual(['#/dream','#/astro','#/chat','#/history','#/today'])
     expect(screen.getByRole('heading',{name:'বিশ্লেষণ এখনও প্রস্তুত নয়'})).toBeInTheDocument()
-    expect(within(grid).getByRole('article')).toHaveAttribute('aria-disabled','true');expect(within(grid).getByRole('article')).toHaveTextContent('হস্তরেখা')
+    const palm=within(grid).getByRole('article');expect(palm).toHaveAttribute('data-unavailable','true');expect(palm).toHaveTextContent('হস্তরেখা');expect(within(palm).queryByRole('link')).toBeNull()
     expect(view.container.firstChild).toHaveClass(`theme-${theme}`)
   }
 })

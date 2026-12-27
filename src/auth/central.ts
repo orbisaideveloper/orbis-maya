@@ -66,6 +66,23 @@ async function subject(client:SupabaseClient,token:string) {
   return data.user.id
 }
 
+function verifiedCredentials(session:{accessToken:unknown;refreshToken:unknown;expiresIn:number},link:string|undefined,prior:string|undefined,receipt:string){
+  const {accessToken,refreshToken,expiresIn}=session
+  requireValid((!link || prior===receipt) && Number.isInteger(expiresIn) && expiresIn>0 && expiresIn<=86400 &&
+    typeof accessToken==='string' && accessToken.length<=8192 && typeof refreshToken==='string' && refreshToken.trim() && refreshToken.length<=8192)
+  return {accessToken,refreshToken}
+}
+
+function verifyTokenLifetime(accessToken:string,id:string){
+  // Never let setSession take its expired-token refresh branch before verification.
+  const claims=JSON.parse(atob(accessToken.split('.')[1].replaceAll('-','+').replaceAll('_','/')))
+  requireValid(claims.sub===id && Number.isSafeInteger(claims.exp) && claims.exp>Date.now()/1000+60)
+}
+
+function passwordBody(input:Extract<Input,{mode:'login'|'signup'}>){
+  return {identifier:input.identifier,password:input.password,...(input.mode==='signup'?{name:input.name}:{})}
+}
+
 export async function exchange(client:SupabaseClient,input:Input,signal:AbortSignal) {
   const link = input.mode==='google' ? input.linkId : undefined
   const current = async () => {
@@ -77,20 +94,16 @@ export async function exchange(client:SupabaseClient,input:Input,signal:AbortSig
   if(link) requireValid(previous && await subject(client,previous)===link)
   const prior = previous && identity(await call('session',signal,undefined,previous))
   const body = input.mode==='google' ? await proof(input,signal,previous)
-    : {identifier:input.identifier,password:input.password,...(input.mode==='signup'?{name:input.name}:{})}
+    : passwordBody(input)
   requireValid(await current()===previous)
   signal.throwIfAborted()
   const result = await call(input.mode,signal,body,previous)
   const receipt = identity(result)
-  const {accessToken,refreshToken,expiresIn} = result.session
-  requireValid((!link || prior===receipt) && Number.isInteger(expiresIn) && expiresIn>0 && expiresIn<=86400 &&
-    typeof accessToken==='string' && accessToken.length<=8192 && typeof refreshToken==='string' && refreshToken.trim() && refreshToken.length<=8192)
+  const {accessToken,refreshToken}=verifiedCredentials(result.session,link,prior,receipt)
   const id = await subject(client,accessToken)
   requireValid((!link || id===link) && receipt===identity(await call('session',signal,undefined,accessToken)))
   requireValid(await current()===previous)
-  // Never let setSession take its expired-token refresh branch before verification.
-  const claims = JSON.parse(atob(accessToken.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))
-  requireValid(claims.sub===id && Number.isSafeInteger(claims.exp) && claims.exp>Date.now()/1000+60)
+  verifyTokenLifetime(accessToken,id)
   signal.throwIfAborted()
   return {id,access_token:accessToken,refresh_token:refreshToken}
 }

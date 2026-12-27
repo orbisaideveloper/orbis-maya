@@ -1,0 +1,30 @@
+// Read-only dependency resolution for the Android instrumentation platform.
+// The standard Gradle strict verification rules remain active.
+gradle.projectsEvaluated {
+    def app = gradle.rootProject.findProject(':app')
+    if (app == null) throw new GradleException('OQE Android app project missing')
+    app.tasks.register('oqeResolveTestPlatformMetadata') {
+        doLast {
+            def configurations = app.configurations.findAll { configuration ->
+                def name = configuration.name.toLowerCase(java.util.Locale.ROOT).replaceAll(/[^a-z0-9]/, '')
+                configuration.canBeResolved &&
+                    (name.contains('utp') || name.contains('unifiedtestplatform'))
+            }.sort { it.name }
+            if (configurations.isEmpty()) {
+                throw new GradleException('OQE no resolvable UTP configurations; review the AGP contract')
+            }
+            int resolvedArtifacts = 0
+            configurations.each { configuration ->
+                // files forces real artifact resolution; a dependency report alone
+                // can print FAILED nodes while returning success. An optional
+                // empty configuration is explicitly reported, never a fake artifact.
+                def files = configuration.files
+                resolvedArtifacts += files.size()
+                println("OQE resolved UTP configuration: ${configuration.name} (${files.size()} artifacts)")
+            }
+            if (resolvedArtifacts == 0) {
+                throw new GradleException('OQE no artifacts resolved from UTP configurations')
+            }
+        }
+    }
+}

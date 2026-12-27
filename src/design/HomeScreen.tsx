@@ -23,7 +23,9 @@ export default function HomeScreen() {
   const displayName=profile.name||preferredName||'ORBIS'
   const name=displayName==='ORBIS'?displayName:localizeDisplayName(displayName,locale)
   const now=new Date(), hour=now.getHours()
-  const greeting=hour<12?copy.morning:hour<17?copy.afternoon:copy.evening
+  let greeting=copy.evening
+  if(hour<12)greeting=copy.morning
+  else if(hour<17)greeting=copy.afternoon
   const date=new Intl.DateTimeFormat(`${locale}-IN`,{day:'numeric',month:'long',year:'numeric'}).format(now)
   return <section className="dashboard-home universe-home" aria-labelledby="maya-title">
     <header className="universe-hero">

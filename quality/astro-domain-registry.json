@@ -259,7 +259,7 @@
         "tests/test_sdk_bootstrap.py",
         "e2e/sonar-style-regression.spec.ts",
         "e2e/fixtures/cascade-baseline.spec.ts",
-        "tests/test_internal_qa.py"
+        "tests/test_internal_qa.py", "tests/test_oqe_dependencies.py"
       ],
       "contract": "Immutable CI pins, tracked dependency lock, build and source recovery, generated map drift check, living documents and fixtures. Approval before push/release; no secrets or data archive."
     }

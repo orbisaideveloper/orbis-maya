@@ -19,7 +19,8 @@
     "mapping:update": "node scripts/astro-mapping.mjs --write",
     "mapping:verify": "node scripts/astro-mapping.mjs --verify",
     "quality:oqe": "node scripts/oqe/check.mjs",
-    "quality:oqe:selftest": "node --test scripts/oqe/*.test.mjs"
+    "quality:oqe:selftest": "node --test scripts/oqe/*.test.mjs && python3 -m unittest discover -s tests -p test_oqe_dependencies.py",
+    "quality:oqe:dependencies": "python3 scripts/oqe/dependencies.py --fresh"
   },
   "dependencies": {
     "@capacitor/android": "8.7.2",

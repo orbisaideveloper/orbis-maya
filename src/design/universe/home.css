@@ -37,8 +37,8 @@
 .universe-home .universe-card p{font-size:10px;line-height:1.4;color:#526789;margin:0 5px 0 0;padding-right:0;overflow-wrap:anywhere}
 .universe-chevron{font-size:18px;position:absolute;right:6px;top:7px;font-weight:400;color:#687e9b}
 .universe-home-note{font-size:10px;line-height:1.4;text-align:center;color:#526789;margin:0 0 2px}
-.maya-shell .dashboard-bottom-nav{border:0;border-radius:0;background:white;color:#8393ad;box-shadow:none;backdrop-filter:none;padding:0;min-height:51px;gap:0}
-.maya-shell .dashboard-bottom-nav a{color:#8393ad;border:0;border-radius:0;background:none;box-shadow:none;gap:3px;min-height:48px;padding:3px 0;font-size:10px;line-height:1.2}
+.maya-shell .dashboard-bottom-nav{border:0;border-radius:0;background:white;color:#627590;box-shadow:none;backdrop-filter:none;padding:0;min-height:51px;gap:0}
+.maya-shell .dashboard-bottom-nav a{color:#627590;border:0;border-radius:0;background:none;box-shadow:none;gap:3px;min-height:48px;padding:3px 0;font-size:10px;line-height:1.2}
 .maya-shell .dashboard-bottom-nav a[aria-current='page']{background:none;box-shadow:none;color:#193b76;font-weight:800}
 .maya-shell .dashboard-bottom-nav svg{width:23px;height:23px;stroke:currentColor}
 @media(max-height:775px){.dashboard-home.universe-home{gap:6px;grid-template-rows:clamp(210px,30svh,234px) auto auto minmax(230px,1fr) auto}.universe-home .universe-topbar{min-height:71px}.universe-greeting strong{font-size:16px;max-height:40px}.universe-home-brand p{font-size:11px}.universe-home .universe-guidance{min-height:78px;padding-block:7px}.universe-home .universe-grid{gap:6px}.universe-heading{font-size:14px}.universe-home-note{font-size:9px}}

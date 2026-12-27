@@ -50,7 +50,8 @@ test('approved Universe home: exact visual tokens, 2×3 layout and borderless na
   await expect(page.locator('.universe-home')).toBeVisible()
   const hero=page.locator('.universe-hero'),card=page.locator('.universe-card'),nav=page.locator('.dashboard-bottom-nav')
   await expect(card).toHaveCount(6)
-  await expect(card.last()).toHaveAttribute('aria-disabled','true')
+  await expect(card.last()).toHaveAttribute('data-unavailable','true')
+  await expect(card.last().locator('a,button,[tabindex]')).toHaveCount(0)
   expect(await hero.evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toContain('/art/universe/hero.webp')
   const box=await hero.boundingBox();expect(box!.height).toBeGreaterThanOrEqual(250);expect(box!.height).toBeLessThanOrEqual(258)
   const grid=await page.locator('.universe-grid').boundingBox();expect(grid!.x).toBeGreaterThanOrEqual(13);expect(grid!.x).toBeLessThanOrEqual(15)
@@ -59,6 +60,8 @@ test('approved Universe home: exact visual tokens, 2×3 layout and borderless na
   const navStyles=await nav.locator('a').evaluateAll(links=>links.map(link=>({active:link.getAttribute('aria-current'),color:getComputedStyle(link).color,background:getComputedStyle(link).backgroundColor,border:getComputedStyle(link).borderTopWidth})))
   expect(navStyles.filter(item=>item.active==='page')).toHaveLength(1)
   expect(navStyles[0].color).toBe('rgb(25, 59, 118)')
+  // Sonar S7924: 4.70:1 contrast against white, not the prior 3.11:1.
+  expect(navStyles.filter(item=>!item.active).every(item=>item.color==='rgb(98, 117, 144)')).toBe(true)
   expect(navStyles.every(item=>item.background==='rgba(0, 0, 0, 0)'&&item.border==='0px')).toBe(true)
   const picker=page.locator('.universe-home .lang-toggle')
   await picker.click()

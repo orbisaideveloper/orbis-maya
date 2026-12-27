@@ -49,7 +49,33 @@ const labels = {
   hi:['Google से आगे बढ़ें','इस खाते से Google जोड़ें','Google जुड़ गया','रद्द करें'],
 }
 
-export function GoogleAccountButton({linkId}:{linkId?:string}) {
+type GoogleChoice=Readonly<{clientId:string;nonceDigest:string}>
+type ResolveProof=(value:string)=>void
+type RejectProof=(reason:unknown)=>void
+function chooseNativeProof(choice:GoogleChoice,signal:AbortSignal,onAbort:()=>void,resolve:ResolveProof,reject:RejectProof){
+  nativeGoogle.choose({clientId:choice.clientId,nonce:choice.nonceDigest})
+    .then(value=>resolve(value.idToken)).catch(reject).finally(()=>signal.removeEventListener('abort',onAbort))
+}
+function chooseWebProof(container:HTMLElement,choice:GoogleChoice,signal:AbortSignal,resolve:ResolveProof,reject:RejectProof){
+  loadGoogle().then(api=>{
+    signal.throwIfAborted()
+    api.initialize({client_id:choice.clientId,nonce:choice.nonceDigest,callback:response=>resolve(response.credential??'')})
+    api.renderButton(container,{theme:'outline',text:'continue_with'})
+  }).catch(reject)
+}
+function chooseGoogleProof(container:HTMLElement,choice:GoogleChoice,signal:AbortSignal){
+  return new Promise<string>((resolve,reject)=>{
+    signal.throwIfAborted()
+    const abort=()=>{
+      if(android)void nativeGoogle.cancel({nonce:choice.nonceDigest}).catch(()=>undefined)
+      reject(new Error('Cancelled'))
+    }
+    signal.addEventListener('abort',abort,{once:true})
+    if(android)chooseNativeProof(choice,signal,abort,resolve,reject)
+    else chooseWebProof(container,choice,signal,resolve,reject)
+  })
+}
+export function GoogleAccountButton({linkId}:Readonly<{linkId?:string}>) {
   const locale = useLocale()
   const target = useRef<HTMLDivElement>(null)
   const active = useRef<AbortController | null>(null)
@@ -62,33 +88,19 @@ export function GoogleAccountButton({linkId}:{linkId?:string}) {
     const controller = new AbortController()
     active.current = controller
     setStatus('busy')
-    const result = await authStore.authenticate({mode:'google',linkId,async choose({clientId,nonceDigest},signal){
-      return new Promise<string>((resolve,reject)=>{
-        signal.throwIfAborted()
-        const abort = () => {
-          if (android) void nativeGoogle.cancel({nonce:nonceDigest}).catch(()=>undefined)
-          reject(new Error('Cancelled'))
-        }
-        signal.addEventListener('abort',abort,{once:true})
-        if(android) {
-          nativeGoogle.choose({clientId,nonce:nonceDigest}).then(value=>resolve(value.idToken)).catch(reject).finally(()=>signal.removeEventListener('abort',abort))
-          return
-        }
-        loadGoogle().then(api=>{
-          signal.throwIfAborted()
-          api.initialize({client_id:clientId,nonce:nonceDigest,callback:response=>resolve(response.credential??'')})
-          api.renderButton(container,{theme:'outline',text:'continue_with'})
-        }).catch(reject)
-      })
-    }},controller.signal)
+    const result = await authStore.authenticate({mode:'google',linkId,
+      choose:(choice,signal)=>chooseGoogleProof(container,choice,signal)},controller.signal)
     container.replaceChildren()
     active.current = null
     setStatus(controller.signal.aborted?'idle':result)
   }
 
+  let labelIndex=0
+  if(status==='busy')labelIndex=3
+  else if(linkId)labelIndex=1
   return <>
     <button type="button" onClick={()=>active.current?active.current.abort():void start()}>
-      {labels[locale][status==='busy'?3:linkId?1:0]}
+      {labels[locale][labelIndex]}
     </button>
     <div ref={target}/>
     {status==='link-required'&&<output>{linkNotice[locale]}</output>}

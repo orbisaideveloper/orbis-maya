@@ -260,3 +260,42 @@ POM metadata marker. Before claiming full dependency readiness, explicitly
 resolve the app's resolvable internal Unified Test Platform configurations under
 strict verification with no device attached. This cannot certify actual
 instrumentation, coverage, or Sonar; these remain hosted gates.
+
+
+### AA-D038 — local-first OQE dependency preflight (candidate)
+
+OQE performs static npm package-lock integrity and strict Gradle SHA-256
+metadata checks alongside source analysis. A local dependency-input change
+requires fresh strict Gradle resolution in an isolated empty dependency cache;
+ordinary code-only edits do not redownload the native graph. The explicit
+`npm run quality:oqe:dependencies` entry point forces that check. Missing SDK,
+network, a missing/invalid hash, or a rejected dependency cannot be called a
+pass. The separate GitHub native and npm-audit gates remain mandatory; the
+CI OQE receipt labels native resolution as deferred to that existing gate.
+All new dependencies and pins must be reviewed; no automatic trust or weakened
+verification. OQE is a checkpoint after a coherent edit, not a live editor.
+
+The dependency preflight also validates the pinned Gradle wrapper, JDK 21 and Android SDK platform/build tools, resolves UTP configurations explicitly, and invokes the existing mapping verifier. The full native and Sonar gates still run independently.
+
+Main CI #28 (9e82ac4) reached Sonar after native/software 100% coverage
+and 35/35 browser tests. Sonar rejected Reliability D and Security B; new
+coverage 100%, duplication 0%. 35 unresolved findings were read directly from
+Sonar. The new OQE rule batch detects representative real failure patterns
+locally; it does not imply those existing application findings are repaired.
+No application runtime code is changed by this tooling-only candidate.
+
+### Khata workflow parity review (AA-D039)
+Exact Khata Main db0efc35b73c90aa35bf0e8390afe3be8ef20f2e: 11 workflow
+definitions; exact Astro Main 9e82ac4: 4 before this candidate. Astro already
+embeds full quality, audit, browser coverage, source recovery and scoped
+mapping in the full gate, with distinct manual Android/browser/signed
+candidates. Khata-style source recovery gains an independent **manual-only**
+exact SHA restore workflow for interruptions. The existing Android Candidate
+now offers an optional **manual-only** dependency-only mode (fresh strict
+resolution, no emulator or release); its default debug behavior is unchanged.
+Do not create redundant automatic pushes/schedules. Khata's Lottery, accounting,
+customer relay, Play analytics, database tests and real-user credential
+workflows are product-specific; do not copy those or activate live
+reviewer-account execution without a separately verified authorization.
+Dependency recovery offline bundles and protected physical acceptance remain
+separate future proposals, not completed gates.

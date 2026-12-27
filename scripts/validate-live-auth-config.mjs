@@ -11,6 +11,6 @@ export function validLiveAuthConfig(env){
  }catch{return false}
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
- if(!validLiveAuthConfig(process.env))throw Error('Live Astro candidate requires exact Central public configuration; no privileged credentials')
+ if(!validLiveAuthConfig(process.env))throw new Error('Live Astro candidate requires exact Central public configuration; no privileged credentials')
  console.log('Live identity candidate policy: PASS')
 }

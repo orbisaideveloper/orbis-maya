@@ -24,6 +24,7 @@ import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 /** Accept only a Central web client ID and SHA-256 hex challenge. */
 @CapacitorPlugin(name = "OrbisGoogleIdentity")
 public final class OrbisGoogleIdentity extends Plugin {
+    private static final String CREDENTIAL_UNAVAILABLE = "Google credential unavailable";
     private final Function<Context, CredentialManager> managers;
     private final Supplier<Activity> activityProvider;
     private CancellationSignal active;
@@ -69,7 +70,7 @@ public final class OrbisGoogleIdentity extends Plugin {
     }
 
     static boolean validChallenge(String clientId, String nonce) {
-        return !(clientId == null || !clientId.matches("[0-9]+-[a-z0-9]+\\.apps\\.googleusercontent\\.com")
+        return !(clientId == null || !clientId.matches("\\d+-[a-z0-9]+\\.apps\\.googleusercontent\\.com")
                 || nonce == null || !nonce.matches("[a-f0-9]{64}"));
     }
 
@@ -92,7 +93,7 @@ public final class OrbisGoogleIdentity extends Plugin {
         try {
             launch(call, clientId, nonce, signal);
         } catch (RuntimeException unavailable) {
-            if (finish(signal)) call.reject("Google credential unavailable");
+            if (finish(signal)) call.reject(CREDENTIAL_UNAVAILABLE);
         }
     }
 
@@ -111,7 +112,7 @@ public final class OrbisGoogleIdentity extends Plugin {
                     Credential credential = response.getCredential();
                     if (!(credential instanceof CustomCredential)
                             || !GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(credential.getType())) {
-                        call.reject("Google credential unavailable");
+                        call.reject(CREDENTIAL_UNAVAILABLE);
                         return;
                     }
                     try {
@@ -120,7 +121,7 @@ public final class OrbisGoogleIdentity extends Plugin {
                         value.put("idToken", google.getIdToken());
                         call.resolve(value);
                     } catch (Exception ignored) {
-                        call.reject("Google credential unavailable");
+                        call.reject(CREDENTIAL_UNAVAILABLE);
                     }
                 }
 

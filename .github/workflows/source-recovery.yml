@@ -1,0 +1,29 @@
+name: Astro exact source recovery (manual only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: astro-manual-source-recovery-${{ github.run_id }}
+  cancel-in-progress: false
+jobs:
+  recovery:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Restore and verify exact tracked source
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/main ]]
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          bash scripts/astro-source-recovery.sh astro-source-evidence
+      - name: Preserve exact source archive
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: astro-manual-source-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: astro-source-evidence/
+          if-no-files-found: error
+          retention-days: 7

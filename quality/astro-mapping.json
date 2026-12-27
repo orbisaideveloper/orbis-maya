@@ -5,7 +5,7 @@
     {
       "path": ".github/workflows/android.yml",
       "domain": "governance-build-release",
-      "sha256": "03aa4055696fd05e014e78a050d58da98f40033f1dc2d66abb317ee00e84476f"
+      "sha256": "3614d21c663826d3f0161f08d740d741ebf8e99325f59dc66d0279ade29a9e3c"
     },
     {
       "path": ".github/workflows/browser-candidate.yml",
@@ -21,6 +21,11 @@
       "path": ".github/workflows/quality.yml",
       "domain": "governance-build-release",
       "sha256": "82b6a34f0a00fced42862f01e4f97f84f4eeccab784d8ae72754d923918ace4f"
+    },
+    {
+      "path": ".github/workflows/source-recovery.yml",
+      "domain": "governance-build-release",
+      "sha256": "20e5b973c4c1f8c33db0692237ab22461f361eb82b7c4f3569cecacace37c1dc"
     },
     {
       "path": ".gitignore",
@@ -75,7 +80,7 @@
     {
       "path": "android/app/src/main/java/com/orbisaideveloper/astro/OrbisGoogleIdentity.java",
       "domain": "android-native",
-      "sha256": "2d6d3a8af95739d5e4db9d754ec1985b8265bf96520b1df87fa4f4ad1acc7ce4"
+      "sha256": "8b7f1b3edf663d7b3e192175f429751071b0572d09625f7ee81df8295277c29f"
     },
     {
       "path": "android/app/src/main/java/com/orbisaideveloper/astro/SessionVault.java",
@@ -430,7 +435,7 @@
     {
       "path": "docs/QUALITY-GATES.md",
       "domain": "governance-build-release",
-      "sha256": "985f3088ca3486d7820d574028f3c173454942f689c95105ad8b58962a0cb6bb"
+      "sha256": "31c64249e8fa70871fa1c19a2f452e633216f33186afa06e08267107286fc30e"
     },
     {
       "path": "docs/SECURITY-PRIVACY.md",
@@ -485,7 +490,7 @@
     {
       "path": "package.json",
       "domain": "governance-build-release",
-      "sha256": "f53762d9bf7c5e982de02aa77e650a00d2f00b459856e287bacb7e6b96155d37"
+      "sha256": "23a7d4b1d89dd547eaf335ffde9ac396bdc1555f5cd15a1e300f16cdf2702857"
     },
     {
       "path": "playwright.config.ts",
@@ -600,7 +605,7 @@
     {
       "path": "quality/astro-domain-registry.json",
       "domain": "governance-build-release",
-      "sha256": "385c77973528ad0ab691d3f4f19a00c9d95a6752d3bf82a257f3f5ee4541f08d"
+      "sha256": "d4cf6491ac79297966fc20fb0f4427206806f7931d9154bf1d31aa016dedf6c6"
     },
     {
       "path": "README.md",
@@ -660,7 +665,7 @@
     {
       "path": "scripts/oqe/astro.mjs",
       "domain": "governance-build-release",
-      "sha256": "6d53c44bc922038e92f61654b82c364eeba86f766eccccc522b5aeb4600a0619"
+      "sha256": "6e94f2218dfd0494998453c0edd02a2179abb589beb617a7de13dfb025193d11"
     },
     {
       "path": "scripts/oqe/astro.test.mjs",
@@ -670,17 +675,27 @@
     {
       "path": "scripts/oqe/check.mjs",
       "domain": "governance-build-release",
-      "sha256": "b70160ddbc600daf8c0ad518f61e44ea27ef32d7e5d0d9461dee44f3b054fbd4"
+      "sha256": "c096e52306c76234a48b1b438e6730732a55b831f502873c93288dede6fc6027"
     },
     {
       "path": "scripts/oqe/core.mjs",
       "domain": "governance-build-release",
-      "sha256": "ee9f2c762361dc0d8401c00dd1246273351d95454174112f2422ea8d9288673e"
+      "sha256": "7377d8f480e4b59a26d0897a0c288415990896406e4e10448ad00b0ef5b8912c"
+    },
+    {
+      "path": "scripts/oqe/dependencies.py",
+      "domain": "governance-build-release",
+      "sha256": "18660668bf92920860c0c8c694ecce1ab09c15d217ff640c3ec47453fc5fcf83"
+    },
+    {
+      "path": "scripts/oqe/dependency-graph.init.gradle",
+      "domain": "governance-build-release",
+      "sha256": "32be57f0f8106637781e16949a9ea8f6cf8004360a95d0f0ac08f11962cbb18c"
     },
     {
       "path": "scripts/oqe/javascript.mjs",
       "domain": "governance-build-release",
-      "sha256": "a182232a1ec8f4af754780e302c54eb8ce2d6e8b0ed0d66856cdaf3367643560"
+      "sha256": "35afea0a8be20c993feb279add21959d0e0a3f13edf4492988212eb1e8d41ddd"
     },
     {
       "path": "scripts/oqe/live-config.test.mjs",
@@ -690,7 +705,27 @@
     {
       "path": "scripts/oqe/README.md",
       "domain": "governance-build-release",
-      "sha256": "1541a04b99e56eb5bb12fa2454cb64326f7fc157cfe06cd8043435325db0f57a"
+      "sha256": "390db7cef78b50646229dd438d5452e9ed7d6ba8f17f228f5d4715cc6979a8df"
+    },
+    {
+      "path": "scripts/oqe/reliability.mjs",
+      "domain": "governance-build-release",
+      "sha256": "eb08a183d20c306161a4b65c36ce93a679b071c68d54713366306c9259320e5a"
+    },
+    {
+      "path": "scripts/oqe/reliability.test.mjs",
+      "domain": "governance-build-release",
+      "sha256": "1fed48f8c4d365e3b86bb5f3e32b103bd8000892261850652c5a82be23107fdc"
+    },
+    {
+      "path": "scripts/oqe/review-rules.mjs",
+      "domain": "governance-build-release",
+      "sha256": "87ed5a462ff399a08c7b6bb0d86f907e14ddb3760b1136d0f8caa46f06288f59"
+    },
+    {
+      "path": "scripts/oqe/review-rules.test.mjs",
+      "domain": "governance-build-release",
+      "sha256": "c3f4b4cb15404c84cfee6347967a694896a482a28de25efa311512c701ae45bc"
     },
     {
       "path": "scripts/orbis-local-report.sh",
@@ -700,7 +735,7 @@
     {
       "path": "scripts/quality-preflight.sh",
       "domain": "governance-build-release",
-      "sha256": "b8d8b84f8e79a1a3426abbbb298cf2c06a29831a07ad74aaf26363b30f771ca4"
+      "sha256": "77c2e77fe4103d73d467c5082e9d84b348880725a811d64dee2763a189024fdd"
     },
     {
       "path": "scripts/sonar-strict-gate.mjs",
@@ -710,7 +745,7 @@
     {
       "path": "scripts/validate-live-auth-config.mjs",
       "domain": "governance-build-release",
-      "sha256": "0fd6ca110d11967ad49ff7230de20728889a3d73b4f7226ba42131038a36508f"
+      "sha256": "07bc8cb59ec9b12ab29350327fad4446a6f21d954b8d20ab1b2a1ee4a0ab9173"
     },
     {
       "path": "scripts/validate-workflows.mjs",
@@ -720,7 +755,7 @@
     {
       "path": "sonar-project.properties",
       "domain": "governance-build-release",
-      "sha256": "e0b627776e6251d9427a47f14d48c0670e9b147ffb19d4227e0eb0b62ae02612"
+      "sha256": "7e1a02b833ee202e4ae4784d5115d0428d8c6668c85491c56f001640834fd84e"
     },
     {
       "path": "src/ai/gateway.ts",
@@ -815,7 +850,7 @@
     {
       "path": "src/auth/AccountEntryForm.tsx",
       "domain": "central-auth-association",
-      "sha256": "ca0d814458611e81daec17b96e22a5bd8a0f97b356f78dc1612b0c925e9f1c9a"
+      "sha256": "3254e7951db3a7b0f0b253c247fba1d041310fc513988c6f574760c590fa228d"
     },
     {
       "path": "src/auth/AccountScreen.tsx",
@@ -830,7 +865,7 @@
     {
       "path": "src/auth/central.ts",
       "domain": "central-auth-association",
-      "sha256": "40f3a9654711c8027e7fa3646fef280d550818c756aec9bcd0e679a487cc72e9"
+      "sha256": "d81738d8b1f839115e817c32a2c03ec621e502e65d45e14be84961d8fa655982"
     },
     {
       "path": "src/auth/client.ts",
@@ -845,7 +880,7 @@
     {
       "path": "src/auth/GoogleAccountButton.tsx",
       "domain": "central-auth-association",
-      "sha256": "355e7bff50bae5cbd86ab2423cdede4959ca6287ac6cc6f6591abaca7194e707"
+      "sha256": "fc2906784b90765afbbe322533c9f9dcbea64d7e72a955a1561e7545717991fd"
     },
     {
       "path": "src/auth/orbis-identity.ts",
@@ -960,7 +995,7 @@
     {
       "path": "src/design/HomeScreen.tsx",
       "domain": "shell-navigation",
-      "sha256": "42aac99e8daae69cd8a41baecb9cddb3ebcae58ec9ce3afd98ee56c0204f4a2e"
+      "sha256": "209b074c9f8eee9f491a27393e10fbd9ce6af0d717419ed31b30f4e388747985"
     },
     {
       "path": "src/design/Icon.tsx",
@@ -990,12 +1025,12 @@
     {
       "path": "src/design/universe/account.css",
       "domain": "locale-theme-visual",
-      "sha256": "5331bc70f6006dae918862c0f8d4310064dafb4c5de704879c74e02aae202e43"
+      "sha256": "08d8b39696a194d09c88f46f33a58b9576f667678c1ca87b4b45afed18ede21b"
     },
     {
       "path": "src/design/universe/display-name.ts",
       "domain": "locale-theme-visual",
-      "sha256": "dafdbef9993d03d923c3deeb3a3fb6accad6a4f5f977acbdff8a24cab4a4d83f"
+      "sha256": "e925bef163ecc32aeff5296ac1fce0073708546619af6bfd8de2419ce598ed76"
     },
     {
       "path": "src/design/universe/home-copy.ts",
@@ -1005,12 +1040,12 @@
     {
       "path": "src/design/universe/home.css",
       "domain": "locale-theme-visual",
-      "sha256": "0a7ccf9dc73c743d94e640cb70756871690f34503b54e4bef7c1e0e32dd537d6"
+      "sha256": "5cc26b01b2b0e06909049d14faf8f83916ec1a31b54f401111f6a98350de401d"
     },
     {
       "path": "src/design/universe/HomeCard.tsx",
       "domain": "locale-theme-visual",
-      "sha256": "f51eba9201e54f5fa5134c0bbf7a7a1c4aeb861b4b8ba8c83293530825ce46dd"
+      "sha256": "1fed1a13ae762e887b2f60def329f47cec64874f9908f4876c9fa28cdbf4b930"
     },
     {
       "path": "src/design/universe/language.css",
@@ -1080,7 +1115,7 @@
     {
       "path": "src/LanguagePicker.tsx",
       "domain": "locale-theme-visual",
-      "sha256": "b9925f0eae881c9b33d05cdc4eb3611eb2b291b3a83420559ac42b31cf9a1c6e"
+      "sha256": "0bd57dc0e0484f59ec55233a4cdcb86c54b37a97c9b6ea76eb38adfa8be520d9"
     },
     {
       "path": "src/listKeys.ts",
@@ -1706,7 +1741,7 @@
     {
       "id": "src/auth/AccountEntryForm.tsx:75a9d61a2ed91504:1",
       "file": "src/auth/AccountEntryForm.tsx",
-      "line": 30,
+      "line": 31,
       "tag": "a",
       "domain": "central-auth-association",
       "attributes": [
@@ -1719,7 +1754,7 @@
     {
       "id": "src/auth/AccountEntryForm.tsx:a36a508c7eed85a9:1",
       "file": "src/auth/AccountEntryForm.tsx",
-      "line": 36,
+      "line": 37,
       "tag": "form",
       "domain": "central-auth-association",
       "attributes": [
@@ -1733,7 +1768,7 @@
     {
       "id": "src/auth/AccountEntryForm.tsx:eb8ff527a8428320:1",
       "file": "src/auth/AccountEntryForm.tsx",
-      "line": 37,
+      "line": 38,
       "tag": "input",
       "domain": "central-auth-association",
       "attributes": [
@@ -1749,7 +1784,7 @@
     {
       "id": "src/auth/AccountEntryForm.tsx:9cc5259e68dec25b:1",
       "file": "src/auth/AccountEntryForm.tsx",
-      "line": 38,
+      "line": 39,
       "tag": "input",
       "domain": "central-auth-association",
       "attributes": [
@@ -1767,7 +1802,7 @@
     {
       "id": "src/auth/AccountEntryForm.tsx:4f614b42f938569f:1",
       "file": "src/auth/AccountEntryForm.tsx",
-      "line": 41,
+      "line": 42,
       "tag": "button",
       "domain": "central-auth-association",
       "attributes": [
@@ -1781,7 +1816,7 @@
     {
       "id": "src/auth/AccountEntryForm.tsx:72440aa70bcf8292:1",
       "file": "src/auth/AccountEntryForm.tsx",
-      "line": 42,
+      "line": 43,
       "tag": "button",
       "domain": "central-auth-association",
       "attributes": [
@@ -1795,7 +1830,7 @@
     {
       "id": "src/auth/AccountEntryForm.tsx:48ebd050a2cc2cb0:1",
       "file": "src/auth/AccountEntryForm.tsx",
-      "line": 47,
+      "line": 48,
       "tag": "button",
       "domain": "central-auth-association",
       "attributes": [
@@ -1973,7 +2008,7 @@
     {
       "id": "src/auth/GoogleAccountButton.tsx:458c3c90dce03261:1",
       "file": "src/auth/GoogleAccountButton.tsx",
-      "line": 90,
+      "line": 102,
       "tag": "button",
       "domain": "central-auth-association",
       "attributes": [
@@ -2612,7 +2647,7 @@
     {
       "id": "src/design/HomeScreen.tsx:d72a4590fbaae939:1",
       "file": "src/design/HomeScreen.tsx",
-      "line": 34,
+      "line": 36,
       "tag": "a",
       "domain": "shell-navigation",
       "attributes": [
@@ -3000,22 +3035,9 @@
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
-      "id": "src/LanguagePicker.tsx:b96449902f29c47f:1",
-      "file": "src/LanguagePicker.tsx",
-      "line": 19,
-      "tag": "div",
-      "domain": "locale-theme-visual",
-      "attributes": [
-        "className",
-        "onKeyDown",
-        "ref"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
       "id": "src/LanguagePicker.tsx:9b042ef7fc7f2eec:1",
       "file": "src/LanguagePicker.tsx",
-      "line": 22,
+      "line": 27,
       "tag": "button",
       "domain": "locale-theme-visual",
       "attributes": [
@@ -3032,7 +3054,7 @@
     {
       "id": "src/LanguagePicker.tsx:2050955586a7113e:1",
       "file": "src/LanguagePicker.tsx",
-      "line": 27,
+      "line": 32,
       "tag": "button",
       "domain": "locale-theme-visual",
       "attributes": [
@@ -3822,7 +3844,7 @@
     },
     {
       "path": "e2e/maya-home.spec.ts",
-      "sha256": "22729fbf14e936fb9736d3a388e636a2edfbdea50a1cb2fdac765fd6a6a60f5c",
+      "sha256": "9e2789cf2a6ee3f51c3a2a60f259fdc7de9ce82ab32c22feae5851a2c0c9d46c",
       "explicitDomains": [
         "shell-navigation"
       ],
@@ -3833,7 +3855,7 @@
     },
     {
       "path": "e2e/maya-layout.spec.ts",
-      "sha256": "226d6731e2b613bbc96acc77aa9d425c0415762a364a6725a2900f20abc2efae",
+      "sha256": "bddc772328b38aac5f957892058610ea611b6552363e19247adbc367e584f6ff",
       "explicitDomains": [
         "locale-theme-visual",
         "birth-chart"
@@ -3956,7 +3978,7 @@
     },
     {
       "path": "tests/App.test.tsx",
-      "sha256": "21a78aa8bb3376412971228c38f64cce7e19021a3a14c43a22d9b304b7f7bc39",
+      "sha256": "8619d277f2e6badcb942469912eaba1bb0bbcc8b4cf33e2fa5ed6feeb19ef2cb",
       "explicitDomains": [
         "shell-navigation"
       ],
@@ -4996,7 +5018,7 @@
     },
     {
       "path": "tests/i18n.test.tsx",
-      "sha256": "613e8e707ec61c7c875947471821ee68943c7e28544221600ad94f927d7d4493",
+      "sha256": "801d371561e67bae30f909ed15ce43838419e4dc094907a1e525e66a792893fd",
       "explicitDomains": [
         "locale-theme-visual"
       ],
@@ -5041,7 +5063,7 @@
     },
     {
       "path": "tests/maya-design.test.tsx",
-      "sha256": "6b943cbf62cad0bb8266d51c51d87802dabbfefb5545e400a092807c02800306",
+      "sha256": "db494236c5ac48ed30d569f4f63d61f34cd7e3c4e2dd377bbc5797096f758f97",
       "explicitDomains": [
         "shell-navigation",
         "locale-theme-visual"
@@ -5528,6 +5550,17 @@
       ]
     },
     {
+      "path": "tests/test_oqe_dependencies.py",
+      "sha256": "c21ae95735149dad37da4860d214ac9e6f05b77175f3271d3a40d7b94feefca8",
+      "explicitDomains": [
+        "governance-build-release"
+      ],
+      "directSourceAnchors": [],
+      "domains": [
+        "governance-build-release"
+      ]
+    },
+    {
       "path": "tests/test_sdk_bootstrap.py",
       "sha256": "63072618f40cca5ff8ae3a1065088d0432fa147ac56909fa7d17b31c9213b964",
       "explicitDomains": [
@@ -5873,7 +5906,8 @@
         "tests/test_sdk_bootstrap.py",
         "e2e/sonar-style-regression.spec.ts",
         "e2e/fixtures/cascade-baseline.spec.ts",
-        "tests/test_internal_qa.py"
+        "tests/test_internal_qa.py",
+        "tests/test_oqe_dependencies.py"
       ],
       "contract": "Immutable CI pins, tracked dependency lock, build and source recovery, generated map drift check, living documents and fixtures. Approval before push/release; no secrets or data archive."
     }

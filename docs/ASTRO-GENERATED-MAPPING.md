@@ -4,18 +4,18 @@ This is a deterministic source inventory, not a claim of 100% product testing. N
 
 ## Inventory
 
-- 247 tracked source/config/asset/governance/document files mapped to one explicit domain.
-- 173 static interactive JSX anchors (dynamic/runtime controls and native interactions require separate acceptance).
+- 254 tracked source/config/asset/governance/document files mapped to one explicit domain.
+- 172 static interactive JSX anchors (dynamic/runtime controls and native interactions require separate acceptance).
 - 9 static API string anchors; computed/template URLs require review against the contract.
 - 25 public configuration references.
-- 119 test files inventoried; 119 domain-linked by explicit reference and/or direct source anchors, 0 unlinked.
+- 120 test files inventoried; 120 domain-linked by explicit reference and/or direct source anchors, 0 unlinked.
 
 ## Domain mapping
 
 | Domain | Files | UI anchors | Linked test files | Safety contract |
 |---|---:|---:|---:|---|
 | shell-navigation | 15 | 21 | 18 | Public preview is not an authenticated route; private navigation requires verified identity. |
-| locale-theme-visual | 31 | 5 | 56 | Three supported languages and responsive visual checks; static asset inventory is not pixel parity. |
+| locale-theme-visual | 31 | 4 | 56 | Three supported languages and responsive visual checks; static asset inventory is not pixel parity. |
 | central-auth-association | 14 | 32 | 36 | Central password and explicit Google exchange, same verified Auth subject and canonical receipt, explicit Astro association only, no AI grant or independent identity. Production issuer and actual signup require staging evidence. |
 | privacy-deletion-fence | 8 | 7 | 13 | Scoped deletion, authenticated status, account write fence, native-only local cleanup after actual completed receipt; no other app or identity erased. |
 | dream-analysis | 5 | 15 | 9 | Validated input, authenticated server response, explicit local save, cancellation and private history. |
@@ -25,7 +25,7 @@ This is a deterministic source inventory, not a claim of 100% product testing. N
 | history-storage | 4 | 7 | 15 | IndexedDB same-user scope, retention, deletion explicit, no cross-account leakage. |
 | profile-family | 11 | 28 | 29 | Central common profile vs Astro birth slots; stable identity; local photo/profile and scoped writes. |
 | android-native | 58 | 0 | 9 | Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; capture allowed by default; physical device and signed publishing separately required. |
-| governance-build-release | 74 | 0 | 7 | Immutable CI pins, tracked dependency lock, build and source recovery, generated map drift check, living documents and fixtures. Approval before push/release; no secrets or data archive. |
+| governance-build-release | 81 | 0 | 8 | Immutable CI pins, tracked dependency lock, build and source recovery, generated map drift check, living documents and fixtures. Approval before push/release; no secrets or data archive. |
 
 ## Cross-repository contract anchors
 

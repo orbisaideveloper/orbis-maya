@@ -26,7 +26,7 @@
 .universe-account .primary-action{width:100%;min-height:46px;border:1px solid #193b76;border-radius:999px;background:#193b76;color:white;font-size:15px;font-weight:750;box-shadow:none}
 .universe-divider{display:flex;align-items:center;gap:12px;color:#586783;font-size:12px}
 .universe-divider::before,.universe-divider::after{content:"";height:1px;flex:1;background:#d8e0ed}
-.universe-google>button{min-height:44px;width:100%;border:1px solid #d8e0ed;background:white;border-radius:999px;color:#193b76;font-weight:740;font-size:13px}
+.universe-google>button{position:relative;min-height:44px;width:100%;border:1px solid #d8e0ed;background:white;border-radius:999px;color:#193b76;font-weight:740;font-size:13px}
 .universe-account .universe-cross{text-align:center;font-size:12px;font-weight:750;line-height:1.5;margin:0}
 .universe-account .universe-cross button{border:0;background:none;color:#193b76;min-height:44px;padding:0 4px;font-weight:750;text-decoration:underline}
 .universe-auth-footer{margin-top:auto;padding-top:12px;color:#586783;font-size:11px;text-align:center}
@@ -35,4 +35,4 @@
 @media(max-height:780px){.universe-account .universe-account-content form{gap:12px}.universe-account-signup .universe-account-content form{gap:7px}.universe-account .universe-account-title h1{font-size:28px}.universe-account .universe-account-content label{gap:3px;font-size:12px}.universe-account .universe-account-content{gap:10px}}
 @media(max-height:680px){.universe-account-title{padding-top:150px}.universe-account-signup .universe-account-title{padding-top:120px}}
 
-.universe-google>button{position:relative}.universe-google>button::before{content:'G';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#4285f4;font-size:19px;font-weight:850}
+.universe-google>button::before{content:'G';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#4285f4;font-size:19px;font-weight:850}

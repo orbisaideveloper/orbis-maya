@@ -25,6 +25,7 @@ export default function AccountEntryForm({mode,busy,onSubmit,onMode,onRecover,st
   const locale=useLocale(),words=copy[locale],entry=entryCopy(locale),signup=mode==='signup'
   const form=useRef<HTMLFormElement>(null),t=(key:Parameters<typeof text>[1])=>text(locale,key)
   const alternate=signup?'login':'signup'
+  const submitLabel=signup?'Sign up':'Sign in'
   return <section className={`account-screen universe-account universe-account-${mode}`} aria-labelledby="account-title">
     <div className="universe-account-hero" aria-hidden="true"/>
     <a className="entry-back universe-account-back" href="#/welcome" aria-label={t('back')}><Icon name="back"/></a>
@@ -39,7 +40,7 @@ export default function AccountEntryForm({mode,busy,onSubmit,onMode,onRecover,st
         <PasswordField name="password" placeholder={signup?words.newPasswordPlaceholder:words.passwordPlaceholder} label={t('password')} busy={busy} signup={signup} show={entry.show} hide={entry.hide}/>
         {signup&&<PasswordField name="confirmation" placeholder={words.confirmPlaceholder} label={t('confirmPassword')} busy={busy} signup show={words.confirmShow} hide={words.confirmHide}/>}
         {!signup&&<button type="button" className="universe-forgot" disabled={busy} onClick={onRecover}>{entry.forgot}</button>}
-        <button type="submit" className="primary-action" aria-label={busy?t('busy'):t(mode)} disabled={busy}>{busy?t('busy'):signup?'Sign up':'Sign in'}</button>
+        <button type="submit" className="primary-action" aria-label={busy?t('busy'):t(mode)} disabled={busy}>{busy?t('busy'):submitLabel}</button>
       </form>
       {status}
       <div className="universe-divider">{words.or}</div>

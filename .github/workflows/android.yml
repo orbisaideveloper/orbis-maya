@@ -1,6 +1,11 @@
 name: Orbis Astro Android debug
 on:
   workflow_dispatch:
+    inputs:
+      dependency_only:
+        description: Verify fresh dependency metadata and classpaths only; no emulator or release
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -42,6 +47,7 @@ jobs:
           fi
           bash scripts/astro-sdk-bootstrap.sh "$RUNNER_TEMP/astro-android-sdk-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --build-only 2>&1 | tee astro-android-evidence/android-sdk-bootstrap.log
       - name: Package shared source
+        if: inputs.dependency_only != true
         run: |
           bash scripts/quality-preflight.sh
           npm ci --ignore-scripts
@@ -49,11 +55,19 @@ jobs:
           npm run android:sync
           git diff --exit-code
       - name: Android debug checks
+        if: inputs.dependency_only != true
         run: |
           cd android
           ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug :app:assembleDebugAndroidTest
           cd ..
           python3 scripts/check-android.py
+      - name: Fresh strict dependency candidate
+        if: inputs.dependency_only == true
+        run: |
+          set -euo pipefail
+          bash scripts/quality-preflight.sh
+          npm run quality:oqe:dependencies 2>&1 | tee astro-android-evidence/dependency-preflight.log
+          git diff --exit-code
       - name: Preserve Android candidate evidence (not Play release)
         if: always()
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4

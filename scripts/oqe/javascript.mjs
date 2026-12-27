@@ -18,6 +18,11 @@ function astTokens(source) {
   visit(source);
   return tokens;
 }
+function duplicateExtent(tokens,a,i,width){
+  let size=width;
+  while(i+size<tokens.length&&a+size<i&&tokens[a+size].value===tokens[i+size].value)size++;
+  return size;
+}
 function cloneIssues(path, source) {
   const tokens = astTokens(source), width = 100, seen = new Map(), results = [];
   for (let i = 0; i + width <= tokens.length; i++) {
@@ -26,8 +31,7 @@ function cloneIssues(path, source) {
     const previous = seen.get(key) ?? [];
     for (const a of previous) {
       if (i-a < width) continue;
-      let size=width;
-      while (i+size<tokens.length && a+size<i && tokens[a+size].value===tokens[i+size].value) size++;
+      const size=duplicateExtent(tokens,a,i,width);
       const first={line:tokens[a].line,endLine:tokens[a+size-1].line};
       const second={line:tokens[i].line,endLine:tokens[i+size-1].line};
       if (!results.some(row=>row.line<=first.line&&row.endLine>=first.endLine&&row.related[0].line<=second.line&&row.related[0].endLine>=second.endLine)) {
@@ -38,27 +42,43 @@ function cloneIssues(path, source) {
   }
   return results;
 }
-function factoryIssues(path, source, checker) {
-  const results=[];
-  for (const root of source.statements.filter(ts.isFunctionDeclaration)) {
-    if (!root.name || !root.body || !/^create[A-Z]/u.test(root.name.text)) continue;
-    const functions=root.body.statements.filter(node=>ts.isFunctionDeclaration(node)&&node.name&&node.body);
-    const captures=new Map();
-    for (const child of functions) {
-      const refs=new Set();
-      const visit=node=>{
-        if(ts.isIdentifier(node)) for(const declaration of checker.getSymbolAtLocation(node)?.declarations??[]) {
-          if(declaration.getSourceFile()===source && declaration.pos>=root.pos && declaration.end<=root.end && !(declaration.pos>=child.pos&&declaration.end<=child.end)) refs.add(node.text);
-        }
-        ts.forEachChild(node,visit);
-      };
-      visit(child); captures.set(child.name.text,refs);
+function referencedNames(source,checker,root,child){
+  const refs=new Set();
+  const visit=node=>{
+    if(ts.isIdentifier(node)){
+      for(const declaration of checker.getSymbolAtLocation(node)?.declarations??[]){
+        const insideRoot=declaration.getSourceFile()===source&&declaration.pos>=root.pos&&declaration.end<=root.end;
+        const insideChild=declaration.pos>=child.pos&&declaration.end<=child.end;
+        if(insideRoot&&!insideChild)refs.add(node.text);
+      }
     }
-    // Only immediately capture-free functions are issues; dependent functions are
-    // reported as follow-on candidates in the same receipt, to avoid repair loops.
-    const movable=new Set(); let progressed=true;
-    while(progressed){progressed=false;for(const [name,refs] of captures){if(!movable.has(name)&&[...refs].every(ref=>movable.has(ref))){movable.add(name);progressed=true;}}}
-    for(const child of functions.filter(node=>movable.has(node.name.text))) {
+    ts.forEachChild(node,visit);
+  };
+  visit(child);
+  return refs;
+}
+function captureFree(captures){
+  const movable=new Set();
+  let progressed=true;
+  while(progressed){
+    progressed=false;
+    for(const [name,refs] of captures){
+      if(!movable.has(name)&&[...refs].every(ref=>movable.has(ref))){
+        movable.add(name);
+        progressed=true;
+      }
+    }
+  }
+  return movable;
+}
+function factoryIssues(path,source,checker){
+  const results=[];
+  for(const root of source.statements.filter(ts.isFunctionDeclaration)){
+    if(!root.name||!root.body||!/^create[A-Z]/u.test(root.name.text))continue;
+    const functions=root.body.statements.filter(node=>ts.isFunctionDeclaration(node)&&node.name&&node.body);
+    const captures=new Map(functions.map(child=>[child.name.text,referencedNames(source,checker,root,child)]));
+    const movable=captureFree(captures);
+    for(const child of functions.filter(node=>movable.has(node.name.text))){
       const line=source.getLineAndCharacterOfPosition(child.getStart(source)).line+1;
       const endLine=source.getLineAndCharacterOfPosition(child.end).line+1;
       results.push(issue({rule:rules[1],path,line,endLine,severity:'MAJOR',message:`${child.name.text} can move to module scope; factory captures: ${[...captures.get(child.name.text)].join(', ')||'none'}`,identity:`${root.name.text}:${child.name.text}`}));
@@ -72,6 +92,6 @@ export function analyzeJavaScript(path, text) {
   const host={...ts.createCompilerHost(options),getSourceFile:name=>name===path?source:undefined,readFile:name=>name===path?text:undefined,fileExists:name=>name===path};
   const program=ts.createProgram([path],options,host);
   const diagnostics=program.getSyntacticDiagnostics(source);
-  if(diagnostics.length)throw Error(`OQE_SOURCE_PARSE_ERROR ${path}: ${diagnostics.map(d=>ts.flattenDiagnosticMessageText(d.messageText,' ')).join('; ')}`);
+  if(diagnostics.length)throw new Error(`OQE_SOURCE_PARSE_ERROR ${path}: ${diagnostics.map(d=>ts.flattenDiagnosticMessageText(d.messageText,' ')).join('; ')}`);
   return [...cloneIssues(path,source),...factoryIssues(path,source,program.getTypeChecker())];
 }

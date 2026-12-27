@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 test('five functional cards and disabled Palmistry, three themes and browser navigation work on mobile',async({page})=>{
   await page.goto('/?maya-design=1#/')
   const grid=page.getByRole('region',{name:'Maya experiences'})
-  await expect(grid.getByRole('link')).toHaveCount(5);await expect(grid.getByRole('article')).toHaveAttribute('aria-disabled','true')
+  await expect(grid.getByRole('link')).toHaveCount(5);await expect(grid.getByRole('article')).toHaveAttribute('data-unavailable','true')
   for(const path of ['/dream','/astro','/chat','/history','/today']){
     await grid.locator(`a[href="#${path}"]`).click()
     await expect(page.getByRole('navigation',{name:'Maya bottom navigation'})).toBeVisible()

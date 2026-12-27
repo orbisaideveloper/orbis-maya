@@ -1,7 +1,9 @@
 import ts from 'typescript';
 import { issue } from './core.mjs';
 import { analyzeJavaScript, rules as jsRules } from './javascript.mjs';
-export const rules=[...jsRules,'OQE-MODULE-LINES','OQE-TS-FUNCTION-LINES','OQE-TS-BRANCH-BUDGET'];
+import { analyzeReliability,analyzeCssSelectors,rules as reliabilityRules } from './reliability.mjs';
+import {analyzeReview,analyzeJavaReview,rules as reviewRules} from './review-rules.mjs';
+export const rules=[...jsRules,...reliabilityRules,...reviewRules,'OQE-MODULE-LINES','OQE-TS-FUNCTION-LINES','OQE-TS-BRANCH-BUDGET'];
 export const limits={source:400,css:600,java:350,function:110,branches:22};
 const lineAt=(source,position)=>source.getLineAndCharacterOfPosition(position).line+1;
 const isFunction=node=>ts.isFunctionLike(node)&&node.body;
@@ -29,10 +31,14 @@ function functionFindings(path,source){
 }
 export function analyzeAstro(path,text){
   const lines=text.split(/\r?\n/u).length-(text.endsWith('\n')?1:0);
-  const limit=path.endsWith('.css')?limits.css:path.endsWith('.java')?limits.java:limits.source;
+  let limit=limits.source;
+  if(path.endsWith('.css'))limit=limits.css;
+  else if(path.endsWith('.java'))limit=limits.java;
   const size=lines>limit?[issue({rule:'OQE-MODULE-LINES',path,line:1,endLine:Math.max(lines,1),severity:'MAJOR',message:`File has ${lines} lines (limit ${limit}); split by responsibility`,identity:'module-lines'})]:[];
+  if(path.endsWith('.css'))return [...size,...analyzeCssSelectors(path,text)];
+  if(path.endsWith('.java'))return [...size,...analyzeJavaReview(path,text)];
   if(!/\.[cm]?[jt]sx?$/u.test(path))return size;
   const source=ts.createSourceFile(path,text,ts.ScriptTarget.Latest,true);
-  if(source.parseDiagnostics.length)throw Error(`OQE_SOURCE_PARSE_ERROR ${path}`);
-  return [...size,...analyzeJavaScript(path,text),...functionFindings(path,source)];
+  if(source.parseDiagnostics.length)throw new Error(`OQE_SOURCE_PARSE_ERROR ${path}`);
+  return [...size,...analyzeJavaScript(path,text),...functionFindings(path,source),...analyzeReliability(path,source),...analyzeReview(path,source)];
 }
