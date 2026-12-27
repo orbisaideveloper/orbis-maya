@@ -1,3 +1,9 @@
+# 27 December 2026 — Astro Kundli naming candidate (local only)
+
+Owner approved Astro Kundli public name. Console app created and three languages saved as draft; exact Main 64a841c88340e02df35922412e972b322076b05d (CI #23 green). Local candidate aligns launcher, manifest, public UI, printable chart and deletion heading; ORBIS emblem, Central ID, storage and package unchanged. Release guard retained. Record exact tests, tree and deployment scope before promotion.
+
+---
+
 # Current verified PWA checkpoint — 2026-10-12
 
 Owner approved Maya-only commit/push on 2026-10-12 while Foundation/Admin checks

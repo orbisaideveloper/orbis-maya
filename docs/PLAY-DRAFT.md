@@ -1,6 +1,6 @@
 # Unpublished release worksheet
 
-**Orbis Astro** • com.orbisaideveloper.astro • 0.1.0 (1)
+**Astro Kundli** • com.orbisaideveloper.astro • 0.1.0 (1)
 
 Short description draft: Explore birth charts, reflect on dreams and organize personal insights.
 
@@ -10,9 +10,9 @@ Debug notes: First packaged Android candidate with shared screens, Android sessi
 
 ## Draft policy and deletion copy for owner review
 
-Orbis Astro stores saved insights and drafts on your device. Clearing app storage or uninstalling can remove local records. Your Orbis account and cloud profiles are managed separately. Place searches are sent to Open-Meteo. Online analysis can send text, chart facts and chosen attachments to the Orbis AI service and its configured providers. Dictation may use your device's speech service. Only include information you have permission to use. Signing out does not delete your account.
+Astro Kundli stores saved insights and drafts on your device. Clearing app storage or uninstalling can remove local records. Your Orbis account and cloud profiles are managed separately. Place searches are sent to Open-Meteo. Online analysis can send text, chart facts and chosen attachments to the Orbis AI service and its configured providers. Dictation may use your device's speech service. Only include information you have permission to use. Signing out does not delete your account.
 
-External deletion draft, blocked pending a real service: Request deletion of your Orbis Astro account and associated data. Verify account ownership and review the effect on your shared Orbis ID before confirming. We must explain which information is erased, which records must be retained, the reasons, the expected completion date and how to remove device copies. Provide a support contact and request status path. Do not publish this draft as a working form.
+External deletion draft, blocked pending a real service: Request deletion of your Astro Kundli account and associated data. Verify account ownership and review the effect on your shared Orbis ID before confirming. We must explain which information is erased, which records must be retained, the reasons, the expected completion date and how to remove device copies. Provide a support contact and request status path. Do not publish this draft as a working form.
 
 ## Data Safety inventory to verify before declaration
 

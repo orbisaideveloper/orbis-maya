@@ -130,6 +130,6 @@ describe('Protected navigation', () => {
     window.history.replaceState(null, '', '/#/account'); setLocale('hi'); render(<App />)
     expect(screen.getByRole('heading', { name: 'ORBIS अकाउंट' })).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('hi')
-    expect(document.title).toBe('Orbis Astro · ORBIS अकाउंट')
+    expect(document.title).toBe('Astro Kundli · ORBIS अकाउंट')
   })
 })

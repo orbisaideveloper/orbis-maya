@@ -11,8 +11,8 @@ export default defineConfig(async () => {
             registerType: 'autoUpdate',
             workbox: { maximumFileSizeToCacheInBytes: 5 * 1024 * 1024 },
             manifest: {
-              name: 'Orbis Astro',
-              short_name: 'Orbis Astro',
+              name: 'Astro Kundli',
+              short_name: 'Astro Kundli',
               description:
                 'Astrology, dreams and Ask Maya by Orbis',
               start_url: '/',

@@ -16,7 +16,7 @@ it('shows welcome before login, preserves the original emblem and keeps Ask Maya
  const view=render(<App/>)
  for(const theme of ['astral-blue','astral-gold','plain-light'] as const){
   act(()=>setTheme(theme))
-  expect(screen.getByRole('heading',{name:'অর্বিস অ্যাস্ট্রো'})).toBeInTheDocument()
+  expect(screen.getByRole('heading',{name:'Astro Kundli'})).toBeInTheDocument()
   expect(screen.getByText('Ask Maya')).toBeInTheDocument()
   expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
   expect(view.container.querySelector('.entry-brand img')).toHaveAttribute('src','/brand/orbis-maya.png')
@@ -64,6 +64,7 @@ it('requires a verified account before password reset and checks matching passwo
 it('keeps account and welcome usable in all three languages',()=>{
  for(const locale of ['bn','en','hi'] as const){
   act(()=>setLocale(locale));const view=render(<WelcomeScreen/>)
+  expect(screen.getByRole('heading',{name:'Astro Kundli'})).toBeInTheDocument()
   expect(screen.getByText('Ask Maya')).toBeInTheDocument();view.unmount()
   const account=render(<AccountScreen/>);expect(account.container.querySelector('input[type="email"]')).toBeInTheDocument();account.unmount()
  }

@@ -230,7 +230,7 @@
     {
       "path": "android/app/src/main/res/values/strings.xml",
       "domain": "android-native",
-      "sha256": "b3beeeb9b27c4b2963b408daee653a63e3a9c2083a0be18506b4b6b2d85f907a"
+      "sha256": "1ddf71fc3822d4e9cc72981962786d010536895c4fdabb6811ef344bcc111112"
     },
     {
       "path": "android/app/src/main/res/values/styles.xml",
@@ -300,7 +300,7 @@
     {
       "path": "capacitor.config.json",
       "domain": "android-native",
-      "sha256": "921661a3ba2285bc379d416e0c7cb915640fe9055dc061b71ff6dc2c0b8a2da1"
+      "sha256": "ebfff94ad4732ee44adc30af912aed3582635cc987b0dd82a1a3e44fab81df52"
     },
     {
       "path": "docs/ANDROID-READINESS.md",
@@ -340,7 +340,7 @@
     {
       "path": "docs/DECISIONS.md",
       "domain": "governance-build-release",
-      "sha256": "ada1913a3a9521562d312d2ac0bea0f8f425063dc542bd7c45aac31011513ff1"
+      "sha256": "98376f6bbc918c85fbafaca479a79191ac6786d1f16eac5299151cb8826f93e1"
     },
     {
       "path": "docs/DREAM-INPUT.md",
@@ -395,7 +395,7 @@
     {
       "path": "docs/PLAY-DRAFT.md",
       "domain": "governance-build-release",
-      "sha256": "e4a53ce92a3133751f9c0bce9af347aba22f492e749377691282b41ba67fbd8f"
+      "sha256": "e22a064644c72040219579fb8232eac65986bdc1c41af7831be3bc2e7c566278"
     },
     {
       "path": "docs/PRODUCT_SPEC.md",
@@ -405,7 +405,7 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "1da5677caec3b5f8b340f60862f3406608ba3bc55a3851a4fa7cc1135689e3ff"
+      "sha256": "7899c19fea0194b34ac6cb37ff21de4d0a1e9b369a4b4315763d6b0c3ffc3130"
     },
     {
       "path": "docs/QUALITY-GATES.md",
@@ -450,7 +450,7 @@
     {
       "path": "index.html",
       "domain": "governance-build-release",
-      "sha256": "4c65483bbdeea706489f76cf71fd10d3c69f441891f3fa1a20c76b9e0f1306c7"
+      "sha256": "c5bf6e70a9d7fc06273443ba1ab08f37db09c631bc82cc20ff2d073c9d0dda3d"
     },
     {
       "path": "knip.json",
@@ -565,7 +565,7 @@
     {
       "path": "scripts/check-android.py",
       "domain": "governance-build-release",
-      "sha256": "1e5706036d207216e51fe4bb924f0b15cf8405881a8c343b7f27e7d5e8b79f52"
+      "sha256": "023e7c17b45068964548e85a0c0d94a7d024d951550c173423f828d63a91b909"
     },
     {
       "path": "scripts/check-native-coverage.py",
@@ -635,7 +635,7 @@
     {
       "path": "src/App.tsx",
       "domain": "shell-navigation",
-      "sha256": "c3cf5ab77e265dc81c409a959f0a319cb2522904afad5aa2bc245159c9f7b4f9"
+      "sha256": "b8fcb800c71585d55b446024e0954ba0afae580d3c09608515c3eb4420284b2f"
     },
     {
       "path": "src/astro/astro.css",
@@ -680,7 +680,7 @@
     {
       "path": "src/astro/exportChart.ts",
       "domain": "birth-chart",
-      "sha256": "ad0b3cfb3acc505f6e99d7b2481118e21174bcad9d781961a1a64d0bfd0d0b0a"
+      "sha256": "c820e4fa154854903ffd41ca8ed34f18931b95552b026648fecaf4f6db34c640"
     },
     {
       "path": "src/astro/interpretation.ts",
@@ -810,7 +810,7 @@
     {
       "path": "src/design/copy.ts",
       "domain": "locale-theme-visual",
-      "sha256": "20064d49dae39bdcb6ac4d246cd73166ffdae21758accb0c048b4d9d305be92d"
+      "sha256": "ffe0e9164aa1c1c6c2706739c2077023df8b6784dc1ce1c2b30554fbd97af7f0"
     },
     {
       "path": "src/design/DesignScreen.tsx",
@@ -930,7 +930,7 @@
     {
       "path": "src/privacy/DeletionPanel.tsx",
       "domain": "privacy-deletion-fence",
-      "sha256": "965471c7b17b51c936a84c494b3d8a5590f919354ea9c068011c326674f72ec9"
+      "sha256": "dc6feed71fe50ed0b9a71af2a3c9a79a798185c51b6cbfdb7da71cfa3791f5ee"
     },
     {
       "path": "src/privacy/device-account-cleanup.ts",
@@ -1055,7 +1055,7 @@
     {
       "path": "vite.config.ts",
       "domain": "governance-build-release",
-      "sha256": "94c18318e6d7aea266cadd4973eb363904e4569404ed100bf7e14b1e53a47ecd"
+      "sha256": "01018cd38b3fd1c06719822d803dabc70aa693f2ff0a897450be0f70d4902e7c"
     },
     {
       "path": "vitest.config.ts",
@@ -3337,7 +3337,7 @@
     },
     {
       "path": "e2e/astro-privacy.spec.ts",
-      "sha256": "05468e4008519ae4450a9797f8a034bc2bf0180e0de62c152ed98bdde9c8506a",
+      "sha256": "3172859efa147fac18c8d0cfac7028e094807eb0364b9a8d2d3d6d1dbb7c709f",
       "explicitDomains": [
         "central-auth-association",
         "privacy-deletion-fence"
@@ -3391,7 +3391,7 @@
     },
     {
       "path": "e2e/maya-home.spec.ts",
-      "sha256": "81548df0c6c28190883c130b05901e0fb89ed8c609d29e3570fd9129f6b81667",
+      "sha256": "4958d7595a9981faedc391f1c314e72026a44fbcfb91d02696a9019b8e45c4b5",
       "explicitDomains": [
         "shell-navigation"
       ],
@@ -3446,7 +3446,7 @@
     },
     {
       "path": "tests/account-screen.test.tsx",
-      "sha256": "695efe717b10fef6801b8f3f47a7e7e2f6839cd58d34e85fda9954e46a3e95c6",
+      "sha256": "a53e27b5493889a72b109dd219f786df2e92df5309ca04509f30da292804ea63",
       "explicitDomains": [
         "central-auth-association"
       ],
@@ -3487,7 +3487,7 @@
     },
     {
       "path": "tests/app-route-boundaries.test.tsx",
-      "sha256": "002e17fa3f72f5a41a92683866969f65f0d7612fd41f9157a23118e63ed6901f",
+      "sha256": "e5e10af27669eb0000a51272429d4f5b061b376c6a22fae7b6e55540fb76df7d",
       "explicitDomains": [
         "shell-navigation"
       ],
@@ -3519,7 +3519,7 @@
     },
     {
       "path": "tests/App.test.tsx",
-      "sha256": "66bb142a011363cd1f85032084cd872dc4528a5810ed3d39334b9c8a42fad856",
+      "sha256": "5e84475f4393d294419bfc11c232dceaf2dd3e436518b18ae4d879f02a488f80",
       "explicitDomains": [
         "shell-navigation"
       ],
@@ -3566,7 +3566,7 @@
     },
     {
       "path": "tests/astro-entry.test.tsx",
-      "sha256": "0e988aba2dc9ad63bc8ed87539452c1e83b9793a1ec80686a18942e4c5d65439",
+      "sha256": "541770692d6d631d3ce6fb8549b15e7cc192d2f962137a42fd7ac40e602d8a6e",
       "explicitDomains": [],
       "directSourceAnchors": [
         "src/App.tsx",

@@ -242,3 +242,8 @@ expose a nonfunctional upload button or claim that this menu patch reads images.
 ## 27 December 2026 — AA-D027 Android screen capture (owner approved)
 
 Astro allows normal Android screenshots and screen recording by default. Remove the global secure-window flag only; do not change the authentication vault, backup/transfer exclusions, WebView security, or OS-level policy. A future Main Settings switch labelled Allow screen capture will default ON, and OFF will block both screenshots and recording. The switch is a separate future feature, not implemented in this patch. Captured private content is under the user’s control; no screenshot data is sent to ORBIS.
+
+## D-029 — Astro Kundli public product name (27 December 2026 IST)
+**Status: LOCKED**
+
+Owner approved the short public name Astro Kundli for Play, PWA and Android launcher, retaining the ORBIS company logo and Ask Maya companion. Supersedes the public-name portion of D-024 only. Package com.orbisaideveloper.astro, repository orbis-maya, profile and storage keys, identity, routes and backend contracts are unchanged. Same name across English, Bengali and Hindi. No deployment or release authorization is implied by this local naming change.

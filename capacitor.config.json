@@ -1,6 +1,6 @@
 {
   "appId":"com.orbisaideveloper.astro",
-  "appName":"Orbis Astro",
+  "appName":"Astro Kundli",
   "webDir":"dist",
   "loggingBehavior":"none",
   "server":{"hostname":"localhost","androidScheme":"https","cleartext":false},

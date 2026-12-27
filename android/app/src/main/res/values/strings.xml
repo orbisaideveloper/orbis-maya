@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Orbis Astro</string>
-    <string name="title_activity_main">Orbis Astro</string>
+    <string name="app_name">Astro Kundli</string>
+    <string name="title_activity_main">Astro Kundli</string>
     <string name="package_name">com.orbisaideveloper.astro</string>
     <string name="custom_url_scheme">com.orbisaideveloper.astro</string>
 </resources>

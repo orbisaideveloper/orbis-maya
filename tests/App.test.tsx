@@ -9,16 +9,16 @@ afterEach(()=>{cleanup();vi.restoreAllMocks()})
 function openRoute(path:string){act(()=>{window.history.replaceState(null,'',`/#${path}`);window.dispatchEvent(new HashChangeEvent('hashchange'))})}
 describe('Approved Maya navigation',()=>{
   it('keeps six Home links, empty insight, main focus and persistent bottom navigation',()=>{
-    render(<App/>);expect(screen.getByRole('heading',{name:'অর্বিস অ্যাস্ট্রো'})).toBeInTheDocument()
+    render(<App/>);expect(screen.getByRole('heading',{name:'Astro Kundli'})).toBeInTheDocument()
     expect(within(screen.getByRole('region',{name:'Maya experiences'})).getAllByRole('link')).toHaveLength(6)
     expect(screen.getByRole('navigation',{name:'Maya bottom navigation'})).toBeInTheDocument()
-    expect(document.title).toBe('Orbis Astro · Home')
+    expect(document.title).toBe('Astro Kundli · Home')
     fireEvent.click(screen.getByRole('button',{name:'মূল অংশে যান'}));expect(screen.getByRole('main')).toHaveFocus()
   })
   it.each(['/dream','/astro','/chat','/history'])('preserves authentication for the normal private route %s',async path=>{
     openRoute(path);render(<App/>);expect(await screen.findByRole('heading',{name:'ORBIS account',level:1})).toBeInTheDocument()
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
-    openRoute('/');expect(screen.getByRole('heading',{name:'অর্বিস অ্যাস্ট্রো'})).toBeInTheDocument()
+    openRoute('/');expect(screen.getByRole('heading',{name:'Astro Kundli'})).toBeInTheDocument()
   })
   it('uses a notification link in the header and contains unknown routes',()=>{
     openRoute('/notifications');render(<App/>)

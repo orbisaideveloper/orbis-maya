@@ -12,6 +12,8 @@ output = subprocess.check_output([tools / "aapt", "dump", "badging", apk], text=
 identity = "package: name='com.orbisaideveloper.astro' versionCode='1' versionName='0.1.0'"
 if not output.startswith(identity) or "targetSdkVersion:'36'" not in output or "application-debuggable" not in output:
     raise SystemExit("Wrong application identity, debug flag or target")
+if "application-label:'Astro Kundli'" not in output:
+    raise SystemExit("Wrong public application label")
 for line in output.splitlines():
     if line.startswith("uses-permission:") and line.split("'")[1] not in {
         "android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE",

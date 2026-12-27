@@ -33,10 +33,10 @@ test('normal Dream still requires login, not a design-only bypass',async({page})
 })
 
 
-test('Orbis Astro welcome and account fit mobile without product navigation',async({page})=>{
+test('Astro Kundli welcome and account fit mobile without product navigation',async({page})=>{
   for(const size of [{width:320,height:740},{width:390,height:780},{width:412,height:915}]){
     await page.setViewportSize(size);await page.goto('/#/welcome')
-    await expect(page.getByRole('heading',{name:'অর্বিস অ্যাস্ট্রো'})).toBeVisible()
+    await expect(page.getByRole('heading',{name:'Astro Kundli'})).toBeVisible()
     await expect(page.getByText('Ask Maya',{exact:true})).toBeVisible()
     await expect(page.getByRole('navigation')).toHaveCount(0)
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)

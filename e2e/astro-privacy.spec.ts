@@ -59,7 +59,7 @@ test('normal authenticated entry associates only Astro before rendering private 
 test('deletion-only entry avoids enrollment; pending and completed receipt never erase other-product browser data',async({page})=>{
  const f=await fixture(page)
  await page.goto('/delete-account')
- await expect(page.getByRole('heading',{name:'Delete your Orbis Astro account'})).toBeVisible()
+ await expect(page.getByRole('heading',{name:'Delete your Astro Kundli account'})).toBeVisible()
  expect(f.association()).toBe(0)
  const button=page.getByRole('button',{name:'Request account deletion'})
  await expect(button).toBeDisabled()

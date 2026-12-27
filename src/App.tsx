@@ -103,7 +103,7 @@ export default function App() {
   const preview=workspaceEnabled&&new URLSearchParams(window.location.search).get('maya-design')==='1'
   useEffect(()=>{
     const title=routeTitle(path,locale,copy)
-    document.title=`Orbis Astro · ${title}`
+    document.title=`Astro Kundli · ${title}`
     document.documentElement.lang=locale
     document.documentElement.dataset.theme=theme
     document.documentElement.scrollTop=0
