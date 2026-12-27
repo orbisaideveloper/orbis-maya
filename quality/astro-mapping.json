@@ -280,7 +280,7 @@
     {
       "path": "android/gradle/verification-metadata.xml",
       "domain": "android-native",
-      "sha256": "c729b4f2828ddc8c7185af4570a326605ebace569ed62de6e5369d48208eaba6"
+      "sha256": "0b196d34dc36685b2a7fa391ace409243c9d763f84b60d6be20ebc22663e1c24"
     },
     {
       "path": "android/gradle/wrapper/gradle-wrapper.jar",
