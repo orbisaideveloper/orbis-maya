@@ -50,6 +50,22 @@ class InternalQa(unittest.TestCase):
                     with self.assertRaises(ValueError):
                         qa.manifest_check(path)
 
+    def test_live_auth_manifest_requires_network_but_no_ads_or_backup(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / 'manifest.xml'
+            path.write_text(MANIFEST)
+            with self.assertRaises(ValueError):
+                qa.manifest_check(path, live=True)
+            live = MANIFEST.replace('<application ', '<uses-permission android:name="android.permission.INTERNET"/><application ')
+            path.write_text(live)
+            self.assertEqual(qa.manifest_check(path, live=True), '1')
+            with self.assertRaises(ValueError):
+                qa.manifest_check(path)
+            for mutation in [live.replace('allowBackup="false"', 'allowBackup="true"'), live.replace('enabled="false"', 'enabled="true"'), live.replace('<application ', '<uses-permission android:name="com.google.android.gms.permission.AD_ID"/><application ')]:
+                path.write_text(mutation)
+                with self.assertRaises(ValueError):
+                    qa.manifest_check(path, live=True)
+
     def test_payload_parity(self):
         with tempfile.TemporaryDirectory() as d:
             a, b = [pathlib.Path(d) / name for name in ('a.aab', 'b.aab')]

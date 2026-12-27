@@ -1,0 +1,79 @@
+/* AA-D037: owner-selected navy Universe welcome, isolated from account and private screens. */
+@layer maya-overrides {
+ .maya-shell.entry-shell:has(.welcome-universe) {width:min(100%,760px)!important;max-width:100%;margin:0 auto;padding:0!important;background:#fff;color:#193B76;gap:0}
+ .maya-shell.entry-shell:has(.welcome-universe)::before {display:none}
+ .entry-shell .welcome-universe {position:relative;isolation:isolate;display:flex;flex-direction:column;width:100%;max-width:none;min-height:100dvh;padding:0 24px max(13px,env(safe-area-inset-bottom));margin:0;background:#fff;color:#193B76;text-align:center;overflow:hidden}
+ .welcome-universe::before {content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 0%,transparent 36%,#ffffff00 44%,#ffffff25 55%,#ffffffb0 65%,#fff 78%),url('/art/welcome-universe.webp') center top/120% auto no-repeat}
+ .universe-language {display:flex;justify-content:flex-end;align-items:center;min-height:58px;padding-top:max(7px,env(safe-area-inset-top))}
+ .universe-content {display:flex;flex:1;flex-direction:column;justify-content:flex-end;align-items:center;gap:clamp(10px,1.45dvh,15px);padding-top:clamp(125px,30dvh,300px);width:100%;max-width:440px;margin:0 auto}
+ .universe-symbols {display:flex;justify-content:center;align-items:center}
+ .universe-symbols img {display:block;width:clamp(110px,34vw,136px);height:auto;aspect-ratio:1}
+ .universe-brand h1 {font-size:clamp(30px,8.7vw,44px);line-height:1.13;margin:4px 0 9px;font-weight:800;letter-spacing:-.035em;color:inherit}
+ .universe-eyebrow {font-size:11px;letter-spacing:.18em;font-weight:700;margin:0}
+ .universe-tagline {font-size:clamp(13px,4.2vw,18px);font-weight:650;line-height:1.5;margin:0}
+ .universe-features {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px;font-size:12px;font-weight:650;line-height:1.45;margin:6px auto;max-width:100%}
+ .universe-actions {display:flex;justify-content:center;width:100%;max-width:330px;gap:12px;margin-top:6px}
+ .universe-actions a {display:flex;align-items:center;justify-content:center;min-height:46px;flex:1;min-width:0;border:1px solid #193B76;border-radius:999px;padding:6px 10px;text-align:center;font-weight:700;font-size:14px;text-decoration:none}
+ .universe-signin {background:#193B76;color:#fff}
+ .universe-signup {background:#fff;color:#193B76}
+ .universe-guest {display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;color:#193B76;font-size:13px;font-weight:700;text-decoration:none;margin-top:-5px}
+ .universe-identity {font-size:11px;line-height:1.45}
+ .universe-preview {font-size:9px;opacity:.8}
+ @media(max-height:740px) {
+  .universe-content {padding-top:clamp(100px,28dvh,210px);gap:10px}
+  .universe-symbols img {width:98px}
+ }
+ @media(min-width:600px) {
+  .welcome-universe::before {background-size:100% 100%,100% auto}
+  .universe-content {padding-top:clamp(200px,39dvh,420px)}
+ }
+ @media(max-height:520px) and (min-width:600px) {
+  .welcome-universe::before {background-position:center center,center 10%;background-size:100% 100%,cover}
+  .universe-content {padding-top:120px}
+ }
+}
+
+@layer maya-overrides {
+ .maya-shell.entry-shell:has(.guest-screen){background:#fff;color:#193B76}
+ .maya-shell.entry-shell:has(.guest-screen)::before{display:none}
+ .guest-screen{width:100%;max-width:440px;margin:auto;padding:16px;color:#193B76;display:grid;gap:18px}
+ .guest-header{display:flex;align-items:center;justify-content:space-between}
+ .guest-header>a{display:grid;place-items:center;min-width:44px;min-height:44px;font-size:28px;text-decoration:none}
+ .guest-header .language-picker{color:#193B76;background:#F5F8FD;border-radius:20px}
+ .guest-screen h1{font-size:clamp(24px,7vw,32px);margin:8px 0 0}
+ .guest-screen p{line-height:1.65;margin:0}
+ .guest-experiences{display:grid;gap:12px}
+ .guest-experiences details{padding:12px 14px;border:1px solid #d7e0ef;border-radius:18px;background:#f7f9fd}
+ .guest-experiences summary{display:list-item;min-height:44px;font-weight:700;padding-top:8px;cursor:pointer}
+ .guest-experiences p{padding:6px 0}
+ .guest-screen .universe-actions{margin:10px auto}
+}
+
+@layer maya-overrides {
+ @media(min-width:700px) and (orientation:landscape) {
+  .maya-shell.entry-shell:has(.welcome-universe){width:min(100%,1200px)!important}
+  .entry-shell .welcome-universe{padding-inline:clamp(24px,4vw,55px);min-height:100dvh}
+  .welcome-universe::before{background:linear-gradient(90deg,transparent 0%,#ffffff10 34%,#ffffffb8 51%,#fff 64%),url('/art/welcome-universe.webp') left center/55% auto no-repeat}
+  .universe-language{position:absolute;right:clamp(24px,4vw,55px);top:4px;z-index:1}
+  .universe-content{width:46%;max-width:470px;margin-left:auto;margin-right:0;justify-content:center;min-height:100dvh;padding-top:40px;padding-bottom:16px}
+  .universe-symbols img{width:clamp(80px,12dvh,136px)}
+ }
+ @media(min-width:700px) and (orientation:landscape) and (max-height:520px){
+  .universe-content{gap:5px;padding-top:46px;padding-bottom:8px}
+  .universe-symbols img{width:66px}
+  .universe-brand h1{font-size:30px;margin:3px 0 4px}
+  .universe-tagline{font-size:13px}
+  .universe-eyebrow{font-size:9px}
+  .universe-features{margin:0;font-size:11px}
+  .universe-actions{margin-top:0}
+ }
+}
+
+@layer maya-overrides {
+ body:has(.welcome-universe){background:#fff}
+ .universe-language{margin-right:-4px}
+ @media(min-width:700px) and (orientation:landscape){
+  .welcome-universe::before{background:linear-gradient(90deg,transparent 0%,#ffffff08 30%,#ffffff90 43%,#fff 55%),url('/art/welcome-universe.webp') left center/55% auto no-repeat}
+  .universe-content{min-height:calc(100dvh - max(13px,env(safe-area-inset-bottom)))}
+ }
+}

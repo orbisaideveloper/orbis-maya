@@ -3,23 +3,39 @@ import {readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import cascadeBaseline from './fixtures/cascade-baseline.spec'
 const legacyBaseline=JSON.parse(readFileSync(resolve('e2e/fixtures/sonar-style-baseline.json'),'utf8')) as Record<string,string>
+// The approved V2 replaces only the Home snapshot. Its independent reference-token/geometry gate is in maya-layout.spec.ts. Existing non-Home comparisons remain strict.
 for(const legacy of [true,false])test(legacy?'CSS consolidation preserves mobile geometry, theme colours and typography on all preview pages':'Cascade layers preserve the published layout and styling without priority flags',async({page})=>{
  const baseline:Record<string,string>=legacy?legacyBaseline:cascadeBaseline
  test.setTimeout(600000)
- for(const [width,height] of (legacy?[[360,780],[412,780]]:[[360,620],[412,780],[1280,900]]))for(const theme of ['astral-blue','astral-gold','plain-light'])for(const path of ['/','/dream','/astro','/chat','/history','/settings','/profile','/today','/notifications','/workspace','/account']){
+ await page.goto('/?maya-design=1#/')
+ await expect(page.locator('.maya-shell')).toBeVisible()
+ for(const [width,height] of (legacy?[[360,780],[412,780]]:[[360,620],[412,780],[1280,900]]))for(const theme of ['astral-blue','astral-gold','plain-light'])for(const path of ['/dream','/astro','/chat','/history','/settings','/profile','/today','/notifications','/workspace','/account']){
   await page.setViewportSize({width,height})
+  const previousTitle=await page.title()
+  const previousPath=new URL(page.url()).hash
+  await page.evaluate((value)=>{
+   localStorage.setItem('orbis-maya-theme-v1',value)
+   window.dispatchEvent(new Event('maya-theme'))
+  },theme)
   await page.goto('/?maya-design=1#'+path)
-  await page.evaluate((value)=>localStorage.setItem('orbis-maya-theme-v1',value),theme)
-  await page.reload()
+  if(previousPath!=='#'+path)await expect.poll(()=>page.title()).not.toBe(previousTitle)
   await expect(page.locator('.maya-shell')).toHaveClass(new RegExp('theme-'+theme))
   await page.locator('.maya-shell').waitFor()
+  // The shell mounts before lazy routes. Compare only fully rendered content,
+  // never a Suspense fallback replaced while the iframes load their fonts.
+  await expect(page.locator('#maya-content > :not(.screen-state)').first()).toBeVisible()
   const differences=await page.evaluate(async({baseline,width,height,legacy})=>{
    await document.fonts.ready
    const styles=Array.from(document.querySelectorAll<HTMLStyleElement>('style[data-vite-dev-id]'))
    const app=styles.find(style=>style.dataset.viteDevId?.endsWith('/src/App.css'))
    if(!app)throw new Error('CSS comparison requires the isolated Vite development server')
    if(!legacy)for(const details of document.querySelectorAll('details'))details.open=true
-   const copy=document.querySelector('#root')!.cloneNode(true) as HTMLElement
+   const rendered=document.querySelector('#root')!.cloneNode(true) as HTMLElement
+   // A workspace iframe's own document is covered by the Home gate. Its outer
+   // element and all computed styles still participate in both comparisons.
+   for(const embedded of rendered.querySelectorAll('iframe'))embedded.src='about:blank'
+   const snapshot=rendered.outerHTML
+   const copy=rendered.cloneNode(true) as HTMLElement
    function retag(node:Element,tag:string,role?:string){
     const replacement=document.createElement(tag)
     for(const attribute of node.attributes)replacement.setAttribute(attribute.name,attribute.value)
@@ -49,7 +65,7 @@ for(const legacy of [true,false])test(legacy?'CSS consolidation preserves mobile
     return doc
    }
    try{
-    const before=await frame(copy.outerHTML,true),after=await frame(document.querySelector('#root')!.outerHTML,false)
+    const before=await frame(copy.outerHTML,true),after=await frame(snapshot,false)
     const oldNodes=before.querySelectorAll<HTMLElement>('#root, #root *'),newNodes=after.querySelectorAll<HTMLElement>('#root, #root *')
     if(oldNodes.length!==newNodes.length)throw new Error('Native semantic conversion changed the element count')
     const properties=['display','position','background-color','background-image','color','font-size','font-weight','line-height','padding-top','padding-right','padding-bottom','padding-left','margin-top','margin-right','margin-bottom','margin-left','border-top-width','border-radius','gap','grid-template-columns','overflow-x','overflow-y',...legacy?[]:['box-sizing','width','min-width','max-width','height','min-height','max-height','left','right','top','bottom','transform','text-shadow']]

@@ -15,12 +15,12 @@
     {
       "path": ".github/workflows/internal-signed.yml",
       "domain": "governance-build-release",
-      "sha256": "9873ba9120d0e533dadb84754f36a02d19157326f7ddc458c95bf0911c10a2d4"
+      "sha256": "bf399f2267f8c84a21bf94548528703497814afe6cbae84720388c0f87c9fb9d"
     },
     {
       "path": ".github/workflows/quality.yml",
       "domain": "governance-build-release",
-      "sha256": "047ae311b227cd84a5515a8055330f6a48aace3e7a09cf2a2966e0ef44a1e843"
+      "sha256": "82b6a34f0a00fced42862f01e4f97f84f4eeccab784d8ae72754d923918ace4f"
     },
     {
       "path": ".gitignore",
@@ -45,7 +45,7 @@
     {
       "path": "android/app/build.gradle",
       "domain": "android-native",
-      "sha256": "9eff8fd4c59114c4f188a560ddf73b04bc7ae9ee01cb8fb0a9c30b81b99e35af"
+      "sha256": "5fc3da0c97010469b69527db77c3bbb76ce05cfcabcd736fbbdfbf117bda2212"
     },
     {
       "path": "android/app/capacitor.build.gradle",
@@ -70,7 +70,12 @@
     {
       "path": "android/app/src/main/java/com/orbisaideveloper/astro/MainActivity.java",
       "domain": "android-native",
-      "sha256": "c0140e2c18dea94df5c998b9685fa133c140624cd791879df10eb4ecabb7f81f"
+      "sha256": "92911514bbb37393392eedd374f4d9e0c2fd363028576ca5a2bac6007b836484"
+    },
+    {
+      "path": "android/app/src/main/java/com/orbisaideveloper/astro/OrbisGoogleIdentity.java",
+      "domain": "android-native",
+      "sha256": "2d6d3a8af95739d5e4db9d754ec1985b8265bf96520b1df87fa4f4ad1acc7ce4"
     },
     {
       "path": "android/app/src/main/java/com/orbisaideveloper/astro/SessionVault.java",
@@ -275,7 +280,7 @@
     {
       "path": "android/gradle/verification-metadata.xml",
       "domain": "android-native",
-      "sha256": "c17527491216d0707026dd6bf49880e06c9582afe8bafda0ae80b8412c3fe4f2"
+      "sha256": "c729b4f2828ddc8c7185af4570a326605ebace569ed62de6e5369d48208eaba6"
     },
     {
       "path": "android/gradle/wrapper/gradle-wrapper.jar",
@@ -315,12 +320,17 @@
     {
       "path": "docs/ANDROID-READINESS.md",
       "domain": "governance-build-release",
-      "sha256": "446366f785514a1463b62dab0db01257cb2707d0156b685d9a77a742949d756c"
+      "sha256": "b67c2ed9338c1b609dd425d8c3abfed726343250c6764a5e3d8e58b93020f793"
     },
     {
       "path": "docs/ARCHITECTURE.md",
       "domain": "governance-build-release",
       "sha256": "6a06afb96128cf33011a4395d097012fd1c21926dfa66cc6665aa66139bfa604"
+    },
+    {
+      "path": "docs/ASTRO-DESIGN-SYSTEM.md",
+      "domain": "governance-build-release",
+      "sha256": "d024659b33b9aa09062edca5de64629a6698b6a0ffb4613a34766180d0fee138"
     },
     {
       "path": "docs/ASTRO-PRIVACY-INTEGRATION.md",
@@ -475,12 +485,12 @@
     {
       "path": "package.json",
       "domain": "governance-build-release",
-      "sha256": "be108290287b971e783bedda875e89ff1d3156f780f5e80fa51c89bd1d83a3ac"
+      "sha256": "f53762d9bf7c5e982de02aa77e650a00d2f00b459856e287bacb7e6b96155d37"
     },
     {
       "path": "playwright.config.ts",
       "domain": "governance-build-release",
-      "sha256": "7cf68cccf445edbfd1ffece3c40e4d6aad5e3b77e0f56222d5571c4e071d2ea3"
+      "sha256": "85021d5ea6d17e423756155fe362ffa36354fe9a387b260b5286be18dd467392"
     },
     {
       "path": "playwright.layout.config.ts",
@@ -501,6 +511,56 @@
       "path": "public/art/maya-features.png",
       "domain": "locale-theme-visual",
       "sha256": "806918bfc1062f259a821d0947a8f625f2cdd4ddca09b718e017447ce0ba7038"
+    },
+    {
+      "path": "public/art/universe/account.webp",
+      "domain": "locale-theme-visual",
+      "sha256": "0e4f6c5a50e4ca16a82b2ffad25cb4462efe32564a38c59d57cacb884e0083f6"
+    },
+    {
+      "path": "public/art/universe/astro.webp",
+      "domain": "locale-theme-visual",
+      "sha256": "f00aab4a7e95225a165e5cabb9f9e7418a2897b4e41f2a155c071029c660f483"
+    },
+    {
+      "path": "public/art/universe/dream.webp",
+      "domain": "locale-theme-visual",
+      "sha256": "ff4bb4cd2b0f66e847227075fe0d2acbb62822e254eb4f7b91cfb33d42eaa629"
+    },
+    {
+      "path": "public/art/universe/hero.webp",
+      "domain": "locale-theme-visual",
+      "sha256": "d6c916577f1326533a32a108e278373c9d381ad2c0d794e1e326c22824a35e79"
+    },
+    {
+      "path": "public/art/universe/maya.webp",
+      "domain": "locale-theme-visual",
+      "sha256": "9f43997ee74fc20b2b604f7c06771130ffc5d2b5d53361df08d583b1a6d3f955"
+    },
+    {
+      "path": "public/art/universe/palm.webp",
+      "domain": "locale-theme-visual",
+      "sha256": "6d5c44492440aa2457ed11aaa918afddfef9d96978fafdc11415cd15f9afadcb"
+    },
+    {
+      "path": "public/art/universe/saved.webp",
+      "domain": "locale-theme-visual",
+      "sha256": "beb6d663a5fd3a7caa07aedf34c76dd29b58f6da66df4a0c53582f1c1f83cc05"
+    },
+    {
+      "path": "public/art/universe/today.webp",
+      "domain": "locale-theme-visual",
+      "sha256": "0f99573d9a60970edd6b4a9a0aed94e286eb0b08f176ba1f9be5351ad11e7b0f"
+    },
+    {
+      "path": "public/art/welcome-universe.webp",
+      "domain": "locale-theme-visual",
+      "sha256": "bcb3404cf5755c0a2d7c95e2408c94e98f4ae4d5a5b35d9f06c5428b5f712ece"
+    },
+    {
+      "path": "public/art/welcome-zodiac.svg",
+      "domain": "locale-theme-visual",
+      "sha256": "0f4ebfdd551e34a70b87eb1fbb4fb883cd382269bf6058726ccf45baad3ebfb4"
     },
     {
       "path": "public/brand/orbis-maya.png",
@@ -535,12 +595,12 @@
     {
       "path": "quality/astro-contract-map.json",
       "domain": "governance-build-release",
-      "sha256": "fbfcdbc66a89b38a994298546793cbca9607d32b48caa398c22bd82e07015614"
+      "sha256": "9d06798c27661bca0da2ac245aab4768bd1ee3110637353ac07f72784a73647f"
     },
     {
       "path": "quality/astro-domain-registry.json",
       "domain": "governance-build-release",
-      "sha256": "69e2d0046551b52299615af54776ac73d3e3277005c34122a43bab8b9defc3be"
+      "sha256": "385c77973528ad0ab691d3f4f19a00c9d95a6752d3bf82a257f3f5ee4541f08d"
     },
     {
       "path": "README.md",
@@ -580,7 +640,7 @@
     {
       "path": "scripts/check-internal-qa.py",
       "domain": "governance-build-release",
-      "sha256": "abdc3f02c2e97fb1d6ad834f56b7b8539e4133650b474f3cb4d54b2f38a1766d"
+      "sha256": "11c6a67f4715c7f1b4b265c928779de111ea7cf84e26e89de65e9fb6b806dbff"
     },
     {
       "path": "scripts/check-native-coverage.py",
@@ -598,6 +658,41 @@
       "sha256": "921c3feaaf5ee3d9c51c4f350519afc8b7063cac47be8685ddd0c5c07d3b54ff"
     },
     {
+      "path": "scripts/oqe/astro.mjs",
+      "domain": "governance-build-release",
+      "sha256": "6d53c44bc922038e92f61654b82c364eeba86f766eccccc522b5aeb4600a0619"
+    },
+    {
+      "path": "scripts/oqe/astro.test.mjs",
+      "domain": "governance-build-release",
+      "sha256": "bd43378dfb073b27a51f28fccc5f61011824856645d99d1b5258aca14df153e8"
+    },
+    {
+      "path": "scripts/oqe/check.mjs",
+      "domain": "governance-build-release",
+      "sha256": "b70160ddbc600daf8c0ad518f61e44ea27ef32d7e5d0d9461dee44f3b054fbd4"
+    },
+    {
+      "path": "scripts/oqe/core.mjs",
+      "domain": "governance-build-release",
+      "sha256": "ee9f2c762361dc0d8401c00dd1246273351d95454174112f2422ea8d9288673e"
+    },
+    {
+      "path": "scripts/oqe/javascript.mjs",
+      "domain": "governance-build-release",
+      "sha256": "a182232a1ec8f4af754780e302c54eb8ce2d6e8b0ed0d66856cdaf3367643560"
+    },
+    {
+      "path": "scripts/oqe/live-config.test.mjs",
+      "domain": "governance-build-release",
+      "sha256": "97862d9d15a349535fd841590d6f51d40dc717524890f39577d6f98f8bd245ea"
+    },
+    {
+      "path": "scripts/oqe/README.md",
+      "domain": "governance-build-release",
+      "sha256": "1541a04b99e56eb5bb12fa2454cb64326f7fc157cfe06cd8043435325db0f57a"
+    },
+    {
       "path": "scripts/orbis-local-report.sh",
       "domain": "governance-build-release",
       "sha256": "76e1f62b4884e36c5b0de28168be670bc04fb5994bb2eaefdf868cfe55df9c1a"
@@ -605,12 +700,17 @@
     {
       "path": "scripts/quality-preflight.sh",
       "domain": "governance-build-release",
-      "sha256": "92748381bb66c9d61b25d6eb5a97962c1674e1c1f5999ba91d5310eb4b42a17e"
+      "sha256": "b8d8b84f8e79a1a3426abbbb298cf2c06a29831a07ad74aaf26363b30f771ca4"
     },
     {
       "path": "scripts/sonar-strict-gate.mjs",
       "domain": "governance-build-release",
       "sha256": "33f22257f82c7bba1d32d6a5946a4282274ad2eb03ef4551445fe28b377f61d2"
+    },
+    {
+      "path": "scripts/validate-live-auth-config.mjs",
+      "domain": "governance-build-release",
+      "sha256": "0fd6ca110d11967ad49ff7230de20728889a3d73b4f7226ba42131038a36508f"
     },
     {
       "path": "scripts/validate-workflows.mjs",
@@ -650,7 +750,7 @@
     {
       "path": "src/App.tsx",
       "domain": "shell-navigation",
-      "sha256": "b8fcb800c71585d55b446024e0954ba0afae580d3c09608515c3eb4420284b2f"
+      "sha256": "2b95f459249680edeaa88f710328a89974a82447829d9498e469eff6514f79c0"
     },
     {
       "path": "src/astro/astro.css",
@@ -713,14 +813,24 @@
       "sha256": "511881852e5d28387b1477a507821913b8b2bcd18f72a1c9c99a84b3e6166f6a"
     },
     {
+      "path": "src/auth/AccountEntryForm.tsx",
+      "domain": "central-auth-association",
+      "sha256": "ca0d814458611e81daec17b96e22a5bd8a0f97b356f78dc1612b0c925e9f1c9a"
+    },
+    {
       "path": "src/auth/AccountScreen.tsx",
       "domain": "central-auth-association",
-      "sha256": "54205f5a1ce47a9a75d6b841c28546df6a2a8887b24bf135c62f8e3e33f9861e"
+      "sha256": "77fc5c85b1d86d78d8d41b2cd483c47aab13e09906383d893f967fd48af3da6a"
     },
     {
       "path": "src/auth/astro-association.ts",
       "domain": "central-auth-association",
       "sha256": "168c1c29b426b5bad150c38d95d67b1d19aa5f6b99edd9be01c6635a4132c37d"
+    },
+    {
+      "path": "src/auth/central.ts",
+      "domain": "central-auth-association",
+      "sha256": "40f3a9654711c8027e7fa3646fef280d550818c756aec9bcd0e679a487cc72e9"
     },
     {
       "path": "src/auth/client.ts",
@@ -733,6 +843,11 @@
       "sha256": "d3d497d4e8e676aa181e28f527bd798882c1f320b0e32bbe127633d6eaedc9b4"
     },
     {
+      "path": "src/auth/GoogleAccountButton.tsx",
+      "domain": "central-auth-association",
+      "sha256": "355e7bff50bae5cbd86ab2423cdede4959ca6287ac6cc6f6591abaca7194e707"
+    },
+    {
       "path": "src/auth/orbis-identity.ts",
       "domain": "central-auth-association",
       "sha256": "44eed2e10664bf7aae426360d0c6407774d4d77b02410d64ae431139a78de884"
@@ -743,6 +858,11 @@
       "sha256": "b380a7822cb18c10957b46346b1dbde7c8a57d6742830eaaba1f13358b557883"
     },
     {
+      "path": "src/auth/PrivacyAccountLogin.tsx",
+      "domain": "central-auth-association",
+      "sha256": "dd2fba48a4681c0310594693230668a4245d86e2f8654004b546d5b8c443268e"
+    },
+    {
       "path": "src/auth/recovery.ts",
       "domain": "central-auth-association",
       "sha256": "d3d632f7e9294567374cc3618b527330d53e458f0e1156f6627c3e4b9302c5f9"
@@ -750,7 +870,7 @@
     {
       "path": "src/auth/store.ts",
       "domain": "central-auth-association",
-      "sha256": "44a63d288d5ad783786ec3dbebc77eb94ffcd220f433f1c8d8d31abf5929a0d5"
+      "sha256": "f9a9ef85ce0c4fe816f30a00120f36bf43f641aa7327acd3638f3981f40393f7"
     },
     {
       "path": "src/auth/use-astro-association.ts",
@@ -760,7 +880,7 @@
     {
       "path": "src/auth/WelcomeScreen.tsx",
       "domain": "central-auth-association",
-      "sha256": "712cde47d458ac04f393117c47ad5cb41fbeda6c383f62d9383d9ecb26dbd48c"
+      "sha256": "bb9b4168f6e3d84ea14ca552f2e3f050b0f74ba2d1b5401ffd6cd7f6c892591e"
     },
     {
       "path": "src/chat/AttachmentPicker.tsx",
@@ -815,7 +935,7 @@
     {
       "path": "src/design/BottomNav.tsx",
       "domain": "shell-navigation",
-      "sha256": "e4d95a15f0ed1655194b5e547fc56ba235e767afad3b6f1efc1265257987a180"
+      "sha256": "89a55dd28b3026582288ac85251b067ab99eb2a202d931aaa0a6becd4b2472b2"
     },
     {
       "path": "src/design/ChatComposer.tsx",
@@ -833,14 +953,19 @@
       "sha256": "f40f94c62524a546a6a3a57c97c2ae3b8458a2477aebbb86306d3ffd1b45ab87"
     },
     {
+      "path": "src/design/GuestScreen.tsx",
+      "domain": "shell-navigation",
+      "sha256": "a7ca580bd02519bc872f80b30cb9d4eb06abdf386a2bb94a06b9fba967914c79"
+    },
+    {
       "path": "src/design/HomeScreen.tsx",
       "domain": "shell-navigation",
-      "sha256": "166fda9f5b126c7dfd1c6a14e937cd308d98fa7846a444fee86c32da625cb6e7"
+      "sha256": "42aac99e8daae69cd8a41baecb9cddb3ebcae58ec9ce3afd98ee56c0204f4a2e"
     },
     {
       "path": "src/design/Icon.tsx",
       "domain": "shell-navigation",
-      "sha256": "e9bee2050d0ae77977a6869962e5a077b71ae2a1e83be2785b851982d975e401"
+      "sha256": "b1bd2b67c740021919dddd8c05e49cb7660cefb1b4d8dd9129a58ebbde2a5d92"
     },
     {
       "path": "src/design/Kundli.tsx",
@@ -861,6 +986,41 @@
       "path": "src/design/ThemeSelector.tsx",
       "domain": "locale-theme-visual",
       "sha256": "c15223025b11c8d3f96f416b871737d14d2a605534cbcb6706a93e5c7a05f75d"
+    },
+    {
+      "path": "src/design/universe/account.css",
+      "domain": "locale-theme-visual",
+      "sha256": "5331bc70f6006dae918862c0f8d4310064dafb4c5de704879c74e02aae202e43"
+    },
+    {
+      "path": "src/design/universe/display-name.ts",
+      "domain": "locale-theme-visual",
+      "sha256": "dafdbef9993d03d923c3deeb3a3fb6accad6a4f5f977acbdff8a24cab4a4d83f"
+    },
+    {
+      "path": "src/design/universe/home-copy.ts",
+      "domain": "locale-theme-visual",
+      "sha256": "4b24a87cc963d480e8865fc852dc8d3f52e47a04834f5df2d9c66eea4908cdd4"
+    },
+    {
+      "path": "src/design/universe/home.css",
+      "domain": "locale-theme-visual",
+      "sha256": "0a7ccf9dc73c743d94e640cb70756871690f34503b54e4bef7c1e0e32dd537d6"
+    },
+    {
+      "path": "src/design/universe/HomeCard.tsx",
+      "domain": "locale-theme-visual",
+      "sha256": "f51eba9201e54f5fa5134c0bbf7a7a1c4aeb861b4b8ba8c83293530825ce46dd"
+    },
+    {
+      "path": "src/design/universe/language.css",
+      "domain": "locale-theme-visual",
+      "sha256": "d0f2f44bd98cca4ca999ecd9b4f67a1d41c8ad72961556b0858df09f5373d662"
+    },
+    {
+      "path": "src/design/universe/welcome.css",
+      "domain": "locale-theme-visual",
+      "sha256": "442466123a185adf4bf1c72bcf9d2247ee3da79d6e1a6c0eba911789220135b5"
     },
     {
       "path": "src/design/Workspace.tsx",
@@ -920,7 +1080,7 @@
     {
       "path": "src/LanguagePicker.tsx",
       "domain": "locale-theme-visual",
-      "sha256": "54895a1694f9464fe4402cb5dc91fc3fbde97bb8db5b20b73abd2be10e28bf83"
+      "sha256": "b9925f0eae881c9b33d05cdc4eb3611eb2b291b3a83420559ac42b31cf9a1c6e"
     },
     {
       "path": "src/listKeys.ts",
@@ -1149,7 +1309,7 @@
     {
       "id": "src/App.tsx:1867698489f6cde8:1",
       "file": "src/App.tsx",
-      "line": 92,
+      "line": 100,
       "tag": "button",
       "domain": "shell-navigation",
       "attributes": [
@@ -1161,7 +1321,7 @@
     {
       "id": "src/App.tsx:678033cc436d62a1:1",
       "file": "src/App.tsx",
-      "line": 92,
+      "line": 100,
       "tag": "a",
       "domain": "shell-navigation",
       "attributes": [
@@ -1172,7 +1332,7 @@
     {
       "id": "src/App.tsx:735d56c24b46efb0:1",
       "file": "src/App.tsx",
-      "line": 121,
+      "line": 133,
       "tag": "button",
       "domain": "shell-navigation",
       "attributes": [
@@ -1185,7 +1345,7 @@
     {
       "id": "src/App.tsx:2f9af28b616bbeb8:1",
       "file": "src/App.tsx",
-      "line": 122,
+      "line": 134,
       "tag": "a",
       "domain": "shell-navigation",
       "attributes": [
@@ -1198,7 +1358,7 @@
     {
       "id": "src/App.tsx:d64e995d9c2221ba:1",
       "file": "src/App.tsx",
-      "line": 123,
+      "line": 135,
       "tag": "a",
       "domain": "shell-navigation",
       "attributes": [
@@ -1511,9 +1671,145 @@
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
+      "id": "src/auth/AccountEntryForm.tsx:4eeb0da4b4391a12:1",
+      "file": "src/auth/AccountEntryForm.tsx",
+      "line": 20,
+      "tag": "input",
+      "domain": "central-auth-association",
+      "attributes": [
+        "autoComplete",
+        "disabled",
+        "maxLength",
+        "name",
+        "placeholder",
+        "required",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/AccountEntryForm.tsx:f8b02540f613783f:1",
+      "file": "src/auth/AccountEntryForm.tsx",
+      "line": 21,
+      "tag": "button",
+      "domain": "central-auth-association",
+      "attributes": [
+        "aria-label",
+        "aria-pressed",
+        "className",
+        "disabled",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/AccountEntryForm.tsx:75a9d61a2ed91504:1",
+      "file": "src/auth/AccountEntryForm.tsx",
+      "line": 30,
+      "tag": "a",
+      "domain": "central-auth-association",
+      "attributes": [
+        "aria-label",
+        "className",
+        "href"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/AccountEntryForm.tsx:a36a508c7eed85a9:1",
+      "file": "src/auth/AccountEntryForm.tsx",
+      "line": 36,
+      "tag": "form",
+      "domain": "central-auth-association",
+      "attributes": [
+        "key",
+        "noValidate",
+        "onSubmit",
+        "ref"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/AccountEntryForm.tsx:eb8ff527a8428320:1",
+      "file": "src/auth/AccountEntryForm.tsx",
+      "line": 37,
+      "tag": "input",
+      "domain": "central-auth-association",
+      "attributes": [
+        "autoComplete",
+        "disabled",
+        "maxLength",
+        "name",
+        "placeholder",
+        "required"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/AccountEntryForm.tsx:9cc5259e68dec25b:1",
+      "file": "src/auth/AccountEntryForm.tsx",
+      "line": 38,
+      "tag": "input",
+      "domain": "central-auth-association",
+      "attributes": [
+        "autoComplete",
+        "disabled",
+        "inputMode",
+        "maxLength",
+        "name",
+        "placeholder",
+        "required",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/AccountEntryForm.tsx:4f614b42f938569f:1",
+      "file": "src/auth/AccountEntryForm.tsx",
+      "line": 41,
+      "tag": "button",
+      "domain": "central-auth-association",
+      "attributes": [
+        "className",
+        "disabled",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/AccountEntryForm.tsx:72440aa70bcf8292:1",
+      "file": "src/auth/AccountEntryForm.tsx",
+      "line": 42,
+      "tag": "button",
+      "domain": "central-auth-association",
+      "attributes": [
+        "aria-label",
+        "className",
+        "disabled",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/AccountEntryForm.tsx:48ebd050a2cc2cb0:1",
+      "file": "src/auth/AccountEntryForm.tsx",
+      "line": 47,
+      "tag": "button",
+      "domain": "central-auth-association",
+      "attributes": [
+        "aria-label",
+        "disabled",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
       "id": "src/auth/AccountScreen.tsx:92ed13150f1e736b:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 83,
+      "line": 85,
       "tag": "form",
       "domain": "central-auth-association",
       "attributes": [
@@ -1525,7 +1821,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:3053a4695d11a78a:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 84,
+      "line": 86,
       "tag": "input",
       "domain": "central-auth-association",
       "attributes": [
@@ -1540,7 +1836,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:73cf1e70c13f6875:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 84,
+      "line": 86,
       "tag": "input",
       "domain": "central-auth-association",
       "attributes": [
@@ -1555,7 +1851,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:511fd8cafe5a37fa:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 84,
+      "line": 86,
       "tag": "input",
       "domain": "central-auth-association",
       "attributes": [
@@ -1570,7 +1866,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:5cd7b9dce8af6ecc:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 85,
+      "line": 87,
       "tag": "button",
       "domain": "central-auth-association",
       "attributes": [
@@ -1583,145 +1879,10 @@
     {
       "id": "src/auth/AccountScreen.tsx:b7fb9103d3f69871:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 87,
+      "line": 89,
       "tag": "button",
       "domain": "central-auth-association",
       "attributes": [
-        "disabled",
-        "onClick",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/auth/AccountScreen.tsx:88e1ba41bddba384:1",
-      "file": "src/auth/AccountScreen.tsx",
-      "line": 95,
-      "tag": "button",
-      "domain": "central-auth-association",
-      "attributes": [
-        "aria-pressed",
-        "disabled",
-        "key",
-        "onClick",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/auth/AccountScreen.tsx:86fe0c9fc7226039:1",
-      "file": "src/auth/AccountScreen.tsx",
-      "line": 98,
-      "tag": "form",
-      "domain": "central-auth-association",
-      "attributes": [
-        "noValidate",
-        "onSubmit",
-        "ref"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/auth/AccountScreen.tsx:7046691654e5ecf7:1",
-      "file": "src/auth/AccountScreen.tsx",
-      "line": 99,
-      "tag": "input",
-      "domain": "central-auth-association",
-      "attributes": [
-        "autoComplete",
-        "disabled",
-        "maxLength",
-        "name",
-        "required"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/auth/AccountScreen.tsx:50f92182f423bff5:1",
-      "file": "src/auth/AccountScreen.tsx",
-      "line": 100,
-      "tag": "input",
-      "domain": "central-auth-association",
-      "attributes": [
-        "autoComplete",
-        "disabled",
-        "inputMode",
-        "maxLength",
-        "name",
-        "required",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/auth/AccountScreen.tsx:2b6b2d0fbca4aeac:1",
-      "file": "src/auth/AccountScreen.tsx",
-      "line": 101,
-      "tag": "input",
-      "domain": "central-auth-association",
-      "attributes": [
-        "autoComplete",
-        "disabled",
-        "maxLength",
-        "name",
-        "required",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/auth/AccountScreen.tsx:3056de60eba6bcd6:1",
-      "file": "src/auth/AccountScreen.tsx",
-      "line": 101,
-      "tag": "button",
-      "domain": "central-auth-association",
-      "attributes": [
-        "aria-label",
-        "aria-pressed",
-        "className",
-        "disabled",
-        "onClick",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/auth/AccountScreen.tsx:407091994c9425e8:1",
-      "file": "src/auth/AccountScreen.tsx",
-      "line": 102,
-      "tag": "input",
-      "domain": "central-auth-association",
-      "attributes": [
-        "autoComplete",
-        "disabled",
-        "maxLength",
-        "name",
-        "required",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/auth/AccountScreen.tsx:5cd7b9dce8af6ecc:2",
-      "file": "src/auth/AccountScreen.tsx",
-      "line": 103,
-      "tag": "button",
-      "domain": "central-auth-association",
-      "attributes": [
-        "className",
-        "disabled",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/auth/AccountScreen.tsx:526a914b94c5fd7f:1",
-      "file": "src/auth/AccountScreen.tsx",
-      "line": 105,
-      "tag": "button",
-      "domain": "central-auth-association",
-      "attributes": [
-        "className",
         "disabled",
         "onClick",
         "type"
@@ -1731,7 +1892,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:8800fc3039000bab:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 112,
+      "line": 96,
       "tag": "button",
       "domain": "central-auth-association",
       "attributes": [
@@ -1743,7 +1904,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:c66389de54967924:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 118,
+      "line": 102,
       "tag": "button",
       "domain": "central-auth-association",
       "attributes": [
@@ -1754,9 +1915,40 @@
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
+      "id": "src/auth/AccountScreen.tsx:181a661bcab113e0:1",
+      "file": "src/auth/AccountScreen.tsx",
+      "line": 104,
+      "tag": "PrivacyAccountLogin",
+      "domain": "central-auth-association",
+      "attributes": [
+        "busy",
+        "onRecover",
+        "onSubmit",
+        "onToggle",
+        "visible"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/AccountScreen.tsx:ede5330819ccd290:1",
+      "file": "src/auth/AccountScreen.tsx",
+      "line": 107,
+      "tag": "AccountEntryForm",
+      "domain": "central-auth-association",
+      "attributes": [
+        "busy",
+        "mode",
+        "onMode",
+        "onRecover",
+        "onSubmit",
+        "status"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
       "id": "src/auth/AccountScreen.tsx:e7919412eb6cb62a:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 124,
+      "line": 112,
       "tag": "a",
       "domain": "central-auth-association",
       "attributes": [
@@ -1769,12 +1961,24 @@
     {
       "id": "src/auth/AccountScreen.tsx:adfd2d831fc6bbaa:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 137,
+      "line": 125,
       "tag": "a",
       "domain": "central-auth-association",
       "attributes": [
         "className",
         "href"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/GoogleAccountButton.tsx:458c3c90dce03261:1",
+      "file": "src/auth/GoogleAccountButton.tsx",
+      "line": 90,
+      "tag": "button",
+      "domain": "central-auth-association",
+      "attributes": [
+        "onClick",
+        "type"
       ],
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
@@ -1791,21 +1995,123 @@
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
-      "id": "src/auth/WelcomeScreen.tsx:acfc6dd3c0bf37de:1",
-      "file": "src/auth/WelcomeScreen.tsx",
+      "id": "src/auth/PrivacyAccountLogin.tsx:0afe45928cd7d2b2:1",
+      "file": "src/auth/PrivacyAccountLogin.tsx",
+      "line": 10,
+      "tag": "form",
+      "domain": "central-auth-association",
+      "attributes": [
+        "noValidate",
+        "onSubmit"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/PrivacyAccountLogin.tsx:d480a2f563968dd0:1",
+      "file": "src/auth/PrivacyAccountLogin.tsx",
+      "line": 11,
+      "tag": "input",
+      "domain": "central-auth-association",
+      "attributes": [
+        "autoComplete",
+        "disabled",
+        "inputMode",
+        "maxLength",
+        "name",
+        "required",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/PrivacyAccountLogin.tsx:b78812c7a3ed32a8:1",
+      "file": "src/auth/PrivacyAccountLogin.tsx",
+      "line": 12,
+      "tag": "input",
+      "domain": "central-auth-association",
+      "attributes": [
+        "autoComplete",
+        "disabled",
+        "maxLength",
+        "name",
+        "required",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/PrivacyAccountLogin.tsx:7d24a3db6a44c7f0:1",
+      "file": "src/auth/PrivacyAccountLogin.tsx",
+      "line": 12,
+      "tag": "button",
+      "domain": "central-auth-association",
+      "attributes": [
+        "aria-label",
+        "aria-pressed",
+        "className",
+        "disabled",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/PrivacyAccountLogin.tsx:5cd7b9dce8af6ecc:1",
+      "file": "src/auth/PrivacyAccountLogin.tsx",
       "line": 13,
+      "tag": "button",
+      "domain": "central-auth-association",
+      "attributes": [
+        "className",
+        "disabled",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/PrivacyAccountLogin.tsx:680c9de73aae5ad1:1",
+      "file": "src/auth/PrivacyAccountLogin.tsx",
+      "line": 15,
+      "tag": "button",
+      "domain": "central-auth-association",
+      "attributes": [
+        "className",
+        "disabled",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/WelcomeScreen.tsx:dadfca2457b3da87:1",
+      "file": "src/auth/WelcomeScreen.tsx",
+      "line": 28,
       "tag": "a",
       "domain": "central-auth-association",
       "attributes": [
+        "aria-label",
         "className",
         "href"
       ],
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
-      "id": "src/auth/WelcomeScreen.tsx:b1eb0ba4df629b0f:1",
+      "id": "src/auth/WelcomeScreen.tsx:2c88cf332f72b781:1",
       "file": "src/auth/WelcomeScreen.tsx",
-      "line": 14,
+      "line": 29,
+      "tag": "a",
+      "domain": "central-auth-association",
+      "attributes": [
+        "aria-label",
+        "className",
+        "href"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/WelcomeScreen.tsx:93b838e8a08e3167:1",
+      "file": "src/auth/WelcomeScreen.tsx",
+      "line": 31,
       "tag": "a",
       "domain": "central-auth-association",
       "attributes": [
@@ -2259,41 +2565,60 @@
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
-      "id": "src/design/HomeScreen.tsx:d64e995d9c2221ba:1",
-      "file": "src/design/HomeScreen.tsx",
-      "line": 26,
+      "id": "src/design/GuestScreen.tsx:d25465407353998d:1",
+      "file": "src/design/GuestScreen.tsx",
+      "line": 13,
       "tag": "a",
       "domain": "shell-navigation",
       "attributes": [
         "aria-label",
+        "href"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/design/GuestScreen.tsx:ffbaafa6f1041afb:1",
+      "file": "src/design/GuestScreen.tsx",
+      "line": 17,
+      "tag": "summary",
+      "domain": "shell-navigation",
+      "attributes": [],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/design/GuestScreen.tsx:47ed8da0499c8c4c:1",
+      "file": "src/design/GuestScreen.tsx",
+      "line": 19,
+      "tag": "a",
+      "domain": "shell-navigation",
+      "attributes": [
         "className",
         "href"
       ],
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
-      "id": "src/design/HomeScreen.tsx:fd449f956be9e67f:1",
-      "file": "src/design/HomeScreen.tsx",
-      "line": 30,
-      "tag": "button",
-      "domain": "shell-navigation",
-      "attributes": [
-        "className",
-        "disabled",
-        "type"
-      ],
-      "evidence": "domain-linked; control-specific runtime proof not inferred"
-    },
-    {
-      "id": "src/design/HomeScreen.tsx:5d29408eddab5653:1",
-      "file": "src/design/HomeScreen.tsx",
-      "line": 32,
+      "id": "src/design/GuestScreen.tsx:1c1285365a2a712a:1",
+      "file": "src/design/GuestScreen.tsx",
+      "line": 19,
       "tag": "a",
       "domain": "shell-navigation",
       "attributes": [
         "className",
-        "href",
-        "key"
+        "href"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/design/HomeScreen.tsx:d72a4590fbaae939:1",
+      "file": "src/design/HomeScreen.tsx",
+      "line": 34,
+      "tag": "a",
+      "domain": "shell-navigation",
+      "attributes": [
+        "aria-label",
+        "className",
+        "href"
       ],
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
@@ -2325,6 +2650,18 @@
         "key",
         "onClick",
         "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/design/universe/HomeCard.tsx:dc5676ab360bc87e:1",
+      "file": "src/design/universe/HomeCard.tsx",
+      "line": 6,
+      "tag": "a",
+      "domain": "locale-theme-visual",
+      "attributes": [
+        "className",
+        "href"
       ],
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
@@ -2663,14 +3000,47 @@
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
-      "id": "src/LanguagePicker.tsx:92a4540812d6c678:1",
+      "id": "src/LanguagePicker.tsx:b96449902f29c47f:1",
       "file": "src/LanguagePicker.tsx",
-      "line": 6,
-      "tag": "select",
+      "line": 19,
+      "tag": "div",
       "domain": "locale-theme-visual",
       "attributes": [
-        "onChange",
-        "value"
+        "className",
+        "onKeyDown",
+        "ref"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/LanguagePicker.tsx:9b042ef7fc7f2eec:1",
+      "file": "src/LanguagePicker.tsx",
+      "line": 22,
+      "tag": "button",
+      "domain": "locale-theme-visual",
+      "attributes": [
+        "aria-controls",
+        "aria-expanded",
+        "aria-label",
+        "className",
+        "onClick",
+        "ref",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/LanguagePicker.tsx:2050955586a7113e:1",
+      "file": "src/LanguagePicker.tsx",
+      "line": 27,
+      "tag": "button",
+      "domain": "locale-theme-visual",
+      "attributes": [
+        "aria-pressed",
+        "key",
+        "lang",
+        "onClick",
+        "type"
       ],
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
@@ -3164,6 +3534,12 @@
       "path": "/api/v1/customer/maya/association"
     },
     {
+      "file": "src/auth/central.ts",
+      "line": 24,
+      "domain": "central-auth-association",
+      "path": "/api/v1/customer/"
+    },
+    {
       "file": "src/auth/orbis-identity.ts",
       "line": 13,
       "domain": "central-auth-association",
@@ -3209,19 +3585,37 @@
     },
     {
       "file": "src/App.tsx",
-      "line": 102,
+      "line": 115,
       "domain": "shell-navigation",
       "name": "DEV"
     },
     {
       "file": "src/App.tsx",
-      "line": 102,
+      "line": 115,
       "domain": "shell-navigation",
       "name": "VITE_MAYA_DESIGN_WORKSPACE"
     },
     {
       "file": "src/auth/astro-association.ts",
       "line": 31,
+      "domain": "central-auth-association",
+      "name": "VITE_ORBIS_CUSTOMER_API_URL"
+    },
+    {
+      "file": "src/auth/central.ts",
+      "line": 16,
+      "domain": "central-auth-association",
+      "name": "VITE_ORBIS_CUSTOMER_API_URL"
+    },
+    {
+      "file": "src/auth/central.ts",
+      "line": 17,
+      "domain": "central-auth-association",
+      "name": "VITE_SUPABASE_URL"
+    },
+    {
+      "file": "src/auth/central.ts",
+      "line": 24,
       "domain": "central-auth-association",
       "name": "VITE_ORBIS_CUSTOMER_API_URL"
     },
@@ -3239,13 +3633,13 @@
     },
     {
       "file": "src/auth/WelcomeScreen.tsx",
-      "line": 16,
+      "line": 33,
       "domain": "central-auth-association",
       "name": "DEV"
     },
     {
       "file": "src/auth/WelcomeScreen.tsx",
-      "line": 16,
+      "line": 33,
       "domain": "central-auth-association",
       "name": "VITE_MAYA_DESIGN_WORKSPACE"
     },
@@ -3318,6 +3712,17 @@
   ],
   "tests": [
     {
+      "path": "android/app/src/androidTest/java/com/orbisaideveloper/astro/GoogleIdentityTest.java",
+      "sha256": "0612f24522cfe9a8281634c522128dd4bb74e5557ba9ef4aabed85054fb8018d",
+      "explicitDomains": [
+        "android-native"
+      ],
+      "directSourceAnchors": [],
+      "domains": [
+        "android-native"
+      ]
+    },
+    {
       "path": "android/app/src/androidTest/java/com/orbisaideveloper/astro/InstalledTest.java",
       "sha256": "21119de1872e115002687248e9981b52221cafdc40596b6c341a11705575cb3d",
       "explicitDomains": [
@@ -3340,6 +3745,17 @@
       ]
     },
     {
+      "path": "android/app/src/test/java/com/orbisaideveloper/astro/OrbisGoogleIdentityTest.java",
+      "sha256": "7193cc40515ece76bac99a970053776ae384c9c45d2708b0ddcc912175e979f8",
+      "explicitDomains": [
+        "android-native"
+      ],
+      "directSourceAnchors": [],
+      "domains": [
+        "android-native"
+      ]
+    },
+    {
       "path": "android/app/src/test/java/com/orbisaideveloper/astro/SessionVaultTest.java",
       "sha256": "0b364a980fe6b9779078bd994893b65f8131534708574a25551a03a0dac0ccf6",
       "explicitDomains": [
@@ -3352,7 +3768,7 @@
     },
     {
       "path": "e2e/astro-privacy.spec.ts",
-      "sha256": "3172859efa147fac18c8d0cfac7028e094807eb0364b9a8d2d3d6d1dbb7c709f",
+      "sha256": "a799f5fdc9db6f2edceeb6adc86f3dfa8f34e6c4a4ee75c85f1bb8536ba18b9b",
       "explicitDomains": [
         "central-auth-association",
         "privacy-deletion-fence"
@@ -3389,7 +3805,7 @@
     },
     {
       "path": "e2e/maya-auth.spec.ts",
-      "sha256": "b6e25f249f913a87971903ca1693b95278b3983fb3b46e8234ec49933b37da91",
+      "sha256": "8044379ac2c431efaf114c4269daa562fb69a262c569f5c0ce8106d166ee8933",
       "explicitDomains": [
         "central-auth-association",
         "dream-analysis",
@@ -3406,7 +3822,7 @@
     },
     {
       "path": "e2e/maya-home.spec.ts",
-      "sha256": "4958d7595a9981faedc391f1c314e72026a44fbcfb91d02696a9019b8e45c4b5",
+      "sha256": "22729fbf14e936fb9736d3a388e636a2edfbdea50a1cb2fdac765fd6a6a60f5c",
       "explicitDomains": [
         "shell-navigation"
       ],
@@ -3417,7 +3833,7 @@
     },
     {
       "path": "e2e/maya-layout.spec.ts",
-      "sha256": "81d64515db6355237658efa023de9033d225f5e512d726c42e1920286e69b526",
+      "sha256": "226d6731e2b613bbc96acc77aa9d425c0415762a364a6725a2900f20abc2efae",
       "explicitDomains": [
         "locale-theme-visual",
         "birth-chart"
@@ -3430,7 +3846,7 @@
     },
     {
       "path": "e2e/sonar-style-regression.spec.ts",
-      "sha256": "4618f9718b3b11a90b686d30af4ca65b658734df2a032622a4d9fa5a0a2e536a",
+      "sha256": "f8e20f3cf04884f1b53946423f2ff97fb3da0eee4bc53b64cf3513756b0d0c23",
       "explicitDomains": [
         "locale-theme-visual",
         "governance-build-release"
@@ -3443,7 +3859,7 @@
     },
     {
       "path": "tests/account-recovery-boundaries.test.tsx",
-      "sha256": "89c97cfedc4353a309a15cf021fe76c48c71f71ae409aae175cd62d1accc38ff",
+      "sha256": "70ee89f9a8d0b1346b60c46e4e7ba3c1fb92d7b779533625f8a38d9fbe968785",
       "explicitDomains": [
         "central-auth-association"
       ],
@@ -3461,7 +3877,7 @@
     },
     {
       "path": "tests/account-screen.test.tsx",
-      "sha256": "a53e27b5493889a72b109dd219f786df2e92df5309ca04509f30da292804ea63",
+      "sha256": "e594adae9f18eaa1969fbdfe010c3ec71008caa6a257dd63aec075dd65a06611",
       "explicitDomains": [
         "central-auth-association"
       ],
@@ -3469,10 +3885,16 @@
         "src/App.tsx",
         "src/auth/AccountScreen.tsx",
         "src/auth/store.ts",
+        "src/ChatScreen.tsx",
+        "src/DreamScreen.tsx",
+        "src/HistoryScreen.tsx",
         "src/i18n.ts"
       ],
       "domains": [
         "central-auth-association",
+        "chat-attachments-voice",
+        "dream-analysis",
+        "history-storage",
         "locale-theme-visual",
         "shell-navigation"
       ]
@@ -3534,7 +3956,7 @@
     },
     {
       "path": "tests/App.test.tsx",
-      "sha256": "5e84475f4393d294419bfc11c232dceaf2dd3e436518b18ae4d879f02a488f80",
+      "sha256": "21a78aa8bb3376412971228c38f64cce7e19021a3a14c43a22d9b304b7f7bc39",
       "explicitDomains": [
         "shell-navigation"
       ],
@@ -3581,8 +4003,10 @@
     },
     {
       "path": "tests/astro-entry.test.tsx",
-      "sha256": "541770692d6d631d3ce6fb8549b15e7cc192d2f962137a42fd7ac40e602d8a6e",
-      "explicitDomains": [],
+      "sha256": "a2d5e1d5998b0901d4ca39f35de0f603cc74f6f85f87a848b8156082a7045117",
+      "explicitDomains": [
+        "shell-navigation"
+      ],
       "directSourceAnchors": [
         "src/App.tsx",
         "src/auth/AccountScreen.tsx",
@@ -3686,11 +4110,12 @@
     },
     {
       "path": "tests/auth-store.test.ts",
-      "sha256": "4e923a0b8df804a3828b4427a0602029de70ede10af71dcfea53b314a96f1b2e",
+      "sha256": "7bbb98570df8a6195266255dc0c91b4d73f0c4015013a9fc217623162488926d",
       "explicitDomains": [
         "central-auth-association"
       ],
       "directSourceAnchors": [
+        "src/auth/central.ts",
         "src/auth/store.ts"
       ],
       "domains": [
@@ -3797,6 +4222,23 @@
         "chat-attachments-voice",
         "locale-theme-visual",
         "shell-navigation"
+      ]
+    },
+    {
+      "path": "tests/central-google.test.tsx",
+      "sha256": "c7252b62e278f9df73d5e7029f1b2d54f8373cc864b0afeb050ce3273a5f21d2",
+      "explicitDomains": [
+        "central-auth-association",
+        "android-native"
+      ],
+      "directSourceAnchors": [
+        "src/android.ts",
+        "src/auth/GoogleAccountButton.tsx",
+        "src/auth/store.ts"
+      ],
+      "domains": [
+        "android-native",
+        "central-auth-association"
       ]
     },
     {
@@ -4554,7 +4996,7 @@
     },
     {
       "path": "tests/i18n.test.tsx",
-      "sha256": "f4ad3a02d150cdf2e2c38c6f44fd9cd9490c64ad9da92cdc07db39004e7af00b",
+      "sha256": "613e8e707ec61c7c875947471821ee68943c7e28544221600ad94f927d7d4493",
       "explicitDomains": [
         "locale-theme-visual"
       ],
@@ -4599,7 +5041,7 @@
     },
     {
       "path": "tests/maya-design.test.tsx",
-      "sha256": "f9066c192e7cae18bca686fffe048d9dbb3e8092b5dc89cb60481916e268845f",
+      "sha256": "6b943cbf62cad0bb8266d51c51d87802dabbfefb5545e400a092807c02800306",
       "explicitDomains": [
         "shell-navigation",
         "locale-theme-visual"
@@ -4896,7 +5338,7 @@
     },
     {
       "path": "tests/profile-ui-recovery.test.tsx",
-      "sha256": "8649a9f62bf6352e9c6efa7009fc40ea3c58b05a518d93ced5df1546b91713e6",
+      "sha256": "02d997947848569c1480120560cb0d420cc9af63eb1b49954b3e169457a3dd1a",
       "explicitDomains": [],
       "directSourceAnchors": [
         "src/astro/BirthLocationField.tsx",
@@ -5065,7 +5507,7 @@
     },
     {
       "path": "tests/test_internal_qa.py",
-      "sha256": "348598a7caeca196ffab1653aca7d4c3d057aa6d50da46c8fa89346713f68512",
+      "sha256": "426934d3b6eb2d3445dc87db53edd1e8758dc8d83de4c8cde3366c1d1e6491dc",
       "explicitDomains": [
         "governance-build-release"
       ],
@@ -5094,6 +5536,36 @@
       "directSourceAnchors": [],
       "domains": [
         "governance-build-release"
+      ]
+    },
+    {
+      "path": "tests/universe-assets.test.ts",
+      "sha256": "3aa3cb4747d557534d03134934ae503e614c59f591369dc913d58c4c394deff8",
+      "explicitDomains": [
+        "locale-theme-visual"
+      ],
+      "directSourceAnchors": [],
+      "domains": [
+        "locale-theme-visual"
+      ]
+    },
+    {
+      "path": "tests/universe-design.test.tsx",
+      "sha256": "044ffa7b116a6b7a6f4a6ad1f3fcff6300a1df54ed319c1e4c3e93372127f8f9",
+      "explicitDomains": [
+        "locale-theme-visual"
+      ],
+      "directSourceAnchors": [
+        "src/auth/AccountEntryForm.tsx",
+        "src/design/Artwork.tsx",
+        "src/design/universe/display-name.ts",
+        "src/design/universe/home-copy.ts",
+        "src/i18n.ts"
+      ],
+      "domains": [
+        "central-auth-association",
+        "locale-theme-visual",
+        "shell-navigation"
       ]
     },
     {
@@ -5159,7 +5631,8 @@
         "src/design/DesignScreen.tsx",
         "src/design/Artwork.tsx",
         "src/design/Icon.tsx",
-        "src/design/Workspace.tsx"
+        "src/design/Workspace.tsx",
+        "src/design/GuestScreen.tsx"
       ],
       "tests": [
         "tests/App.test.tsx",
@@ -5169,7 +5642,8 @@
         "tests/maya-workspaces.test.tsx",
         "tests/workspace-release-boundaries.test.tsx",
         "e2e/maya-home.spec.ts",
-        "e2e/maya-all-pages-layout.spec.ts"
+        "e2e/maya-all-pages-layout.spec.ts",
+        "tests/astro-entry.test.tsx"
       ],
       "contract": "Public preview is not an authenticated route; private navigation requires verified identity."
     },
@@ -5181,14 +5655,17 @@
         "src/design/copy.ts",
         "src/design/theme.ts",
         "src/design/ThemeSelector.tsx",
-        "public/"
+        "public/",
+        "src/design/universe/"
       ],
       "tests": [
         "tests/i18n.test.tsx",
         "tests/maya-design.test.tsx",
         "e2e/maya-layout.spec.ts",
         "e2e/sonar-style-regression.spec.ts",
-        "e2e/fixtures/cascade-baseline.spec.ts"
+        "e2e/fixtures/cascade-baseline.spec.ts",
+        "tests/universe-design.test.tsx",
+        "tests/universe-assets.test.ts"
       ],
       "contract": "Three supported languages and responsive visual checks; static asset inventory is not pixel parity."
     },
@@ -5200,6 +5677,7 @@
       "tests": [
         "tests/auth-client.test.ts",
         "tests/auth-store.test.ts",
+        "tests/central-google.test.tsx",
         "tests/account-screen.test.tsx",
         "tests/account-recovery-boundaries.test.tsx",
         "tests/orbis-identity.test.tsx",
@@ -5208,7 +5686,7 @@
         "e2e/maya-auth.spec.ts",
         "e2e/astro-privacy.spec.ts"
       ],
-      "contract": "Central verified session, explicit Astro association only, no AI grant or independent identity. Production issuer and actual signup require staging evidence."
+      "contract": "Central password and explicit Google exchange, same verified Auth subject and canonical receipt, explicit Astro association only, no AI grant or independent identity. Production issuer and actual signup require staging evidence."
     },
     {
       "id": "privacy-deletion-fence",
@@ -5351,9 +5829,12 @@
       ],
       "tests": [
         "tests/android.test.tsx",
+        "tests/central-google.test.tsx",
         "tests/native-device-cleanup.test.ts",
         "android/app/src/test/java/com/orbisaideveloper/astro/SessionVaultTest.java",
+        "android/app/src/test/java/com/orbisaideveloper/astro/OrbisGoogleIdentityTest.java",
         "android/app/src/androidTest/java/com/orbisaideveloper/astro/InstalledTest.java",
+        "android/app/src/androidTest/java/com/orbisaideveloper/astro/GoogleIdentityTest.java",
         "android/app/src/androidTest/java/com/orbisaideveloper/astro/NativeCoverageTest.java"
       ],
       "contract": "Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; capture allowed by default; physical device and signed publishing separately required."
@@ -5417,9 +5898,12 @@
       {
         "id": "C01",
         "boundary": "Central Supabase Auth",
-        "route": "SDK sign-in/signup/verify/recovery/logout",
+        "route": "POST /api/v1/customer/login, signup, google/challenge, google; GET /api/v1/customer/session; SDK verified handoff, refresh, PKCE recovery, local logout",
         "clientSources": [
           "src/auth/client.ts",
+          "src/auth/central.ts",
+          "src/auth/GoogleAccountButton.tsx",
+          "src/auth/AccountScreen.tsx",
           "src/auth/store.ts",
           "src/auth/recovery.ts"
         ],
@@ -5548,6 +6032,7 @@
           "src/privacy/device-account-cleanup.ts",
           "android/app/src/main/AndroidManifest.xml",
           "android/app/src/main/java/com/orbisaideveloper/astro/SessionVault.java",
+          "android/app/src/main/java/com/orbisaideveloper/astro/OrbisGoogleIdentity.java",
           "android/app/src/main/java/com/orbisaideveloper/astro/MainActivity.java"
         ],
         "owner": "orbis-maya",

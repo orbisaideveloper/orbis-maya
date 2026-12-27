@@ -1,3 +1,6 @@
+import {renderHook} from '@testing-library/react'
+import {centralConfigured} from '../src/auth/central'
+import {useAuth} from '../src/auth/store'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createAuthStore } from '../src/auth/store'
@@ -8,8 +11,8 @@ function setup() {
   const api = {
     getUser: vi.fn().mockResolvedValue({ data: { user }, error: null }),
     onAuthStateChange: vi.fn((cb) => { callback = cb; return { data: { subscription: { unsubscribe } } } }),
-    signInWithPassword: vi.fn().mockResolvedValue({ data: { session: {} }, error: null }),
-    signUp: vi.fn().mockResolvedValue({ data: { session: null }, error: null }),
+    getSession: vi.fn().mockResolvedValue({data:{session:null}}),
+    setSession: vi.fn(async tokens=>({data:{session:tokens,user}})),
     signOut: vi.fn().mockResolvedValue({ error: null }),
   }
   const unsubscribe = vi.fn()
@@ -17,7 +20,19 @@ function setup() {
   return { store, api, user, unsubscribe, event: (session: object | null) => callback('SIGNED_IN', session) }
 }
 const flush = async () => { await Promise.resolve(); await Promise.resolve(); await Promise.resolve() }
-afterEach(() => vi.useRealTimers())
+afterEach(() => {vi.useRealTimers();vi.unstubAllGlobals();vi.unstubAllEnvs()})
+
+const customer={orbisIdentityId:'11111111-1111-7111-8111-111111111111',displayId:'ORB-U-23456789'}
+const receipt={version:'orbis.customer.v1',customer}
+function central(){
+  vi.stubEnv('VITE_ORBIS_CUSTOMER_API_URL','https://astro-admin.invalid')
+  vi.stubEnv('VITE_SUPABASE_URL','https://maya-auth.invalid')
+  const accessToken='header.'+btoa(JSON.stringify({sub:'user-one',exp:Math.floor(Date.now()/1000)+3600}))+'.signature'
+  const session={accessToken,refreshToken:'fixture',expiresIn:3600}
+  const request=vi.fn(async (url:string,options:RequestInit)=>Response.json(url.endsWith('/session') && options.method==='GET'?receipt:{...receipt,session}))
+  vi.stubGlobal('fetch',request)
+  return {request,session}
+}
 
 describe('Authenticated device session', () => {
   it('fails closed without configuration and never invokes account APIs', async () => {
@@ -94,30 +109,56 @@ describe('Authenticated device session', () => {
     await vi.advanceTimersByTimeAsync(10000); await request
     expect(store.getSnapshot().phase).toBe('error')
   })
-  it('signs in through shared Auth and validates the returned user', async () => {
-    const { store, api } = setup()
-    expect(await store.submit('login', 'one@example.com', 'password', '')).toBe('done')
-    expect(api.signInWithPassword).toHaveBeenCalledWith({ email: 'one@example.com', password: 'password' })
-    api.getUser.mockResolvedValue({ data: { user: null }, error: null })
-    expect(await store.submit('login', 'one@example.com', 'password', '')).toBe('failed')
+  it.each(['login','signup'] as const)('verifies Central %s before installing SDK tokens',async mode=>{
+    const {store,api}=setup()
+    const {request,session}=central()
+    expect(await store.submit(mode,'one@example.com','password','Name')).toBe('done')
+    expect(request.mock.calls[0][0]).toBe('https://astro-admin.invalid/api/v1/customer/'+mode)
+    expect(JSON.parse(String(request.mock.calls[0][1].body))).toEqual({identifier:'one@example.com',password:'password',...(mode==='signup'?{name:'Name'}:{})})
+    expect(api.getUser).toHaveBeenCalledWith(session.accessToken)
+    expect(api.setSession).toHaveBeenCalledWith({access_token:session.accessToken,refresh_token:session.refreshToken})
+    expect(store.getSnapshot().user?.id).toBe('user-one')
   })
-  it('creates only an Auth account and handles confirmation without claiming a session', async () => {
-    const { store, api } = setup()
-    expect(await store.submit('signup', 'one@example.com', 'password', 'Name')).toBe('confirm')
-    expect(api.signUp).toHaveBeenCalledWith({ email: 'one@example.com', password: 'password', options: { emailRedirectTo: 'http://localhost:3000/#/account', data: { display_name: 'Name' } } })
-    api.signUp.mockResolvedValue({ data: { session: {} }, error: null })
-    expect(await store.submit('signup', 'one@example.com', 'password', 'Name')).toBe('done')
+  it.each(['missing','expired','conflict','rejected','network','issuer','timeout','subject'])('rejects %s without persisting',async failure=>{
+    const {store,api}=setup()
+    const {request,session}=central()
+    if(failure==='missing')request.mockResolvedValueOnce(Response.json(receipt))
+    if(failure==='expired')session.expiresIn=0
+    if(failure==='conflict')request.mockResolvedValueOnce(Response.json({...receipt,session})).mockResolvedValueOnce(Response.json({...receipt,customer:{...customer,displayId:'ORB-U-2345678A'}}))
+    if(failure==='rejected')request.mockResolvedValueOnce(new Response(null,{status:401}))
+    if(failure==='network')request.mockRejectedValueOnce(new Error('offline'))
+    if(failure==='issuer')vi.stubEnv('VITE_SUPABASE_URL','https://wrong.invalid')
+    if(failure==='timeout')request.mockRejectedValueOnce(new DOMException('Timeout','TimeoutError'))
+    if(failure==='subject')api.getUser.mockResolvedValueOnce({data:{user:null}})
+    expect(await store.submit('signup','one@example.com','password','Name')).toBe('failed')
+    expect(api.setSession).not.toHaveBeenCalled()
+    if(failure==='issuer')expect(request).not.toHaveBeenCalled()
   })
-  it('returns safe failures for rejected credentials, network errors and timeouts', async () => {
-    const { store, api } = setup()
-    api.signInWithPassword.mockResolvedValue({ data: {}, error: new Error('secret') })
-    expect(await store.submit('login', 'one@example.com', 'password', '')).toBe('failed')
-    api.signUp.mockRejectedValue(new Error('secret'))
-    expect(await store.submit('signup', 'one@example.com', 'password', '')).toBe('failed')
-    vi.useFakeTimers(); api.signUp.mockReturnValue(new Promise(() => undefined))
-    const attempt = store.submit('signup', 'one@example.com', 'password', '')
-    await vi.advanceTimersByTimeAsync(10000)
-    expect(await attempt).toBe('failed')
+  it('clears rejected handoff tokens even if revocation fails, preserving local records',async()=>{
+    const {store,api}=setup()
+    central()
+    localStorage.setItem('orbis-maya-auth-v1','fixture')
+    localStorage.setItem('fixture-history','preserved')
+    api.getUser.mockResolvedValueOnce({data:{user:{id:'user-one'}}}).mockResolvedValueOnce({data:{user:{id:'other'}}})
+    api.signOut.mockRejectedValueOnce(new Error('offline'))
+    expect(await store.submit('login','one@example.com','password','')).toBe('failed')
+    expect(store.getSnapshot().user).toBeNull()
+    expect(localStorage.getItem('orbis-maya-auth-v1')).toBeNull()
+    expect(localStorage.getItem('fixture-history')).toBe('preserved')
+    localStorage.removeItem('fixture-history')
+  })
+  it('rejects overlapping attempts and a late response after logout',async()=>{
+    const {store,api}=setup()
+    const {request,session}=central()
+    let release!:()=>void
+    request.mockImplementationOnce(()=>new Promise(resolve=>{release=()=>resolve(Response.json({...receipt,session}))}))
+    const first=store.submit('login','one@example.com','password','')
+    await vi.waitFor(()=>expect(request).toHaveBeenCalled())
+    expect(await store.submit('login','two@example.com','password','')).toBe('failed')
+    await store.logout()
+    release()
+    expect(await first).toBe('failed')
+    expect(api.setSession).not.toHaveBeenCalled()
   })
   it('signs out this device, clears visible identity and reports failures safely', async () => {
     const { store, api } = setup()
@@ -131,4 +172,39 @@ describe('Authenticated device session', () => {
     expect(await store.logout()).toBe('failed')
     expect(store.getSnapshot()).toEqual({ phase: 'error', user: null })
   })
+})
+
+it('pins the staging origin to its actual issuer and leaves offline hooks unconfigured',()=>{
+  const hook=renderHook(()=>useAuth())
+  expect(hook.result.current.phase).toBe('unconfigured')
+  hook.unmount()
+  vi.stubEnv('VITE_ORBIS_CUSTOMER_API_URL','https://orbis-admin-staging.onrender.com')
+  expect(centralConfigured()).toBe(false)
+  vi.stubEnv('VITE_SUPABASE_URL','https://aqcwhqdzniruvoqwfsij.supabase.co')
+  expect(centralConfigured()).toBe(true)
+})
+it('keeps a resumed session mounted while verifying',async()=>{
+  const {store}=setup()
+  await store.verify()
+  const check=store.verify(true)
+  expect(store.getSnapshot().phase).toBe('signed-in')
+  await check
+})
+it.each(['cancel','different','revoke-error'])('never publishes an unverified SDK handoff on %s',async problem=>{
+  const {store,api,event,user}=setup()
+  central()
+  const stop=store.subscribe(vi.fn())
+  await flush()
+  event(null)
+  api.setSession.mockImplementationOnce(async tokens=>{
+    event(tokens)
+    expect(store.getSnapshot().user).toBeNull()
+    if(problem==='cancel')expect(await store.logout()).toBe('failed')
+    return {data:{session:tokens,user:problem==='cancel'?user:{...user,id:'other'}}}
+  })
+  if(problem==='revoke-error')api.signOut.mockResolvedValueOnce({error:new Error('offline')})
+  expect(await store.submit('login',user.email,'fixture','')).toBe('failed')
+  expect(api.signOut).toHaveBeenCalledWith({scope:'local'})
+  expect(store.getSnapshot()).toEqual({phase:'error',user:null})
+  stop()
 })

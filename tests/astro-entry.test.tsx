@@ -12,14 +12,19 @@ vi.mock('../src/auth/recovery',()=>({requestRecovery:mock.recovery,resetPassword
 beforeEach(()=>{localStorage.clear();setLocale('bn');setTheme('astral-blue');window.history.replaceState(null,'','/');mock.state={phase:'signed-out',user:null};mock.submit.mockReset().mockResolvedValue('done');mock.recovery.mockReset().mockResolvedValue(true);mock.reset.mockReset().mockResolvedValue(true)})
 afterEach(()=>{cleanup();vi.restoreAllMocks()})
 
-it('shows welcome before login, preserves the original emblem and keeps Ask Maya across themes',()=>{
+it('shows the owner-approved Universe welcome, no duplicate logo, and keeps Ask Maya across themes',()=>{
  const view=render(<App/>)
  for(const theme of ['astral-blue','astral-gold','plain-light'] as const){
   act(()=>setTheme(theme))
   expect(screen.getByRole('heading',{name:'Astro Kundli'})).toBeInTheDocument()
   expect(screen.getByText('Ask Maya')).toBeInTheDocument()
   expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
-  expect(view.container.querySelector('.entry-brand img')).toHaveAttribute('src','/brand/orbis-maya.png')
+  expect(view.container.querySelector('.entry-brand img')).not.toBeInTheDocument()
+  expect(view.container.querySelector('img[src="/art/welcome-zodiac.svg"]')).toBeInTheDocument()
+  expect(view.container.querySelector('img[src="/art/welcome-palmistry.svg"]')).not.toBeInTheDocument()
+  expect(screen.getByRole('link',{name:'সাইন ইন'})).toHaveAttribute('href','?account-mode=login#/account')
+  expect(screen.getByRole('link',{name:'সাইন আপ'})).toHaveAttribute('href','?account-mode=signup#/account')
+  expect(screen.getByRole('link',{name:'গেস্ট হিসেবে দেখুন'})).toHaveAttribute('href','#/guest')
  }
 })
 it('keeps explicit development dashboard preview and never unlocks private normal routes',()=>{
@@ -57,7 +62,7 @@ it('requires a verified account before password reset and checks matching passwo
  const password=screen.getByLabelText('নতুন পাসওয়ার্ড'),confirmation=screen.getByLabelText('পাসওয়ার্ড আবার লিখুন')
  fireEvent.change(password,{target:{value:'long-password'}});fireEvent.change(confirmation,{target:{value:'wrong-password'}});fireEvent.submit(password.closest('form')!)
  expect(mock.reset).not.toHaveBeenCalled()
- fireEvent.change(confirmation,{target:{value:'long-password'}});fireEvent.submit(password.closest('form')!)
+ fireEvent.change(confirmation,{target:{value:'long-password'}});await act(async()=>{fireEvent.submit(password.closest('form')!)})
  expect(await screen.findByRole('status')).toHaveTextContent('পাসওয়ার্ড সংরক্ষিত হয়েছে')
  expect(mock.reset).toHaveBeenCalledWith('long-password')
 })
@@ -65,7 +70,9 @@ it('keeps account and welcome usable in all three languages',()=>{
  for(const locale of ['bn','en','hi'] as const){
   act(()=>setLocale(locale));const view=render(<WelcomeScreen/>)
   expect(screen.getByRole('heading',{name:'Astro Kundli'})).toBeInTheDocument()
-  expect(screen.getByText('Ask Maya')).toBeInTheDocument();view.unmount()
+  expect(screen.getByText('Ask Maya')).toBeInTheDocument()
+  expect(screen.getByRole('img',{name:{bn:'কুণ্ডলী ও রাশি',en:'Kundli & zodiac',hi:'कुंडली और राशि'}[locale]})).toBeInTheDocument()
+  expect(screen.getByRole('link',{name:{bn:'সাইন ইন',en:'Sign in',hi:'साइन इन'}[locale]})).toHaveAttribute('href','?account-mode=login#/account');view.unmount()
   const account=render(<AccountScreen/>);expect(account.container.querySelector('input[type="email"]')).toBeInTheDocument();account.unmount()
  }
 })
@@ -98,4 +105,18 @@ it('returns verified login to Home and logout through checking to the Login page
  expect(window.location.hash).toBe('#/account')
  expect(screen.getByLabelText('ইমেইল')).toBeInTheDocument()
  expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+})
+
+it('provides read-only guest examples without exposing private history or bypassing sign-in',()=>{
+ window.history.replaceState(null,'','/#/guest')
+ const view=render(<App/>)
+ expect(screen.getByRole('heading',{name:'গেস্ট হিসেবে দেখুন'})).toBeInTheDocument()
+ expect(screen.getByText('অ্যাকাউন্ট ছাড়াই Astro Kundli সম্পর্কে জানুন। এখানে শুধু নমুনা দেখানো হচ্ছে।')).toBeInTheDocument()
+ expect(view.container.querySelectorAll('.guest-experiences details')).toHaveLength(3)
+ expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+ expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+ expect(screen.getByRole('link',{name:'সাইন ইন'})).toHaveAttribute('href','?account-mode=login#/account')
+ expect(mock.submit).not.toHaveBeenCalled()
+ act(()=>{window.history.replaceState(null,'','/#/history');window.dispatchEvent(new HashChangeEvent('hashchange'))})
+ expect(screen.getByLabelText('পাসওয়ার্ড',{exact:true})).toBeInTheDocument()
 })

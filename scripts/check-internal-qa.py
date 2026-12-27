@@ -13,7 +13,7 @@ def require(condition, message):
     if not condition:
         raise ValueError(message)
 
-def manifest_check(path):
+def manifest_check(path, live=False):
     root = ET.parse(path).getroot()
     require(root.get('package') == PACKAGE, 'wrong package')
     code = root.get(ANDROID + 'versionCode', '')
@@ -24,7 +24,8 @@ def manifest_check(path):
     require(app.get(ANDROID + 'allowBackup') == 'false', 'backup enabled')
     require(app.get(ANDROID + 'usesCleartextTraffic') == 'false', 'cleartext enabled')
     permissions = {item.get(ANDROID + 'name') for item in root if item.tag.startswith('uses-permission')}
-    require(not {'android.permission.INTERNET', 'com.google.android.gms.permission.AD_ID'} & permissions, 'network or advertising permission')
+    require('com.google.android.gms.permission.AD_ID' not in permissions, 'advertising permission')
+    require(('android.permission.INTERNET' in permissions) == live, 'incorrect network permission for candidate mode')
     aliases = [item for item in app.findall('activity-alias') if item.get(ANDROID + 'name', '').endswith('.AuthReturn')]
     require(len(aliases) == 1 and aliases[0].get(ANDROID + 'enabled') == 'false', 'auth link enabled or missing')
     return code
@@ -41,13 +42,17 @@ def payload(path):
         return data
 
 def main(args):
-    require(len(args) in (2, 3), 'usage: manifest unsigned [signed]')
-    code = manifest_check(pathlib.Path(args[0]))
+    live = bool(args and args[0] == '--live-auth')
+    if live:
+        args = args[1:]
+    require(len(args) in (2, 3), 'usage: [--live-auth] manifest unsigned [signed]')
+    code = manifest_check(pathlib.Path(args[0]), live=live)
     original = payload(pathlib.Path(args[1]))
     if len(args) == 3:
         require(original == payload(pathlib.Path(args[2])), 'signed payload differs')
         print('Internal QA payload parity: PASS')
-    print(f'Internal QA manifest and bundle: PASS (versionCode {code})')
+    label = 'Internal Auth' if live else 'Internal QA'
+    print(f'{label} manifest and bundle: PASS (versionCode {code})')
 
 if __name__ == '__main__':
     main(sys.argv[1:])

@@ -42,3 +42,33 @@ for (const [width,height] of [[780,360],[800,1280],[1280,800],[1440,900]]) {
     }
   })
 }
+
+// Owner-approved V2 replaces the old Home visual baseline. Deliberate new
+// geometry/tokens are tested separately, never accepted as an arbitrary diff.
+test('approved Universe home: exact visual tokens, 2×3 layout and borderless navigation',async({page})=>{
+  await page.setViewportSize({width:393,height:852});await page.goto('/?maya-design=1#/')
+  await expect(page.locator('.universe-home')).toBeVisible()
+  const hero=page.locator('.universe-hero'),card=page.locator('.universe-card'),nav=page.locator('.dashboard-bottom-nav')
+  await expect(card).toHaveCount(6)
+  await expect(card.last()).toHaveAttribute('aria-disabled','true')
+  expect(await hero.evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toContain('/art/universe/hero.webp')
+  const box=await hero.boundingBox();expect(box!.height).toBeGreaterThanOrEqual(250);expect(box!.height).toBeLessThanOrEqual(258)
+  const grid=await page.locator('.universe-grid').boundingBox();expect(grid!.x).toBeGreaterThanOrEqual(13);expect(grid!.x).toBeLessThanOrEqual(15)
+  expect(grid!.y).toBeGreaterThanOrEqual(380);expect(grid!.y).toBeLessThanOrEqual(411)
+  expect(grid!.y+grid!.height).toBeLessThanOrEqual(770)
+  const navStyles=await nav.locator('a').evaluateAll(links=>links.map(link=>({active:link.getAttribute('aria-current'),color:getComputedStyle(link).color,background:getComputedStyle(link).backgroundColor,border:getComputedStyle(link).borderTopWidth})))
+  expect(navStyles.filter(item=>item.active==='page')).toHaveLength(1)
+  expect(navStyles[0].color).toBe('rgb(25, 59, 118)')
+  expect(navStyles.every(item=>item.background==='rgba(0, 0, 0, 0)'&&item.border==='0px')).toBe(true)
+  const picker=page.locator('.universe-home .lang-toggle')
+  await picker.click()
+  await expect(picker).toHaveAttribute('aria-expanded','true')
+  const menu=page.locator('.universe-home .lang-menu')
+  expect(await menu.evaluate(el=>({boxShadow:getComputedStyle(el).boxShadow,border:getComputedStyle(el).borderTopWidth,background:getComputedStyle(el).backgroundColor}))).toEqual({boxShadow:'none',border:'0px',background:'rgba(0, 0, 0, 0)'})
+  for(const language of ['English','हिन्दी','বাংলা']){
+    await menu.getByRole('button',{name:language,exact:true}).click()
+    await expect(picker).toContainText(language)
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+    if(language!=='বাংলা')await picker.click()
+  }
+})

@@ -69,7 +69,7 @@ describe('Account UI', () => {
   })
   it('shows generic credential failures without exposing backend detail', async () => {
     mocked.submit.mockResolvedValue('failed')
-    render(<AccountScreen />); fill('ইমেইল', 'user@example.com'); fill('পাসওয়ার্ড', 'password'); send()
+    render(<AccountScreen />); fill('ইমেইল', 'user@example.com'); fill('পাসওয়ার্ড', 'password'); await act(async()=>send())
     expect(await screen.findByRole('alert')).toHaveTextContent('অ্যাকাউন্ট যাচাই করা যায়নি')
   })
   it('handles signup confirmation and clears form data when switching modes', async () => {
@@ -105,14 +105,19 @@ describe('Account UI', () => {
     setLocale(language); render(<AccountScreen />)
     expect(screen.getByLabelText(email)).toBeInTheDocument()
     expect(screen.getByLabelText(password)).toBeInTheDocument()
-    expect(screen.getAllByRole('button', { name: login })).toHaveLength(2)
+    expect(screen.getAllByRole('button', { name: login })).toHaveLength(1)
   })
 })
 
 describe('Protected navigation', () => {
   it.each(['/dream', '/astro', '/chat', '/history'])('opens the feature only for verified users: %s', async (path) => {
     mocked.state = { phase: 'signed-in', user: { id: 'user-a', email: 'user@example.com' } }
-    window.history.replaceState(null, '', `/#${path}`); render(<App />)
+    // Resolve each lazy route before rendering so module compilation cannot race the UI assertion.
+    if (path === '/dream') await import('../src/DreamScreen')
+    if (path === '/chat') await import('../src/ChatScreen')
+    if (path === '/history') await import('../src/HistoryScreen')
+    window.history.replaceState(null, '', `/#${path}`)
+    await act(async () => { render(<App />) })
     if (path === '/history') {
       expect(await screen.findByText('স্থানীয় history পড়া বা পরিবর্তন করা যায়নি। আবার চেষ্টা করুন।')).toBeInTheDocument()
     } else if (path === '/dream') {
@@ -128,8 +133,34 @@ describe('Protected navigation', () => {
   })
   it('opens the explicit account route and translates document titles', async () => {
     window.history.replaceState(null, '', '/#/account'); setLocale('hi'); render(<App />)
-    expect(screen.getByRole('heading', { name: 'ORBIS अकाउंट' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Sign in' })).toBeInTheDocument()
     expect(document.documentElement.lang).toBe('hi')
     expect(document.title).toBe('Astro Kundli · ORBIS अकाउंट')
   })
+})
+
+it('privacy-only entry cannot create an account, independently toggles passwords and supports the existing login',async()=>{
+ window.history.replaceState(null,'','/?account-mode=signup#/delete-account')
+ mocked.submit.mockResolvedValue('confirm')
+ render(<AccountScreen privacyOnly/>)
+ expect(screen.queryByLabelText('নাম')).not.toBeInTheDocument()
+ expect(screen.queryByRole('button',{name:'অ্যাকাউন্ট তৈরি করুন'})).not.toBeInTheDocument()
+ fireEvent.click(screen.getByRole('button',{name:'পাসওয়ার্ড দেখান'}))
+ expect(screen.getByLabelText('পাসওয়ার্ড')).toHaveAttribute('type','text')
+ fireEvent.click(screen.getByRole('button',{name:'পাসওয়ার্ড লুকোন'}))
+ expect(screen.getByLabelText('পাসওয়ার্ড')).toHaveAttribute('type','password')
+ fill('ইমেইল','reviewer@example.test');fill('পাসওয়ার্ড','fixture-password')
+ await act(async()=>send())
+ expect(mocked.submit).toHaveBeenCalledWith('login','reviewer@example.test','fixture-password','')
+ expect(screen.getByRole('status')).toBeInTheDocument()
+ fireEvent.click(screen.getByRole('button',{name:'পাসওয়ার্ড ভুলে গেছেন?'}))
+ expect(screen.getByRole('button',{name:'পুনরুদ্ধারের ইমেইল পাঠান'})).toBeInTheDocument()
+})
+it('privacy-only login disables controls during its existing-account request',async()=>{
+ let finish!:(result:string)=>void
+ mocked.submit.mockReturnValue(new Promise(done=>{finish=done}))
+ render(<AccountScreen privacyOnly/>)
+ fill('ইমেইল','reviewer@example.test');fill('পাসওয়ার্ড','fixture-password');send()
+ expect(screen.getByRole('button',{name:'অপেক্ষা করুন…'})).toBeDisabled()
+ await act(async()=>finish('done'))
 })

@@ -6,10 +6,14 @@ test.beforeEach(async ({ page }) => {
   let commonProfile = { name: 'Sample customer', address: null as string | null, alternatePhone: null as string | null, dateOfBirth: null as string | null, gender: null as string | null }
   let revision = 0
   const profiles = new Map<number, { slot: number; relation: string; profile: Record<string, unknown> }>()
-  await page.route('https://orbis-admin-staging.onrender.com/api/v1/customer/**', route => {
+  await page.route('https://astro-admin.invalid/api/v1/customer/**', route => {
     const headers = { 'Access-Control-Allow-Origin': 'http://127.0.0.1:4174', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Cache-Control': 'no-store' }
     if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers, body: '' })
     const path = new URL(route.request().url()).pathname
+    if (path.endsWith('/signup')) {
+      expect(route.request().postDataJSON().name).toBe('Maya User')
+      return route.fulfill({headers,json:centralSession()})
+    }
     if (path.endsWith('/profile')) {
       if (route.request().method() === 'POST') commonProfile = route.request().postDataJSON()
       return route.fulfill({ headers, json: { version: 'orbis.customer.profile.v1', customer: orbisCustomer, profile: commonProfile, contact: { email: 'maya@example.com', phone: null } } })
@@ -31,17 +35,22 @@ test.beforeEach(async ({ page }) => {
 const user = { id: '12345678-1234-4234-8234-123456789abc', aud: 'authenticated', role: 'authenticated', email: 'maya@example.com', email_confirmed_at: '2026-01-01T00:00:00Z', app_metadata: { provider: 'email' }, user_metadata: {}, identities: [], created_at: '2026-01-01T00:00:00Z' }
 function session() {
   const payload = Buffer.from(JSON.stringify({ sub: user.id, aud: 'authenticated', role: 'authenticated', exp: Math.floor(Date.now() / 1000) + 3600 })).toString('base64url')
-  return { access_token: `eyJhbGciOiJIUzI1NiJ9.${payload}.signature`, refresh_token: 'test-refresh', token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, user }
+  return { access_token: `eyJhbGciOiJIUzI1NiJ9.${payload}.c2ln`, refresh_token: 'test-refresh', token_type: 'bearer', expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, user }
+}
+
+function centralSession(){
+  const {access_token,refresh_token,expires_in}=session()
+  return {version:'orbis.customer.v1',customer:orbisCustomer,session:{accessToken:access_token,refreshToken:refresh_token,expiresIn:expires_in}}
 }
 
 test('mobile login, verified restoration, protected routes and device logout', async ({ page }) => {
   let failLogin = true
+  await page.route('https://astro-admin.invalid/api/v1/customer/login', route=>{
+    expect(route.request().postDataJSON().identifier).toBe(user.email)
+    return failLogin ? route.fulfill({status:401,json:{}}) : route.fulfill({json:centralSession()})
+  })
   await page.route('https://maya-auth.invalid/**', async (route) => {
     const url = new URL(route.request().url())
-    if (url.pathname.endsWith('/token')) {
-      if (failLogin) return route.fulfill({ status: 400, json: { error_code: 'invalid_credentials', msg: 'Invalid credentials' } })
-      return route.fulfill({ json: session() })
-    }
     if (url.pathname.endsWith('/user')) return route.fulfill({ json: user })
     if (url.pathname.endsWith('/logout')) return route.fulfill({ status: 204, body: '' })
     return route.abort()
@@ -86,11 +95,11 @@ test('mobile login, verified restoration, protected routes and device logout', a
   })
 })
 
-test('signup confirmation and three language settings do not call Accounting', async ({ page }) => {
+test('Central signup and three language settings do not call Accounting', async ({ page }) => {
   const requests: string[] = []
   page.on('request', (request) => requests.push(request.url()))
   await page.route('https://maya-auth.invalid/**', async (route) => {
-    if (route.request().url().includes('/signup')) return route.fulfill({ json: { ...user, identities: [] } })
+    if (route.request().url().endsWith('/user')) return route.fulfill({ json: user })
     return route.abort()
   })
   await page.goto('/#/account')
@@ -100,13 +109,13 @@ test('signup confirmation and three language settings do not call Accounting', a
   await page.getByLabel('পাসওয়ার্ড', { exact: true }).fill('private-password')
   await page.getByLabel('পাসওয়ার্ড আবার লিখুন', { exact: true }).fill('private-password')
   await page.getByRole('button', { name: 'অ্যাকাউন্ট তৈরি করুন', exact: true }).last().click()
-  await expect(page.getByRole('status')).toContainText('confirmation')
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('orbis-maya-auth-v1')??'null')?.user.id)).toBe(user.id)
   await page.goto('/#/settings')
-  await page.getByRole('combobox').selectOption('hi')
+  await page.locator('.lang-toggle').click();await page.getByRole('button',{name:'हिन्दी',exact:true}).click()
   await expect(page.locator('.header-brand small')).toBeVisible()
   await page.reload()
   await expect(page.locator('.header-brand small')).toBeVisible()
-  await page.getByRole('combobox').selectOption('en')
+  await page.locator('.lang-toggle').click();await page.getByRole('button',{name:'English',exact:true}).click()
   await expect(page.locator('.header-brand small')).toBeVisible()
   expect(requests.some((url) => url.includes('/api/accounting') || url.includes('/organizations'))).toBe(false)
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
@@ -283,7 +292,7 @@ test('common profile persists without changing the Orbis ID', async ({ page }) =
   await page.addInitScript(value => localStorage.setItem('orbis-maya-auth-v1', JSON.stringify(value)), session())
   await page.route('https://maya-auth.invalid/**', route => route.request().url().endsWith('/user') ? route.fulfill({ json: user }) : route.abort())
   await page.goto('/#/settings')
-  await page.getByRole('combobox').selectOption('en')
+  await page.locator('.lang-toggle').click();await page.getByRole('button',{name:'English',exact:true}).click()
   await page.goto('/#/account')
   await expect(page.getByText(orbisCustomer.displayId, { exact: true })).toBeVisible()
   const form = page.getByRole('region', { name: 'Common account profile' })
@@ -301,7 +310,7 @@ test('five birth slots survive reload and family restore preserves the device pr
   await page.addInitScript(value => localStorage.setItem('orbis-maya-auth-v1', JSON.stringify(value)), session())
   await page.route('https://maya-auth.invalid/**', route => route.request().url().endsWith('/user') ? route.fulfill({ json: user }) : route.abort())
   await page.goto('/#/settings')
-  await page.getByRole('combobox').selectOption('en')
+  await page.locator('.lang-toggle').click();await page.getByRole('button',{name:'English',exact:true}).click()
   await page.goto('/#/profile')
   for (let slot = 1; slot <= 5; slot++) {
     await page.getByLabel('Name', { exact: true }).fill(`Family member ${slot}`)
@@ -318,4 +327,63 @@ test('five birth slots survive reload and family restore preserves the device pr
   await expect(page.getByText('Saved family birth details restored to this device.')).toBeVisible()
   await expect(page.getByLabel('Name', { exact: true })).toHaveValue('Family member 5')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
+})
+
+test('Google continuation then explicit link preserves the verified local subject',async({page})=>{
+  const digest='66d34fba71f8f450f7e45598853e53bfc23bbd129027cbb131a2f4ffd7878cd0'
+  const nonce='a'.repeat(43)
+  const calls:boolean[]=[]
+  await page.route('https://accounts.google.com/gsi/client',route=>route.fulfill({contentType:'application/javascript',body:`
+    window.google={accounts:{id:{
+      initialize(input){this.input=input},
+      renderButton(target){
+        const button=document.createElement('button')
+        button.textContent='Fixture picker'
+        button.onclick=()=>this.input.callback({credential:this.input.nonce==='${digest}'?'fixture-proof':''})
+        target.appendChild(button)
+      }
+    }}}
+  `}))
+  await page.route('https://maya-auth.invalid/**',route=>route.request().url().endsWith('/user')?route.fulfill({json:user}):route.abort())
+  await page.route('https://astro-admin.invalid/api/v1/customer/google**',route=>{
+    calls.push(Boolean(route.request().headers().authorization))
+    if(route.request().url().endsWith('/challenge'))return route.fulfill({json:{clientId:'123-abc.apps.googleusercontent.com',nonce,nonceDigest:digest}})
+    expect(route.request().postDataJSON()).toEqual({nonce,idToken:'fixture-proof'})
+    return route.fulfill({json:centralSession()})
+  })
+  await page.goto('/#/account')
+  await page.getByRole('button',{name:'Google দিয়ে এগিয়ে যান'}).click()
+  await page.getByText('Fixture picker').click()
+  await expect(page.getByRole("heading",{name:"Astro Kundli",exact:true})).toBeVisible()
+  await page.goto("/#/account")
+  await page.getByRole('button',{name:'এই অ্যাকাউন্টে Google যুক্ত করুন'}).click()
+  await page.getByText('Fixture picker').click()
+  await expect(page.getByText('Google যুক্ত হয়েছে',{exact:true})).toBeVisible()
+  expect(calls).toEqual([false,false,true,true])
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('orbis-maya-auth-v1')!).user.id)).toBe(user.id)
+})
+
+test('approved sign-in and signup use the Universe layout and independent password eyes',async({page})=>{
+ await page.setViewportSize({width:393,height:852})
+ await page.goto('/?account-mode=login#/account')
+ await expect(page.locator('.universe-account-login')).toBeVisible()
+ await expect(page.getByRole('heading',{name:'Sign in',exact:true})).toBeVisible()
+ const loginTitle=await page.locator('.universe-account-title strong').boundingBox()
+ expect(loginTitle!.y).toBeGreaterThanOrEqual(185);expect(loginTitle!.y).toBeLessThanOrEqual(210)
+ const loginInput=page.locator('input[name=password]')
+ await loginInput.fill('fixture-password')
+ await page.locator('.password-toggle').click();await expect(loginInput).toHaveAttribute('type','text')
+ await page.locator('.password-toggle').click();await expect(loginInput).toHaveAttribute('type','password')
+ await page.getByRole('button',{name:'অ্যাকাউন্ট তৈরি করুন'}).click()
+ await expect(page.getByRole('heading',{name:'Sign up',exact:true})).toBeVisible()
+ const signupTitle=await page.locator('.universe-account-title strong').boundingBox()
+ expect(signupTitle!.y).toBeLessThan(loginTitle!.y-35)
+ const eyes=page.locator('.password-toggle')
+ await expect(eyes).toHaveCount(2)
+ await eyes.nth(1).click()
+ await expect(page.locator('input[name=confirmation]')).toHaveAttribute('type','text')
+ await expect(page.locator('input[name=password]')).toHaveAttribute('type','password')
+ await eyes.nth(1).click()
+ await expect(page.locator('input[name=confirmation]')).toHaveAttribute('type','password')
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
 })

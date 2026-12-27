@@ -43,7 +43,7 @@ On a dedicated authorized test device run connectedDebugAndroidTest and inspect 
 ## External dependencies and order
 
 1. Approve a single non-production identity tenant, Admin and Foundation deployment set. Confirm active status and issuer. Export public VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_ORBIS_CUSTOMER_API_URL and VITE_MAYA_GATEWAY_URL. Never infer an endpoint from Render status. Keep VITE_MAYA_DESIGN_WORKSPACE disabled. Approve exact https://localhost in both product origin allowlists, test OPTIONS, GET and POST, Authorization and Content-Type. Reject unintended origins and enforce server authorization regardless of CORS. Confirm configured membership adapter, grants, disabled user denial, separate product limits, redacted logs, distributed quota, hard cost cap and kill switch.
-2. Select a verified HTTPS host. Set VITE_ASTRO_LINK_HOST to the bare host in both builds. Empty disables the alias. Publish /.well-known/assetlinks.json with handle_all_urls relation, android_app namespace, exact package and approved SHA-256 certificate. Keep test-domain debug and Play signing associations separate. Allowlist only the exact HTTPS /auth/astro return in Supabase. No wildcards or open redirects. Test cold and warm return, same-device verifier, duplicate, wrong host/path, expiry, replay, logged-in conflict and reset. Return must be a single code parameter. Check OS association and browser fallback. Google OAuth remains absent. If approved later use external browser, provider callback at Supabase and verified return, state/nonce and signing fingerprints.
+2. Select a verified HTTPS host. Set VITE_ASTRO_LINK_HOST to the bare host in both builds. Empty disables the alias. Publish /.well-known/assetlinks.json with handle_all_urls relation, android_app namespace, exact package and approved SHA-256 certificate. Keep test-domain debug and Play signing associations separate. Allowlist only the exact HTTPS /auth/astro return in Supabase. No wildcards or open redirects. Test cold and warm return, same-device verifier, duplicate, wrong host/path, expiry, replay, logged-in conflict and reset. Return must be a single code parameter. Check OS association and browser fallback. The historical OAuth/App Links plan is separate from the AA-D037 Google Credential Manager and Central nonce exchange below; neither route may be enabled without exact provider and signing acceptance.
 3. Admin must supply approved authenticated account deletion and external web request path. Specify product-only versus shared ID consequences, reauthentication, confirmation, idempotency, request receipt/status, retention exceptions, revocation and safe local cleanup. Do not delete other products. Publish accessible HTTPS policy and deletion pages with real contact, timelines and identity verification. Add actual links and in-app initiation only after approval.
 4. Foundation/Admin must supply a stable opaque output ID and authenticated report intake for chat, chart and dream replies. Require reason, optional consented excerpt, no raw history by default, duplicate protection, receipt, retry handling, moderation queue, response owner and retention policy. Add localized submission, abuse prevention and safety review before opening testing. No automatic paid generation.
 5. After device proof and independent quality review obtain separate signing, Play listing and track approval. Keep upload key and Play signing key distinct, securely recoverable and outside source. Verify Play-delivered split assets, signing association and page size support again. Internal first, then Closed after app content, reviewer and account checks. No production authorization implied.
@@ -107,3 +107,33 @@ only scoped to the isolated signing step; temporary key material is removed.
 Do not promote the offline artifact to Closed or Production. Normal release
 preReleaseBuild failure remains unchanged and activation requires separately
 verified readiness. No other ORBIS product keys or credentials are used.
+
+
+### AA-D037 Central live identity candidate (source only until independently tested)
+Owner requested one shared Central identity, not an Astro-specific database,
+and approved locally green Main then Internal testing on 27 Dec 2026.
+The existing offline `internalQa` guard is unchanged. Its only permitted purpose
+remains offline acceptance. The same manual signing workflow additionally has an
+explicit `live-auth` candidate mode, native `internalAuth` variant, same package
+and versionCode 2 (0.1.1), which permits the existing Admin Central issuer/API
+only and requires the non-privileged public key in repository variable
+`ASTRO_CENTRAL_PUBLISHABLE_KEY`. Missing, invalid or privileged configuration
+fails closed; no service-role keys, new projects, or Foundation AI activation.
+No App Links, AI reports, public release, or alternate live server is enabled
+by this mode. Both variants retain no backup, no cleartext, no ad ID, non-debug
+manifest requirements, exact source and payload/signing parity. Normal
+release guard is still unchanged. The artifact is never automatically published.
+
+Existing Central password and Google proof exchange verifies the server-issued
+canonical ORBIS identity pair and authenticated subject before storing a session.
+An already linked Google account uses its original ORBIS ID; a matching but
+unlinked verified Gmail must authenticate its existing ORBIS ID and explicitly
+link Google; it must not silently provision a second identity. Names translated
+for display are not identity keys. New association is Astro-scoped and separate
+from any profile or AI entitlement; old Khata data stays untouched. Real
+Google Credential Manager with Play app-signing fingerprint, account/profile
+creation/association, existing-account roundtrip and upgrades need actual
+signed-device and Central server evidence. The current Render Admin live
+revision 158c148b (7 Dec) predates the current Main ce30c004 Astro association
+route; deployment and migration are separate owner-approved steps. No actual
+provider access, production or Closed approval is implied by a compiled bundle.

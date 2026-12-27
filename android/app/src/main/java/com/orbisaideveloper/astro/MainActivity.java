@@ -10,8 +10,13 @@ import com.getcapacitor.Bridge;
 public class MainActivity extends BridgeActivity {
     @Override public void onCreate(Bundle state) {
         registerPlugin(SessionVault.class);
+        registerIdentity(BuildConfig.BUILD_TYPE, this::registerPlugin);
         super.onCreate(state);
         configureBridge(getBridge());
+    }
+
+    static void registerIdentity(String buildType, java.util.function.Consumer<Class<? extends com.getcapacitor.Plugin>> register) {
+        if (!"internalQa".equals(buildType)) register.accept(OrbisGoogleIdentity.class);
     }
 
     void configureBridge(Bridge candidate) {

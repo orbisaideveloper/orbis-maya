@@ -11,6 +11,7 @@ import WelcomeScreen from './auth/WelcomeScreen'
 import ProfilePanel from './profile/ProfilePanel'
 import FeatureScreen from './FeatureScreen'
 import HomeScreen from './design/HomeScreen'
+import GuestScreen from './design/GuestScreen'
 import DesignScreen from './design/DesignScreen'
 import BottomNav from './design/BottomNav'
 import Icon from './design/Icon'
@@ -18,6 +19,10 @@ import ChatTools from './chat/ChatTools'
 import { useTheme } from './design/theme'
 import { ui, features } from './design/copy'
 import './App.css'
+import './design/universe/welcome.css'
+import './design/universe/language.css'
+import './design/universe/home.css'
+import './design/universe/account.css'
 const DreamScreen=lazy(()=>import('./DreamScreen'))
 const ChatScreen=lazy(()=>import('./ChatScreen'))
 const HistoryScreen=lazy(()=>import('./HistoryScreen'))
@@ -35,6 +40,7 @@ function routeTitle(path:string,locale:Locale,copy:ScreenCopy){
   case '/notifications':return copy.notifications
   case '/workspace':return copy.workspace
   case '/welcome':return copy.title
+  case '/guest':return copy.title
   case '/reset-password':return text(locale,'accountTitle')
   default:return text(locale,'notFound')
  }
@@ -53,6 +59,7 @@ function routeScreen(path:string,preview:boolean,auth:ScreenAuth){
  switch(path){
   case '/':return preview||auth.phase==='signed-in'?<HomeScreen/>:<WelcomeScreen/>
   case '/welcome':return <WelcomeScreen/>
+  case '/guest':return <GuestScreen/>
   case '/dream':return <DreamScreen key={auth.user!.id} userId={auth.user!.id}/>
   case '/history':return <HistoryScreen key={auth.user!.id} userId={auth.user!.id}/>
   case '/chat':return <ChatScreen key={auth.user!.id} userId={auth.user!.id}/>
@@ -78,6 +85,7 @@ function useAuthRedirect(phase:ScreenAuth['phase'],path:string){
     if(phase==='signed-in'||phase==='signed-out')previousPhase.current=phase
     if(!loggedOut&&!loggedIn)return
     const url=new URL(window.location.href)
+    url.searchParams.delete('account-mode')
     if(loggedOut){url.searchParams.delete('maya-design');url.hash='/account'}
     else url.hash='/'
     window.history.replaceState(null,'',url)
@@ -93,6 +101,11 @@ function associationScreen(association:ReturnType<typeof useAstroAssociation>,au
  }
  if(fenced&&!preview&&!['/account','/delete-account'].includes(path))return <AccountScreen key={auth.user?.id}/>
  return routeScreen(path,preview,auth)
+}
+function frameViews(path:string,auth:ScreenAuth,preview:boolean,associationBlocked:boolean,fenced:boolean){
+  const accountView=associationBlocked||fenced||path==='/delete-account'||path==='/account'||path==='/reset-password'||(!preview&&authenticatedPaths.has(path)&&auth.phase!=='signed-in')
+  const welcomeView=path==='/welcome'||path==='/guest'||(path==='/'&&!preview&&auth.phase!=='signed-in')
+  return {accountView,welcomeView}
 }
 export default function App() {
   const locale=useLocale(),auth=useAuth(),theme=useTheme(),copy=ui(locale)
@@ -115,8 +128,7 @@ export default function App() {
   const association=useAstroAssociation(auth.phase==='signed-in'?auth.user?.id:undefined,fenced||preview||path==='/delete-account')
   const associationBlocked=association.value!=='associated'
   const screen=associationScreen(association,auth,path,preview,fenced,locale)
-  const accountView=associationBlocked||fenced||path==='/delete-account'||path==='/account'||path==='/reset-password'||(!preview&&authenticatedPaths.has(path)&&auth.phase!=='signed-in')
-  const welcomeView=path==='/welcome'||(path==='/'&&!preview&&auth.phase!=='signed-in')
+  const {accountView,welcomeView}=frameViews(path,auth,preview,associationBlocked,fenced)
   return <div className={frameClasses(path,theme,accountView,welcomeView)}>
     <button className="skip-link" type="button" onClick={()=>main.current!.focus()}>{text(locale,'skip')}</button>
     {path!=='/'&&!accountView&&!welcomeView&&<header className="app-header crystal-header"><a href="#/" className="icon-button" aria-label={text(locale,'back')}><Icon name="back"/></a><img src="/brand/orbis-maya.png" alt=""/><div className="header-brand"><strong>{copy.title}</strong><small>{pageLabel}</small></div>

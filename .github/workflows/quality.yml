@@ -84,6 +84,16 @@ jobs:
       - name: Install dependencies
         if: steps.app.outputs.present == 'true'
         run: npm ci --ignore-scripts --no-fund
+      - name: Local-first ORBIS Quality Engine
+        if: steps.app.outputs.present == 'true'
+        env:
+          PUSH_BASE: ${{ github.event.before }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run quality:oqe:selftest
+          base="${PUSH_BASE:-HEAD^}"
+          npm run quality:oqe -- --base "$base" | tee astro-ci-evidence/oqe-receipt.log
       - name: Source, UI, API and test mapping gate
         if: steps.app.outputs.present == 'true'
         run: npm run mapping:verify

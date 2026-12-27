@@ -32,11 +32,11 @@ it.each(['bn','hi'] as const)('localizes relationship editing and saves in %s',l
 it.each([8,14,19])('uses the correct greeting at local hour %s',hour=>{
  vi.useFakeTimers();vi.setSystemTime(new Date(2026,9,8,hour));render(<HomeScreen/>);const copy=ui('en');expect(screen.getByText(new RegExp(hour<12?copy.morning:hour<17?copy.afternoon:copy.evening))).toBeTruthy()
 })
-it('uses a secure metadata avatar and falls back after an image error',()=>{
- state.name='';state.metadata={display_name:'Metadata owner',avatar_url:'https://example.test/avatar.png'};const view=render(<HomeScreen/>);expect(screen.getByText(/Metadata owner/)).toBeTruthy();const avatar=view.container.querySelector('.dashboard-avatar')!;expect(avatar).toHaveAttribute('src','https://example.test/avatar.png');fireEvent.error(avatar);expect(avatar).toHaveAttribute('src','/brand/orbis-maya.png')
+it('uses a secure metadata avatar and removes the failed avatar without inserting an ORBIS logo',()=>{
+ state.name='';state.metadata={display_name:'Metadata owner',avatar_url:'https://example.test/avatar.png'};const view=render(<HomeScreen/>);expect(screen.getByText(/Metadata owner/)).toBeTruthy();const avatar=view.container.querySelector('.dashboard-avatar')!;expect(avatar).toHaveAttribute('src','https://example.test/avatar.png');fireEvent.error(avatar);expect(view.container.querySelector('.dashboard-avatar')).toBeNull()
 })
 it('prefers the device photo and rejects insecure remote avatars',()=>{
- state.name='';state.metadata={display_name:42,picture:'http://example.test/avatar.png'};const view=render(<HomeScreen/>);expect(screen.getByText(/ORBIS/)).toBeTruthy();expect(view.container.querySelector('.dashboard-avatar')).toHaveAttribute('src','/brand/orbis-maya.png');state.photo='blob:device-photo';view.rerender(<HomeScreen/>);expect(view.container.querySelector('.dashboard-avatar')).toHaveAttribute('src','blob:device-photo')
+ state.name='';state.metadata={display_name:42,picture:'http://example.test/avatar.png'};const view=render(<HomeScreen/>);expect(screen.getByText(/ORBIS/)).toBeTruthy();expect(view.container.querySelector('.dashboard-avatar')).toBeNull();state.photo='blob:device-photo';view.rerender(<HomeScreen/>);expect(view.container.querySelector('.dashboard-avatar')).toHaveAttribute('src','blob:device-photo')
 })
 it.each(['checking','error','unconfigured','signed-out'])('offers account entry in phase %s',phase=>{
  state.phase=phase;render(<AccountSummary/>);expect(screen.getByRole('link')).toHaveAttribute('href','#/account');expect(screen.queryByRole('button')).toBeNull()
@@ -47,3 +47,5 @@ it.each([{display_name:'Display name'},{full_name:'Full name'},{}])('uses the av
 it('reports a failed sign out and clears the error after retry',async()=>{
  state.logout.mockResolvedValueOnce('failed');render(<AccountSummary/>);fireEvent.click(screen.getByRole('button',{name:'Sign out'}));await screen.findByRole('alert');fireEvent.click(screen.getByRole('button',{name:'Sign out'}));await waitFor(()=>expect(screen.queryByRole('alert')).toBeNull());expect(state.logout).toHaveBeenCalledTimes(2)
 })
+
+it('uses the existing Google account full name when no local personal profile exists',()=>{state.name='';state.metadata={full_name:'Ajay Saha'};render(<HomeScreen/>);expect(screen.getByText('Ajay Saha')).toBeInTheDocument();expect(screen.queryByText('ORBIS')).not.toBeInTheDocument()})

@@ -17,7 +17,8 @@
         "src/design/DesignScreen.tsx",
         "src/design/Artwork.tsx",
         "src/design/Icon.tsx",
-        "src/design/Workspace.tsx"
+        "src/design/Workspace.tsx",
+        "src/design/GuestScreen.tsx"
       ],
       "tests": [
         "tests/App.test.tsx",
@@ -27,7 +28,8 @@
         "tests/maya-workspaces.test.tsx",
         "tests/workspace-release-boundaries.test.tsx",
         "e2e/maya-home.spec.ts",
-        "e2e/maya-all-pages-layout.spec.ts"
+        "e2e/maya-all-pages-layout.spec.ts",
+        "tests/astro-entry.test.tsx"
       ],
       "contract": "Public preview is not an authenticated route; private navigation requires verified identity."
     },
@@ -39,14 +41,17 @@
         "src/design/copy.ts",
         "src/design/theme.ts",
         "src/design/ThemeSelector.tsx",
-        "public/"
+        "public/",
+        "src/design/universe/"
       ],
       "tests": [
         "tests/i18n.test.tsx",
         "tests/maya-design.test.tsx",
         "e2e/maya-layout.spec.ts",
         "e2e/sonar-style-regression.spec.ts",
-        "e2e/fixtures/cascade-baseline.spec.ts"
+        "e2e/fixtures/cascade-baseline.spec.ts",
+        "tests/universe-design.test.tsx",
+        "tests/universe-assets.test.ts"
       ],
       "contract": "Three supported languages and responsive visual checks; static asset inventory is not pixel parity."
     },
@@ -58,6 +63,7 @@
       "tests": [
         "tests/auth-client.test.ts",
         "tests/auth-store.test.ts",
+        "tests/central-google.test.tsx",
         "tests/account-screen.test.tsx",
         "tests/account-recovery-boundaries.test.tsx",
         "tests/orbis-identity.test.tsx",
@@ -66,7 +72,7 @@
         "e2e/maya-auth.spec.ts",
         "e2e/astro-privacy.spec.ts"
       ],
-      "contract": "Central verified session, explicit Astro association only, no AI grant or independent identity. Production issuer and actual signup require staging evidence."
+      "contract": "Central password and explicit Google exchange, same verified Auth subject and canonical receipt, explicit Astro association only, no AI grant or independent identity. Production issuer and actual signup require staging evidence."
     },
     {
       "id": "privacy-deletion-fence",
@@ -209,9 +215,12 @@
       ],
       "tests": [
         "tests/android.test.tsx",
+        "tests/central-google.test.tsx",
         "tests/native-device-cleanup.test.ts",
         "android/app/src/test/java/com/orbisaideveloper/astro/SessionVaultTest.java",
+        "android/app/src/test/java/com/orbisaideveloper/astro/OrbisGoogleIdentityTest.java",
         "android/app/src/androidTest/java/com/orbisaideveloper/astro/InstalledTest.java",
+        "android/app/src/androidTest/java/com/orbisaideveloper/astro/GoogleIdentityTest.java",
         "android/app/src/androidTest/java/com/orbisaideveloper/astro/NativeCoverageTest.java"
       ],
       "contract": "Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; capture allowed by default; physical device and signed publishing separately required."

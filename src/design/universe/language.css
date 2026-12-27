@@ -1,0 +1,13 @@
+.language-picker.language-inline{position:relative;display:block;min-width:76px;min-height:44px;margin:0;padding:0;border:0;background:none;box-shadow:none;color:#193b76;z-index:10}
+.language-inline .lang-toggle,.language-inline .lang-menu button{border:0;background:none;box-shadow:none;color:inherit;font-size:12px;font-weight:700;min-height:44px;padding:0;white-space:nowrap}
+.language-inline .lang-toggle{display:flex;align-items:center;justify-content:flex-end;gap:5px;width:100%}
+.lang-toggle svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.7;fill:none;flex:none}
+.lang-chevron{width:6px;height:6px;transform:rotate(45deg);border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;margin:0 3px 3px 2px}
+.lang-menu{position:absolute;top:44px;right:0;display:grid;justify-items:end;min-width:76px;gap:0;background:none;border:0;box-shadow:none;z-index:30}
+.lang-menu[hidden]{display:none}
+.language-inline .lang-menu button{width:100%;text-align:right;padding:2px 4px}
+.language-inline .lang-menu button[aria-pressed=true]{font-weight:850;text-decoration:underline;text-underline-offset:4px}
+.universe-language .language-inline,.universe-home .language-inline,.universe-account .language-inline{color:white;text-shadow:0 1px 5px #07142e}
+.universe-language .language-inline button,.universe-home .language-inline button,.universe-account .language-inline button{text-shadow:0 1px 4px #081435,0 0 6px #081435}
+.universe-language .language-inline .lang-menu button[aria-pressed=true],.universe-home .language-inline .lang-menu button[aria-pressed=true],.universe-account .language-inline .lang-menu button[aria-pressed=true]{color:#ffe3a4}
+@media(max-width:340px){.language-picker.language-inline{min-width:69px}.language-inline .lang-toggle{font-size:11px}}

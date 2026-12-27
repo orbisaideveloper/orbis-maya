@@ -1,10 +1,13 @@
+import PrivacyAccountLogin from "./PrivacyAccountLogin"
+import AccountEntryForm from "./AccountEntryForm"
+import { GoogleAccountButton } from "./GoogleAccountButton"
 import {useAstroDeviceFenced} from "../privacy/use-device-account-fence"
 import Safety from "../Safety"
 import DeletionPanel from "../privacy/DeletionPanel"
 import {deletionEnabled} from "../privacy/deletion-api"
 import { OrbisIdentity } from './OrbisIdentity'
 import { CommonAccountProfile } from '../profile/CommonAccountProfile'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { text, useLocale } from '../i18n'
 import { authStore, useAuth } from './store'
 import { ui } from '../design/copy'
@@ -28,7 +31,6 @@ export default function AccountScreen({reset=false,privacyOnly=false}:Readonly<{
   const [busy, setBusy] = useState(false)
   const [logoutFailed,setLogoutFailed]=useState(false)
   const [message, setMessage] = useState<'authFailed' | 'confirmEmail' | 'validation' | null>(null)
-  const form = useRef<HTMLFormElement>(null)
   const t = (key: Parameters<typeof text>[1]) => text(locale, key)
 
   async function submit(event: React.SubmitEvent<HTMLFormElement>) {
@@ -88,24 +90,6 @@ export default function AccountScreen({reset=false,privacyOnly=false}:Readonly<{
     </>
   }
 
-  function loginContent(){
-    return <>
-        <p className="entry-intro">{mode==='login'?entry.intro:entry.create}</p>
-        <div className="auth-modes">
-          {(privacyOnly?(['login'] as const):(['login', 'signup'] as const)).map((option) => <button type="button" key={option}
-            disabled={busy} aria-pressed={mode === option} onClick={() => { form.current!.reset(); setMode(option); setMessage(null); setVisible(false) }}>{t(option)}</button>)}
-        </div>
-        <form ref={form} noValidate onSubmit={(event) => { void submit(event) }}>
-          {mode === 'signup' && <label>{t('name')}<input name="name" autoComplete="name" maxLength={120} required disabled={busy} /></label>}
-          <label>{t('email')}<input name="email" type="email" autoComplete="email" inputMode="email" maxLength={254} required disabled={busy} /></label>
-          <div className="password-field"><label>{t('password')}<input name="password" type={visible?'text':'password'} autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} maxLength={256} required disabled={busy} /></label><button type="button" className="password-toggle" aria-label={visible?entry.hide:entry.show} aria-pressed={visible} disabled={busy} onClick={()=>setVisible(!visible)}><Icon name={visible?'eyeOff':'eye'}/></button></div>
-          {mode === 'signup' && <label>{t('confirmPassword')}<input name="confirmation" type="password" autoComplete="new-password" maxLength={256} required disabled={busy} /></label>}
-          <button type="submit" className="primary-action" disabled={busy}>{busy ? t('busy') : t(mode)}</button>
-        </form>
-        <button type="button" className="recovery-link" disabled={busy} onClick={()=>{form.current?.reset();setMessage(null);setRecover(true);setVisible(false)}}>{entry.forgot}</button>
-    </>
-  }
-
   function accountContent() {
     if (auth.phase === 'unconfigured') return <output>{t('unconfigured')}</output>
     if (auth.phase === 'checking') return <output>{t('checking')}</output>
@@ -113,13 +97,17 @@ export default function AccountScreen({reset=false,privacyOnly=false}:Readonly<{
     if(reset||recover)return recoveryContent()
     if (auth.phase === 'signed-in') return <>
       <p>{t('signedIn')}</p><p className="account-email">{auth.user!.email}</p>
-      {!fenced&&!privacyOnly&&<><OrbisIdentity key={auth.user!.id} userId={auth.user!.id} />
+      {!fenced&&!privacyOnly&&<><GoogleAccountButton linkId={auth.user!.id}/><OrbisIdentity key={auth.user!.id} userId={auth.user!.id} />
       <CommonAccountProfile key={`profile:${auth.user!.id}`} userId={auth.user!.id} language={locale} /></>}
       <button type="button" disabled={busy} onClick={() => { void logout() }}>{busy ? t('busy') : t('logout')}</button>
     </>
-    return loginContent()
+    return <PrivacyAccountLogin busy={busy} visible={visible} onToggle={()=>setVisible(!visible)} onSubmit={event=>{void submit(event)}} onRecover={()=>{setMessage(null);setRecover(true);setVisible(false)}}/>
   }
 
+  if(auth.phase==='signed-out'&&!privacyOnly&&!reset&&!recover) return <AccountEntryForm
+    mode={mode} busy={busy} onSubmit={event=>{void submit(event)}} onMode={value=>{setMode(value);setMessage(null)}}
+    onRecover={()=>{setMessage(null);setRecover(true);setVisible(false)}}
+    status={message==='confirmEmail'?<output>{t(message)}</output>:message&&<p role="alert">{t(message)}</p>}/>
   return <section className="account-screen" aria-labelledby="account-title">
     <a className="icon-button entry-back" href="#/welcome" aria-label={t('back')}><Icon name="back"/></a>
     <div className="entry-brand"><img src="/brand/orbis-maya.png" alt=""/><strong>{copy.title}</strong></div>

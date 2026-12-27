@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
-test('all six design cards, three themes and browser navigation work on mobile',async({page})=>{
+test('five functional cards and disabled Palmistry, three themes and browser navigation work on mobile',async({page})=>{
   await page.goto('/?maya-design=1#/')
   const grid=page.getByRole('region',{name:'Maya experiences'})
-  await expect(grid.getByRole('link')).toHaveCount(6)
-  for(const path of ['/dream','/astro','/chat','/history','/today','/settings']){
+  await expect(grid.getByRole('link')).toHaveCount(5);await expect(grid.getByRole('article')).toHaveAttribute('aria-disabled','true')
+  for(const path of ['/dream','/astro','/chat','/history','/today']){
     await grid.locator(`a[href="#${path}"]`).click()
     await expect(page.getByRole('navigation',{name:'Maya bottom navigation'})).toBeVisible()
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
@@ -17,7 +17,7 @@ test('all six design cards, three themes and browser navigation work on mobile',
   }
 })
 test('Home stays 2×3 and its navigation fits supported portrait phone sizes',async({page})=>{
-  for(const size of [{width:320,height:740},{width:390,height:780},{width:412,height:915}]){
+  for(const size of [{width:320,height:740},{width:390,height:780},{width:412,height:915},{width:800,height:1024},{width:1366,height:768}]){
     await page.setViewportSize(size);await page.goto('/?maya-design=1#/')
     const cards=page.locator('.dashboard-card');await expect(cards).toHaveCount(6)
     const boxes=await cards.evaluateAll(nodes=>nodes.map(n=>{const b=n.getBoundingClientRect();return {x:b.x,y:b.y}}))
@@ -34,10 +34,16 @@ test('normal Dream still requires login, not a design-only bypass',async({page})
 
 
 test('Astro Kundli welcome and account fit mobile without product navigation',async({page})=>{
-  for(const size of [{width:320,height:740},{width:390,height:780},{width:412,height:915}]){
+  for(const size of [{width:320,height:740},{width:390,height:780},{width:412,height:915},{width:800,height:1024},{width:1366,height:768}]){
     await page.setViewportSize(size);await page.goto('/#/welcome')
     await expect(page.getByRole('heading',{name:'Astro Kundli'})).toBeVisible()
     await expect(page.getByText('Ask Maya',{exact:true})).toBeVisible()
+    await expect(page.getByRole('img',{name:'কুণ্ডলী ও রাশি'})).toBeVisible()
+    await expect(page.locator('.universe-symbols img')).toHaveCount(1)
+    await expect(page.getByRole('link',{name:'সাইন ইন'})).toHaveAttribute('href','?account-mode=login#/account')
+    await expect(page.getByRole('link',{name:'সাইন আপ'})).toHaveAttribute('href','?account-mode=signup#/account')
+    expect(await page.locator('.universe-actions a').evaluateAll(links=>links.every(link=>link.getBoundingClientRect().height>=44))).toBe(true)
+    await expect(page.getByRole('link',{name:'গেস্ট হিসেবে দেখুন'})).toHaveAttribute('href','#/guest')
     await expect(page.getByRole('navigation')).toHaveCount(0)
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
     await page.goto('/#/account')
@@ -45,4 +51,19 @@ test('Astro Kundli welcome and account fit mobile without product navigation',as
     await expect(page.getByRole('navigation')).toHaveCount(0)
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
   }
+})
+
+test('guest examples stay distinct from signed-in routes and do not make AI requests',async({page})=>{
+ const external:string[]=[]
+ page.on('request',request=>{if(!request.url().startsWith('http://127.0.0.1:'))external.push(request.url())})
+ await page.goto('/#/welcome')
+ await page.getByRole('link',{name:'গেস্ট হিসেবে দেখুন'}).click()
+ await expect(page.getByRole('heading',{name:'গেস্ট হিসেবে দেখুন'})).toBeVisible()
+ await page.getByText('স্বপ্ন বিশ্লেষণ',{exact:true}).click()
+ await expect(page.getByText(/নদী পরিবর্তন/)).toBeVisible()
+ await expect(page.getByRole('navigation')).toHaveCount(0)
+ await expect(page.locator('input,textarea')).toHaveCount(0)
+ expect(external.filter(url=>/supabase|onrender|api\/maya|customer\//i.test(url))).toEqual([])
+ await page.goto('/#/history')
+ await expect(page.locator('.account-screen')).toBeVisible()
 })

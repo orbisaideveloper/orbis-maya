@@ -7,7 +7,7 @@ const customer={orbisIdentityId:'11111111-1111-7111-8111-111111111111',displayId
 const authHeaders={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type, apikey, x-client-info, x-supabase-api-version','Cache-Control':'no-store'}
 function syntheticSession(){
  const payload=Buffer.from(JSON.stringify({sub:user.id,aud:'authenticated',role:'authenticated',exp:Math.floor(Date.now()/1000)+3600})).toString('base64url')
- return {access_token:`eyJhbGciOiJIUzI1NiJ9.${payload}.signature`,refresh_token:'fixture-refresh',token_type:'bearer',expires_in:3600,expires_at:Math.floor(Date.now()/1000)+3600,user}
+ return {access_token:`eyJhbGciOiJIUzI1NiJ9.${payload}.c2ln`,refresh_token:'fixture-refresh',token_type:'bearer',expires_in:3600,expires_at:Math.floor(Date.now()/1000)+3600,user}
 }
 async function fixture(page:Page){
  let association=0, posts=0, status:'pending'|'completed'|null=null
@@ -32,6 +32,10 @@ async function fixture(page:Page){
  await page.route('https://astro-admin.invalid/api/v1/customer/**',route=>{
   const method=route.request().method(),pathname=new URL(route.request().url()).pathname
   if(method==='OPTIONS')return route.fulfill({status:204,headers:authHeaders,body:''})
+  if(pathname.endsWith('/login')){
+   const {access_token,refresh_token,expires_in}=syntheticSession()
+   return route.fulfill({headers:authHeaders,json:{version:'orbis.customer.v1',customer,session:{accessToken:access_token,refreshToken:refresh_token,expiresIn:expires_in}}})
+  }
   expect(route.request().headers().authorization).toMatch(/^Bearer /)
   if(pathname.endsWith('/session'))return route.fulfill({headers:authHeaders,json:{version:'orbis.customer.v1',customer}})
   if(pathname.endsWith('/maya/association')){

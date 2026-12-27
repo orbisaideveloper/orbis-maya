@@ -7,29 +7,29 @@ import Workspace from '../src/design/Workspace'
 beforeEach(()=>{localStorage.clear();setLocale('bn');setTheme('astral-blue');window.history.replaceState(null,'','/?maya-design=1#/')})
 afterEach(()=>{cleanup();vi.restoreAllMocks();vi.unstubAllEnvs()})
 function route(path:string){act(()=>{window.history.replaceState(null,'',`/?maya-design=1#${path}`);window.dispatchEvent(new HashChangeEvent('hashchange'))})}
-it('keeps the same six functional route links in every theme and never invents an insight',()=>{
+it('keeps the five functional route links and the forthcoming Palmistry card in every theme and never invents an insight',()=>{
   const view=render(<App/>)
   for(const theme of ['astral-blue','astral-gold','plain-light'] as const){
     act(()=>setTheme(theme))
     const grid=screen.getByRole('region',{name:'Maya experiences'})
-    expect(within(grid).getAllByRole('link').map(link=>link.getAttribute('href'))).toEqual(['#/dream','#/astro','#/chat','#/history','#/today','#/settings'])
-    expect(screen.getByRole('heading',{name:'ইনসাইটের অপেক্ষায়'})).toBeInTheDocument()
-    expect(screen.getByRole('button',{name:'সম্পূর্ণ বিশ্লেষণ দেখুন'})).toBeDisabled()
+    expect(within(grid).getAllByRole('link').map(link=>link.getAttribute('href'))).toEqual(['#/dream','#/astro','#/chat','#/history','#/today'])
+    expect(screen.getByRole('heading',{name:'বিশ্লেষণ এখনও প্রস্তুত নয়'})).toBeInTheDocument()
+    expect(within(grid).getByRole('article')).toHaveAttribute('aria-disabled','true');expect(within(grid).getByRole('article')).toHaveTextContent('হস্তরেখা')
     expect(view.container.firstChild).toHaveClass(`theme-${theme}`)
   }
 })
-it('opens every design card screen, with persistent navigation and disabled unconnected actions',()=>{
-  render(<App/>)
-  for(const [path,title] of [['/dream','স্বপ্ন বিশ্লেষণ'],['/astro','জ্যোতিষ নির্দেশনা'],['/chat','Ask Maya'],['/history','সংরক্ষিত ইনসাইট'],['/today','আজকের শুভ নির্দেশ'],['/settings','সেটিংস']]){
-    route(path)
-    expect(screen.getByRole('heading',{name:title,level:1})).toBeInTheDocument()
-    expect(screen.getByRole('navigation',{name:'Maya bottom navigation'})).toBeInTheDocument()
-  }
+it.each([['/dream','স্বপ্ন বিশ্লেষণ'],['/astro','জ্যোতিষ নির্দেশনা'],['/chat','Ask Maya'],['/history','সংরক্ষিত ইনসাইট'],['/today','আজকের শুভ নির্দেশ'],['/settings','সেটিংস']])('opens design route %s with persistent navigation', (path,title)=>{
+  render(<App/>);route(path)
+  expect(screen.getByRole('heading',{name:title,level:1})).toBeInTheDocument()
+  expect(screen.getByRole('navigation',{name:'Maya bottom navigation'})).toBeInTheDocument()
+})
+it('keeps Settings language and theme controls interactive',()=>{
+  render(<App/>);route('/settings')
   fireEvent.click(screen.getByRole('button',{name:'Astral Gold'}))
   expect(readTheme()).toBe('astral-gold')
   fireEvent.click(screen.getByRole('button',{name:'Plain Light'}))
   expect(readTheme()).toBe('plain-light')
-  fireEvent.change(screen.getByRole('combobox'),{target:{value:'hi'}})
+  fireEvent.click(screen.getByRole('button',{name:'ভাষা'}));fireEvent.click(screen.getByRole('button',{name:'हिन्दी'}))
   expect(document.documentElement.lang).toBe('hi')
   expect(screen.getByRole('heading',{name:'सेटिंग्स'})).toBeInTheDocument()
 })

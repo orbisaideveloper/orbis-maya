@@ -8,9 +8,10 @@ beforeEach(()=>{setLocale('bn');window.history.replaceState(null,'','/?maya-desi
 afterEach(()=>{cleanup();vi.restoreAllMocks()})
 function openRoute(path:string){act(()=>{window.history.replaceState(null,'',`/#${path}`);window.dispatchEvent(new HashChangeEvent('hashchange'))})}
 describe('Approved Maya navigation',()=>{
-  it('keeps six Home links, empty insight, main focus and persistent bottom navigation',()=>{
+  it('keeps five Home links, disabled Palmistry, empty insight, main focus and persistent bottom navigation',()=>{
     render(<App/>);expect(screen.getByRole('heading',{name:'Astro Kundli'})).toBeInTheDocument()
-    expect(within(screen.getByRole('region',{name:'Maya experiences'})).getAllByRole('link')).toHaveLength(6)
+    expect(within(screen.getByRole('region',{name:'Maya experiences'})).getAllByRole('link')).toHaveLength(5)
+    expect(within(screen.getByRole('region',{name:'Maya experiences'})).getByRole('article')).toHaveAttribute('aria-disabled','true')
     expect(screen.getByRole('navigation',{name:'Maya bottom navigation'})).toBeInTheDocument()
     expect(document.title).toBe('Astro Kundli · Home')
     fireEvent.click(screen.getByRole('button',{name:'মূল অংশে যান'}));expect(screen.getByRole('main')).toHaveFocus()

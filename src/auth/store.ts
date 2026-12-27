@@ -1,7 +1,9 @@
-import { android, redirectFor, sessionStorageAdapter } from '../android'
+import { android, sessionStorageAdapter } from '../android'
 import type { SupabaseClient, User } from '@supabase/supabase-js'
 import { useSyncExternalStore } from 'react'
 import { authClient } from './client'
+
+import { CentralGoogleLinkRequired, exchange } from './central'
 
 type AuthState = { phase: 'checking' | 'signed-out' | 'signed-in' | 'error' | 'unconfigured'; user: User | null }
 type AuthOutcome = 'done' | 'confirm' | 'failed'
@@ -12,29 +14,49 @@ async function bounded<T>(operation: PromiseLike<T>): Promise<T> {
   try { return await Promise.race([operation, deadline]) } finally { clearTimeout(timer!) }
 }
 
+async function evictSession() {
+  const keys = ['', '-user', '-code-verifier'].map(suffix=>'orbis-maya-auth-v1'+suffix)
+  await Promise.allSettled(keys.map(async key=>{
+    if (android) await sessionStorageAdapter.removeItem(key)
+    else localStorage.removeItem(key)
+  }))
+}
+
+async function installVerifiedSession(client:SupabaseClient,id:string,tokens:{access_token:string;refresh_token:string},signal:AbortSignal){
+  const {data,error}=await client.auth.setSession(tokens)
+  if(error||data.user?.id!==id||data.session?.access_token!==tokens.access_token||signal.aborted)throw new Error('SESSION_REJECTED')
+  const verified=await bounded(client.auth.getUser())
+  if(verified.error||verified.data.user?.id!==id||signal.aborted)throw new Error('SESSION_REJECTED')
+  return verified.data.user
+}
+
+async function verifiedAuthState(client:SupabaseClient):Promise<AuthState>{
+  const {data,error}=await bounded(client.auth.getUser())
+  if(error&&error.name!=='AuthSessionMissingError'&&error.status!==401&&error.status!==403)return {phase:'error',user:null}
+  const user=error?null:data.user
+  return {phase:user?'signed-in':'signed-out',user}
+}
+
 export function createAuthStore(client: SupabaseClient | null) {
   let state: AuthState = { phase: client ? 'checking' : 'unconfigured', user: null }
   let revision = 0
+  let pending: AbortController | undefined
+  let installing = false
+  let loggingOut = false
   const listeners = new Set<() => void>()
   let stop: (() => void) | undefined
   let scheduled: ReturnType<typeof setTimeout> | undefined
   const publish = (next: AuthState) => { state = next; listeners.forEach((listener) => listener()) }
 
   async function verify(resuming = false) {
-    if (!client) return
+    if (!client || installing || loggingOut) return
     const current = ++revision
     // A picker or share sheet also pauses Android. Keep the composer mounted
     // while the existing session is checked. Failure still closes protected routes.
     if (!resuming) publish({ phase: 'checking', user: null })
     let next: AuthState
     try {
-      const { data, error } = await bounded(client.auth.getUser())
-      if (error && error.name !== 'AuthSessionMissingError' && error.status !== 401 && error.status !== 403) {
-        next = { phase: 'error', user: null }
-      } else {
-        const user = error ? null : data.user
-        next = { phase: user ? 'signed-in' : 'signed-out', user }
-      }
+      next=await verifiedAuthState(client)
     } catch { next = { phase: 'error', user: null } }
     if (current === revision) publish(next)
   }
@@ -43,6 +65,7 @@ export function createAuthStore(client: SupabaseClient | null) {
     listeners.add(listener)
     if (client && !stop) {
       const { data } = client.auth.onAuthStateChange((_event, session) => {
+        if (installing || loggingOut) return
         ++revision
         clearTimeout(scheduled)
         if (!session) publish({ phase: 'signed-out', user: null })
@@ -65,21 +88,46 @@ export function createAuthStore(client: SupabaseClient | null) {
     }
   }
 
-  async function submit(mode: 'login' | 'signup', email: string, password: string, name: string): Promise<AuthOutcome> {
-    if (!client) return 'failed'
+  function authenticate(input:Extract<Parameters<typeof exchange>[1],{mode:'login'|'signup'}>,cancel?:AbortSignal):Promise<'done'|'failed'>
+  function authenticate(input:Extract<Parameters<typeof exchange>[1],{mode:'google'}>,cancel?:AbortSignal):Promise<'done'|'failed'|'link-required'>
+  async function authenticate(input:Parameters<typeof exchange>[1],cancel?:AbortSignal): Promise<'done'|'failed'|'link-required'> {
+    if (!client || pending || loggingOut) return 'failed'
+    const controller = new AbortController()
+    pending = controller
+    const signal = AbortSignal.any([controller.signal,AbortSignal.timeout(120000),...(cancel?[cancel]:[])])
     try {
-      const result = await bounded(mode === 'login'
-        ? client.auth.signInWithPassword({ email, password })
-        : client.auth.signUp({ email, password, options: { emailRedirectTo: redirectFor('account'), data: { display_name: name } } }))
-      if (result.error) return 'failed'
-      if (!result.data.session) return 'confirm'
-      await verify()
-      return state.phase === 'signed-in' ? 'done' : 'failed'
-    } catch { return 'failed' }
+      const {id,...tokens} = await exchange(client,input,signal)
+      signal.throwIfAborted()
+      ++revision
+      clearTimeout(scheduled)
+      installing = true
+      const user = await installVerifiedSession(client,id,tokens,signal)
+      publish({phase:'signed-in',user})
+      return 'done'
+    } catch (error) {
+      if (!installing&&error instanceof CentralGoogleLinkRequired) return 'link-required'
+      if (installing) {
+        try {
+          if ((await bounded(client.auth.signOut({scope:'local'}))).error) await evictSession()
+        } catch { await evictSession() }
+        publish({phase:'error',user:null})
+      }
+      return 'failed'
+    } finally {
+      installing = false
+      pending = undefined
+    }
+  }
+
+  function submit(mode: 'login' | 'signup', email: string, password: string, name: string): Promise<AuthOutcome> {
+    return authenticate({mode,identifier:email,password,name})
   }
 
   async function logout(): Promise<AuthOutcome> {
-    if (!client) return 'failed'
+    if (!client || loggingOut) return 'failed'
+    pending?.abort()
+    if (installing) return 'failed'
+    loggingOut = true
     ++revision
     clearTimeout(scheduled)
     publish({ phase: 'checking', user: null })
@@ -91,14 +139,13 @@ export function createAuthStore(client: SupabaseClient | null) {
     } catch {
       // Remote revocation failed. Never claim success. Evict only this install's
       // auth records, preserving saved conversations, charts and profiles.
-      if (android) await Promise.allSettled(['', '-user', '-code-verifier'].map(suffix =>
-        sessionStorageAdapter.removeItem('orbis-maya-auth-v1' + suffix)))
+      await evictSession()
       publish({ phase: 'error', user: null })
       return 'failed'
-    }
+    } finally { loggingOut = false }
   }
 
-  return { subscribe, getSnapshot: () => state, verify, submit, logout }
+  return { authenticate, subscribe, getSnapshot: () => state, verify, submit, logout }
 }
 
 export const authStore = createAuthStore(authClient)

@@ -17,7 +17,9 @@
     "build:pwa": "MAYA_PWA_BUILD=1 npm run build",
     "android:sync": "tsc -b && vite build --mode android && node scripts/android-assets.mjs && cap sync android && node scripts/android-assets.mjs --check",
     "mapping:update": "node scripts/astro-mapping.mjs --write",
-    "mapping:verify": "node scripts/astro-mapping.mjs --verify"
+    "mapping:verify": "node scripts/astro-mapping.mjs --verify",
+    "quality:oqe": "node scripts/oqe/check.mjs",
+    "quality:oqe:selftest": "node --test scripts/oqe/*.test.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.7.2",

@@ -10,7 +10,7 @@ export default defineConfig({
     {
       name: 'mobile-chromium',
       testMatch: '**/maya-home.spec.ts',
-      grepInvert: /all six design cards|Home stays 2×3/,
+      grepInvert: /five functional cards and disabled Palmistry|Home stays 2×3/,
       use: {
         ...devices['Pixel 7'],
         baseURL: 'http://127.0.0.1:4173',
@@ -19,7 +19,7 @@ export default defineConfig({
     {
       name: 'mobile-design',
       testMatch: '**/maya-home.spec.ts',
-      grep: /all six design cards|Home stays 2×3/,
+      grep: /five functional cards and disabled Palmistry|Home stays 2×3/,
       use: { ...devices['Pixel 7'], baseURL: 'http://127.0.0.1:4175' },
     },
     {
@@ -58,7 +58,7 @@ export default defineConfig({
     reuseExistingServer: false,
   }, {
     command: 'npm run dev -- --host 127.0.0.1 --port 4174 --strictPort --bypass-lock',
-    env: { VITE_SUPABASE_URL: 'https://maya-auth.invalid', VITE_SUPABASE_ANON_KEY: 'sb_publishable_e2e', VITE_MAYA_GATEWAY_URL: 'https://maya-gateway.invalid/api/maya/request' },
+    env: { VITE_SUPABASE_URL: 'https://maya-auth.invalid', VITE_SUPABASE_ANON_KEY: 'sb_publishable_e2e', VITE_MAYA_GATEWAY_URL: 'https://maya-gateway.invalid/api/maya/request', VITE_ORBIS_CUSTOMER_API_URL: 'https://astro-admin.invalid' },
     url: 'http://127.0.0.1:4174',
     timeout: 30_000,
     reuseExistingServer: false,
