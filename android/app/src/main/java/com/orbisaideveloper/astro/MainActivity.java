@@ -1,7 +1,6 @@
 package com.orbisaideveloper.astro;
 
 import android.os.Bundle;
-import android.view.WindowManager;
 import android.webkit.WebSettings;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -17,7 +16,7 @@ public class MainActivity extends BridgeActivity {
 
     void configureBridge(Bridge candidate) {
         if (candidate == null) return;
-        getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        // Screen capture is allowed by default; no app-wide secure-window flag.
         WebSettings settings = candidate.getWebView().getSettings();
         settings.setAllowFileAccess(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);

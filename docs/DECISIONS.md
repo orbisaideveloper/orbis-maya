@@ -237,3 +237,8 @@ reading is a separate input source, never independently calculated astronomy.
 The existing maya.v1 contract accepts text/chart facts only; attachment transport,
 limits, consent and reader validation remain pending implementation. Do not
 expose a nonfunctional upload button or claim that this menu patch reads images.
+
+
+## 27 December 2026 — AA-D027 Android screen capture (owner approved)
+
+Astro allows normal Android screenshots and screen recording by default. Remove the global secure-window flag only; do not change the authentication vault, backup/transfer exclusions, WebView security, or OS-level policy. A future Main Settings switch labelled Allow screen capture will default ON, and OFF will block both screenshots and recording. The switch is a separate future feature, not implemented in this patch. Captured private content is under the user’s control; no screenshot data is sent to ORBIS.

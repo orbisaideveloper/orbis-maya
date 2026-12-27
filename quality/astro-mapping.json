@@ -60,7 +60,7 @@
     {
       "path": "android/app/src/main/java/com/orbisaideveloper/astro/MainActivity.java",
       "domain": "android-native",
-      "sha256": "e4e0a0d2b4acc46db5b986ddacac39c125e6f8878d002517f6f1fbc442571848"
+      "sha256": "c0140e2c18dea94df5c998b9685fa133c140624cd791879df10eb4ecabb7f81f"
     },
     {
       "path": "android/app/src/main/java/com/orbisaideveloper/astro/SessionVault.java",
@@ -305,7 +305,7 @@
     {
       "path": "docs/ANDROID-READINESS.md",
       "domain": "governance-build-release",
-      "sha256": "8d02fe93148b3d276e0dbf089c29d031a7f4d548814da76ab8dbac97285ca668"
+      "sha256": "f3c3aed95f6b908523b7ef3f7e0f75f3a49f38ab97c168ce42f623885662990f"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -320,7 +320,7 @@
     {
       "path": "docs/ASTRO-QUALITY-BLUEPRINT.md",
       "domain": "governance-build-release",
-      "sha256": "f4ad49d25a966bffbaffa30e20f756f2d3e4b00ce82ad8f21f9487583df5e52d"
+      "sha256": "c62e549bd80a3eb689947637c569c88d89ac62ab89bacbb7f18a48118e91640b"
     },
     {
       "path": "docs/AUTHENTICATION.md",
@@ -340,7 +340,7 @@
     {
       "path": "docs/DECISIONS.md",
       "domain": "governance-build-release",
-      "sha256": "4830a76d036533007564b64381b0c373621848c9d48a25547a40f85ce4ab2c56"
+      "sha256": "ada1913a3a9521562d312d2ac0bea0f8f425063dc542bd7c45aac31011513ff1"
     },
     {
       "path": "docs/DREAM-INPUT.md",
@@ -395,7 +395,7 @@
     {
       "path": "docs/PLAY-DRAFT.md",
       "domain": "governance-build-release",
-      "sha256": "5bd989c9953312d1e1cb6f3845cd7e5e18fd7810c441233929413316fc3f270f"
+      "sha256": "e4a53ce92a3133751f9c0bce9af347aba22f492e749377691282b41ba67fbd8f"
     },
     {
       "path": "docs/PRODUCT_SPEC.md",
@@ -405,7 +405,7 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "8e7641fc5de796b57b8421d241fd2e620df7d746c860d1a6cd52a695a01478b4"
+      "sha256": "1da5677caec3b5f8b340f60862f3406608ba3bc55a3851a4fa7cc1135689e3ff"
     },
     {
       "path": "docs/QUALITY-GATES.md",
@@ -525,12 +525,12 @@
     {
       "path": "quality/astro-contract-map.json",
       "domain": "governance-build-release",
-      "sha256": "aff4fd7321116ef4d0aaf7aded4c367b451b6437d86542d1395177ff4d60bd31"
+      "sha256": "fbfcdbc66a89b38a994298546793cbca9607d32b48caa398c22bd82e07015614"
     },
     {
       "path": "quality/astro-domain-registry.json",
       "domain": "governance-build-release",
-      "sha256": "1ed2f2e12caa40ce8b92b8b2aefde3458e8c82c3ead15cca1ab997ff1499a5f4"
+      "sha256": "3dd4db6a8fc95747629dd6170b220b5795ee55c83219d35d0b771f0924ff280a"
     },
     {
       "path": "README.md",
@@ -3315,7 +3315,7 @@
     },
     {
       "path": "android/app/src/androidTest/java/com/orbisaideveloper/astro/NativeCoverageTest.java",
-      "sha256": "e6114edcc902f5cbb3d3a9bba15d708eb0efab03b1186c52065f326a3bb0604b",
+      "sha256": "371c88d26f82ca4ca73b55ea3a870a5471ddfcd2028417bf971568d29993eb11",
       "explicitDomains": [
         "android-native"
       ],
@@ -5330,7 +5330,7 @@
         "android/app/src/androidTest/java/com/orbisaideveloper/astro/InstalledTest.java",
         "android/app/src/androidTest/java/com/orbisaideveloper/astro/NativeCoverageTest.java"
       ],
-      "contract": "Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; physical device and signed publishing separately required."
+      "contract": "Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; capture allowed by default; physical device and signed publishing separately required."
     },
     {
       "id": "governance-build-release",
@@ -5520,12 +5520,13 @@
           "src/storage/history.ts",
           "src/privacy/device-account-cleanup.ts",
           "android/app/src/main/AndroidManifest.xml",
-          "android/app/src/main/java/com/orbisaideveloper/astro/SessionVault.java"
+          "android/app/src/main/java/com/orbisaideveloper/astro/SessionVault.java",
+          "android/app/src/main/java/com/orbisaideveloper/astro/MainActivity.java"
         ],
         "owner": "orbis-maya",
         "storage": "Device-local IndexedDB, local storage, Keystore-backed auth vault; no claim of SQLite migration",
-        "security": "HTTPS validated host, account-local namespace, no backup of sensitive secrets; cleanup after verified completion",
-        "acceptance": "Local native fixtures; Play signing, genuine app link, real physical lifecycle and multi-tab web cleanup pending"
+        "security": "HTTPS validated host, account-local namespace, no backup of sensitive secrets; cleanup after verified completion; screen capture default allowed without FLAG_SECURE; other WebView restrictions retained",
+        "acceptance": "Native activity asserts default capture on launch and recreation; actual phone capture pending; Play signing, genuine app link, real physical lifecycle and multi-tab web cleanup pending"
       }
     ]
   }

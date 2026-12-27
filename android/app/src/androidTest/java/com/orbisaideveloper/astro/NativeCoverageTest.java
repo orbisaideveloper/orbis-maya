@@ -61,11 +61,11 @@ public class NativeCoverageTest {
         };
     }
 
-    @Test public void actualActivitySecuresWebViewAndInsets() {
+    @Test public void actualActivityAllowsCaptureAndSecuresWebViewAndInsets() {
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
             scenario.onActivity(activity -> {
                 assertNotNull(activity.getBridge());
-                assertNotEquals(0, activity.getWindow().getAttributes().flags & WindowManager.LayoutParams.FLAG_SECURE);
+                assertEquals(0, activity.getWindow().getAttributes().flags & WindowManager.LayoutParams.FLAG_SECURE);
                 WebSettings settings = activity.getBridge().getWebView().getSettings();
                 assertFalse(settings.getAllowFileAccess());
                 assertEquals(WebSettings.MIXED_CONTENT_NEVER_ALLOW, settings.getMixedContentMode());
@@ -78,6 +78,9 @@ public class NativeCoverageTest {
                 activity.configureBridge(null);
                 assertFalse(settings.getAllowFileAccess());
             });
+            scenario.recreate();
+            scenario.onActivity(activity -> assertEquals(0,
+                    activity.getWindow().getAttributes().flags & WindowManager.LayoutParams.FLAG_SECURE));
         }
     }
 

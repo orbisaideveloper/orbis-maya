@@ -28,6 +28,6 @@ External deletion draft, blocked pending a real service: Request deletion of you
 ## Console handover
 
 - Owner legal identity and support contact, public HTTPS privacy and deletion URLs, app access with stable reviewer credentials outside source, no interactive OTP dependency. Validate ads, age targeting, content rating, applicable AI and sensitive-content disclosures. No unverified compliance claims.
-- Supply 512×512 icon, 1024×500 graphic and at least two current phone screenshots plus tablet captures where applicable, using synthetic content and authorized capture builds. FLAG_SECURE intentionally blocks normal screenshots.
+- Supply 512×512 icon, 1024×500 graphic and at least two current phone screenshots plus tablet captures where applicable, using synthetic content. Normal Android screenshots and recording are allowed by default, subject to device policy; no special capture build needed.
 - Confirm Play App Signing enrollment, package availability, countries, tester list, opt-in URL, feedback channel and rollback with higher versionCode. Internal-only Data Safety exemption ends on Closed.
 - Personal developer account reported by Dot. Check account creation date and Astro Dashboard after authorization. If applicable, keep at least 12 continuously opted in for 14 days before applying for production access. Recruit a buffer and retain participation evidence. Use higher versionCode for each uploaded update. Release notes and declarations must match exposed functionality.

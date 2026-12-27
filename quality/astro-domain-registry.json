@@ -214,7 +214,7 @@
         "android/app/src/androidTest/java/com/orbisaideveloper/astro/InstalledTest.java",
         "android/app/src/androidTest/java/com/orbisaideveloper/astro/NativeCoverageTest.java"
       ],
-      "contract": "Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; physical device and signed publishing separately required."
+      "contract": "Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; capture allowed by default; physical device and signed publishing separately required."
     },
     {
       "id": "governance-build-release",

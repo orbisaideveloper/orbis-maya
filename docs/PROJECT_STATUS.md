@@ -490,3 +490,8 @@ override so both paths intentionally exercise the same failure behavior, with
 all assertions retained. No production source, lock policy, device credential,
 coverage threshold, test scope, workflow, dependency, backend or release
 changes. Hosted native and Sonar certification must verify the new source.
+
+
+## AA-D027 screen capture — 27 Dec 2026
+
+Owner reported physical debug launch/language working but screenshot blocked due to global FLAG_SECURE. Current local change removes that global flag and tests its absence on launch/recreation. Capture is default ON; future independent Main Settings toggle to disable it. Other native security and release guard remain unchanged. Full hosted certification and actual device capture are pending; no remote change.

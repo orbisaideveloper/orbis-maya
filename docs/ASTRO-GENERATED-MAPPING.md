@@ -24,7 +24,7 @@ This is a deterministic source inventory, not a claim of 100% product testing. N
 | ai-gateway-safety-report | 3 | 5 | 19 | Foundation server-only routing, validated receipts/report, explicit consent; actual moderator queue and provider acceptance separate. |
 | history-storage | 4 | 7 | 14 | IndexedDB same-user scope, retention, deletion explicit, no cross-account leakage. |
 | profile-family | 11 | 28 | 29 | Central common profile vs Astro birth slots; stable identity; local photo/profile and scoped writes. |
-| android-native | 56 | 0 | 6 | Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; physical device and signed publishing separately required. |
+| android-native | 56 | 0 | 6 | Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; capture allowed by default; physical device and signed publishing separately required. |
 | governance-build-release | 63 | 0 | 6 | Immutable CI pins, tracked dependency lock, build and source recovery, generated map drift check, living documents and fixtures. Approval before push/release; no secrets or data archive. |
 
 ## Cross-repository contract anchors
@@ -45,7 +45,7 @@ This is a deterministic source inventory, not a claim of 100% product testing. N
 | C07 | Foundation AI gateway | POST /api/maya/request | orbis-foundation | Response receipt optional; local dream/chat history by default | Product/capability, bearer, origin, rate and request validation; no provider key in client; receipt feature flag default off | Fixture gateway tests; live paid provider not invoked |
 | C08 | Foundation safety report | POST /api/maya/report and /api/maya/report/status | orbis-foundation | maya_safety.responses, maya_safety.closed; orbis-server/sql/maya-safety.sql | Opaque receipt, capability binding, optional excerpt with explicit consent, no raw chat by default | Local 38 Foundation tests; real moderation/retention pending |
 | C09 | Public geocoding | GET https://geocoding-api.open-meteo.com/v1/search | Open-Meteo / GeoNames | Selected place local; no authentication data | No credentials, no referrer, bounded search | Mocked search tests; live availability separate |
-| C10 | Native app links / device storage | HTTPS /auth/astro; Capacitor Android bridge | orbis-maya | Device-local IndexedDB, local storage, Keystore-backed auth vault; no claim of SQLite migration | HTTPS validated host, account-local namespace, no backup of sensitive secrets; cleanup after verified completion | Local native fixtures; Play signing, genuine app link, real physical lifecycle and multi-tab web cleanup pending |
+| C10 | Native app links / device storage | HTTPS /auth/astro; Capacitor Android bridge | orbis-maya | Device-local IndexedDB, local storage, Keystore-backed auth vault; no claim of SQLite migration | HTTPS validated host, account-local namespace, no backup of sensitive secrets; cleanup after verified completion; screen capture default allowed without FLAG_SECURE; other WebView restrictions retained | Native activity asserts default capture on launch and recreation; actual phone capture pending; Play signing, genuine app link, real physical lifecycle and multi-tab web cleanup pending |
 
 ## Evidence and limitations
 

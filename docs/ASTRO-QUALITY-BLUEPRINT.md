@@ -91,3 +91,8 @@ and negative/race/cancellation cases, regenerate and review the mapping delta, v
 keep recovery and exact SHA, then obtain push approval. Update living Drive blueprint,
 test matrix, evidence ledger and current-status docs. Work is incomplete when a relevant
 behavior or acceptance surface has no evidence, even if automated coverage is 100%.
+
+
+## AA-D027 native screen-capture policy
+
+C10 and android-native domain cover default-allowed screenshots/recording, launch and activity recreation. NativeCoverageTest still checks all prior WebView/inset assertions. User-controlled Settings switch (default ON; OFF blocks both) is a separate future feature. Physical capture and release readiness remain separately verified; no coverage or security gate is relaxed by the change in product capture policy.
