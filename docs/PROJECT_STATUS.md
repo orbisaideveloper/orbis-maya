@@ -501,3 +501,18 @@ changes. Hosted native and Sonar certification must verify the new source.
 ## AA-D027 screen capture — 27 Dec 2026
 
 Owner reported physical debug launch/language working but screenshot blocked due to global FLAG_SECURE. Current local change removes that global flag and tests its absence on launch/recreation. Capture is default ON; future independent Main Settings toggle to disable it. Other native security and release guard remain unchanged. Full hosted certification and actual device capture are pending; no remote change.
+
+### AA-D032 (27 December 2026) — restricted Internal candidate preparation
+Main bb48e2855c4c3a72a577b3ed936e3e20629fb294, CI #24 PASS (845/845 JS,
+9/9 Android emulator, 31/31 browser, 100% coverage, strict Sonar PASS).
+Local proposal only: offline Internal QA build, no release guard reduction,
+no live calls, no app-data migration. Signed bundle and Play upload not yet
+verified. Closed/Production functionality and policy checks remain separate.
+
+### AA-D035 local manual signed workflow (27 December 2026)
+Owner created the dedicated upload key on Termux and verified 4/4 encrypted
+Astro GitHub Secrets. Local candidate adds an explicit SHA/version-bound, green
+Main CI-gated offline Internal QA signed artifact workflow; no auto-publish,
+no live integration and production release guard unchanged. Local workflow
+checks and new executable manifest/payload negative tests are required before
+promotion. Hosted signing and actual Play acceptance remain separate.

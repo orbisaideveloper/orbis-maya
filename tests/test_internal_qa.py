@@ -1,0 +1,60 @@
+import importlib.util
+import pathlib
+import tempfile
+import unittest
+import zipfile
+
+spec = importlib.util.spec_from_file_location('internal_qa', pathlib.Path(__file__).resolve().parents[1] / 'scripts/check-internal-qa.py')
+qa = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(qa)
+
+MANIFEST = '''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.orbisaideveloper.astro" android:versionCode="1"><application android:allowBackup="false" android:usesCleartextTraffic="false"><activity-alias android:name=".AuthReturn" android:enabled="false"/></application></manifest>'''
+
+class InternalQa(unittest.TestCase):
+    def test_good_manifest(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / 'manifest.xml'
+            path.write_text(MANIFEST)
+            self.assertEqual(qa.manifest_check(path), '1')
+
+    def test_rejects_unsafe_manifest(self):
+        bad = [
+            MANIFEST.replace('com.orbisaideveloper.astro', 'com.orbisaideveloper.khata'),
+            MANIFEST.replace('versionCode="1"', 'versionCode="0"'),
+            MANIFEST.replace('<application ', '<application android:debuggable="true" '),
+            MANIFEST.replace('allowBackup="false"', 'allowBackup="true"'),
+            MANIFEST.replace('usesCleartextTraffic="false"', 'usesCleartextTraffic="true"'),
+            MANIFEST.replace('<application ', '<uses-permission android:name="android.permission.INTERNET"/><application '),
+            MANIFEST.replace('<application ', '<uses-permission android:name="com.google.android.gms.permission.AD_ID"/><application '),
+            MANIFEST.replace('enabled="false"', 'enabled="true"'),
+            MANIFEST.replace('<activity-alias android:name=".AuthReturn" android:enabled="false"/>', ''),
+        ]
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / 'manifest.xml'
+            for text in bad:
+                with self.subTest(text=text):
+                    path.write_text(text)
+                    with self.assertRaises(ValueError):
+                        qa.manifest_check(path)
+
+    def test_payload_parity(self):
+        with tempfile.TemporaryDirectory() as d:
+            a, b = [pathlib.Path(d) / name for name in ('a.aab', 'b.aab')]
+            for path in (a, b):
+                with zipfile.ZipFile(path, 'w') as z:
+                    for name in ('BundleConfig.pb', 'base/manifest/AndroidManifest.xml', 'base/dex/classes.dex'):
+                        z.writestr(name, 'fixture')
+                    if path == b:
+                        z.writestr('META-INF/TEST.SF', 'synthetic-signature-marker')
+            self.assertEqual(qa.payload(a), qa.payload(b))
+            with zipfile.ZipFile(b, 'a') as z:
+                z.writestr('base/assets/other', 'changed')
+            self.assertNotEqual(qa.payload(a), qa.payload(b))
+
+    def test_missing_bundle_content(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / 'invalid.aab'
+            with zipfile.ZipFile(path, 'w') as z:
+                z.writestr('only.txt', 'not an AAB')
+            with self.assertRaises(ValueError):
+                qa.payload(path)

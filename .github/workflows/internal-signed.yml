@@ -1,0 +1,117 @@
+name: Astro Internal QA signed AAB
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact green Main commit approved for offline Internal QA
+        required: true
+        type: string
+      version_code:
+        description: Expected versionCode from approved source
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: astro-internal-qa-signing
+  cancel-in-progress: false
+jobs:
+  signed-internal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      VITE_MAYA_DELETION: ''
+      VITE_MAYA_RESPONSE_REPORTS: ''
+      VITE_SUPABASE_URL: ''
+      VITE_SUPABASE_ANON_KEY: ''
+      VITE_MAYA_GATEWAY_URL: ''
+      VITE_ORBIS_CUSTOMER_API_URL: ''
+      VITE_ASTRO_LINK_HOST: ''
+      VITE_MAYA_DESIGN_WORKSPACE: ''
+      VITE_MAYA_PUBLISHED_URL: ''
+      VITE_MAYA_PUBLISHED_REVISION: ''
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - name: Require exact successful Main quality run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          EXPECTED_CODE: ${{ inputs.version_code }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == orbisaideveloper/orbis-maya ]]
+          [[ "$GITHUB_REF" == refs/heads/main ]]
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ && "$EXPECTED_SHA" == "$GITHUB_SHA" ]]
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          [[ "$EXPECTED_CODE" =~ ^[1-9][0-9]{0,9}$ ]] && (( EXPECTED_CODE <= 2100000000 ))
+          mkdir -p astro-internal-evidence
+          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/quality.yml/runs" -f head_sha="$EXPECTED_SHA" -f event=push -f branch=main --jq '.workflow_runs | sort_by(.run_number,.run_attempt) | last | {head_sha,conclusion,status,run_number,id}' > astro-internal-evidence/quality-run.json
+          jq -e --arg sha "$EXPECTED_SHA" '.head_sha == $sha and .status == "completed" and .conclusion == "success"' astro-internal-evidence/quality-run.json >/dev/null
+          git show -s --format='%H %T' > astro-internal-evidence/source.txt
+      - name: Bootstrap pinned Android build toolchain
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          [[ -x "$JAVA_HOME/bin/javac" ]]
+          bash scripts/astro-sdk-bootstrap.sh "$RUNNER_TEMP/astro-internal-sdk-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --build-only 2>&1 | tee astro-internal-evidence/android-sdk-bootstrap.log
+      - name: Verify and package offline QA source
+        run: |
+          set -euo pipefail
+          bash scripts/quality-preflight.sh
+          python3 -m unittest discover -s tests -p test_internal_qa.py
+          npm ci --ignore-scripts
+          npm run mapping:verify
+          npm run android:sync
+          git diff --exit-code
+      - name: Build and inspect unsigned Internal QA bundle
+        env:
+          EXPECTED_CODE: ${{ inputs.version_code }}
+        run: |
+          set -euo pipefail
+          (cd android && ./gradlew --no-daemon :app:bundleInternalQa)
+          manifest=android/app/build/intermediates/packaged_manifests/internalQa/processInternalQaManifestForPackage/AndroidManifest.xml
+          bundle=android/app/build/outputs/bundle/internalQa/app-internalQa.aab
+          python3 scripts/check-internal-qa.py "$manifest" "$bundle" | tee astro-internal-evidence/unsigned-check.txt
+          grep -Fx "Internal QA manifest and bundle: PASS (versionCode $EXPECTED_CODE)" astro-internal-evidence/unsigned-check.txt
+          sha256sum "$bundle" > astro-internal-evidence/unsigned-sha256.txt
+      - name: Sign with dedicated owner upload key, verify and clean up
+        env:
+          ASTRO_UPLOAD_KEYSTORE_BASE64: ${{ secrets.ASTRO_UPLOAD_KEYSTORE_BASE64 }}
+          ASTRO_UPLOAD_STORE_PASSWORD: ${{ secrets.ASTRO_UPLOAD_STORE_PASSWORD }}
+          ASTRO_UPLOAD_KEY_ALIAS: ${{ secrets.ASTRO_UPLOAD_KEY_ALIAS }}
+          ASTRO_UPLOAD_KEY_PASSWORD: ${{ secrets.ASTRO_UPLOAD_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          set +x
+          umask 077
+          [[ -n "$ASTRO_UPLOAD_KEYSTORE_BASE64" && -n "$ASTRO_UPLOAD_STORE_PASSWORD" && -n "$ASTRO_UPLOAD_KEY_PASSWORD" && "$ASTRO_UPLOAD_KEY_ALIAS" == astro-upload ]]
+          t=$(mktemp -d "$RUNNER_TEMP/astro-upload.XXXXXX")
+          trap 'rm -rf -- "$t"' EXIT
+          printf '%s' "$ASTRO_UPLOAD_KEYSTORE_BASE64" | base64 -d > "$t/upload.p12"
+          unset ASTRO_UPLOAD_KEYSTORE_BASE64
+          "$JAVA_HOME/bin/keytool" -exportcert -rfc -alias "$ASTRO_UPLOAD_KEY_ALIAS" -keystore "$t/upload.p12" -storepass:env ASTRO_UPLOAD_STORE_PASSWORD -file "$t/upload.pem"
+          printf '%s  %s\n' ab3be87b8de2a663e6b0d6e33bd911186016b9fdf8730841c696b8cdc85a70d0 "$t/upload.pem" | sha256sum -c -
+          bundle=android/app/build/outputs/bundle/internalQa/app-internalQa.aab
+          manifest=android/app/build/intermediates/packaged_manifests/internalQa/processInternalQaManifestForPackage/AndroidManifest.xml
+          "$JAVA_HOME/bin/jarsigner" -keystore "$t/upload.p12" -storetype PKCS12 -storepass:env ASTRO_UPLOAD_STORE_PASSWORD -keypass:env ASTRO_UPLOAD_KEY_PASSWORD -sigalg SHA256withRSA -digestalg SHA-256 -signedjar "$t/signed.aab" "$bundle" "$ASTRO_UPLOAD_KEY_ALIAS"
+          unset ASTRO_UPLOAD_STORE_PASSWORD ASTRO_UPLOAD_KEY_PASSWORD ASTRO_UPLOAD_KEY_ALIAS
+          "$JAVA_HOME/bin/jarsigner" -verify -verbose -certs "$t/signed.aab" > "$t/verify.log"
+          grep -Fxq 'jar verified.' "$t/verify.log"
+          if grep -Eiq 'unsigned entries|treated as unsigned|not signed' "$t/verify.log"; then exit 1; fi
+          python3 scripts/check-internal-qa.py "$manifest" "$bundle" "$t/signed.aab" | tee astro-internal-evidence/signed-check.txt
+          cp "$t/upload.pem" astro-internal-evidence/upload-certificate.pem
+          cp "$t/signed.aab" astro-internal-evidence/Astro-Kundli-InternalQA-SIGNED.aab
+          (cd astro-internal-evidence && sha256sum Astro-Kundli-InternalQA-SIGNED.aab upload-certificate.pem > signed-sha256.txt)
+      - name: Preserve verified signed Internal QA artifact only
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: astro-internal-qa-signed-${{ github.sha }}-${{ inputs.version_code }}
+          path: astro-internal-evidence/
+          if-no-files-found: error
+          retention-days: 7

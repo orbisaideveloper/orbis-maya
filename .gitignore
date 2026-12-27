@@ -23,3 +23,7 @@ Thumbs.db
 
 android/.gradle/
 android/app/build/
+
+# Python tool/test bytecode
+__pycache__/
+*.py[cod]

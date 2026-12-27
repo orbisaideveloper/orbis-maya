@@ -13,14 +13,19 @@
       "sha256": "6b6f46f7d3dd2e77ee1e9eb54c5f45a296787633bf889ac440e974565ab84381"
     },
     {
+      "path": ".github/workflows/internal-signed.yml",
+      "domain": "governance-build-release",
+      "sha256": "9873ba9120d0e533dadb84754f36a02d19157326f7ddc458c95bf0911c10a2d4"
+    },
+    {
       "path": ".github/workflows/quality.yml",
       "domain": "governance-build-release",
-      "sha256": "986a1c6b00a1824c3b65645d6a3da225e3c69b6a27a13dfafca6f2ada801b38f"
+      "sha256": "047ae311b227cd84a5515a8055330f6a48aace3e7a09cf2a2966e0ef44a1e843"
     },
     {
       "path": ".gitignore",
       "domain": "governance-build-release",
-      "sha256": "78770e1a39983eead21e15d14144513fb4c26fae07b538786f9b5be4a2db1e05"
+      "sha256": "7949a8cab4a6dba9dc2e83d022b612a31f4fcb174214cc255a16fc9224d63fc1"
     },
     {
       "path": "AGENTS.md",
@@ -40,7 +45,7 @@
     {
       "path": "android/app/build.gradle",
       "domain": "android-native",
-      "sha256": "b397e2a009c7f739c3b1cb9364210759512209333cc3fbbcce45b017d6cadf42"
+      "sha256": "9eff8fd4c59114c4f188a560ddf73b04bc7ae9ee01cb8fb0a9c30b81b99e35af"
     },
     {
       "path": "android/app/capacitor.build.gradle",
@@ -51,6 +56,11 @@
       "path": "android/app/proguard-rules.pro",
       "domain": "android-native",
       "sha256": "1cf8c57e8f79c250b0af9c1a5a4edad71a5c348a79ab70243b6bae086c150ad2"
+    },
+    {
+      "path": "android/app/src/internalQa/AndroidManifest.xml",
+      "domain": "android-native",
+      "sha256": "63f8ade87e03c19cd0802eb636a2feba9f8189632e4b0dfd9f85c0598c73f525"
     },
     {
       "path": "android/app/src/main/AndroidManifest.xml",
@@ -305,7 +315,7 @@
     {
       "path": "docs/ANDROID-READINESS.md",
       "domain": "governance-build-release",
-      "sha256": "f3c3aed95f6b908523b7ef3f7e0f75f3a49f38ab97c168ce42f623885662990f"
+      "sha256": "446366f785514a1463b62dab0db01257cb2707d0156b685d9a77a742949d756c"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -405,7 +415,7 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "7899c19fea0194b34ac6cb37ff21de4d0a1e9b369a4b4315763d6b0c3ffc3130"
+      "sha256": "6281c394925aba686fed6f13f6b7884e55caddf529e1a7346b53f0f6e386fdd5"
     },
     {
       "path": "docs/QUALITY-GATES.md",
@@ -530,7 +540,7 @@
     {
       "path": "quality/astro-domain-registry.json",
       "domain": "governance-build-release",
-      "sha256": "3dd4db6a8fc95747629dd6170b220b5795ee55c83219d35d0b771f0924ff280a"
+      "sha256": "69e2d0046551b52299615af54776ac73d3e3277005c34122a43bab8b9defc3be"
     },
     {
       "path": "README.md",
@@ -566,6 +576,11 @@
       "path": "scripts/check-android.py",
       "domain": "governance-build-release",
       "sha256": "023e7c17b45068964548e85a0c0d94a7d024d951550c173423f828d63a91b909"
+    },
+    {
+      "path": "scripts/check-internal-qa.py",
+      "domain": "governance-build-release",
+      "sha256": "abdc3f02c2e97fb1d6ad834f56b7b8539e4133650b474f3cb4d54b2f38a1766d"
     },
     {
       "path": "scripts/check-native-coverage.py",
@@ -5049,6 +5064,17 @@
       ]
     },
     {
+      "path": "tests/test_internal_qa.py",
+      "sha256": "b4f55467937c8c117726d24fec8d184e7612f9179457f435ba701156322cd5e9",
+      "explicitDomains": [
+        "governance-build-release"
+      ],
+      "directSourceAnchors": [],
+      "domains": [
+        "governance-build-release"
+      ]
+    },
+    {
       "path": "tests/test_native_coverage.py",
       "sha256": "339479deaf8c77918a191af09baf03e56838912d1724e021767ae42ff1d43b0c",
       "explicitDomains": [
@@ -5365,7 +5391,8 @@
         "tests/test_native_coverage.py",
         "tests/test_sdk_bootstrap.py",
         "e2e/sonar-style-regression.spec.ts",
-        "e2e/fixtures/cascade-baseline.spec.ts"
+        "e2e/fixtures/cascade-baseline.spec.ts",
+        "tests/test_internal_qa.py"
       ],
       "contract": "Immutable CI pins, tracked dependency lock, build and source recovery, generated map drift check, living documents and fixtures. Approval before push/release; no secrets or data archive."
     }

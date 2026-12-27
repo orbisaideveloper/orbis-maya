@@ -59,6 +59,7 @@ jobs:
           [[ -x "$JAVA_HOME/bin/javac" ]]
           python3 -m unittest discover -s tests -p test_native_coverage.py
           python3 -m unittest discover -s tests -p test_sdk_bootstrap.py
+          python3 -m unittest discover -s tests -p test_internal_qa.py
       - name: Bootstrap pinned Android SDK and emulator toolchain
         if: steps.app.outputs.present == 'true'
         shell: bash

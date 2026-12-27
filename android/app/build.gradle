@@ -24,6 +24,11 @@ android {
         debug {
             enableAndroidTestCoverage true
         }
+        internalQa {
+            initWith release
+            debuggable false
+            matchingFallbacks = ['release']
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
@@ -54,6 +59,20 @@ apply from: 'capacitor.build.gradle'
 // Local candidate only. Remove this guard in an independently reviewed readiness change.
 tasks.matching { it.name == "preReleaseBuild" }.configureEach {
     doFirst { throw new GradleException("Release blocked: see docs/ANDROID-READINESS.md") }
+}
+
+// Restricted Play Internal QA only: no real identities, AI calls or auth links.
+// Full release remains fail-closed. The variant cannot authorize any publication.
+tasks.matching { it.name == "preInternalQaBuild" }.configureEach {
+    doFirst {
+        def forbidden = ["VITE_SUPABASE_URL", "VITE_SUPABASE_ANON_KEY",
+            "VITE_ORBIS_CUSTOMER_API_URL", "VITE_MAYA_GATEWAY_URL",
+            "VITE_ASTRO_LINK_HOST", "VITE_MAYA_DELETION", "VITE_MAYA_RESPONSE_REPORTS",
+            "VITE_MAYA_DESIGN_WORKSPACE", "VITE_MAYA_PUBLISHED_URL", "VITE_MAYA_PUBLISHED_REVISION"]
+        if (forbidden.any { System.getenv(it) }) {
+            throw new GradleException("Internal QA requires offline-only configuration")
+        }
+    }
 }
 
 // This is analysis input only, generated from the exact compiled debug variant.

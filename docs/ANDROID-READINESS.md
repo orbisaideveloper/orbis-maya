@@ -82,3 +82,28 @@ live Central authentication and production readiness are independent.
 ### AA-D027 screen capture
 
 Owner approved capture by default (27 Dec). The whole-app FLAG_SECURE enforcement is removed. Native activity instrumentation asserts it is absent on launch and recreation, and retains the WebView file/mixed-content and inset checks. Actual physical screenshot and screen recording after installing the source-matched candidate are still required. Device/OS policy may independently limit capture, and user-visible capture is not uploaded by the app. The planned optional Settings switch is not yet implemented. Other authentication, backup and release guards stay unchanged.
+
+### AA-D032 scoped Internal QA candidate (local, not certified)
+Owner requested Internal and Closed testing before full live setup. Internal-only
+offline packaging may validate Play installation, launcher, language, layout and
+device lifecycle without connecting to Central ID, Foundation, or any customer
+data. The `internalQa` Android build type retains the canonical app ID with
+the normal release guard unchanged. Its merged manifest must not contain
+INTERNET, it must be non-debuggable, and service configuration must be absent.
+It is not a substitute for functional account, AI, report, deletion, reviewer
+access or closed-test certification; do not promote the offline artifact to
+Closed or Production. Use a dedicated owner-controlled upload key only after
+verified packaging and distribution scope. Record exact AAB and certificate
+hashes, inspect Play-delivered splits, and preserve authentic version evidence.
+
+### AA-D035 owner-held key / manual signed Internal QA build (local candidate)
+Owner approved a separate Astro upload key and four encrypted Astro repository
+Secrets. The dedicated manual Main signing workflow requires a successful exact
+Main push quality run, expected SHA and source versionCode. It does not
+publish or deploy. It signs only the offline, non-debuggable Internal QA bundle
+after the packaged manifest and bundle are validated; certificate must match
+the owner's public certificate and source/payload hashes must match. Secrets are
+only scoped to the isolated signing step; temporary key material is removed.
+Do not promote the offline artifact to Closed or Production. Normal release
+preReleaseBuild failure remains unchanged and activation requires separately
+verified readiness. No other ORBIS product keys or credentials are used.
