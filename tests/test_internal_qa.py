@@ -11,6 +11,19 @@ spec.loader.exec_module(qa)
 MANIFEST = '''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.orbisaideveloper.astro" android:versionCode="1"><application android:allowBackup="false" android:usesCleartextTraffic="false"><activity-alias android:name=".AuthReturn" android:enabled="false"/></application></manifest>'''
 
 class InternalQa(unittest.TestCase):
+    def test_python_tests_are_sonar_test_sources(self):
+        root = pathlib.Path(__file__).resolve().parents[1]
+        properties = dict(
+            line.split('=', 1)
+            for line in (root / 'sonar-project.properties').read_text().splitlines()
+            if line.startswith(('sonar.tests=', 'sonar.exclusions='))
+        )
+        for test_path in (root / 'tests').glob('test_*.py'):
+            relative = test_path.relative_to(root).as_posix()
+            with self.subTest(test=relative):
+                self.assertIn(relative, properties['sonar.tests'].split(','))
+                self.assertIn(relative, properties['sonar.exclusions'].split(','))
+
     def test_good_manifest(self):
         with tempfile.TemporaryDirectory() as d:
             path = pathlib.Path(d) / 'manifest.xml'

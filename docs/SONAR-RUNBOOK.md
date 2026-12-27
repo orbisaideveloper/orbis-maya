@@ -75,3 +75,7 @@ Do not silently skip Sonar on the `main` release path.
 A red GitHub Actions or Sonar result blocks release/deployment eligibility but does not trigger history rewriting. Fixes originate locally in Termux as new verified commits.
 
 The workflow takes the strongest useful parts of ORBIS Admin's strict gate while preserving Maya's owner-controlled Termux release workflow.
+
+## 8. Python test source accounting
+
+Every tracked tests/test_*.py file is classified as test source in sonar.tests and removed from the overlapping production source set in sonar.exclusions. The Internal QA test suite verifies these exact paths; tests remain executed and analyzed as tests. No production coverage exclusions or thresholds change.

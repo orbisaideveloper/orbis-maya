@@ -435,7 +435,7 @@
     {
       "path": "docs/SONAR-RUNBOOK.md",
       "domain": "governance-build-release",
-      "sha256": "2126bb581053f8e0d6b6abd75578bef2d246d70a7937d18dc823665ac6b903e5"
+      "sha256": "9bfa674f061e440903368063c7c1b5a5be7bef44e2aca9f0e073ff8e25a6011b"
     },
     {
       "path": "docs/TERMUX-WORKFLOW.md",
@@ -620,7 +620,7 @@
     {
       "path": "sonar-project.properties",
       "domain": "governance-build-release",
-      "sha256": "1027ac8072213444a3e68dd2c262339d3c23cc556c3d7c138aedf5be1d5cd8b2"
+      "sha256": "e0b627776e6251d9427a47f14d48c0670e9b147ffb19d4227e0eb0b62ae02612"
     },
     {
       "path": "src/ai/gateway.ts",
@@ -5065,7 +5065,7 @@
     },
     {
       "path": "tests/test_internal_qa.py",
-      "sha256": "b4f55467937c8c117726d24fec8d184e7612f9179457f435ba701156322cd5e9",
+      "sha256": "348598a7caeca196ffab1653aca7d4c3d057aa6d50da46c8fa89346713f68512",
       "explicitDomains": [
         "governance-build-release"
       ],
