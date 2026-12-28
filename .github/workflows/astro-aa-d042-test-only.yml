@@ -1,0 +1,246 @@
+name: Astro V3 isolated Test certification (non-release)
+
+on:
+  push:
+    branches:
+      - test/astro-v3-aa-d042
+
+permissions:
+  contents: read
+
+concurrency:
+  group: astro-v3-isolated-test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Exact candidate Android and software (no Sonar release certification)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      VITE_MAYA_DELETION: ''
+      VITE_MAYA_RESPONSE_REPORTS: ''
+      VITE_SUPABASE_URL: ''
+      VITE_SUPABASE_ANON_KEY: ''
+      VITE_MAYA_GATEWAY_URL: ''
+      VITE_ORBIS_CUSTOMER_API_URL: ''
+      VITE_ASTRO_LINK_HOST: ''
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
+        with:
+          node-version: '24'
+      - name: Verify approved test branch and exact candidate source
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == "refs/heads/test/astro-v3-aa-d042" ]]
+          [[ "$GITHUB_REPOSITORY" == "orbisaideveloper/orbis-maya" ]]
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          [[ "$(git diff-tree --no-commit-id --name-only -r HEAD)" == ".github/workflows/astro-aa-d042-test-only.yml" ]]
+          candidate="$(git rev-parse HEAD^)"
+          [[ "$(git rev-parse "${candidate}^{tree}")" == "1d7456ec7af76e009ebe1727b2fdb527627e9bbd" ]]
+          [[ "$(git rev-parse "${candidate}^")" == "e6a9e997a15ffe1ba7254dbe79e47df62dbbade6" ]]
+          git checkout --detach "$candidate"
+          [[ "$(git rev-parse HEAD)" == "$candidate" ]]
+          [[ "$(git rev-parse 'HEAD^{tree}')" == "1d7456ec7af76e009ebe1727b2fdb527627e9bbd" ]]
+          echo "Approved candidate: $candidate"
+          set -euo pipefail
+
+          EXPECTED_SSH='git@github.com:orbisaideveloper/orbis-maya.git'
+          EXPECTED_HTTPS='https://github.com/orbisaideveloper/orbis-maya.git'
+          EXPECTED_HTTPS_ACTIONS='https://github.com/orbisaideveloper/orbis-maya'
+
+          fail() { printf 'ERROR: %s\n' "$*" >&2; exit 1; }
+
+          [[ -d .git ]] || fail 'run from the orbis-maya repository root'
+          origin="$(git config --get remote.origin.url || true)"
+          case "$origin" in
+            "$EXPECTED_SSH"|"$EXPECTED_HTTPS"|"$EXPECTED_HTTPS_ACTIONS") ;;
+            *) fail "unexpected origin: $origin" ;;
+          esac
+
+
+          git diff --check
+          git diff --cached --check
+
+          required=(README.md AGENTS.md docs/ARCHITECTURE.md docs/DECISIONS.md docs/PRODUCT_SPEC.md docs/PROJECT_STATUS.md docs/QUALITY-GATES.md docs/SONAR-RUNBOOK.md docs/TERMUX-WORKFLOW.md sonar-project.properties scripts/quality-preflight.sh scripts/validate-workflows.mjs scripts/sonar-strict-gate.mjs scripts/astro-source-recovery.sh scripts/astro-mapping.mjs quality/astro-domain-registry.json quality/astro-contract-map.json quality/astro-mapping.json docs/ASTRO-GENERATED-MAPPING.md .github/workflows/quality.yml .github/workflows/browser-candidate.yml)
+          for file in "${required[@]}"; do [[ -s "$file" ]] || fail "required file missing or empty: $file"; done
+
+          grep -Fxq 'sonar.projectKey=orbisaideveloper_orbis-maya' sonar-project.properties || fail 'Sonar project key mismatch'
+          grep -Fxq 'sonar.organization=orbis' sonar-project.properties || fail 'Sonar organization mismatch'
+          grep -Fxq 'sonar.projectName=orbis-maya' sonar-project.properties || fail 'Sonar project name mismatch'
+
+          tracked_sensitive="$(git ls-files | grep -E '(^|/)(\.env($|\.)|.*\.(pem|p12|pfx|key)$)' | grep -Ev '(^|/)\.env\.(example|sample|template)$' || true)"
+          [[ -z "$tracked_sensitive" ]] || { printf 'Tracked sensitive-looking files:\n%s\n' "$tracked_sensitive" >&2; fail 'tracked sensitive-file guard failed'; }
+
+          node scripts/validate-workflows.mjs
+
+          if [[ -f package.json ]]; then
+            [[ -s package-lock.json ]] || fail 'package.json exists but package-lock.json is missing or empty'
+            node <<'NODE'
+          const fs = require('fs')
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'))
+          const required = ['lint','typecheck','test:coverage','quality:knip','quality:jscpd','build','build:pwa','test:e2e','mapping:update','mapping:verify','quality:oqe','quality:oqe:selftest','quality:oqe:dependencies']
+          const missing = required.filter((name) => !pkg.scripts?.[name])
+          if (missing.length) { console.error(`ERROR: missing required package scripts: ${missing.join(', ')}`); process.exit(1) }
+          console.log('Application quality contract: PASS')
+          NODE
+          else
+            fail 'Astro application manifest missing; the app baseline must not silently fall back to governance-only'
+          fi
+
+          echo 'TEST-ONLY SOURCE PREFLIGHT: PASS'
+      - name: Exact source recovery proof
+        run: bash scripts/astro-source-recovery.sh astro-ci-evidence
+      - name: Detect application scaffold
+        id: app
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -s package.json && -s package-lock.json ]]; then
+            echo 'present=true' >> "$GITHUB_OUTPUT"
+            echo 'Application scaffold detected.'
+          else
+            echo 'present=false' >> "$GITHUB_OUTPUT"
+            echo 'Governance-only baseline.'
+          fi
+      - name: Verify fail-closed Android setup and coverage gates
+        if: steps.app.outputs.present == 'true'
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          [[ -x "$JAVA_HOME/bin/javac" ]]
+          python3 -m unittest discover -s tests -p test_native_coverage.py
+          python3 -m unittest discover -s tests -p test_sdk_bootstrap.py
+          python3 -m unittest discover -s tests -p test_internal_qa.py
+      - name: Bootstrap pinned Android SDK and emulator toolchain
+        if: steps.app.outputs.present == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -c /dev/kvm ]]
+          sudo chgrp "$(id -gn)" /dev/kvm
+          sudo chmod g+rw /dev/kvm
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          [[ -x "$JAVA_HOME/bin/javac" ]]
+          # Install only missing runner libraries needed by the headless emulator.
+          required=(curl unzip ca-certificates libgl1 libglu1-mesa libnss3 libx11-6 libx11-xcb1 libxcb1 libxcb-cursor0 libxkbcommon0 libxkbcommon-x11-0 libpulse0 libasound2t64 libgbm1 libvulkan1 libxi6 libxcursor1 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libxrender1 libxext6 libxtst6 libfontconfig1 libdrm2)
+          missing=()
+          for package in "${required[@]}"; do
+            if ! dpkg-query -W -f='${Status}' "$package" 2>/dev/null | grep -Eq '^install ok installed$'; then missing+=("$package"); fi
+          done
+          if (( ${#missing[@]} > 0 )); then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends "${missing[@]}"
+          fi
+          bash scripts/astro-sdk-bootstrap.sh "$RUNNER_TEMP/astro-android-sdk-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --emulator 2>&1 | tee astro-ci-evidence/android-sdk-bootstrap.log
+      - name: Fresh strict dependency and Android metadata proof
+        if: steps.app.outputs.present == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          [[ -x "$JAVA_HOME/bin/javac" ]]
+          npm run quality:oqe:dependencies -- --base e6a9e997a15ffe1ba7254dbe79e47df62dbbade6 | tee astro-ci-evidence/oqe-fresh-dependencies.log
+          git diff --exit-code
+          git diff --cached --exit-code
+      - name: Local-first ORBIS Quality Engine
+        if: steps.app.outputs.present == 'true'
+        env:
+          PUSH_BASE: e6a9e997a15ffe1ba7254dbe79e47df62dbbade6
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run quality:oqe:selftest
+          base="${PUSH_BASE:-HEAD^}"
+          npm run quality:oqe -- --base "$base" | tee astro-ci-evidence/oqe-receipt.log
+      - name: Source, UI, API and test mapping gate
+        if: steps.app.outputs.present == 'true'
+        run: npm run mapping:verify
+      - name: Dependency audit
+        if: steps.app.outputs.present == 'true'
+        run: npm audit --audit-level=high
+      - name: Lint — zero warnings/errors
+        if: steps.app.outputs.present == 'true'
+        run: npm run lint
+      - name: TypeScript — zero errors
+        if: steps.app.outputs.present == 'true'
+        run: npm run typecheck
+      - name: Native Android instrumentation and coverage
+        if: steps.app.outputs.present == 'true'
+        run: bash scripts/astro-android-coverage.sh
+      - name: Tests and coverage
+        if: steps.app.outputs.present == 'true'
+        run: npm run test:coverage
+      - name: Verify 100 percent production coverage
+        if: steps.app.outputs.present == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s coverage/coverage-summary.json
+          test -s coverage/lcov.info
+          node <<'NODE'
+          const fs=require('fs');const s=JSON.parse(fs.readFileSync('coverage/coverage-summary.json','utf8'));const r=['lines','statements','functions','branches'];const f=r.filter((m)=>Number(s.total?.[m]?.pct)!==100);if(f.length){for(const m of f)console.error(`${m}: ${s.total?.[m]?.pct??'missing'}% (required 100%)`);process.exit(1)}console.log('Coverage gate: PASS — 100%')
+          NODE
+      - name: Dead-code guard
+        if: steps.app.outputs.present == 'true'
+        run: npm run quality:knip
+      - name: Duplication guard
+        if: steps.app.outputs.present == 'true'
+        run: npm run quality:jscpd
+      - name: Production PWA build
+        if: steps.app.outputs.present == 'true'
+        run: npm run build:pwa
+      - name: Verify PWA build artifacts
+        if: steps.app.outputs.present == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s dist/index.html
+          test -s dist/manifest.webmanifest
+          test -s dist/registerSW.js
+          test -s dist/sw.js
+          echo 'PWA build artifacts: PASS'
+      - name: Install Playwright Chromium
+        if: steps.app.outputs.present == 'true'
+        run: ./node_modules/.bin/playwright install --with-deps chromium
+      - name: Mobile E2E
+        if: steps.app.outputs.present == 'true'
+        env:
+          VITE_MAYA_DELETION: ''
+          VITE_MAYA_RESPONSE_REPORTS: ''
+          VITE_SUPABASE_URL: ''
+          VITE_SUPABASE_ANON_KEY: ''
+          VITE_MAYA_GATEWAY_URL: ''
+          VITE_ORBIS_CUSTOMER_API_URL: ''
+          VITE_ASTRO_LINK_HOST: ''
+        run: |
+          set -euo pipefail
+          npm run test:e2e 2>&1 | tee astro-ci-evidence/browser.log
+      - name: Record test-only certification boundary
+        shell: bash
+        run: |
+          echo 'Test-only verification: no Sonar scan, signing, release or deployment.'
+          echo 'Canonical Main CI and strict Sonar remain mandatory.'
+      - name: Preserve exact source, mapping and gate evidence
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: astro-v3-isolated-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            astro-ci-evidence/
+            quality/astro-mapping.json
+            docs/ASTRO-GENERATED-MAPPING.md
+            coverage/coverage-summary.json
+            coverage/lcov.info
+            android/app/build/reports/androidTests/
+            android/app/build/reports/tests/
+            test-results/
+            playwright-report/
+          if-no-files-found: warn
+          retention-days: 7
