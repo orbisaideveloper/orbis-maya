@@ -600,7 +600,7 @@
     {
       "path": "quality/astro-contract-map.json",
       "domain": "governance-build-release",
-      "sha256": "9d06798c27661bca0da2ac245aab4768bd1ee3110637353ac07f72784a73647f"
+      "sha256": "5ba855f00c51a8cc21753d0d19283e7ec16d2eb901702dcb90a00d974968c385"
     },
     {
       "path": "quality/astro-domain-registry.json",
@@ -855,7 +855,7 @@
     {
       "path": "src/auth/AccountScreen.tsx",
       "domain": "central-auth-association",
-      "sha256": "776d17841ca0e4967d8bb787ebc99b1c8dd515bf16089fc50c1d8415570e1ae9"
+      "sha256": "2b4f0879a5c6f10a696919617b6617c68e7b26243a9a97feafd6673b77d6fbd3"
     },
     {
       "path": "src/auth/astro-association.ts",
@@ -865,7 +865,7 @@
     {
       "path": "src/auth/central.ts",
       "domain": "central-auth-association",
-      "sha256": "f3503d5d207e00ecd26a6a922956623539649a89d70f489ef5201d6a696e0c73"
+      "sha256": "ae619e97f211f943af79893e3f0ca640bbe9cbf23042f2845c4aa95611f29744"
     },
     {
       "path": "src/auth/client.ts",
@@ -878,9 +878,19 @@
       "sha256": "d3d497d4e8e676aa181e28f527bd798882c1f320b0e32bbe127633d6eaedc9b4"
     },
     {
+      "path": "src/auth/google-exchange-diagnostics.ts",
+      "domain": "central-auth-association",
+      "sha256": "12c0751fa6cd0f1c79a5ca9ac1319667da0a021f574d8fc087ac3098fb054e1c"
+    },
+    {
       "path": "src/auth/GoogleAccountButton.tsx",
       "domain": "central-auth-association",
-      "sha256": "d43d98f7ca5d4e0b1a337b44b4f97e19314511fbb252b01866273106fa8a58e7"
+      "sha256": "cfa2c95e0ce71f09849f9a61b9cd1c308ca2f8c0f1b71b8193461f910f254bd7"
+    },
+    {
+      "path": "src/auth/GoogleLinkAccount.tsx",
+      "domain": "central-auth-association",
+      "sha256": "f3de6acfc4f7c42f6b03f20e7e469a1884085137421911eb954b7dd933a4f680"
     },
     {
       "path": "src/auth/orbis-identity.ts",
@@ -2008,7 +2018,19 @@
     {
       "id": "src/auth/GoogleAccountButton.tsx:458c3c90dce03261:1",
       "file": "src/auth/GoogleAccountButton.tsx",
-      "line": 113,
+      "line": 114,
+      "tag": "button",
+      "domain": "central-auth-association",
+      "attributes": [
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/auth/GoogleLinkAccount.tsx:b09c04596757fd4a:1",
+      "file": "src/auth/GoogleLinkAccount.tsx",
+      "line": 32,
       "tag": "button",
       "domain": "central-auth-association",
       "attributes": [
@@ -3557,7 +3579,7 @@
     },
     {
       "file": "src/auth/central.ts",
-      "line": 41,
+      "line": 42,
       "domain": "central-auth-association",
       "path": "/api/v1/customer/"
     },
@@ -3625,19 +3647,19 @@
     },
     {
       "file": "src/auth/central.ts",
-      "line": 33,
+      "line": 34,
       "domain": "central-auth-association",
       "name": "VITE_ORBIS_CUSTOMER_API_URL"
     },
     {
       "file": "src/auth/central.ts",
-      "line": 34,
+      "line": 35,
       "domain": "central-auth-association",
       "name": "VITE_SUPABASE_URL"
     },
     {
       "file": "src/auth/central.ts",
-      "line": 41,
+      "line": 42,
       "domain": "central-auth-association",
       "name": "VITE_ORBIS_CUSTOMER_API_URL"
     },
@@ -3827,7 +3849,7 @@
     },
     {
       "path": "e2e/maya-auth.spec.ts",
-      "sha256": "8044379ac2c431efaf114c4269daa562fb69a262c569f5c0ce8106d166ee8933",
+      "sha256": "0e73eef0b964d083be14c2c74e80e6c6f5afd790cb1222e18a1568af3a86a575",
       "explicitDomains": [
         "central-auth-association",
         "dream-analysis",
@@ -4248,19 +4270,23 @@
     },
     {
       "path": "tests/central-google.test.tsx",
-      "sha256": "bddd2a40175051af82633aeb4842b0cd0571827b00a9dd8eab3554c45955ba72",
+      "sha256": "a42736d7b542adb67965294e63a94b73b8c76fca447b7ca89a90e9c0a245d19b",
       "explicitDomains": [
         "central-auth-association",
         "android-native"
       ],
       "directSourceAnchors": [
         "src/android.ts",
+        "src/auth/central.ts",
         "src/auth/GoogleAccountButton.tsx",
-        "src/auth/store.ts"
+        "src/auth/GoogleLinkAccount.tsx",
+        "src/auth/store.ts",
+        "src/i18n.ts"
       ],
       "domains": [
         "android-native",
-        "central-auth-association"
+        "central-auth-association",
+        "locale-theme-visual"
       ]
     },
     {
@@ -5932,11 +5958,13 @@
       {
         "id": "C01",
         "boundary": "Central Supabase Auth",
-        "route": "POST /api/v1/customer/login, signup, google/challenge, google; GET /api/v1/customer/session; SDK verified handoff, refresh, PKCE recovery, local logout",
+        "route": "POST /api/v1/customer/login, signup, google/challenge, google; GET /api/v1/customer/session, security; SDK verified handoff, refresh, PKCE recovery, local logout",
         "clientSources": [
           "src/auth/client.ts",
           "src/auth/central.ts",
           "src/auth/GoogleAccountButton.tsx",
+          "src/auth/GoogleLinkAccount.tsx",
+          "src/auth/google-exchange-diagnostics.ts",
           "src/auth/AccountScreen.tsx",
           "src/auth/store.ts",
           "src/auth/recovery.ts"

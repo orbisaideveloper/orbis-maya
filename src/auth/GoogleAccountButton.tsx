@@ -84,7 +84,7 @@ function chooseGoogleProof(container:HTMLElement,choice:GoogleChoice,signal:Abor
     else chooseWebProof(container,choice,signal,resolve,reject)
   })
 }
-export function GoogleAccountButton({linkId}:Readonly<{linkId?:string}>) {
+export function GoogleAccountButton({linkId,onLinked}:Readonly<{linkId?:string;onLinked?:()=>void}>) {
   const locale = useLocale()
   const target = useRef<HTMLDivElement>(null)
   const active = useRef<AbortController | null>(null)
@@ -104,6 +104,7 @@ export function GoogleAccountButton({linkId}:Readonly<{linkId?:string}>) {
     if(result==='failed')setFailure(authStore.getLastFailure())
     active.current = null
     setStatus(controller.signal.aborted?'idle':result)
+    if(!controller.signal.aborted && result==='done')onLinked?.()
   }
 
   let labelIndex=0
@@ -116,6 +117,6 @@ export function GoogleAccountButton({linkId}:Readonly<{linkId?:string}>) {
     <div ref={target}/>
     {status==='link-required'&&<output>{linkNotice[locale]}</output>}
     {status==='failed'&&<output>{text(locale,'authFailed')} <small>({failure})</small></output>}
-    {linkId&&status==='done'&&<output>{labels[locale][2]}</output>}
+    {linkId&&status==='done'&&!onLinked&&<output>{labels[locale][2]}</output>}
   </>
 }

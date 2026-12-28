@@ -1,6 +1,6 @@
 import PrivacyAccountLogin from "./PrivacyAccountLogin"
 import AccountEntryForm from "./AccountEntryForm"
-import { GoogleAccountButton } from "./GoogleAccountButton"
+import { GoogleLinkAccount } from "./GoogleLinkAccount"
 import {useAstroDeviceFenced} from "../privacy/use-device-account-fence"
 import Safety from "../Safety"
 import DeletionPanel from "../privacy/DeletionPanel"
@@ -105,7 +105,7 @@ export default function AccountScreen({reset=false,privacyOnly=false}:Readonly<{
     if(reset||recover)return recoveryContent()
     if (auth.phase === 'signed-in') return <>
       <p>{t('signedIn')}</p><p className="account-email">{auth.user!.email}</p>
-      {!fenced&&!privacyOnly&&<><GoogleAccountButton linkId={auth.user!.id}/><OrbisIdentity key={auth.user!.id} userId={auth.user!.id} />
+      {!fenced&&!privacyOnly&&<><GoogleLinkAccount userId={auth.user!.id}/><OrbisIdentity key={auth.user!.id} userId={auth.user!.id} />
       <CommonAccountProfile key={`profile:${auth.user!.id}`} userId={auth.user!.id} language={locale} /></>}
       <button type="button" disabled={busy} onClick={() => { void logout() }}>{busy ? t('busy') : t('logout')}</button>
     </>

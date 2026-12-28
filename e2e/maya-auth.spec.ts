@@ -26,6 +26,7 @@ test.beforeEach(async ({ page }) => {
       }
       return route.fulfill({ headers, json: { version: 'orbis.maya.profiles.v1', customer: orbisCustomer, revision, profiles: [...profiles.values()] } })
     }
+    if (path.endsWith('/security')) return route.fulfill({headers,json:{version:'orbis.customer.security.v1',passwordSet:true,googleAccounts:[]}})
     if (path !== '/api/v1/customer/session') return route.abort()
     expect(route.request().headers().authorization).toMatch(/^Bearer /)
     return route.fulfill({ headers, json: { version: 'orbis.customer.v1', customer: orbisCustomer } })
@@ -329,10 +330,13 @@ test('five birth slots survive reload and family restore preserves the device pr
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true)
 })
 
-test('Google continuation then explicit link preserves the verified local subject',async({page})=>{
+test('Password login, explicit Google link and subsequent Google login preserve the verified local subject',async({page})=>{
+  // Same overall budget as the existing multi-step mobile login/reload/logout journey.
+  test.setTimeout(90_000)
   const digest='66d34fba71f8f450f7e45598853e53bfc23bbd129027cbb131a2f4ffd7878cd0'
   const nonce='a'.repeat(43)
   const calls:boolean[]=[]
+  let linked=false
   await page.route('https://accounts.google.com/gsi/client',route=>route.fulfill({contentType:'application/javascript',body:`
     window.google={accounts:{id:{
       initialize(input){this.input=input},
@@ -344,22 +348,44 @@ test('Google continuation then explicit link preserves the verified local subjec
       }
     }}}
   `}))
-  await page.route('https://maya-auth.invalid/**',route=>route.request().url().endsWith('/user')?route.fulfill({json:user}):route.abort())
+  await page.route('https://maya-auth.invalid/**',route=>{
+    if(route.request().url().endsWith('/user'))return route.fulfill({json:user})
+    if(route.request().url().includes('/logout'))return route.fulfill({status:204,body:''})
+    return route.abort()
+  })
+  await page.route('https://astro-admin.invalid/api/v1/customer/login',route=>route.fulfill({json:centralSession()}))
+  await page.route('https://astro-admin.invalid/api/v1/customer/security',route=>{
+    expect(route.request().headers().authorization).toMatch(/^Bearer /)
+    return route.fulfill({json:{version:'orbis.customer.security.v1',passwordSet:true,googleAccounts:linked?[{email:user.email}]:[]}})
+  })
   await page.route('https://astro-admin.invalid/api/v1/customer/google**',route=>{
-    calls.push(Boolean(route.request().headers().authorization))
+    const existing=Boolean(route.request().headers().authorization)
+    calls.push(existing)
     if(route.request().url().endsWith('/challenge'))return route.fulfill({json:{clientId:'123-abc.apps.googleusercontent.com',nonce,nonceDigest:digest}})
     expect(route.request().postDataJSON()).toEqual({nonce,idToken:'fixture-proof'})
+    if(existing)linked=true
+    else expect(linked).toBe(true)
     return route.fulfill({json:centralSession()})
   })
   await page.goto('/#/account')
-  await page.getByRole('button',{name:'Google দিয়ে এগিয়ে যান'}).click()
-  await page.getByText('Fixture picker').click()
+  await page.getByLabel('ইমেইল',{exact:true}).fill(user.email)
+  await page.getByLabel('পাসওয়ার্ড',{exact:true}).fill('fixture-password')
+  await page.getByRole('button',{name:'লগইন',exact:true}).last().click()
   await expect(page.getByRole("heading",{name:"Astro Kundli",exact:true})).toBeVisible()
   await page.goto("/#/account")
   await page.getByRole('button',{name:'এই অ্যাকাউন্টে Google যুক্ত করুন'}).click()
   await page.getByText('Fixture picker').click()
   await expect(page.getByText('Google যুক্ত হয়েছে',{exact:true})).toBeVisible()
-  expect(calls).toEqual([false,false,true,true])
+  await page.reload()
+  await expect(page.getByText('Google যুক্ত হয়েছে',{exact:true})).toBeVisible()
+  await expect(page.getByRole('button',{name:'এই অ্যাকাউন্টে Google যুক্ত করুন'})).toHaveCount(0)
+  await page.getByRole('button',{name:'লগআউট',exact:true}).click()
+  await page.getByRole('button',{name:'Google দিয়ে এগিয়ে যান'}).click()
+  await page.getByText('Fixture picker').click()
+  await expect(page.getByRole("heading",{name:"Astro Kundli",exact:true})).toBeVisible()
+  await page.goto('/#/account')
+  await expect(page.getByText('Google যুক্ত হয়েছে',{exact:true})).toBeVisible()
+  expect(calls).toEqual([true,true,false,false])
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('orbis-maya-auth-v1')!).user.id)).toBe(user.id)
 })
 

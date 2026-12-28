@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { googleExchangeIssue, type GoogleExchangeIssue } from './google-exchange-diagnostics'
 
 type Challenge = { clientId:string; nonce:string; nonceDigest:string }
 type Input = {mode:'login'|'signup';identifier:string;password:string;name?:string}
@@ -8,7 +9,7 @@ export class CentralGoogleLinkRequired extends Error {
   constructor(){super('CENTRAL_GOOGLE_LINK_REQUIRED')}
 }
 
-export type AuthIssueCode = 'AUTH-LOCAL'|'AUTH-CHALLENGE'|'AUTH-PICKER'|'AUTH-EXCHANGE'|'AUTH-VERIFY'|'AUTH-STORE'|'AUTH-TIMEOUT'|'AUTH-GOOGLE-CANCELLED'|'AUTH-GOOGLE-CONFIG'|'AUTH-GOOGLE-NO-ACCOUNT'
+export type AuthIssueCode = GoogleExchangeIssue | 'AUTH-LOCAL'|'AUTH-CHALLENGE'|'AUTH-PICKER'|'AUTH-EXCHANGE'|'AUTH-VERIFY'|'AUTH-STORE'|'AUTH-TIMEOUT'|'AUTH-GOOGLE-CANCELLED'|'AUTH-GOOGLE-CONFIG'|'AUTH-GOOGLE-NO-ACCOUNT'
 export class CentralAuthIssue extends Error {
   readonly code:AuthIssueCode
   constructor(code:AuthIssueCode){super(code);this.code=code}
@@ -47,13 +48,16 @@ async function call(path:string, signal:AbortSignal, body?:unknown, token?:strin
   const raw = await response.text()
   requireValid(raw.length<=65536)
   if(response.status===200)return JSON.parse(raw)
-  if(path==='google'){
-    try {
-      const code=JSON.parse(raw).error
-      if(code==='CUSTOMER_GOOGLE_LINK_REQUIRED'||code==='CUSTOMER_GOOGLE_ACCOUNT_SWITCH_REQUIRED')throw new CentralGoogleLinkRequired()
-    }catch(error){if(error instanceof CentralGoogleLinkRequired)throw error}
-  }
+  if(path==='google')googleFailure(raw)
   throw new Error('CENTRAL_UNAVAILABLE')
+}
+
+function googleFailure(raw:string){
+  let code:unknown
+  try {code=JSON.parse(raw).error} catch {return}
+  if(code==='CUSTOMER_GOOGLE_LINK_REQUIRED'||code==='CUSTOMER_GOOGLE_ACCOUNT_SWITCH_REQUIRED')throw new CentralGoogleLinkRequired()
+  const diagnostic=googleExchangeIssue(code)
+  if(diagnostic)throw new CentralAuthIssue(diagnostic)
 }
 
 function identity(value:Record<string,unknown>) {
@@ -120,11 +124,11 @@ export async function exchange(client:SupabaseClient,input:Input,signal:AbortSig
     return previous && identity(await call('session',signal,undefined,previous))
   })
   const body = input.mode==='google' ? await proof(input,signal,previous) : passwordBody(input)
-  const result = await atStage('AUTH-EXCHANGE',async()=>{
+  await atStage('AUTH-EXCHANGE-SESSION',async()=>{
     requireValid(await current()===previous)
     signal.throwIfAborted()
-    return call(input.mode,signal,body,previous)
   })
+  const result = await atStage('AUTH-EXCHANGE',()=>call(input.mode,signal,body,previous))
   return atStage('AUTH-VERIFY',async()=>{
     const receipt = identity(result)
     const {accessToken,refreshToken}=verifiedCredentials(result.session,link,prior,receipt)
@@ -135,4 +139,23 @@ export async function exchange(client:SupabaseClient,input:Input,signal:AbortSig
     signal.throwIfAborted()
     return {id,access_token:accessToken,refresh_token:refreshToken}
   })
+}
+
+export async function readGoogleLinked(client:SupabaseClient|null,userId:string,signal:AbortSignal):Promise<boolean>{
+  requireValid(client)
+  const previous=await client.auth.getSession()
+  requireValid(!previous.error && previous.data.session?.user.id===userId)
+  const status=await call('security',signal,undefined,previous.data.session.access_token)
+  requireValid(status?.version==='orbis.customer.security.v1' && typeof status.passwordSet==='boolean')
+  requireValid(Array.isArray(status.googleAccounts) && status.googleAccounts.length<=20)
+  requireValid(status.googleAccounts.every(validGoogleAccount))
+  const current=await client.auth.getSession()
+  requireValid(!current.error && current.data.session?.user.id===userId)
+  signal.throwIfAborted()
+  return status.googleAccounts.length>0
+}
+
+function validGoogleAccount(value:unknown){
+  if(!value || typeof value!=='object' || !('email' in value))return false
+  return value.email===null || (typeof value.email==='string' && value.email.length<=254 && /^[^\s@]+@[^\s@]+$/u.test(value.email))
 }

@@ -1,6 +1,9 @@
 import {afterEach, beforeEach, expect, it, vi} from 'vitest'
-import {cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react'
+import {act,cleanup,fireEvent,render,screen,waitFor} from '@testing-library/react'
 import {GoogleAccountButton} from '../src/auth/GoogleAccountButton'
+import {GoogleLinkAccount} from '../src/auth/GoogleLinkAccount'
+import {readGoogleLinked} from '../src/auth/central'
+import {setLocale} from '../src/i18n'
 import {createAuthStore} from '../src/auth/store'
 import type {SupabaseClient} from '@supabase/supabase-js'
 
@@ -34,6 +37,7 @@ function setup(link=false,problem=''){
     expect(JSON.parse(String(init.body))).toEqual({nonce,idToken:'google-proof'})
     if(problem==='link-required')return Response.json({error:'CUSTOMER_GOOGLE_LINK_REQUIRED'},{status:401})
     if(problem==='account-switch')return Response.json({error:'CUSTOMER_GOOGLE_ACCOUNT_SWITCH_REQUIRED'},{status:409})
+    if(problem.startsWith('server:'))return Response.json({error:problem.slice(7)},{status:401})
     return problem==='expired'?new Response(null,{status:401}):Response.json({...receipt,session})
   })
   vi.stubGlobal('fetch',request)
@@ -191,4 +195,150 @@ it('does not expose a string rejection from the native provider',async()=>{
   expect(output).toHaveTextContent('AUTH-PICKER')
   expect(output).not.toHaveTextContent('private-provider-string')
   expect(auth.setSession).not.toHaveBeenCalled()
+})
+
+it.each([
+ ['CUSTOMER_GOOGLE_TOKEN_INVALID','AUTH-GOOGLE-TOKEN-INVALID'],
+ ['CUSTOMER_AUTH_FAILED','AUTH-GOOGLE-AUTH-REJECTED'],
+ ['CUSTOMER_SERVICE_UNAVAILABLE','AUTH-GOOGLE-SERVICE'],
+ ['CUSTOMER_GOOGLE_UNAVAILABLE','AUTH-GOOGLE-SERVICE'],
+ ['CUSTOMER_AUTH_NOT_CONFIGURED','AUTH-GOOGLE-SERVICE'],
+ ['CUSTOMER_RATE_LIMITED','AUTH-GOOGLE-RATE-LIMIT'],
+ ['CUSTOMER_ORIGIN_DENIED','AUTH-GOOGLE-ORIGIN'],
+ ['CUSTOMER_INPUT_INVALID','AUTH-GOOGLE-INPUT'],
+ ['CUSTOMER_LOGIN_REQUIRED','AUTH-EXCHANGE-SESSION'],
+ ['CUSTOMER_IDENTITY_UNAVAILABLE','AUTH-GOOGLE-IDENTITY'],
+ ['CUSTOMER_SESSION_UNAVAILABLE','AUTH-GOOGLE-SESSION'],
+ ['private-token-value','AUTH-EXCHANGE'],
+ ['__proto__','AUTH-EXCHANGE'],
+])('maps only safe exchange diagnostics: %s',async (server,code)=>{
+  const {auth}=setup(true,'server:'+server)
+  const output=await screen.findByRole('status')
+  expect(output).toHaveTextContent(code)
+  expect(output).not.toHaveTextContent(server)
+  expect(auth.setSession).not.toHaveBeenCalled()
+})
+
+it('distinguishes a changed local session from a Google server rejection',async()=>{
+  let finish!:(value:{idToken:string})=>void
+  bridge.choose.mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve}))
+  const {auth,request}=setup(true)
+  await waitFor(()=>expect(bridge.choose).toHaveBeenCalledOnce())
+  auth.getSession.mockResolvedValue({data:{session:null}})
+  finish({idToken:'google-proof'})
+  expect(await screen.findByRole('status')).toHaveTextContent('AUTH-EXCHANGE-SESSION')
+  expect(request).toHaveBeenCalledTimes(2)
+  expect(auth.setSession).not.toHaveBeenCalled()
+})
+
+const security=(googleAccounts:unknown)=>({version:'orbis.customer.security.v1',passwordSet:true,googleAccounts})
+function securityFixture(response:unknown){
+  const getSession=vi.fn().mockResolvedValue({data:{session:{user,access_token:'original'}}})
+  const request=vi.fn().mockResolvedValue(Response.json(response))
+  vi.stubGlobal('fetch',request)
+  return {client:{auth:{getSession}} as unknown as SupabaseClient,getSession,request}
+}
+it.each([[[],false],[[{email:'person@example.test'}],true],[[{email:null}],true]] as const)('reads canonical link status without storing provider data: %j',async (accounts,linked)=>{
+  const {client,request}=securityFixture(security(accounts))
+  expect(await readGoogleLinked(client,user.id,new AbortController().signal)).toBe(linked)
+  expect(request).toHaveBeenCalledOnce()
+  expect(request).toHaveBeenCalledWith('https://astro-admin.invalid/api/v1/customer/security',expect.objectContaining({method:'GET',headers:{Authorization:'Bearer original'},credentials:'omit',cache:'no-store',redirect:'error'}))
+})
+it.each([null,{}, {...security([]),passwordSet:'yes'},security(null),security(Array(21).fill({email:null})),security([null]),security(['bad']),security([{}]),security([{email:3}]),security([{email:'x'.repeat(255)}]),security([{email:'bad-email'}])])('fails closed on malformed security status %j',async response=>{
+  const {client}=securityFixture(response)
+  await expect(readGoogleLinked(client,user.id,new AbortController().signal)).rejects.toThrow()
+})
+it('does not read status for a different or unavailable identity',async()=>{
+  const {client,request,getSession}=securityFixture(security([]))
+  const signal=new AbortController().signal
+  await expect(readGoogleLinked(null,user.id,signal)).rejects.toThrow()
+  await expect(readGoogleLinked(client,'another',signal)).rejects.toThrow()
+  getSession.mockResolvedValueOnce({error:new Error('session'),data:{session:null}})
+  await expect(readGoogleLinked(client,user.id,signal)).rejects.toThrow()
+  expect(request).not.toHaveBeenCalled()
+})
+it('discards status returned after the user changed or the request was aborted',async()=>{
+  const {client,getSession,request}=securityFixture(security([]))
+  getSession.mockResolvedValueOnce({data:{session:{user,access_token:'original'}}}).mockResolvedValueOnce({data:{session:null}})
+  await expect(readGoogleLinked(client,user.id,new AbortController().signal)).rejects.toThrow()
+  expect(request).toHaveBeenCalledOnce()
+  request.mockResolvedValueOnce(Response.json(security([])))
+  const controller=new AbortController();controller.abort()
+  await expect(readGoogleLinked(client,user.id,controller.signal)).rejects.toThrow()
+})
+it.each(['en','bn','hi'] as const)('shows canonical already-linked status with no redundant link action, %s',async locale=>{
+  setLocale(locale)
+  const load=vi.fn().mockResolvedValue(true)
+  const result=render(<GoogleLinkAccount userId={user.id} load={load}/>)
+  expect(await screen.findByText({en:'Google linked',bn:'Google যুক্ত হয়েছে',hi:'Google जुड़ गया'}[locale])).toBeInTheDocument()
+  expect(screen.queryByRole('button')).toBeNull()
+  result.unmount()
+  setLocale('bn')
+})
+it('refreshes authoritative status again after explicit link, without claiming success prematurely',async()=>{
+  setLocale('en')
+  bridge.authenticate.mockResolvedValue('done')
+  let verify!:(linked:boolean)=>void
+  const load=vi.fn().mockResolvedValueOnce(false).mockImplementationOnce(()=>new Promise(resolve=>{verify=resolve}))
+  render(<GoogleLinkAccount userId={user.id} load={load}/>)
+  fireEvent.click(await screen.findByRole('button',{name:'Link Google to this account'}))
+  await screen.findByText('Checking Google link…')
+  expect(screen.queryByText('Google linked')).toBeNull()
+  await waitFor(()=>expect(load).toHaveBeenCalledTimes(2))
+  await act(async()=>verify(true))
+  expect(await screen.findByText('Google linked')).toBeInTheDocument()
+  expect(load).toHaveBeenCalledTimes(2)
+  setLocale('bn')
+})
+it('offers only status retry when Central status is unavailable',async()=>{
+  setLocale('en')
+  const load=vi.fn().mockRejectedValueOnce(new Error('private error')).mockResolvedValueOnce(false)
+  render(<GoogleLinkAccount userId={user.id} load={load}/>)
+  expect(await screen.findByText('Google link status unavailable')).toBeInTheDocument()
+  expect(screen.queryByText('private error')).toBeNull()
+  fireEvent.click(screen.getByRole('button',{name:'Check Google link again'}))
+  expect(await screen.findByRole('button',{name:'Link Google to this account'})).toBeInTheDocument()
+  setLocale('bn')
+})
+it('ignores a late old-user status and hides the control if not configured',async()=>{
+  setLocale('en')
+  let finish!:(linked:boolean)=>void
+  const load=vi.fn().mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve})).mockResolvedValueOnce(false)
+  const {rerender}=render(<GoogleLinkAccount userId={user.id} load={load}/>)
+  rerender(<GoogleLinkAccount userId="different-user" load={load}/>)
+  await screen.findByRole('button',{name:'Link Google to this account'})
+  finish(true)
+  await waitFor(()=>expect(screen.queryByText('Google linked')).toBeNull())
+  vi.stubEnv('VITE_ORBIS_CUSTOMER_API_URL','')
+  rerender(<GoogleLinkAccount userId="different-user" load={load}/>)
+  expect(screen.queryByRole('button')).toBeNull()
+  setLocale('bn')
+})
+
+it('bounds an unavailable link status and ignores a late success',async()=>{
+  vi.useFakeTimers()
+  setLocale('en')
+  let resolve!:(value:boolean)=>void
+  const load=vi.fn().mockImplementation(()=>new Promise(done=>{resolve=done}))
+  try{
+    render(<GoogleLinkAccount userId={user.id} load={load}/>)
+    await act(async()=>vi.advanceTimersByTimeAsync(75_000))
+    expect(screen.getByText('Google link status unavailable')).toBeInTheDocument()
+    await act(async()=>resolve(true))
+    expect(screen.queryByText('Google linked')).toBeNull()
+  }finally{vi.useRealTimers();setLocale('bn')}
+})
+it('uses the real status loader and reports locally unavailable auth without guessing',async()=>{
+  setLocale('en')
+  render(<GoogleLinkAccount userId={user.id}/>)
+  expect(await screen.findByText('Google link status unavailable')).toBeInTheDocument()
+  setLocale('bn')
+})
+it('ignores a rejected status from an unmounted account',async()=>{
+  let reject!:(error:Error)=>void
+  const load=vi.fn().mockImplementation(()=>new Promise((_,fail)=>{reject=fail}))
+  const {unmount}=render(<GoogleLinkAccount userId={user.id} load={load}/>)
+  unmount()
+  await act(async()=>reject(new Error('old request')))
+  expect(screen.queryByRole('status')).toBeNull()
 })

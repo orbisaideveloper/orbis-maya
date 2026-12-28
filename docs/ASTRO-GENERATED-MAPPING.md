@@ -4,8 +4,8 @@ This is a deterministic source inventory, not a claim of 100% product testing. N
 
 ## Inventory
 
-- 254 tracked source/config/asset/governance/document files mapped to one explicit domain.
-- 172 static interactive JSX anchors (dynamic/runtime controls and native interactions require separate acceptance).
+- 256 tracked source/config/asset/governance/document files mapped to one explicit domain.
+- 173 static interactive JSX anchors (dynamic/runtime controls and native interactions require separate acceptance).
 - 9 static API string anchors; computed/template URLs require review against the contract.
 - 25 public configuration references.
 - 120 test files inventoried; 120 domain-linked by explicit reference and/or direct source anchors, 0 unlinked.
@@ -15,8 +15,8 @@ This is a deterministic source inventory, not a claim of 100% product testing. N
 | Domain | Files | UI anchors | Linked test files | Safety contract |
 |---|---:|---:|---:|---|
 | shell-navigation | 15 | 21 | 18 | Public preview is not an authenticated route; private navigation requires verified identity. |
-| locale-theme-visual | 31 | 4 | 56 | Three supported languages and responsive visual checks; static asset inventory is not pixel parity. |
-| central-auth-association | 14 | 32 | 36 | Central password and explicit Google exchange, same verified Auth subject and canonical receipt, explicit Astro association only, no AI grant or independent identity. Production issuer and actual signup require staging evidence. |
+| locale-theme-visual | 31 | 4 | 57 | Three supported languages and responsive visual checks; static asset inventory is not pixel parity. |
+| central-auth-association | 16 | 33 | 36 | Central password and explicit Google exchange, same verified Auth subject and canonical receipt, explicit Astro association only, no AI grant or independent identity. Production issuer and actual signup require staging evidence. |
 | privacy-deletion-fence | 8 | 7 | 13 | Scoped deletion, authenticated status, account write fence, native-only local cleanup after actual completed receipt; no other app or identity erased. |
 | dream-analysis | 5 | 15 | 9 | Validated input, authenticated server response, explicit local save, cancellation and private history. |
 | birth-chart | 14 | 31 | 35 | Deterministic calculations and reproducible date/time/place; separate interpretation; report export reviewed. |
@@ -36,7 +36,7 @@ This is a deterministic source inventory, not a claim of 100% product testing. N
 
 | ID | Boundary | Route | Owner | Storage | Security | Acceptance |
 |---|---|---|---|---|---|---|
-| C01 | Central Supabase Auth | POST /api/v1/customer/login, signup, google/challenge, google; GET /api/v1/customer/session; SDK verified handoff, refresh, PKCE recovery, local logout | Existing Central identity; no second identity service | Central Auth; device session, Android Keystore-backed vault | Verified session, PKCE app-link callback, explicit recovery; no provider secrets | Mocked local; actual Central issuer, signed app link and login pending |
+| C01 | Central Supabase Auth | POST /api/v1/customer/login, signup, google/challenge, google; GET /api/v1/customer/session, security; SDK verified handoff, refresh, PKCE recovery, local logout | Existing Central identity; no second identity service | Central Auth; device session, Android Keystore-backed vault | Verified session, PKCE app-link callback, explicit recovery; no provider secrets | Mocked local; actual Central issuer, signed app link and login pending |
 | C02 | Admin identity | GET /api/v1/customer/session | orbis-admin | Canonical Central customer identity | Existing bearer, exact identity receipt; no new product ID | Local client/API fixtures; hosted pending |
 | C03 | Admin Astro association | POST /api/v1/customer/maya/association | orbis-admin | orbis_customer.maya_associations; migration 20261226000100_maya_privacy.sql | Exact scope/version, verified bearer and Astro Origin, service-only RPC; no AI grant; closed-account guard | 117 Admin tests, 8 isolated SQL groups (association/deletion included); hosted signup pending |
 | C04 | Admin common profile | GET/POST /api/v1/customer/profile | orbis-admin | Central common customer profile (not Astro-only deletion scope) | Same current user, no cross-identity writes | Local fixtures; hosted pending |
