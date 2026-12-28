@@ -3735,7 +3735,7 @@
   "tests": [
     {
       "path": "android/app/src/androidTest/java/com/orbisaideveloper/astro/GoogleIdentityTest.java",
-      "sha256": "7ee7bd2b3dbefc52b64b8e0e54c24b7ed752ff76dce7c62ca92a2b35898e8f25",
+      "sha256": "c13f8b07040be4713d6f907d59725f39f3e13de0e95d46efbd387a2eb18f37dd",
       "explicitDomains": [
         "android-native"
       ],

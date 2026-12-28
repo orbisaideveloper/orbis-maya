@@ -140,6 +140,15 @@ public class GoogleIdentityTest {
                 picker.callback.onError(new GetCredentialCancellationException("cancel"));
                 current.rejected();
                 assertEquals("AUTH-GOOGLE-CANCELLED", current.failure);
+            });
+        }
+    }
+
+    @Test public void providerFailuresAndDestroy() {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            scenario.onActivity(activity -> {
+                Picker picker = new Picker();
+                OrbisGoogleIdentity plugin = new OrbisGoogleIdentity(context -> picker.manager(), () -> activity);
                 Call configuration = choose(plugin);
                 picker.callback.onError(new GetCredentialProviderConfigurationException("private provider detail"));
                 configuration.rejected();
