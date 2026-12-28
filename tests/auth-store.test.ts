@@ -209,16 +209,45 @@ it.each(['cancel','different','revoke-error'])('never publishes an unverified SD
   stop()
 })
 
-it('uses a thirty-second Central request deadline without duplicating the request',async()=>{
+it('uses a seventy-five-second Central request deadline without duplicating the request',async()=>{
   const {store,api}=setup()
   const {request}=central()
   const clock=vi.spyOn(AbortSignal,'timeout')
   const outcome=await store.submit('login','one@example.com','fixture','')
   expect(outcome).toBe('done')
-  expect(clock).toHaveBeenCalledWith(30_000)
+  expect(clock).toHaveBeenCalledWith(75_000)
   expect(request.mock.calls.filter(([url])=>url.endsWith('/login'))).toHaveLength(1)
   expect(api.setSession).toHaveBeenCalledOnce()
   clock.mockRestore()
+})
+it.each([72_690, 76_000])('enforces the Central deadline for a %i millisecond response',async responseDelay=>{
+  vi.useFakeTimers()
+  const {store,api}=setup()
+  const {request,session}=central()
+  const clock=vi.spyOn(AbortSignal,'timeout').mockImplementation(ms=>{
+    const controller=new AbortController()
+    setTimeout(()=>controller.abort(new DOMException('deadline','TimeoutError')),ms)
+    return controller.signal
+  })
+  try {
+    request.mockImplementationOnce((_url,options)=>new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>resolve(Response.json({...receipt,session})),responseDelay)
+      options.signal?.addEventListener('abort',()=>{clearTimeout(timer);reject(options.signal?.reason)},{once:true})
+    }))
+    const outcome=store.submit('login','one@example.com','fixture','')
+    await vi.advanceTimersByTimeAsync(30_000)
+    expect(api.setSession).not.toHaveBeenCalled()
+    await vi.advanceTimersByTimeAsync(45_000)
+    if(responseDelay<75_000){
+      expect(await outcome).toBe('done')
+      expect(api.setSession).toHaveBeenCalledOnce()
+    }else{
+      expect(await outcome).toBe('failed')
+      expect(store.getLastFailure()).toBe('AUTH-TIMEOUT')
+      expect(api.setSession).not.toHaveBeenCalled()
+    }
+    expect(request.mock.calls.filter(([url])=>url.endsWith('/login'))).toHaveLength(1)
+  } finally {clock.mockRestore()}
 })
 it('reports a bounded redacted failure without persisting an unverified session',async()=>{
   const {store,api}=setup()

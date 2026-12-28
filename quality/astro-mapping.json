@@ -865,7 +865,7 @@
     {
       "path": "src/auth/central.ts",
       "domain": "central-auth-association",
-      "sha256": "04e76bff5591fe7b154e4268ad4b06c9bb08e2dbceff19d1f5f809de8747e95f"
+      "sha256": "f3503d5d207e00ecd26a6a922956623539649a89d70f489ef5201d6a696e0c73"
     },
     {
       "path": "src/auth/client.ts",
@@ -4132,7 +4132,7 @@
     },
     {
       "path": "tests/auth-store.test.ts",
-      "sha256": "4376e84b464f8431de292dc719c63e76e6b27a77c1b759c68cb1d98ce07ce6ef",
+      "sha256": "4c30bac28aaa72329dbda84f4c9197ef07bc794cde6b6b1d0c6734e734fe87f6",
       "explicitDomains": [
         "central-auth-association"
       ],

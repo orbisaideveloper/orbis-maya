@@ -14,7 +14,7 @@ export class CentralAuthIssue extends Error {
   constructor(code:AuthIssueCode){super(code);this.code=code}
 }
 
-export const CENTRAL_REQUEST_TIMEOUT = 30_000
+export const CENTRAL_REQUEST_TIMEOUT = 75_000
 
 async function atStage<T>(code:AuthIssueCode,operation:()=>Promise<T>):Promise<T> {
   try { return await operation() }
