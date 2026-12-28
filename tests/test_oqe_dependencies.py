@@ -54,6 +54,23 @@ class DependencyTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 dep.gradle_pins(bad)
 
+    def test_pin_component_and_artifact_duplicates_fail_closed(self):
+        component = xml().split("<component group=", 1)[1].split("</component>", 1)[0]
+        duplicate_component = xml().replace("</components>", "<component group=" + component + "</component></components>")
+        duplicate_artifact = xml().replace("</component>", f'<artifact name="component-1.0.module"><sha256 value="{PIN}"/></artifact></component>')
+        with self.assertRaisesRegex(ValueError, "COMPONENT_DUPLICATE"):
+            dep.gradle_pins(duplicate_component)
+        with self.assertRaisesRegex(ValueError, "PIN_INVALID"):
+            dep.gradle_pins(duplicate_artifact)
+
+    def test_short_and_invalid_npm_integrity_fail_closed(self):
+        package = {"name": "example"}
+        entry = {"version": "1", "resolved": "https://registry.npmjs.org/a/-/a-1.tgz"}
+        for integrity, reason in [("sha512-YQ==", "INVALID_SRI"), ("sha512-!", "MISSING_SRI")]:
+            lock = {"lockfileVersion": 3, "packages": {"": package.copy(), "node_modules/a": {**entry, "integrity": integrity}}}
+            with self.assertRaisesRegex(ValueError, reason):
+                dep.npm_integrity(package, lock)
+
     def test_missing_or_changed_metadata_pin_blocks(self):
         old = dep.gradle_pins(xml())
         for new in [{}, dep.gradle_pins(xml(pin="b" * 64))]:

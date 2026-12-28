@@ -42,6 +42,16 @@ def dependency_input(path):
                 or path.startswith("android/gradle/")))
 
 
+def validate_npm_entry(name, entry):
+    if not entry.get("version") or entry.get("link") or not entry.get("resolved", "").startswith("https://registry.npmjs.org/"):
+        raise ValueError("OQE_NPM_UNPINNED_SOURCE " + name)
+    value = entry.get("integrity", "")
+    if not re.fullmatch(r"sha512-[A-Za-z0-9+/]+={0,2}", value):
+        raise ValueError("OQE_NPM_MISSING_SRI " + name)
+    if len(base64.b64decode(value[7:], validate=True)) != 64:
+        raise ValueError("OQE_NPM_INVALID_SRI " + name)
+
+
 def npm_integrity(package, lock):
     if lock.get("lockfileVersion") != 3 or "" not in lock.get("packages", {}):
         raise ValueError("OQE_NPM_LOCK_VERSION")
@@ -53,17 +63,22 @@ def npm_integrity(package, lock):
     for name, entry in lock["packages"].items():
         if not name:
             continue
-        if not entry.get("version") or entry.get("link") or not entry.get("resolved", "").startswith("https://registry.npmjs.org/"):
-            raise ValueError("OQE_NPM_UNPINNED_SOURCE " + name)
-        value = entry.get("integrity", "")
-        if not re.fullmatch(r"sha512-[A-Za-z0-9+/]+={0,2}", value):
-            raise ValueError("OQE_NPM_MISSING_SRI " + name)
-        if len(base64.b64decode(value[7:], validate=True)) != 64:
-            raise ValueError("OQE_NPM_INVALID_SRI " + name)
+        validate_npm_entry(name, entry)
         count += 1
     if not count:
         raise ValueError("OQE_NPM_EMPTY_LOCK")
     return count
+
+
+def add_gradle_artifact_pin(coordinate, artifact, pins):
+    key = (*coordinate, artifact.get("name", ""))
+    checks = artifact.findall("m:sha256", NS)
+    if not key[-1] or key in pins or len(checks) != 1 or len(artifact) != 1:
+        raise ValueError("OQE_GRADLE_PIN_INVALID " + ":".join(key))
+    value = checks[0].get("value", "")
+    if not re.fullmatch(r"[0-9a-f]{64}", value) or len(checks[0]):
+        raise ValueError("OQE_GRADLE_SHA256_INVALID " + ":".join(key))
+    pins[key] = value
 
 
 def gradle_pins(data):
@@ -82,14 +97,7 @@ def gradle_pins(data):
             raise ValueError("OQE_GRADLE_COMPONENT_DUPLICATE")
         coords.add(coordinate)
         for artifact in c.findall("m:artifact", NS):
-            key = (*coordinate, artifact.get("name", ""))
-            checks = artifact.findall("m:sha256", NS)
-            if not key[-1] or key in pins or len(checks) != 1 or len(artifact) != 1:
-                raise ValueError("OQE_GRADLE_PIN_INVALID " + ":".join(key))
-            value = checks[0].get("value", "")
-            if not re.fullmatch(r"[0-9a-f]{64}", value) or len(checks[0]):
-                raise ValueError("OQE_GRADLE_SHA256_INVALID " + ":".join(key))
-            pins[key] = value
+            add_gradle_artifact_pin(coordinate, artifact, pins)
     if not pins:
         raise ValueError("OQE_GRADLE_EMPTY_PINS")
     return pins
@@ -102,8 +110,8 @@ def check_preserved(previous, current):
 
 
 def wrapper_manifest(text):
-    pairs = dict(line.split("=", 1) for line in text.splitlines()
-                 if line and not line.startswith("#") and "=" in line)
+    pairs = {key: value for key, value in (line.split("=", 1) for line in text.splitlines()
+             if line and not line.startswith("#") and "=" in line)}
     url = pairs.get("distributionUrl", "").replace("\\:", ":")
     if not re.fullmatch(r"https://services\.gradle\.org/distributions/gradle-[0-9.]+-bin\.zip", url):
         raise ValueError("OQE_GRADLE_WRAPPER_URL")

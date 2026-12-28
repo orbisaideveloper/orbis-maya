@@ -4,7 +4,13 @@ import { resolve,relative,sep,basename } from 'node:path';
 import {performance} from 'node:perf_hooks';
 import { analyzeAstro,rules } from './astro.mjs';
 import { classify,digest,receipt } from './core.mjs';
-const trusted=(paths)=>{const command=paths.find(p=>existsSync(p));if(!command)throw new Error('OQE_TRUSTED_EXECUTABLE_MISSING');return command};
+const trusted=(paths)=>{
+ const command=paths.find(p=>existsSync(p));
+ if(!command){
+  throw new Error('OQE_TRUSTED_EXECUTABLE_MISSING');
+ }
+ return command;
+};
 const gitPath=trusted(['/usr/bin/git','/bin/git','/usr/local/bin/git','/data/data/com.termux/files/usr/bin/git']);
 const pythonPath=trusted(['/usr/bin/python3','/bin/python3','/usr/local/bin/python3','/data/data/com.termux/files/usr/bin/python3']);
 const trustedEnv={...process.env,PATH:'/usr/bin:/bin:/usr/local/bin'};

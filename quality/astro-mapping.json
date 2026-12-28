@@ -675,7 +675,7 @@
     {
       "path": "scripts/oqe/check.mjs",
       "domain": "governance-build-release",
-      "sha256": "c096e52306c76234a48b1b438e6730732a55b831f502873c93288dede6fc6027"
+      "sha256": "7b01973e946087bb9837e3e8d11c913c53321100ba334815d87f4f8053fff29e"
     },
     {
       "path": "scripts/oqe/core.mjs",
@@ -685,7 +685,7 @@
     {
       "path": "scripts/oqe/dependencies.py",
       "domain": "governance-build-release",
-      "sha256": "18660668bf92920860c0c8c694ecce1ab09c15d217ff640c3ec47453fc5fcf83"
+      "sha256": "81742f1d48289f05c9156ef9c84eeeea1002b902309dcb874645077a1077b980"
     },
     {
       "path": "scripts/oqe/dependency-graph.init.gradle",
@@ -720,12 +720,12 @@
     {
       "path": "scripts/oqe/review-rules.mjs",
       "domain": "governance-build-release",
-      "sha256": "87ed5a462ff399a08c7b6bb0d86f907e14ddb3760b1136d0f8caa46f06288f59"
+      "sha256": "47836521c4eddbb440dbe9fc0b408e0e524d261ef2a418f8cedbfdd880e73e07"
     },
     {
       "path": "scripts/oqe/review-rules.test.mjs",
       "domain": "governance-build-release",
-      "sha256": "c3f4b4cb15404c84cfee6347967a694896a482a28de25efa311512c701ae45bc"
+      "sha256": "7507ce4f004b20d159e7d406aa68844c3eb24af56fae76ceedd122ceb3294c5f"
     },
     {
       "path": "scripts/orbis-local-report.sh",
@@ -5551,7 +5551,7 @@
     },
     {
       "path": "tests/test_oqe_dependencies.py",
-      "sha256": "c21ae95735149dad37da4860d214ac9e6f05b77175f3271d3a40d7b94feefca8",
+      "sha256": "dd3c1f603014ed284a7b1d600be600e79deac9f399345b57295a55266737ec86",
       "explicitDomains": [
         "governance-build-release"
       ],

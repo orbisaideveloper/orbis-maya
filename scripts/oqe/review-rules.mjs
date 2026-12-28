@@ -21,9 +21,9 @@ function jsxReview(node,report){
   report('OQE-NONINTERACTIVE-KEY',node,'Review keyboard handler on a non-focusable unnamed element');
 }
 function literalGlobalRegex(node){
- if(!node||node.kind!==ts.SyntaxKind.RegularExpressionLiteral)return false;
+ if(node?.kind!==ts.SyntaxKind.RegularExpressionLiteral)return false;
  const regex=node.getText();
- return /^\/(?:[A-Za-z0-9 _-]|\\[+\/]){1,}\/g$/u.test(regex);
+ return /^\/(?:[A-Za-z0-9 _-]|\\[+/])+\/g$/u.test(regex);
 }
 function reviewMemberCall(node,callee,report){
  const member=callee.name.text;
@@ -86,7 +86,9 @@ export function analyzeReview(path,source){
 // Repeated long literals and simple digit classes are limited local heuristics.
 export function analyzeJavaReview(path,text){
  const findings=[],seen=new Map();
- const token=/\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/gu;
+ const comment=/\/\*[\s\S]*?\*\/|\/\/[^\n]*/u;
+ const quoted=/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/u;
+ const token=new RegExp(`${comment.source}|${quoted.source}`,'gu');
  for(const match of text.matchAll(token)){
   const raw=match[0];
   if(!raw.startsWith('"'))continue;

@@ -31,3 +31,23 @@ test('Java repeated long string and simple digit class, not comments',()=>{
  assert.ok(r.includes('OQE-JAVA-REPEATED-LITERAL'));assert.ok(r.includes('OQE-JAVA-DIGIT-CLASS'));
  assert.ok(!rules('// "repeated example"\n/* "repeated example" */ class A {String a="repeated example";}','android/app/src/main/java/A.java').includes('OQE-JAVA-REPEATED-LITERAL'));
 });
+test('literal regex guard preserves escaped plus and slash and ignores patterns',()=>{
+ for(const source of ['s.replace(/\\+/g,"x")','s.replace(/\\//g,"x")','s.replace(/word_2/g,"x")']){
+  assert.ok(rules(source).includes('OQE-LITERAL-GLOBAL-REPLACE'));
+ }
+ for(const source of ['s.replace(/x+/g,"x")','s.replace(/x/i,"x")','s.replace(/\\d/g,"x")']){
+  assert.ok(!rules(source).includes('OQE-LITERAL-GLOBAL-REPLACE'));
+ }
+});
+test('Java tokenization preserves comment boundaries, escapes and string literals',()=>{
+ const source=String.raw`class A {
+  String a="https://example.org/quoted";
+  String b="https://example.org/quoted";
+  // "https://example.org/quoted"
+  /* "https://example.org/quoted" */
+  String c="https://example.org/quoted";
+  String d="escaped \"inside\" text";
+  char e='"';
+  }`;
+ assert.equal(rules(source,'android/app/src/main/java/A.java').filter(x=>x==='OQE-JAVA-REPEATED-LITERAL').length,1);
+});
