@@ -109,9 +109,19 @@ def check_preserved(previous, current):
             raise ValueError("OQE_GRADLE_PIN_REMOVED_OR_CHANGED " + ":".join(key))
 
 
+def wrapper_properties(text):
+    pairs = {}
+    for line in text.splitlines():
+        if line.startswith("#"):
+            continue
+        key, separator, value = line.partition("=")
+        if separator:
+            pairs[key] = value
+    return pairs
+
+
 def wrapper_manifest(text):
-    pairs = {key: value for key, value in (line.split("=", 1) for line in text.splitlines()
-             if line and not line.startswith("#") and "=" in line)}
+    pairs = wrapper_properties(text)
     url = pairs.get("distributionUrl", "").replace("\\:", ":")
     if not re.fullmatch(r"https://services\.gradle\.org/distributions/gradle-[0-9.]+-bin\.zip", url):
         raise ValueError("OQE_GRADLE_WRAPPER_URL")

@@ -115,6 +115,12 @@ class DependencyTests(unittest.TestCase):
                 dep.fresh_native(Path(tmp), execute, {"ANDROID_HOME": "/fixture/sdk"}, check_toolchain=lambda env: None)
         self.assertEqual(len(calls), 3)
 
+    def test_wrapper_properties_preserve_values_and_last_assignment(self):
+        text = "key=old\r\n\r\nno separator\nkey=a=b=c\n#key=ignored\nempty=\n spaced = value "
+        self.assertEqual(dep.wrapper_properties(text), {
+            "key": "a=b=c", "empty": "", " spaced ": " value ",
+        })
+
     def test_wrapper_manifest_requires_pinned_official_distribution(self):
         fixture = "distributionUrl=https\\://services.gradle.org/distributions/gradle-8.14.3-bin.zip\nvalidateDistributionUrl=true\ndistributionSha256Sum=" + PIN
         self.assertIn("gradle-8.14.3", dep.wrapper_manifest(fixture))
