@@ -4,7 +4,7 @@ import {GoogleAccountButton} from '../src/auth/GoogleAccountButton'
 import {createAuthStore} from '../src/auth/store'
 import type {SupabaseClient} from '@supabase/supabase-js'
 
-const bridge=vi.hoisted(()=>({choose:vi.fn(),cancel:vi.fn(),removeItem:vi.fn(),native:true,authenticate:vi.fn()}))
+const bridge=vi.hoisted(()=>({choose:vi.fn(),cancel:vi.fn(),removeItem:vi.fn(),native:true,authenticate:vi.fn(),getLastFailure:vi.fn()}))
 vi.mock('../src/android',()=>({sessionStorageAdapter:bridge,get android(){return bridge.native}}))
 vi.mock('@capacitor/core',()=>({registerPlugin:(name:string)=>name==='OrbisGoogleIdentity'?bridge:null}))
 vi.mock('../src/auth/store',async importOriginal=>({
@@ -26,6 +26,7 @@ function setup(link=false,problem=''){
   }
   const store=createAuthStore({auth} as unknown as SupabaseClient)
   bridge.authenticate.mockImplementation(store.authenticate)
+  bridge.getLastFailure.mockImplementation(store.getLastFailure)
   const request=vi.fn(async(url:string,init:RequestInit)=>{
     expect(init.headers).toEqual(expect.objectContaining(link?{Authorization:'Bearer '+(url.endsWith('session')&&auth.getUser.mock.calls.length>1?accessToken:'original')}:{}))
     if(url.endsWith('challenge'))return Response.json({clientId,nonce,nonceDigest:problem==='nonce'?'0'.repeat(64):nonceDigest})
@@ -166,4 +167,28 @@ it('uses one canonical Khata Central identity across password, Google link, logo
   expect(receipts.length).toBeGreaterThanOrEqual(4)
   expect(receipts.every(value=>value.orbisIdentityId===khataBinding.orbisIdentityId&&value.displayId===khataBinding.displayId)).toBe(true)
   expect(request.mock.calls.some(([url])=>url.endsWith('/signup'))).toBe(false)
+})
+
+it.each([
+ ['AUTH-GOOGLE-CONFIG','AUTH-GOOGLE-CONFIG'],
+ ['AUTH-GOOGLE-NO-ACCOUNT','AUTH-GOOGLE-NO-ACCOUNT'],
+ ['AUTH-GOOGLE-CANCELLED','AUTH-GOOGLE-CANCELLED'],
+ ['provider private detail','AUTH-PICKER'],
+])('shows only a safe native picker diagnostic for %s',async (message,code)=>{
+  bridge.choose.mockRejectedValueOnce(new Error(message))
+  const {auth,request}=setup()
+  const output=await screen.findByRole('status')
+  expect(output).toHaveTextContent(code)
+  expect(output).not.toHaveTextContent('provider private detail')
+  expect(request).toHaveBeenCalledTimes(1)
+  expect(auth.setSession).not.toHaveBeenCalled()
+})
+
+it('does not expose a string rejection from the native provider',async()=>{
+  bridge.choose.mockRejectedValueOnce('private-provider-string')
+  const {auth}=setup()
+  const output=await screen.findByRole('status')
+  expect(output).toHaveTextContent('AUTH-PICKER')
+  expect(output).not.toHaveTextContent('private-provider-string')
+  expect(auth.setSession).not.toHaveBeenCalled()
 })

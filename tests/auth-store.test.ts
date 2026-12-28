@@ -208,3 +208,41 @@ it.each(['cancel','different','revoke-error'])('never publishes an unverified SD
   expect(store.getSnapshot()).toEqual({phase:'error',user:null})
   stop()
 })
+
+it('uses a thirty-second Central request deadline without duplicating the request',async()=>{
+  const {store,api}=setup()
+  const {request}=central()
+  const clock=vi.spyOn(AbortSignal,'timeout')
+  const outcome=await store.submit('login','one@example.com','fixture','')
+  expect(outcome).toBe('done')
+  expect(clock).toHaveBeenCalledWith(30_000)
+  expect(request.mock.calls.filter(([url])=>url.endsWith('/login'))).toHaveLength(1)
+  expect(api.setSession).toHaveBeenCalledOnce()
+  clock.mockRestore()
+})
+it('reports a bounded redacted failure without persisting an unverified session',async()=>{
+  const {store,api}=setup()
+  const {request}=central()
+  request.mockRejectedValueOnce(new DOMException('private network detail','TimeoutError'))
+  expect(await store.submit('login','one@example.com','fixture','')).toBe('failed')
+  expect(store.getLastFailure()).toBe('AUTH-TIMEOUT')
+  expect(request).toHaveBeenCalledOnce()
+  expect(api.setSession).not.toHaveBeenCalled()
+})
+
+it('fails closed if cancellation arrives between receipt verification and installation',async()=>{
+  const {store,api}=setup()
+  central()
+  const original=AbortSignal.prototype.throwIfAborted
+  let checks=0
+  const deadline=vi.spyOn(AbortSignal.prototype,'throwIfAborted').mockImplementation(function(this:AbortSignal){
+    checks+=1
+    if(checks===3)throw new DOMException('late cancellation','AbortError')
+    return original.call(this)
+  })
+  try {
+    expect(await store.submit('login','one@example.com','fixture','')).toBe('failed')
+    expect(store.getLastFailure()).toBe('AUTH-LOCAL')
+    expect(api.setSession).not.toHaveBeenCalled()
+  } finally {deadline.mockRestore()}
+})

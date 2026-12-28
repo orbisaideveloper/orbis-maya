@@ -3,14 +3,14 @@ import type { SupabaseClient, User } from '@supabase/supabase-js'
 import { useSyncExternalStore } from 'react'
 import { authClient } from './client'
 
-import { CentralGoogleLinkRequired, exchange } from './central'
+import { CentralAuthIssue, CentralGoogleLinkRequired, exchange, type AuthIssueCode, CENTRAL_REQUEST_TIMEOUT } from './central'
 
 type AuthState = { phase: 'checking' | 'signed-out' | 'signed-in' | 'error' | 'unconfigured'; user: User | null }
 type AuthOutcome = 'done' | 'confirm' | 'failed'
 
-async function bounded<T>(operation: PromiseLike<T>): Promise<T> {
+async function bounded<T>(operation: PromiseLike<T>,timeout=10000): Promise<T> {
   let timer: ReturnType<typeof setTimeout>
-  const deadline = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('AUTH_TIMEOUT')), 10000) })
+  const deadline = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('AUTH_TIMEOUT')), timeout) })
   try { return await Promise.race([operation, deadline]) } finally { clearTimeout(timer!) }
 }
 
@@ -25,7 +25,7 @@ async function evictSession() {
 async function installVerifiedSession(client:SupabaseClient,id:string,tokens:{access_token:string;refresh_token:string},signal:AbortSignal){
   const {data,error}=await client.auth.setSession(tokens)
   if(error||data.user?.id!==id||data.session?.access_token!==tokens.access_token||signal.aborted)throw new Error('SESSION_REJECTED')
-  const verified=await bounded(client.auth.getUser())
+  const verified=await bounded(client.auth.getUser(),CENTRAL_REQUEST_TIMEOUT)
   if(verified.error||verified.data.user?.id!==id||signal.aborted)throw new Error('SESSION_REJECTED')
   return verified.data.user
 }
@@ -37,11 +37,23 @@ async function verifiedAuthState(client:SupabaseClient):Promise<AuthState>{
   return {phase:user?'signed-in':'signed-out',user}
 }
 
+function failureCode(error:unknown,installing:boolean):AuthIssueCode {
+  if(installing)return 'AUTH-STORE'
+  return error instanceof CentralAuthIssue ? error.code : 'AUTH-LOCAL'
+}
+
+async function discardInstalledSession(client:SupabaseClient) {
+  try {
+    if ((await bounded(client.auth.signOut({scope:'local'}))).error) await evictSession()
+  } catch { await evictSession() }
+}
+
 export function createAuthStore(client: SupabaseClient | null) {
   let state: AuthState = { phase: client ? 'checking' : 'unconfigured', user: null }
   let revision = 0
   let pending: AbortController | undefined
   let installing = false
+  let lastFailure:AuthIssueCode = 'AUTH-LOCAL'
   let loggingOut = false
   const listeners = new Set<() => void>()
   let stop: (() => void) | undefined
@@ -94,7 +106,7 @@ export function createAuthStore(client: SupabaseClient | null) {
     if (!client || pending || loggingOut) return 'failed'
     const controller = new AbortController()
     pending = controller
-    const signal = AbortSignal.any([controller.signal,AbortSignal.timeout(120000),...(cancel?[cancel]:[])])
+    const signal = AbortSignal.any([controller.signal,AbortSignal.timeout(180000),...(cancel?[cancel]:[])])
     try {
       const {id,...tokens} = await exchange(client,input,signal)
       signal.throwIfAborted()
@@ -106,12 +118,8 @@ export function createAuthStore(client: SupabaseClient | null) {
       return 'done'
     } catch (error) {
       if (!installing&&error instanceof CentralGoogleLinkRequired) return 'link-required'
-      if (installing) {
-        try {
-          if ((await bounded(client.auth.signOut({scope:'local'}))).error) await evictSession()
-        } catch { await evictSession() }
-        publish({phase:'error',user:null})
-      }
+      lastFailure = failureCode(error,installing)
+      if (installing) { await discardInstalledSession(client); publish({phase:'error',user:null}) }
       return 'failed'
     } finally {
       installing = false
@@ -145,7 +153,7 @@ export function createAuthStore(client: SupabaseClient | null) {
     } finally { loggingOut = false }
   }
 
-  return { authenticate, subscribe, getSnapshot: () => state, verify, submit, logout }
+  return { authenticate, subscribe, getSnapshot: () => state, getLastFailure:()=>lastFailure, verify, submit, logout }
 }
 
 export const authStore = createAuthStore(authClient)

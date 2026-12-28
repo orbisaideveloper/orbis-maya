@@ -137,3 +137,28 @@ signed-device and Central server evidence. The current Render Admin live
 revision 158c148b (7 Dec) predates the current Main ce30c004 Astro association
 route; deployment and migration are separate owner-approved steps. No actual
 provider access, production or Closed approval is implied by a compiled bundle.
+
+### AA-D042 — V3 device acceptance correction (local candidate)
+
+V2 physical login failed before the Google account chooser and the keyboard occupied
+another keyboard-height of blank content. Capacitor 8.7.2 SystemBars already owns
+decor-window system bars and IME insets. Remove the duplicate MainActivity content
+padding listener; leave adjustResize, secure WebView settings, and existing design
+unchanged. Test closed/open/closed IME insets without duplicate content padding.
+Native Google launch must occur on the Activity main thread, including bridge-thread
+invocations; cancellation before dispatch must never open a stale picker. Expose
+only fixed non-secret authentication stage codes, with no token/provider messages.
+
+Dedicated reviewer V2 live API/readback passed with the same Central ID and packaged
+public key, but a login request took 9.28 seconds against the old 10-second deadline.
+Use a bounded 30-second request deadline, no automatic credential retries, unchanged
+receipt/issuer/subject/nonce checks. Physical acceptance is still required.
+
+Google Cloud Central project orbis-khata-backup must contain Android OAuth clients
+for the exact Astro package com.orbisaideveloper.astro and Play signing certificates.
+Play Console current classical SHA-1 46:D1:85:AD:32:C8:43:05:E9:E2:BC:EF:80:86:4E:A5:3A:5F:A0:AE;
+previous SHA-1 43:48:1D:DA:1A:19:7D:B2:FB:2B:21:A3:F7:81:7B:9B:8E:23:6E:0E.
+Current Google Cloud client inventory is not verified (site unavailable), so do
+not assert that these clients are missing/registered or that Google login is fixed.
+Never alter the shared web OAuth client, nonce checking or Khata clients. V3 source
+versionCode 3 (0.1.2) reserved for signed Internal test only after certification.

@@ -2,6 +2,7 @@ package com.orbisaideveloper.astro;
 
 import android.os.Bundle;
 import android.os.CancellationSignal;
+import android.os.Looper;
 import androidx.credentials.CredentialManager;
 import androidx.credentials.CredentialManagerCallback;
 import androidx.credentials.CustomCredential;
@@ -10,6 +11,9 @@ import androidx.credentials.GetCredentialResponse;
 import androidx.credentials.PasswordCredential;
 import androidx.credentials.exceptions.GetCredentialCancellationException;
 import androidx.credentials.exceptions.GetCredentialException;
+import androidx.credentials.exceptions.GetCredentialProviderConfigurationException;
+import androidx.credentials.exceptions.GetCredentialUnknownException;
+import androidx.credentials.exceptions.NoCredentialException;
 import androidx.test.core.app.ActivityScenario;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.PluginCall;
@@ -59,6 +63,7 @@ public class GoogleIdentityTest {
             return (CredentialManager) Proxy.newProxyInstance(CredentialManager.class.getClassLoader(),
                 new Class<?>[]{CredentialManager.class}, (proxy, method, args) -> {
                     assertEquals("getCredentialAsync", method.getName());
+                    assertEquals(Looper.getMainLooper(), Looper.myLooper());
                     GetCredentialRequest request = (GetCredentialRequest) args[1];
                     assertEquals(1, request.getCredentialOptions().size());
                     assertTrue(request.getCredentialOptions().get(0) instanceof GetSignInWithGoogleOption);
@@ -134,6 +139,19 @@ public class GoogleIdentityTest {
                 assertEquals(1,cancelled.replies);
                 picker.callback.onError(new GetCredentialCancellationException("cancel"));
                 current.rejected();
+                assertEquals("AUTH-GOOGLE-CANCELLED", current.failure);
+                Call configuration = choose(plugin);
+                picker.callback.onError(new GetCredentialProviderConfigurationException("private provider detail"));
+                configuration.rejected();
+                assertEquals("AUTH-GOOGLE-CONFIG", configuration.failure);
+                Call noAccount = choose(plugin);
+                picker.callback.onError(new NoCredentialException("private detail"));
+                noAccount.rejected();
+                assertEquals("AUTH-GOOGLE-NO-ACCOUNT", noAccount.failure);
+                Call other = choose(plugin);
+                picker.callback.onError(new GetCredentialUnknownException("private detail"));
+                other.rejected();
+                assertEquals("AUTH-PICKER", other.failure);
                 plugin.cancel(new Call(CLIENT,DIGEST));
                 picker.fail = true;
                 choose(plugin).rejected();
@@ -146,6 +164,33 @@ public class GoogleIdentityTest {
                 assertTrue(picker.signal.isCanceled());
                 destroyed.rejected();
                 plugin.handleOnDestroy();
+            });
+        }
+    }
+
+    @Test public void backgroundInvocationAndEarlyCancelNeverLaunchStalePicker() {
+        Picker picker = new Picker();
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            scenario.onActivity(activity -> {
+                OrbisGoogleIdentity plugin = new OrbisGoogleIdentity(context -> picker.manager(), () -> activity);
+                Call stale = new Call(CLIENT, DIGEST);
+                Thread worker = new Thread(() -> plugin.choose(stale));
+                worker.start();
+                try { worker.join(2000); } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new AssertionError(interrupted);
+                }
+                assertFalse(worker.isAlive());
+                plugin.cancel(new Call(CLIENT, DIGEST));
+                stale.rejected();
+                assertNull(picker.callback);
+            });
+            scenario.onActivity(activity -> {
+                assertNull(picker.callback);
+                OrbisGoogleIdentity unavailable = new OrbisGoogleIdentity(context -> {
+                    throw new AssertionError("missing activity cannot launch a picker");
+                }, () -> null);
+                choose(unavailable).rejected();
             });
         }
     }

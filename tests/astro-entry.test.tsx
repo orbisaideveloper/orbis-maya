@@ -7,7 +7,7 @@ import { setLocale } from '../src/i18n'
 import { setTheme } from '../src/design/theme'
 
 const mock=vi.hoisted(()=>({state:{phase:'signed-out',user:null} as {phase:string;user:{id:string;email:string}|null},submit:vi.fn(),logout:vi.fn(),verify:vi.fn(),recovery:vi.fn(),reset:vi.fn()}))
-vi.mock('../src/auth/store',()=>({useAuth:()=>mock.state,authStore:{submit:mock.submit,logout:mock.logout,verify:mock.verify}}))
+vi.mock('../src/auth/store',()=>({useAuth:()=>mock.state,authStore:{submit:mock.submit,logout:mock.logout,verify:mock.verify,getLastFailure:()=>'AUTH-VERIFY'}}))
 vi.mock('../src/auth/recovery',()=>({requestRecovery:mock.recovery,resetPassword:mock.reset}))
 beforeEach(()=>{localStorage.clear();setLocale('bn');setTheme('astral-blue');window.history.replaceState(null,'','/');mock.state={phase:'signed-out',user:null};mock.submit.mockReset().mockResolvedValue('done');mock.recovery.mockReset().mockResolvedValue(true);mock.reset.mockReset().mockResolvedValue(true)})
 afterEach(()=>{cleanup();vi.restoreAllMocks()})

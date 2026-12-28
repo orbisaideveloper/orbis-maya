@@ -13,6 +13,9 @@ import androidx.credentials.CustomCredential;
 import androidx.credentials.GetCredentialRequest;
 import androidx.credentials.GetCredentialResponse;
 import androidx.credentials.exceptions.GetCredentialException;
+import androidx.credentials.exceptions.GetCredentialCancellationException;
+import androidx.credentials.exceptions.GetCredentialProviderConfigurationException;
+import androidx.credentials.exceptions.NoCredentialException;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -91,18 +94,39 @@ public final class OrbisGoogleIdentity extends Plugin {
         pending = call;
         digest = nonce;
         try {
-            launch(call, clientId, nonce, signal);
+            Activity activity = activityProvider.get();
+            activity.runOnUiThread(() -> launchIfActive(activity, call, clientId, nonce, signal));
         } catch (RuntimeException unavailable) {
-            if (finish(signal)) call.reject(CREDENTIAL_UNAVAILABLE);
+            rejectIfActive(signal, call, CREDENTIAL_UNAVAILABLE);
         }
     }
 
-    private void launch(PluginCall call, String clientId, String nonce, CancellationSignal signal) {
+    private synchronized void launchIfActive(Activity activity, PluginCall call, String clientId,
+                                             String nonce, CancellationSignal signal) {
+        if (signal != active) return;
+        try {
+            launch(activity, call, clientId, nonce, signal);
+        } catch (RuntimeException unavailable) {
+            rejectIfActive(signal, call, CREDENTIAL_UNAVAILABLE);
+        }
+    }
+
+    private void rejectIfActive(CancellationSignal signal, PluginCall call, String reason) {
+        if (finish(signal)) call.reject(reason);
+    }
+
+    private static String pickerFailure(GetCredentialException error) {
+        if (error instanceof GetCredentialCancellationException) return "AUTH-GOOGLE-CANCELLED";
+        if (error instanceof GetCredentialProviderConfigurationException) return "AUTH-GOOGLE-CONFIG";
+        if (error instanceof NoCredentialException) return "AUTH-GOOGLE-NO-ACCOUNT";
+        return "AUTH-PICKER";
+    }
+
+    private void launch(Activity activity, PluginCall call, String clientId, String nonce, CancellationSignal signal) {
         GetSignInWithGoogleOption option = new GetSignInWithGoogleOption.Builder(clientId)
             .setNonce(nonce).build();
         GetCredentialRequest request = new GetCredentialRequest.Builder()
             .addCredentialOption(option).build();
-        Activity activity = activityProvider.get();
         managers.apply(activity).getCredentialAsync(activity, request, signal,
             ContextCompat.getMainExecutor(activity),
             new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
@@ -126,8 +150,8 @@ public final class OrbisGoogleIdentity extends Plugin {
                 }
 
                 @Override
-                public void onError(GetCredentialException ignored) {
-                    if (finish(signal)) call.reject("Google sign-in did not complete");
+                public void onError(GetCredentialException error) {
+                    rejectIfActive(signal, call, pickerFailure(error));
                 }
             });
     }

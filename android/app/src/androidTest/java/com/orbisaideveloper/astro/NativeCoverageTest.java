@@ -70,10 +70,19 @@ public class NativeCoverageTest {
                 assertFalse(settings.getAllowFileAccess());
                 assertEquals(WebSettings.MIXED_CONTENT_NEVER_ALLOW, settings.getMixedContentMode());
                 android.view.View content = activity.findViewById(android.R.id.content);
-                int mask = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout() | WindowInsetsCompat.Type.ime();
-                WindowInsetsCompat fixture = new WindowInsetsCompat.Builder().setInsets(mask, Insets.of(7, 11, 13, 17)).build();
-                ViewCompat.dispatchApplyWindowInsets(content, fixture);
-                assertEquals(Insets.of(7, 11, 13, 17), Insets.of(content.getPaddingLeft(), content.getPaddingTop(), content.getPaddingRight(), content.getPaddingBottom()));
+                // Capacitor's decor listener is the sole inset owner. Content must not
+                // independently subtract either system bars or the keyboard.
+                int bars = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
+                int ime = WindowInsetsCompat.Type.ime();
+                for (boolean shown : new boolean[]{false, true, false}) {
+                    WindowInsetsCompat fixture = new WindowInsetsCompat.Builder()
+                        .setInsets(bars, Insets.of(7, 11, 13, 17))
+                        .setInsets(ime, shown ? Insets.of(0, 0, 0, 300) : Insets.NONE)
+                        .setVisible(ime, shown).build();
+                    ViewCompat.dispatchApplyWindowInsets(content, fixture);
+                    assertEquals(Insets.NONE, Insets.of(content.getPaddingLeft(), content.getPaddingTop(),
+                        content.getPaddingRight(), content.getPaddingBottom()));
+                }
                 // The bridge may be missing after a WebView startup failure. No crash or mutation.
                 activity.configureBridge(null);
                 assertFalse(settings.getAllowFileAccess());

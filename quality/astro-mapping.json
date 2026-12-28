@@ -50,7 +50,7 @@
     {
       "path": "android/app/build.gradle",
       "domain": "android-native",
-      "sha256": "5fc3da0c97010469b69527db77c3bbb76ce05cfcabcd736fbbdfbf117bda2212"
+      "sha256": "9ea04d3ae061e2edd86140ed6343c96a8a9aec50c4d06868943db10f85af30a0"
     },
     {
       "path": "android/app/capacitor.build.gradle",
@@ -75,12 +75,12 @@
     {
       "path": "android/app/src/main/java/com/orbisaideveloper/astro/MainActivity.java",
       "domain": "android-native",
-      "sha256": "92911514bbb37393392eedd374f4d9e0c2fd363028576ca5a2bac6007b836484"
+      "sha256": "ceaefeab61a18622752322d6b032b95cefbb86abf7d8c674e5be835985a7c7c6"
     },
     {
       "path": "android/app/src/main/java/com/orbisaideveloper/astro/OrbisGoogleIdentity.java",
       "domain": "android-native",
-      "sha256": "8b7f1b3edf663d7b3e192175f429751071b0572d09625f7ee81df8295277c29f"
+      "sha256": "6dd4dbd750a6493c7dec612cc504987c1dd87a772bc189e9961579db199b89c0"
     },
     {
       "path": "android/app/src/main/java/com/orbisaideveloper/astro/SessionVault.java",
@@ -325,7 +325,7 @@
     {
       "path": "docs/ANDROID-READINESS.md",
       "domain": "governance-build-release",
-      "sha256": "b67c2ed9338c1b609dd425d8c3abfed726343250c6764a5e3d8e58b93020f793"
+      "sha256": "eb12ce63a964bfc0589cef52d71c3a255a49eb5641aa8dd2c2651961af9c3e84"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -855,7 +855,7 @@
     {
       "path": "src/auth/AccountScreen.tsx",
       "domain": "central-auth-association",
-      "sha256": "77fc5c85b1d86d78d8d41b2cd483c47aab13e09906383d893f967fd48af3da6a"
+      "sha256": "776d17841ca0e4967d8bb787ebc99b1c8dd515bf16089fc50c1d8415570e1ae9"
     },
     {
       "path": "src/auth/astro-association.ts",
@@ -865,7 +865,7 @@
     {
       "path": "src/auth/central.ts",
       "domain": "central-auth-association",
-      "sha256": "d81738d8b1f839115e817c32a2c03ec621e502e65d45e14be84961d8fa655982"
+      "sha256": "04e76bff5591fe7b154e4268ad4b06c9bb08e2dbceff19d1f5f809de8747e95f"
     },
     {
       "path": "src/auth/client.ts",
@@ -880,7 +880,7 @@
     {
       "path": "src/auth/GoogleAccountButton.tsx",
       "domain": "central-auth-association",
-      "sha256": "fc2906784b90765afbbe322533c9f9dcbea64d7e72a955a1561e7545717991fd"
+      "sha256": "d43d98f7ca5d4e0b1a337b44b4f97e19314511fbb252b01866273106fa8a58e7"
     },
     {
       "path": "src/auth/orbis-identity.ts",
@@ -905,7 +905,7 @@
     {
       "path": "src/auth/store.ts",
       "domain": "central-auth-association",
-      "sha256": "f9a9ef85ce0c4fe816f30a00120f36bf43f641aa7327acd3638f3981f40393f7"
+      "sha256": "7a915ebbfee067c251487f455e273f4e3beacb81b07a25dba5a6c627847f72c1"
     },
     {
       "path": "src/auth/use-astro-association.ts",
@@ -1844,7 +1844,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:92ed13150f1e736b:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 85,
+      "line": 93,
       "tag": "form",
       "domain": "central-auth-association",
       "attributes": [
@@ -1856,7 +1856,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:3053a4695d11a78a:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 86,
+      "line": 94,
       "tag": "input",
       "domain": "central-auth-association",
       "attributes": [
@@ -1871,7 +1871,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:73cf1e70c13f6875:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 86,
+      "line": 94,
       "tag": "input",
       "domain": "central-auth-association",
       "attributes": [
@@ -1886,7 +1886,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:511fd8cafe5a37fa:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 86,
+      "line": 94,
       "tag": "input",
       "domain": "central-auth-association",
       "attributes": [
@@ -1901,7 +1901,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:5cd7b9dce8af6ecc:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 87,
+      "line": 95,
       "tag": "button",
       "domain": "central-auth-association",
       "attributes": [
@@ -1914,7 +1914,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:b7fb9103d3f69871:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 89,
+      "line": 97,
       "tag": "button",
       "domain": "central-auth-association",
       "attributes": [
@@ -1927,7 +1927,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:8800fc3039000bab:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 96,
+      "line": 104,
       "tag": "button",
       "domain": "central-auth-association",
       "attributes": [
@@ -1939,7 +1939,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:c66389de54967924:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 102,
+      "line": 110,
       "tag": "button",
       "domain": "central-auth-association",
       "attributes": [
@@ -1952,7 +1952,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:181a661bcab113e0:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 104,
+      "line": 112,
       "tag": "PrivacyAccountLogin",
       "domain": "central-auth-association",
       "attributes": [
@@ -1965,9 +1965,9 @@
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
-      "id": "src/auth/AccountScreen.tsx:ede5330819ccd290:1",
+      "id": "src/auth/AccountScreen.tsx:76b9f91eeca07e9e:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 107,
+      "line": 115,
       "tag": "AccountEntryForm",
       "domain": "central-auth-association",
       "attributes": [
@@ -1983,7 +1983,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:e7919412eb6cb62a:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 112,
+      "line": 120,
       "tag": "a",
       "domain": "central-auth-association",
       "attributes": [
@@ -1996,7 +1996,7 @@
     {
       "id": "src/auth/AccountScreen.tsx:adfd2d831fc6bbaa:1",
       "file": "src/auth/AccountScreen.tsx",
-      "line": 125,
+      "line": 133,
       "tag": "a",
       "domain": "central-auth-association",
       "attributes": [
@@ -2008,7 +2008,7 @@
     {
       "id": "src/auth/GoogleAccountButton.tsx:458c3c90dce03261:1",
       "file": "src/auth/GoogleAccountButton.tsx",
-      "line": 102,
+      "line": 113,
       "tag": "button",
       "domain": "central-auth-association",
       "attributes": [
@@ -3557,7 +3557,7 @@
     },
     {
       "file": "src/auth/central.ts",
-      "line": 24,
+      "line": 41,
       "domain": "central-auth-association",
       "path": "/api/v1/customer/"
     },
@@ -3625,19 +3625,19 @@
     },
     {
       "file": "src/auth/central.ts",
-      "line": 16,
+      "line": 33,
       "domain": "central-auth-association",
       "name": "VITE_ORBIS_CUSTOMER_API_URL"
     },
     {
       "file": "src/auth/central.ts",
-      "line": 17,
+      "line": 34,
       "domain": "central-auth-association",
       "name": "VITE_SUPABASE_URL"
     },
     {
       "file": "src/auth/central.ts",
-      "line": 24,
+      "line": 41,
       "domain": "central-auth-association",
       "name": "VITE_ORBIS_CUSTOMER_API_URL"
     },
@@ -3735,7 +3735,7 @@
   "tests": [
     {
       "path": "android/app/src/androidTest/java/com/orbisaideveloper/astro/GoogleIdentityTest.java",
-      "sha256": "0612f24522cfe9a8281634c522128dd4bb74e5557ba9ef4aabed85054fb8018d",
+      "sha256": "7ee7bd2b3dbefc52b64b8e0e54c24b7ed752ff76dce7c62ca92a2b35898e8f25",
       "explicitDomains": [
         "android-native"
       ],
@@ -3757,7 +3757,7 @@
     },
     {
       "path": "android/app/src/androidTest/java/com/orbisaideveloper/astro/NativeCoverageTest.java",
-      "sha256": "371c88d26f82ca4ca73b55ea3a870a5471ddfcd2028417bf971568d29993eb11",
+      "sha256": "d1ed84d871706e57eca4f19370d318ab1fec8b4e706c92ad6725c2b72ac757e6",
       "explicitDomains": [
         "android-native"
       ],
@@ -3899,7 +3899,7 @@
     },
     {
       "path": "tests/account-screen.test.tsx",
-      "sha256": "e594adae9f18eaa1969fbdfe010c3ec71008caa6a257dd63aec075dd65a06611",
+      "sha256": "f47e45b27e86818f961150cb72d4f8dfa7b69aa75a45313effe05c93a9d0a8d5",
       "explicitDomains": [
         "central-auth-association"
       ],
@@ -4025,7 +4025,7 @@
     },
     {
       "path": "tests/astro-entry.test.tsx",
-      "sha256": "a2d5e1d5998b0901d4ca39f35de0f603cc74f6f85f87a848b8156082a7045117",
+      "sha256": "6736f133163c09e2e588143dae37f3f2dcb69a78001dfd2e05dc457fc2936f7d",
       "explicitDomains": [
         "shell-navigation"
       ],
@@ -4132,7 +4132,7 @@
     },
     {
       "path": "tests/auth-store.test.ts",
-      "sha256": "7bbb98570df8a6195266255dc0c91b4d73f0c4015013a9fc217623162488926d",
+      "sha256": "4376e84b464f8431de292dc719c63e76e6b27a77c1b759c68cb1d98ce07ce6ef",
       "explicitDomains": [
         "central-auth-association"
       ],
@@ -4248,7 +4248,7 @@
     },
     {
       "path": "tests/central-google.test.tsx",
-      "sha256": "c7252b62e278f9df73d5e7029f1b2d54f8373cc864b0afeb050ce3273a5f21d2",
+      "sha256": "bddd2a40175051af82633aeb4842b0cd0571827b00a9dd8eab3554c45955ba72",
       "explicitDomains": [
         "central-auth-association",
         "android-native"

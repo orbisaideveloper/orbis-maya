@@ -19,6 +19,14 @@ function formText(value: FormDataEntryValue | null) {
   return typeof value === 'string' ? value : ''
 }
 
+type EntryMessage='authFailed'|'confirmEmail'|'validation'|null
+function EntryStatus({message}:Readonly<{message:EntryMessage}>) {
+  const locale=useLocale()
+  if(!message)return null
+  if(message==='confirmEmail')return <output>{text(locale,message)}</output>
+  return <p role="alert">{text(locale,message)} {message==='authFailed'&&<small>({authStore.getLastFailure()})</small>}</p>
+}
+
 export default function AccountScreen({reset=false,privacyOnly=false}:Readonly<{reset?:boolean;privacyOnly?:boolean}>) {
   const locale = useLocale()
   const auth = useAuth()
@@ -107,7 +115,7 @@ export default function AccountScreen({reset=false,privacyOnly=false}:Readonly<{
   if(auth.phase==='signed-out'&&!privacyOnly&&!reset&&!recover) return <AccountEntryForm
     mode={mode} busy={busy} onSubmit={event=>{void submit(event)}} onMode={value=>{setMode(value);setMessage(null)}}
     onRecover={()=>{setMessage(null);setRecover(true);setVisible(false)}}
-    status={message==='confirmEmail'?<output>{t(message)}</output>:message&&<p role="alert">{t(message)}</p>}/>
+    status={<EntryStatus message={message}/>}/>
   return <section className="account-screen" aria-labelledby="account-title">
     <a className="icon-button entry-back" href="#/welcome" aria-label={t('back')}><Icon name="back"/></a>
     <div className="entry-brand"><img src="/brand/orbis-maya.png" alt=""/><strong>{copy.title}</strong></div>

@@ -8,6 +8,23 @@ export class CentralGoogleLinkRequired extends Error {
   constructor(){super('CENTRAL_GOOGLE_LINK_REQUIRED')}
 }
 
+export type AuthIssueCode = 'AUTH-LOCAL'|'AUTH-CHALLENGE'|'AUTH-PICKER'|'AUTH-EXCHANGE'|'AUTH-VERIFY'|'AUTH-STORE'|'AUTH-TIMEOUT'|'AUTH-GOOGLE-CANCELLED'|'AUTH-GOOGLE-CONFIG'|'AUTH-GOOGLE-NO-ACCOUNT'
+export class CentralAuthIssue extends Error {
+  readonly code:AuthIssueCode
+  constructor(code:AuthIssueCode){super(code);this.code=code}
+}
+
+export const CENTRAL_REQUEST_TIMEOUT = 30_000
+
+async function atStage<T>(code:AuthIssueCode,operation:()=>Promise<T>):Promise<T> {
+  try { return await operation() }
+  catch(error) {
+    if (error instanceof CentralGoogleLinkRequired || error instanceof CentralAuthIssue) throw error
+    if (error instanceof DOMException && error.name==='TimeoutError') throw new CentralAuthIssue('AUTH-TIMEOUT')
+    throw new CentralAuthIssue(code)
+  }
+}
+
 function requireValid(condition:unknown): asserts condition {
   if (!condition) throw new Error('CENTRAL_UNAVAILABLE')
 }
@@ -22,7 +39,7 @@ export function centralConfigured() {
 async function call(path:string, signal:AbortSignal, body?:unknown, token?:string) {
   requireValid(centralConfigured())
   const response = await fetch(import.meta.env.VITE_ORBIS_CUSTOMER_API_URL + '/api/v1/customer/' + path, {
-    signal:AbortSignal.any([signal,AbortSignal.timeout(10000)]), credentials:'omit',redirect:'error',
+    signal:AbortSignal.any([signal,AbortSignal.timeout(CENTRAL_REQUEST_TIMEOUT)]), credentials:'omit',redirect:'error',
     cache:'no-store',referrerPolicy:'no-referrer',method:body ? 'POST':'GET',
     headers:{...(body ? {'Content-Type':'application/json'} : {}),...(token ? {Authorization:'Bearer '+token}:{})},
     body:JSON.stringify(body),
@@ -47,7 +64,7 @@ function identity(value:Record<string,unknown>) {
   return customer.orbisIdentityId + '/' + customer.displayId
 }
 
-async function proof(input:Extract<Input,{mode:'google'}>, signal:AbortSignal, token?:string) {
+async function verifiedChallenge(signal:AbortSignal,token?:string) {
   const challenge:Challenge = await call('google/challenge',signal,{},token)
   const {nonce,nonceDigest,clientId} = challenge
   requireValid(typeof nonce==='string' && /^[A-Za-z0-9_-]{43}$/.test(nonce) &&
@@ -55,9 +72,16 @@ async function proof(input:Extract<Input,{mode:'google'}>, signal:AbortSignal, t
   const hash = await crypto.subtle.digest('SHA-256',new TextEncoder().encode(nonce))
   requireValid(nonceDigest===Array.from(new Uint8Array(hash), b=>b.toString(16).padStart(2,'0')).join(''))
   signal.throwIfAborted()
-  const idToken = await input.choose(challenge,signal)
-  requireValid(typeof idToken==='string' && idToken.length>0 && idToken.length<=8192)
-  return {nonce,idToken}
+  return challenge
+}
+
+async function proof(input:Extract<Input,{mode:'google'}>, signal:AbortSignal, token?:string) {
+  const challenge = await atStage('AUTH-CHALLENGE',()=>verifiedChallenge(signal,token))
+  return atStage('AUTH-PICKER',async()=>{
+    const idToken = await input.choose(challenge,signal)
+    requireValid(typeof idToken==='string' && idToken.length>0 && idToken.length<=8192)
+    return {nonce:challenge.nonce,idToken}
+  })
 }
 
 async function subject(client:SupabaseClient,token:string) {
@@ -90,20 +114,25 @@ export async function exchange(client:SupabaseClient,input:Input,signal:AbortSig
     requireValid(!error && (link ? data.session?.user.id===link : !data.session))
     return data.session?.access_token
   }
-  const previous = await current()
-  if(link) requireValid(previous && await subject(client,previous)===link)
-  const prior = previous && identity(await call('session',signal,undefined,previous))
-  const body = input.mode==='google' ? await proof(input,signal,previous)
-    : passwordBody(input)
-  requireValid(await current()===previous)
-  signal.throwIfAborted()
-  const result = await call(input.mode,signal,body,previous)
-  const receipt = identity(result)
-  const {accessToken,refreshToken}=verifiedCredentials(result.session,link,prior,receipt)
-  const id = await subject(client,accessToken)
-  requireValid((!link || id===link) && receipt===identity(await call('session',signal,undefined,accessToken)))
-  requireValid(await current()===previous)
-  verifyTokenLifetime(accessToken,id)
-  signal.throwIfAborted()
-  return {id,access_token:accessToken,refresh_token:refreshToken}
+  const previous = await atStage('AUTH-LOCAL',current)
+  const prior = await atStage('AUTH-VERIFY',async()=>{
+    if(link) requireValid(previous && await subject(client,previous)===link)
+    return previous && identity(await call('session',signal,undefined,previous))
+  })
+  const body = input.mode==='google' ? await proof(input,signal,previous) : passwordBody(input)
+  const result = await atStage('AUTH-EXCHANGE',async()=>{
+    requireValid(await current()===previous)
+    signal.throwIfAborted()
+    return call(input.mode,signal,body,previous)
+  })
+  return atStage('AUTH-VERIFY',async()=>{
+    const receipt = identity(result)
+    const {accessToken,refreshToken}=verifiedCredentials(result.session,link,prior,receipt)
+    const id = await subject(client,accessToken)
+    requireValid((!link || id===link) && receipt===identity(await call('session',signal,undefined,accessToken)))
+    requireValid(await current()===previous)
+    verifyTokenLifetime(accessToken,id)
+    signal.throwIfAborted()
+    return {id,access_token:accessToken,refresh_token:refreshToken}
+  })
 }

@@ -8,7 +8,7 @@ const mocked = vi.hoisted(() => ({
   state: { phase: 'signed-out', user: null } as { phase: string; user: { id: string; email: string } | null },
   submit: vi.fn(), logout: vi.fn(), verify: vi.fn(),
 }))
-vi.mock('../src/auth/store', () => ({ useAuth: () => mocked.state, authStore: { submit: mocked.submit, logout: mocked.logout, verify: mocked.verify } }))
+vi.mock('../src/auth/store', () => ({ useAuth: () => mocked.state, authStore: { submit: mocked.submit, logout: mocked.logout, verify: mocked.verify, getLastFailure:()=>'AUTH-EXCHANGE' } }))
 const fill = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } })
 function send() { fireEvent.submit(screen.getByLabelText('ইমেইল').closest('form')!) }
 function signup() { fireEvent.click(screen.getByRole('button', { name: 'অ্যাকাউন্ট তৈরি করুন' })) }

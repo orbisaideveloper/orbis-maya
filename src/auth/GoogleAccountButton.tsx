@@ -2,7 +2,7 @@ import { registerPlugin } from '@capacitor/core'
 import { useEffect, useRef, useState } from 'react'
 import { android } from '../android'
 import { text, useLocale } from '../i18n'
-import { centralConfigured } from './central'
+import { CentralAuthIssue, centralConfigured, type AuthIssueCode } from './central'
 import { authStore } from './store'
 
 interface IdentityServices {
@@ -52,9 +52,18 @@ const labels = {
 type GoogleChoice=Readonly<{clientId:string;nonceDigest:string}>
 type ResolveProof=(value:string)=>void
 type RejectProof=(reason:unknown)=>void
+function nativePickerFailure(error:unknown){
+  const message=typeof error==='object'&&error!==null&&'message' in error?error.message:null
+  switch(message){
+    case 'AUTH-GOOGLE-CANCELLED': return new CentralAuthIssue('AUTH-GOOGLE-CANCELLED')
+    case 'AUTH-GOOGLE-CONFIG': return new CentralAuthIssue('AUTH-GOOGLE-CONFIG')
+    case 'AUTH-GOOGLE-NO-ACCOUNT': return new CentralAuthIssue('AUTH-GOOGLE-NO-ACCOUNT')
+    default: return new CentralAuthIssue('AUTH-PICKER')
+  }
+}
 function chooseNativeProof(choice:GoogleChoice,signal:AbortSignal,onAbort:()=>void,resolve:ResolveProof,reject:RejectProof){
   nativeGoogle.choose({clientId:choice.clientId,nonce:choice.nonceDigest})
-    .then(value=>resolve(value.idToken)).catch(reject).finally(()=>signal.removeEventListener('abort',onAbort))
+    .then(value=>resolve(value.idToken)).catch(error=>reject(nativePickerFailure(error))).finally(()=>signal.removeEventListener('abort',onAbort))
 }
 function chooseWebProof(container:HTMLElement,choice:GoogleChoice,signal:AbortSignal,resolve:ResolveProof,reject:RejectProof){
   loadGoogle().then(api=>{
@@ -80,6 +89,7 @@ export function GoogleAccountButton({linkId}:Readonly<{linkId?:string}>) {
   const target = useRef<HTMLDivElement>(null)
   const active = useRef<AbortController | null>(null)
   const [status,setStatus] = useState<'idle'|'busy'|'done'|'failed'|'link-required'>('idle')
+  const [failure,setFailure]=useState<AuthIssueCode>('AUTH-LOCAL')
   useEffect(()=>()=>active.current?.abort(),[linkId])
   if (!centralConfigured()) return null
 
@@ -91,6 +101,7 @@ export function GoogleAccountButton({linkId}:Readonly<{linkId?:string}>) {
     const result = await authStore.authenticate({mode:'google',linkId,
       choose:(choice,signal)=>chooseGoogleProof(container,choice,signal)},controller.signal)
     container.replaceChildren()
+    if(result==='failed')setFailure(authStore.getLastFailure())
     active.current = null
     setStatus(controller.signal.aborted?'idle':result)
   }
@@ -104,7 +115,7 @@ export function GoogleAccountButton({linkId}:Readonly<{linkId?:string}>) {
     </button>
     <div ref={target}/>
     {status==='link-required'&&<output>{linkNotice[locale]}</output>}
-    {status==='failed'&&<output>{text(locale,'authFailed')}</output>}
+    {status==='failed'&&<output>{text(locale,'authFailed')} <small>({failure})</small></output>}
     {linkId&&status==='done'&&<output>{labels[locale][2]}</output>}
   </>
 }
