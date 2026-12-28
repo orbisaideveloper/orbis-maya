@@ -9,7 +9,7 @@ root = Path(__file__).resolve().parents[1]
 apk = root / "android/app/build/outputs/apk/debug/app-debug.apk"
 tools = Path(os.environ["ANDROID_HOME"]) / "build-tools/36.0.0"
 output = subprocess.check_output([tools / "aapt", "dump", "badging", apk], text=True)
-identity = "package: name='com.orbisaideveloper.astro' versionCode='1' versionName='0.1.0'"
+identity = "package: name='com.orbisaideveloper.astro' versionCode='4' versionName='0.1.3'"
 if not output.startswith(identity) or "targetSdkVersion:'36'" not in output or "application-debuggable" not in output:
     raise SystemExit("Wrong application identity, debug flag or target")
 if "application-label:'Astro Kundli'" not in output:

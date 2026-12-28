@@ -50,7 +50,7 @@
     {
       "path": "android/app/build.gradle",
       "domain": "android-native",
-      "sha256": "9ea04d3ae061e2edd86140ed6343c96a8a9aec50c4d06868943db10f85af30a0"
+      "sha256": "78eed3ec2c89b4f3453190bcaa3a1614651df0c1cf469718ff4a47f1e74646e6"
     },
     {
       "path": "android/app/capacitor.build.gradle",
@@ -640,7 +640,7 @@
     {
       "path": "scripts/check-android.py",
       "domain": "governance-build-release",
-      "sha256": "023e7c17b45068964548e85a0c0d94a7d024d951550c173423f828d63a91b909"
+      "sha256": "51261d267a89a6aac099a0e6d1be80622e9c896f4f57e78bb799120fd100a7da"
     },
     {
       "path": "scripts/check-internal-qa.py",
