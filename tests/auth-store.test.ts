@@ -275,3 +275,12 @@ it('fails closed if cancellation arrives between receipt verification and instal
     expect(api.setSession).not.toHaveBeenCalled()
   } finally {deadline.mockRestore()}
 })
+it('keeps an already verified same-account SDK refresh mounted and closes it on verification failure',async()=>{
+ vi.useFakeTimers()
+ const {store,api,event,user}=setup();const stop=store.subscribe(vi.fn());await flush()
+ event({user});expect(store.getSnapshot().phase).toBe('signed-in')
+ await vi.advanceTimersByTimeAsync(0);expect(store.getSnapshot().phase).toBe('signed-in')
+ api.getUser.mockResolvedValue({data:{user:null},error:{name:'AuthApiError',status:401}})
+ event({user});await vi.advanceTimersByTimeAsync(0)
+ expect(store.getSnapshot().phase).toBe('signed-out');stop()
+})

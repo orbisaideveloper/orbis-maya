@@ -365,7 +365,7 @@
     {
       "path": "docs/DECISIONS.md",
       "domain": "governance-build-release",
-      "sha256": "98376f6bbc918c85fbafaca479a79191ac6786d1f16eac5299151cb8826f93e1"
+      "sha256": "ed9d3527d26570dbaf786213577d636a4f30d3e31a8f19e7abb81eae1cb0a7db"
     },
     {
       "path": "docs/DREAM-INPUT.md",
@@ -430,7 +430,7 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "6281c394925aba686fed6f13f6b7884e55caddf529e1a7346b53f0f6e386fdd5"
+      "sha256": "09e428fc598831184a24c49aafd3ee1bbe891c40a661cb4f8f4756ce0e1bf8ec"
     },
     {
       "path": "docs/QUALITY-GATES.md",
@@ -573,6 +573,26 @@
       "sha256": "f20c16e36f79f341a9a994224afa6b0ae60924e46ff61779774969b941626a4c"
     },
     {
+      "path": "public/ephemeris/de440s.bsp",
+      "domain": "locale-theme-visual",
+      "sha256": "c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2"
+    },
+    {
+      "path": "public/ephemeris/ERFA-LICENSE.txt",
+      "domain": "locale-theme-visual",
+      "sha256": "90f6decb8644c03e097b2312f598cda06e928803a45e6899d0ee35d557b1c2c7"
+    },
+    {
+      "path": "public/ephemeris/README.txt",
+      "domain": "locale-theme-visual",
+      "sha256": "e35bb54b0b399eb1aafd87baa40ab1ca9664827c1fcabdbfb9a571b507582cc1"
+    },
+    {
+      "path": "public/ephemeris/SKYFIELD-LICENSE.txt",
+      "domain": "locale-theme-visual",
+      "sha256": "4b3cad9301fc389f9545079b43384659b908e94d6ab271474b3f6da2bd20d65a"
+    },
+    {
       "path": "public/favicon.svg",
       "domain": "locale-theme-visual",
       "sha256": "61bc9a161de58248288e6905425d7180f0624c2865007b97d763fdac12043a66"
@@ -605,7 +625,7 @@
     {
       "path": "quality/astro-domain-registry.json",
       "domain": "governance-build-release",
-      "sha256": "d4cf6491ac79297966fc20fb0f4427206806f7931d9154bf1d31aa016dedf6c6"
+      "sha256": "ae39e708cdd4b3a4e8a93145b8ac628419a1c764340dbaf43f3696028ff279ca"
     },
     {
       "path": "README.md",
@@ -785,12 +805,17 @@
     {
       "path": "src/App.tsx",
       "domain": "shell-navigation",
-      "sha256": "2b95f459249680edeaa88f710328a89974a82447829d9498e469eff6514f79c0"
+      "sha256": "827c1146dac10c64b5af2abcfd63f29a03c4e406898d26b86501b7171cdb3d91"
     },
     {
       "path": "src/astro/astro.css",
       "domain": "birth-chart",
-      "sha256": "cbe8da62fd81b332f1e46ba3a9938995f55ac28cc70e1330f3fd071a2fcaa05b"
+      "sha256": "b0aa4eb5167dbc2ae09a40e9b931ab707d98a4ef9e1f5cadf9cb8828bbb8a103"
+    },
+    {
+      "path": "src/astro/AstroExtras.tsx",
+      "domain": "birth-chart",
+      "sha256": "983e3f8041cc97f96d3512f640b071ba5a9a3d673102697c593f4e9206f05ccd"
     },
     {
       "path": "src/astro/birth.ts",
@@ -800,22 +825,27 @@
     {
       "path": "src/astro/BirthLocationField.tsx",
       "domain": "birth-chart",
-      "sha256": "579c9f5e54aac1008ed0a87054260cc4355204a2a4154f14f967c1560388323b"
+      "sha256": "435b9b48f43fe8ca7d6a7cfe6bfc1494a5b83e213d0b5d4e377a624c4546be75"
     },
     {
       "path": "src/astro/calculate.ts",
       "domain": "birth-chart",
-      "sha256": "3c390299c47ba965fc927ae0c34f87fe10a6abd8f3d59aace9b0f74714bf3e67"
+      "sha256": "47a8dafb3efc25cb7d0ab0a91575e312ae0bb516f3ed61f12f7e6558a0a9964a"
+    },
+    {
+      "path": "src/astro/calculatedRelations.ts",
+      "domain": "birth-chart",
+      "sha256": "757d03437386daf151614fb6758c36149fc495195ea6df506ced9eca8055a741"
     },
     {
       "path": "src/astro/chartReport.ts",
       "domain": "birth-chart",
-      "sha256": "601c76b80874a6e281408332f77ac200e4725d15d96fcd855af255b9173b3299"
+      "sha256": "2af76e00235b64bc7ed8d14781ed85477f06b2d6ad818d8afe093e126e466fa4"
     },
     {
       "path": "src/astro/ChartReport.tsx",
       "domain": "birth-chart",
-      "sha256": "5235f741e8dfc05fcaec2e24b7833aa2957af829be34d40fba55bb9cf68fc5da"
+      "sha256": "d7f14fdddbbb29f5f2472db3a98ca4f551f7588a0716a56a85a5b64465cdfe55"
     },
     {
       "path": "src/astro/chartTime.ts",
@@ -825,7 +855,7 @@
     {
       "path": "src/astro/earthOrientation.ts",
       "domain": "birth-chart",
-      "sha256": "6ba435bbb8384840a830b7eedaefdd57c2f22b8fcdb2d3a6b67a11e1e90047d0"
+      "sha256": "962639c0e8b7f05da5700539e78437e8ccc568996a7eb56c54df469720a95d58"
     },
     {
       "path": "src/astro/exportChart.ts",
@@ -833,19 +863,69 @@
       "sha256": "c820e4fa154854903ffd41ca8ed34f18931b95552b026648fecaf4f6db34c640"
     },
     {
+      "path": "src/astro/extraCopy.ts",
+      "domain": "birth-chart",
+      "sha256": "c5962a9a105c640663863bb2550e378c017d19c02737438e65905b391e3eb0dd"
+    },
+    {
       "path": "src/astro/interpretation.ts",
       "domain": "birth-chart",
       "sha256": "4c645c9d1a9dbcf05a6f3c4112c8e7c85f9d2c201c781f7a73d1fd362c8083d4"
     },
     {
+      "path": "src/astro/periods.ts",
+      "domain": "birth-chart",
+      "sha256": "e85ecdcf1755932c97ed70f721ec217296c53a99a297f77a039389fbba24a878"
+    },
+    {
+      "path": "src/astro/precision/apparent.ts",
+      "domain": "birth-chart",
+      "sha256": "a9900bcc467687a963f86af2476f5282d6e0dff4a4f512e03c6e2e84492ee68e"
+    },
+    {
+      "path": "src/astro/precision/frame.ts",
+      "domain": "birth-chart",
+      "sha256": "685010a9e88243e5d768d329fbfb8deede7566597d52a1efa24f0876fb148d01"
+    },
+    {
+      "path": "src/astro/precision/historic-delta-t.json",
+      "domain": "birth-chart",
+      "sha256": "78d91bf6439c421c109d1b3faae01b556229dfc0cf1f4dc842d57dd7d88f98a1"
+    },
+    {
+      "path": "src/astro/precision/kernel.ts",
+      "domain": "birth-chart",
+      "sha256": "6d2fc0e461724b757ba957ddd520adba7595eba0473f7bad6e430c70792590bc"
+    },
+    {
+      "path": "src/astro/precision/load.ts",
+      "domain": "birth-chart",
+      "sha256": "3720497ed5f2f75926ca937b32db2587e71c6d86203d6305a2840f8242716294"
+    },
+    {
+      "path": "src/astro/precision/nutation-data.json",
+      "domain": "birth-chart",
+      "sha256": "90e6d0b1452d46a3d703c772fecbe72f800ab2113ddbc210c531cfccedb2705a"
+    },
+    {
+      "path": "src/astro/precision/spkMath.ts",
+      "domain": "birth-chart",
+      "sha256": "b24adb2cac6b3240cc1635bf95730d216545e1f17bdeb033089a43e0bfc43e66"
+    },
+    {
+      "path": "src/astro/precision/time.ts",
+      "domain": "birth-chart",
+      "sha256": "62d54dc50e0820bf7e6d9a59d886b4c24a0fd3b6b4805d68479e66ee56a1cba1"
+    },
+    {
       "path": "src/astro/ReportPopup.tsx",
       "domain": "birth-chart",
-      "sha256": "03f22a4e8b52198e7980362d4d27e5117d2035d6ee9e8609d7b5ac372b9be00a"
+      "sha256": "16d7852042bd5d0ea302fbebcc328f3f13f9067c50ab4072228a05c0de91df4b"
     },
     {
       "path": "src/astro/savedChart.ts",
       "domain": "birth-chart",
-      "sha256": "511881852e5d28387b1477a507821913b8b2bcd18f72a1c9c99a84b3e6166f6a"
+      "sha256": "25d37c608bf92acceaaf1cfc9c3113ade141783fa1ee43aa90487184f1d12bf8"
     },
     {
       "path": "src/auth/AccountEntryForm.tsx",
@@ -915,7 +995,7 @@
     {
       "path": "src/auth/store.ts",
       "domain": "central-auth-association",
-      "sha256": "7a915ebbfee067c251487f455e273f4e3beacb81b07a25dba5a6c627847f72c1"
+      "sha256": "2a409938464633c5e0c0f90ee4fe65c102b72a753f0bf27da2b2c8520bf4c71e"
     },
     {
       "path": "src/auth/use-astro-association.ts",
@@ -975,7 +1055,7 @@
     {
       "path": "src/design/AstroPanel.tsx",
       "domain": "birth-chart",
-      "sha256": "cec2f461ba2db9825a132f7cc6a8d0c700a16f77d5885b14ffadfdc7d8d84dd2"
+      "sha256": "3f2b87186c8b9056d5dc925bfae9ed290e2c38411063fb4fb62acd7695648b6f"
     },
     {
       "path": "src/design/BottomNav.tsx",
@@ -1015,7 +1095,7 @@
     {
       "path": "src/design/Kundli.tsx",
       "domain": "birth-chart",
-      "sha256": "d26f2749fdff5167ef333f3521481e22af6d107972ddd2c689e1f6617d6953a9"
+      "sha256": "1017ed29faf57d3fd1be150dce9682e8bc60cfde6744c8cb154a5bbd18eb19a7"
     },
     {
       "path": "src/design/speech-text.ts",
@@ -1140,7 +1220,7 @@
     {
       "path": "src/navigation.ts",
       "domain": "shell-navigation",
-      "sha256": "098e65761e6615759700249d0e9127bce36a1e8bfd6b43b0a0206918c79a7346"
+      "sha256": "ff4fd649a8269cd940bb1afe9b3c4d08d6975758c5d7f9466818e6a7fa13a345"
     },
     {
       "path": "src/privacy/deletion-api.ts",
@@ -1165,7 +1245,7 @@
     {
       "path": "src/privacy/device-account-plan.ts",
       "domain": "privacy-deletion-fence",
-      "sha256": "99f235cb8e0822b5dfceaea8c1eb712b9219f28a3f6305acaceb4559b47c61eb"
+      "sha256": "2b00cb0834f4f83e9073b22e3e27354304d593148df6edf40952b87e8bd8a8a5"
     },
     {
       "path": "src/privacy/native-device-cleanup.ts",
@@ -1253,9 +1333,19 @@
       "sha256": "01206c98a615b2ee001f4dd0b043a0f5370ed40b46f01bb5d213fb7bfc00e4d3"
     },
     {
+      "path": "tests/fixtures/precision-de441-reference.json",
+      "domain": "birth-chart",
+      "sha256": "12d105d67dc91f6bc9d370c9d1ecf82f8bc5d38d7caf046bdd37dbb2ef047531"
+    },
+    {
+      "path": "tests/fixtures/precision-kernel-reference.json",
+      "domain": "birth-chart",
+      "sha256": "04c0e68fa02cbb9ac9c788e15356f1828dd58b19373166ecf80d30c2bc20e3cf"
+    },
+    {
       "path": "tests/setup.ts",
       "domain": "governance-build-release",
-      "sha256": "977afde26bba6a51325908cd7713cbfdc87d18f06b78b237c8f364c44864b7de"
+      "sha256": "3febd328dfafae60af99c60e92ed75a466dd4d04bfe25f0cf344624bac2a332a"
     },
     {
       "path": "tsconfig.app.json",
@@ -1354,7 +1444,7 @@
     {
       "id": "src/App.tsx:1867698489f6cde8:1",
       "file": "src/App.tsx",
-      "line": 100,
+      "line": 106,
       "tag": "button",
       "domain": "shell-navigation",
       "attributes": [
@@ -1366,7 +1456,7 @@
     {
       "id": "src/App.tsx:678033cc436d62a1:1",
       "file": "src/App.tsx",
-      "line": 100,
+      "line": 106,
       "tag": "a",
       "domain": "shell-navigation",
       "attributes": [
@@ -1375,22 +1465,22 @@
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
-      "id": "src/App.tsx:735d56c24b46efb0:1",
+      "id": "src/App.tsx:243d93a46f89e8e7:1",
       "file": "src/App.tsx",
-      "line": 133,
-      "tag": "button",
+      "line": 138,
+      "tag": "a",
       "domain": "shell-navigation",
       "attributes": [
+        "aria-label",
         "className",
-        "onClick",
-        "type"
+        "href"
       ],
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
       "id": "src/App.tsx:2f9af28b616bbeb8:1",
       "file": "src/App.tsx",
-      "line": 134,
+      "line": 139,
       "tag": "a",
       "domain": "shell-navigation",
       "attributes": [
@@ -1403,7 +1493,7 @@
     {
       "id": "src/App.tsx:d64e995d9c2221ba:1",
       "file": "src/App.tsx",
-      "line": 135,
+      "line": 140,
       "tag": "a",
       "domain": "shell-navigation",
       "attributes": [
@@ -1411,6 +1501,54 @@
         "className",
         "href"
       ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/App.tsx:735d56c24b46efb0:1",
+      "file": "src/App.tsx",
+      "line": 174,
+      "tag": "button",
+      "domain": "shell-navigation",
+      "attributes": [
+        "className",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/astro/AstroExtras.tsx:1e22e4e4770649fc:1",
+      "file": "src/astro/AstroExtras.tsx",
+      "line": 32,
+      "tag": "button",
+      "domain": "birth-chart",
+      "attributes": [
+        "aria-pressed",
+        "key",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/astro/AstroExtras.tsx:e09397f424c2603f:1",
+      "file": "src/astro/AstroExtras.tsx",
+      "line": 73,
+      "tag": "button",
+      "domain": "birth-chart",
+      "attributes": [
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/astro/AstroExtras.tsx:ffbaafa6f1041afb:1",
+      "file": "src/astro/AstroExtras.tsx",
+      "line": 81,
+      "tag": "summary",
+      "domain": "birth-chart",
+      "attributes": [],
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
@@ -1533,13 +1671,27 @@
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
-      "id": "src/astro/ChartReport.tsx:fe80d0c446802611:1",
+      "id": "src/astro/ChartReport.tsx:a902a3707eb756dd:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 76,
+      "line": 98,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
+        "aria-label",
         "key",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/astro/ChartReport.tsx:5c41e98b6188fd07:1",
+      "file": "src/astro/ChartReport.tsx",
+      "line": 98,
+      "tag": "button",
+      "domain": "birth-chart",
+      "attributes": [
+        "className",
         "onClick",
         "type"
       ],
@@ -1548,7 +1700,7 @@
     {
       "id": "src/astro/ChartReport.tsx:90eb848a3643ae19:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 79,
+      "line": 102,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1562,7 +1714,7 @@
     {
       "id": "src/astro/ChartReport.tsx:dd5d3f814a4ed755:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 79,
+      "line": 102,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1577,7 +1729,7 @@
     {
       "id": "src/astro/ChartReport.tsx:1144f06c1921794e:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 79,
+      "line": 102,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1592,7 +1744,7 @@
     {
       "id": "src/astro/ChartReport.tsx:eb42d06cbaad9a01:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 79,
+      "line": 102,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1606,7 +1758,7 @@
     {
       "id": "src/astro/ChartReport.tsx:ffbaafa6f1041afb:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 80,
+      "line": 103,
       "tag": "summary",
       "domain": "birth-chart",
       "attributes": [],
@@ -1615,7 +1767,7 @@
     {
       "id": "src/astro/ChartReport.tsx:6714a00349431008:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 80,
+      "line": 103,
       "tag": "textarea",
       "domain": "birth-chart",
       "attributes": [
@@ -1629,7 +1781,7 @@
     {
       "id": "src/astro/ChartReport.tsx:8681ca65ac65ecb7:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 81,
+      "line": 104,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1641,7 +1793,7 @@
     {
       "id": "src/astro/ChartReport.tsx:078ee5d43acb9602:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 81,
+      "line": 104,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1653,7 +1805,7 @@
     {
       "id": "src/astro/ChartReport.tsx:258501bc0a5fe9da:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 81,
+      "line": 104,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1665,7 +1817,7 @@
     {
       "id": "src/astro/ChartReport.tsx:28e2f99de8a89b28:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 81,
+      "line": 104,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1677,7 +1829,7 @@
     {
       "id": "src/astro/ChartReport.tsx:9417d5752275c502:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 81,
+      "line": 104,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1690,7 +1842,7 @@
     {
       "id": "src/astro/ChartReport.tsx:30b1745ef6844354:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 81,
+      "line": 104,
       "tag": "input",
       "domain": "birth-chart",
       "attributes": [
@@ -2392,9 +2544,35 @@
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
+      "id": "src/design/AstroPanel.tsx:3040d347b57965ba:1",
+      "file": "src/design/AstroPanel.tsx",
+      "line": 20,
+      "tag": "button",
+      "domain": "birth-chart",
+      "attributes": [
+        "aria-label",
+        "disabled",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/design/AstroPanel.tsx:6341c23e2c13028f:1",
+      "file": "src/design/AstroPanel.tsx",
+      "line": 50,
+      "tag": "button",
+      "domain": "birth-chart",
+      "attributes": [
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
       "id": "src/design/AstroPanel.tsx:aca2cea06fe94281:1",
       "file": "src/design/AstroPanel.tsx",
-      "line": 31,
+      "line": 51,
       "tag": "form",
       "domain": "birth-chart",
       "attributes": [
@@ -2405,7 +2583,7 @@
     {
       "id": "src/design/AstroPanel.tsx:53b290792833ecab:1",
       "file": "src/design/AstroPanel.tsx",
-      "line": 32,
+      "line": 52,
       "tag": "input",
       "domain": "birth-chart",
       "attributes": [
@@ -2418,7 +2596,7 @@
     {
       "id": "src/design/AstroPanel.tsx:d95f7a1bd56a38ae:1",
       "file": "src/design/AstroPanel.tsx",
-      "line": 33,
+      "line": 53,
       "tag": "input",
       "domain": "birth-chart",
       "attributes": [
@@ -2431,7 +2609,7 @@
     {
       "id": "src/design/AstroPanel.tsx:47cc2899b4bb0e6a:1",
       "file": "src/design/AstroPanel.tsx",
-      "line": 34,
+      "line": 54,
       "tag": "input",
       "domain": "birth-chart",
       "attributes": [
@@ -2444,7 +2622,7 @@
     {
       "id": "src/design/AstroPanel.tsx:fcb0879892ad1d90:1",
       "file": "src/design/AstroPanel.tsx",
-      "line": 35,
+      "line": 55,
       "tag": "BirthLocationField",
       "domain": "birth-chart",
       "attributes": [
@@ -2457,7 +2635,7 @@
     {
       "id": "src/design/AstroPanel.tsx:73aeee8d686b8c9d:1",
       "file": "src/design/AstroPanel.tsx",
-      "line": 36,
+      "line": 56,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -2470,7 +2648,7 @@
     {
       "id": "src/design/AstroPanel.tsx:ffbaafa6f1041afb:1",
       "file": "src/design/AstroPanel.tsx",
-      "line": 38,
+      "line": 61,
       "tag": "summary",
       "domain": "birth-chart",
       "attributes": [],
@@ -3629,13 +3807,13 @@
     },
     {
       "file": "src/App.tsx",
-      "line": 115,
+      "line": 154,
       "domain": "shell-navigation",
       "name": "DEV"
     },
     {
       "file": "src/App.tsx",
-      "line": 115,
+      "line": 154,
       "domain": "shell-navigation",
       "name": "VITE_MAYA_DESIGN_WORKSPACE"
     },
@@ -3849,7 +4027,7 @@
     },
     {
       "path": "e2e/maya-auth.spec.ts",
-      "sha256": "0e73eef0b964d083be14c2c74e80e6c6f5afd790cb1222e18a1568af3a86a575",
+      "sha256": "f9a44a69f029c67fdd0e48cf4efdcc045ed3e62f50fb55157560c03769801e04",
       "explicitDomains": [
         "central-auth-association",
         "dream-analysis",
@@ -3877,7 +4055,7 @@
     },
     {
       "path": "e2e/maya-layout.spec.ts",
-      "sha256": "bddc772328b38aac5f957892058610ea611b6552363e19247adbc367e584f6ff",
+      "sha256": "9c31457ca28f95ec4eb5c4d627c16bc2cb78c9efdbff02f17e4246be74fb802e",
       "explicitDomains": [
         "locale-theme-visual",
         "birth-chart"
@@ -3890,7 +4068,7 @@
     },
     {
       "path": "e2e/sonar-style-regression.spec.ts",
-      "sha256": "f8e20f3cf04884f1b53946423f2ff97fb3da0eee4bc53b64cf3513756b0d0c23",
+      "sha256": "6c8a736387d39a26c11542e25743b9e56f53e283409179b1b0ff3d13fc2b6c44",
       "explicitDomains": [
         "locale-theme-visual",
         "governance-build-release"
@@ -3968,7 +4146,7 @@
     },
     {
       "path": "tests/app-route-boundaries.test.tsx",
-      "sha256": "e5e10af27669eb0000a51272429d4f5b061b376c6a22fae7b6e55540fb76df7d",
+      "sha256": "70aebe50f3d49c0916abf1127035245a5fd51fd5ff882cab42cee60dfd0dfb19",
       "explicitDomains": [
         "shell-navigation"
       ],
@@ -3986,6 +4164,7 @@
         "src/FeatureScreen.tsx",
         "src/HistoryScreen.tsx",
         "src/i18n.ts",
+        "src/navigation.ts",
         "src/profile/ProfilePanel.tsx"
       ],
       "domains": [
@@ -4033,13 +4212,14 @@
     },
     {
       "path": "tests/astro-calculation.test.ts",
-      "sha256": "6927da3f7f2f4a454492e8386465fa1eb8f052d0a1e66b4efcb0c6fb1041131d",
+      "sha256": "8d66fb93a8a682855fb4a7fa5ad8bc3a6cf1300846ee45dd1e54c1444f800074",
       "explicitDomains": [
         "birth-chart"
       ],
       "directSourceAnchors": [
         "src/astro/calculate.ts",
-        "src/astro/chartTime.ts"
+        "src/astro/precision/frame.ts",
+        "src/astro/precision/time.ts"
       ],
       "domains": [
         "birth-chart"
@@ -4068,7 +4248,7 @@
     },
     {
       "path": "tests/astro-form-recovery.test.tsx",
-      "sha256": "7580ad113e50721db5b2f87440669fd79ff06ff9e9f15ebe51f8d3c35426f7c9",
+      "sha256": "04c30f6a6fa1a9b808d1a10a8c7653fdb0e931d8fd2d240151f7292bed22fa37",
       "explicitDomains": [],
       "directSourceAnchors": [
         "src/astro/BirthLocationField.tsx",
@@ -4088,6 +4268,74 @@
       ]
     },
     {
+      "path": "tests/astro-periods.test.ts",
+      "sha256": "e2ad704b87de5ca17c1ede21351a14816f48821b8152af46fc83df25b7e8926d",
+      "explicitDomains": [
+        "birth-chart"
+      ],
+      "directSourceAnchors": [
+        "src/astro/periods.ts"
+      ],
+      "domains": [
+        "birth-chart"
+      ]
+    },
+    {
+      "path": "tests/astro-precision-kernel.test.ts",
+      "sha256": "9f806c21bcc045316b950fbc0209b3f5f444c4608374f2aa70d0840904b3b553",
+      "explicitDomains": [
+        "birth-chart"
+      ],
+      "directSourceAnchors": [
+        "src/astro/precision/apparent.ts",
+        "src/astro/precision/frame.ts",
+        "src/astro/precision/kernel.ts",
+        "src/astro/precision/load.ts",
+        "src/astro/precision/spkMath.ts",
+        "src/astro/precision/time.ts",
+        "tests/fixtures/precision-kernel-reference.json"
+      ],
+      "domains": [
+        "birth-chart"
+      ]
+    },
+    {
+      "path": "tests/astro-precision-reference.test.ts",
+      "sha256": "ed04b2f6162a096c65605e88fa30db0c58e7780262ab1010a810ad6133f66f4e",
+      "explicitDomains": [
+        "birth-chart"
+      ],
+      "directSourceAnchors": [
+        "src/astro/calculate.ts",
+        "src/astro/periods.ts",
+        "src/astro/precision/time.ts",
+        "tests/fixtures/precision-de441-reference.json"
+      ],
+      "domains": [
+        "birth-chart"
+      ]
+    },
+    {
+      "path": "tests/astro-progressive-sections.test.tsx",
+      "sha256": "36a0d4dd865db16390bf9d2dd30cc9fcee80de77a82e19c8213bf260e0033651",
+      "explicitDomains": [
+        "birth-chart"
+      ],
+      "directSourceAnchors": [
+        "src/astro/AstroExtras.tsx",
+        "src/astro/calculate.ts",
+        "src/astro/calculatedRelations.ts",
+        "src/astro/ChartReport.tsx",
+        "src/astro/extraCopy.ts",
+        "src/astro/periods.ts",
+        "src/i18n.ts"
+      ],
+      "domains": [
+        "birth-chart",
+        "locale-theme-visual"
+      ]
+    },
+    {
       "path": "tests/astro-recovery.test.ts",
       "sha256": "a960c51e1d5ff5994229783737f59779a8fbac5e5bfeb906d9914a66b41fce94",
       "explicitDomains": [],
@@ -4097,6 +4345,20 @@
       ],
       "domains": [
         "central-auth-association"
+      ]
+    },
+    {
+      "path": "tests/astro-reference-grid.test.ts",
+      "sha256": "b5f9b6c6ec0a6309dfcd61136d004c71ca47245e05be1a5af69f7daca97ba743",
+      "explicitDomains": [
+        "birth-chart"
+      ],
+      "directSourceAnchors": [
+        "src/astro/calculate.ts",
+        "src/astro/periods.ts"
+      ],
+      "domains": [
+        "birth-chart"
       ]
     },
     {
@@ -4154,7 +4416,7 @@
     },
     {
       "path": "tests/auth-store.test.ts",
-      "sha256": "4c30bac28aaa72329dbda84f4c9197ef07bc794cde6b6b1d0c6734e734fe87f6",
+      "sha256": "6939e65cc7d3c0b65e110cc4388699dcdd9c17466af91a9963d691f406ec1c46",
       "explicitDomains": [
         "central-auth-association"
       ],
@@ -4223,11 +4485,12 @@
     },
     {
       "path": "tests/calculation-failure-boundaries.test.ts",
-      "sha256": "ee64cbffc6cd4b3925249a80a505483558421ba57ba06f328de4513b7df7fda4",
+      "sha256": "e336410d1236adcf0864bc156061d675b3b387705d3dd1953b9660c38438b90b",
       "explicitDomains": [],
       "directSourceAnchors": [
         "src/astro/calculate.ts",
-        "src/astro/interpretation.ts"
+        "src/astro/interpretation.ts",
+        "src/astro/precision/load.ts"
       ],
       "domains": [
         "birth-chart"
@@ -4309,7 +4572,7 @@
     },
     {
       "path": "tests/chart-display-boundaries.test.tsx",
-      "sha256": "282f74b10c1e73b06f29b1dca49c8eff5c8939be7e5ed94c6699a4801dc2ede0",
+      "sha256": "3539e1ef815c1e8bd584550140144be5e7e0d829a612e408f42b3556b3eafb34",
       "explicitDomains": [
         "birth-chart"
       ],
@@ -4775,7 +5038,7 @@
     },
     {
       "path": "tests/device-account-plan.test.ts",
-      "sha256": "21f8e4fb57df344f676595f43c1a997caaa81cf385d0c6d0e2a1b4ae085f4aa8",
+      "sha256": "d0320ce6bf4e6393b3fdd2d01277611ceb04ed0a705e4e68a580e5ff14af346a",
       "explicitDomains": [
         "privacy-deletion-fence"
       ],
@@ -5058,7 +5321,7 @@
     },
     {
       "path": "tests/kundli-house-recovery.test.tsx",
-      "sha256": "f6a3ab78e9eec422cd0ddaad3e7205faf00b656f846b67be84f7d63c1fceba73",
+      "sha256": "093d038612ac62a90ef996e03b06d0bb3b693968b6054aad2bade913e33e48c2",
       "explicitDomains": [],
       "directSourceAnchors": [
         "src/astro/calculate.ts",
@@ -5121,7 +5384,7 @@
     },
     {
       "path": "tests/maya-workspaces.test.tsx",
-      "sha256": "05638cccae2ee993c12621bf5aa657f611ceb8477a365f44d7115d90cf5a0a6f",
+      "sha256": "61210e2b7e6669b1fd580bc3a90d338aea4000f46ddce1e607993f1dfe3832a3",
       "explicitDomains": [
         "shell-navigation"
       ],
@@ -5487,7 +5750,7 @@
     },
     {
       "path": "tests/saved-chart-boundaries.test.ts",
-      "sha256": "8d5d07a496a727790fba8577adf51976428c43ae9bc25022911acc7ceb5bea39",
+      "sha256": "55e2ec56cdb6c0a68d318eac538f081768fe77a2f10e26bf26a2fb7ef432cc78",
       "explicitDomains": [
         "birth-chart"
       ],
@@ -5704,7 +5967,7 @@
         "e2e/maya-all-pages-layout.spec.ts",
         "tests/astro-entry.test.tsx"
       ],
-      "contract": "Public preview is not an authenticated route; private navigation requires verified identity."
+      "contract": "Public preview is not an authenticated route; private navigation requires verified identity. Verified per-user resumable route only on bare launch; explicit recovery/auth links preserved."
     },
     {
       "id": "locale-theme-visual",
@@ -5790,7 +6053,9 @@
       "sources": [
         "src/astro/",
         "src/design/AstroPanel.tsx",
-        "src/design/Kundli.tsx"
+        "src/design/Kundli.tsx",
+        "tests/fixtures/precision-de441-reference.json",
+        "tests/fixtures/precision-kernel-reference.json"
       ],
       "tests": [
         "tests/astro-calculation.test.ts",
@@ -5801,9 +6066,14 @@
         "tests/chart-print-download.test.ts",
         "tests/chart-report-actions.test.tsx",
         "tests/saved-chart-boundaries.test.ts",
-        "e2e/maya-layout.spec.ts"
+        "e2e/maya-layout.spec.ts",
+        "tests/astro-periods.test.ts",
+        "tests/astro-progressive-sections.test.tsx",
+        "tests/astro-reference-grid.test.ts",
+        "tests/astro-precision-reference.test.ts",
+        "tests/astro-precision-kernel.test.ts"
       ],
-      "contract": "Deterministic calculations and reproducible date/time/place; separate interpretation; report export reviewed."
+      "contract": "Deterministic direct pinned JPL DE440s with browser SHA-256 verification, IAU 2006/2000A, reproducible civil-time and documented uncertainty, whole-sign and mean nodes. Independent finite matched-time tests; separate interpretation, actual birth/transit cache identity, report export."
     },
     {
       "id": "chat-attachments-voice",

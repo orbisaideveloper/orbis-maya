@@ -5,12 +5,57 @@
 
 .design-astro .astro-panel .birth-fields>label+label{margin-top:0}.birth-location .coordinates-grid input{min-height:36px;height:36px}.birth-location small{display:block}.birth-location .place-results select{color:var(--field-ink,#281b48)}
 
-.astro-panel fieldset.birth-fields{border:0;padding:0;margin:0;min-width:0}.astro-panel .birth-fields>.birth-location{grid-column:1/-1}.profile-section form>.birth-location{grid-column:1/-1}
 
-.astro-panel fieldset.birth-fields{border:0;padding:0;margin:0;min-width:0}.astro-panel .birth-fields>.birth-location{grid-column:1/-1}.profile-section form>.birth-location{grid-column:1/-1}
+
+
 
 .chart-report{padding:12px;border:1px solid var(--line,#dacfeb);border-radius:16px;margin:10px 0;background:#ffffff25}.chart-report h3{margin:0 0 6px;font-size:16px}.report-actions{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.report-actions button{font:inherit;font-size:12px;color:var(--field-ink,#281b48);border:1px solid #c8b9e7;border-radius:14px;padding:8px 12px;background:#ece6ffb0}.chart-report details{margin:8px 0}.chart-report summary{cursor:pointer;font-size:12px}.report-table{overflow-x:auto;margin-top:8px}.report-table table{width:100%;border-collapse:collapse;font-size:11px}.report-table th,.report-table td{padding:7px 5px;text-align:start;border-bottom:1px solid #ffffff70;white-space:nowrap}.chart-report textarea{box-sizing:border-box;width:100%;min-height:180px;font:inherit;font-size:12px;color:inherit;background:#ffffff40;border:1px solid var(--line,#dacfeb);border-radius:12px;padding:10px}.astro-panel .chart-legend{line-height:1.4}.birth-location .coordinates-grid{gap:8px}.birth-location .coordinates-grid>label{min-width:0}.birth-location .coordinates-grid>label:last-child{grid-column:1/-1}.birth-location .coordinates-grid input{max-width:100%;min-width:0}
 
 .chart-report-launcher{padding:10px}.report-heading-list{display:grid;gap:6px}.report-heading-list>button{display:flex;justify-content:space-between;text-align:start;font:inherit;color:inherit;border:1px solid var(--line,#c8b9e7);border-radius:12px;background:#ffffff40;padding:10px}.astro-report-popup{box-sizing:border-box;position:fixed;inset:8px;margin:auto;width:calc(100% - 16px);max-width:760px;height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);border:1px solid #ffffffb0;border-radius:24px;padding:0;background:linear-gradient(135deg,#f8eff9,#e6e0ff);color:#281b48;box-shadow:0 15px 60px #25163b66;overflow:hidden}.astro-report-popup[open]{display:flex;flex-direction:column}.astro-report-popup::backdrop{background:#30264770;backdrop-filter:blur(5px)}.astro-report-popup>header{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #c9bfe0;flex-shrink:0}.astro-report-popup>header h2{font-size:18px;margin:0}.astro-report-popup>header button{font-size:30px;color:inherit;border:1px solid #c9bfe0;border-radius:50%;width:42px;height:42px;background:#ffffff70}.report-chat-content{flex:1;min-height:0;overflow:auto;padding:14px;overscroll-behavior:contain}.report-chat-content article{border:1px solid #ffffff;border-radius:18px;padding:14px;background:#ffffff50}.report-chat-content p{font-size:13px;line-height:1.6;overflow-wrap:anywhere}.report-chat-content h3{font-size:17px;margin:0 0 10px}.report-chat-content textarea{box-sizing:border-box;width:100%;height:200px;padding:10px;font:inherit;color:inherit;background:#ffffff70;border:1px solid #c9bfe0;border-radius:12px}.report-popup-footer{padding:8px 12px calc(8px + env(safe-area-inset-bottom));border-top:1px solid #c9bfe0;flex-shrink:0}.report-popup-footer .report-actions{margin:0}.report-message-actions button[aria-pressed=true]{background:#c5b5ff}.astro-report-popup .report-table th,.astro-report-popup .report-table td{border-color:#cbc0e3}.astro-report-popup .report-table{margin:12px 0}.report-chat-content details{margin:10px 0}
 
 .astro-report-screen{display:flex;flex-direction:column;z-index:2147483000;inset:0;width:100%;max-width:none;height:100dvh;max-height:100dvh;margin:0;border-radius:0;padding-top:env(safe-area-inset-top)}}@layer maya-overrides{.kundli-house{line-height:1.05}.astro-panel .chart-legend{font-size:10px}.birth-location .coordinates-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.birth-location .coordinates-grid>label{width:auto;margin-top:0}.birth-location .coordinates-grid input{width:100%}}
+
+/* AA-D067: one shared Universe image; full hero only on the first Astro screen. */
+.astro-universe-shell{background:#fff;color:#193b76;--ink:#193b76;--muted:#526789;--field:#f5f8fd;--field-ink:#193b76;--line:#d8e0ed;--surface:#fff;gap:0;padding:0 0 max(12px,env(safe-area-inset-bottom));width:min(100%,540px)}
+.astro-universe-shell::before{display:none}
+.astro-universe-header{display:flex;align-items:center;gap:8px;color:#fff;background-color:#193b76;background-image:linear-gradient(90deg,#142d60f2,#10284777),url('/art/universe/hero.webp');background-size:100% 100%,100% auto;background-position:center,center 18%;background-repeat:no-repeat;flex-shrink:0}
+.astro-universe-hero{border:0;border-radius:0;box-shadow:none;backdrop-filter:none;height:178px;min-height:178px;position:relative;align-items:flex-end;padding:max(16px,env(safe-area-inset-top)) 12px 24px;background-image:linear-gradient(180deg,#10264444,transparent 42%,#142b5bc4 80%,#fff 100%),url('/art/universe/hero.webp');background-position:center,center top}
+.astro-universe-hero>strong{flex:1;min-width:0;font-size:clamp(16px,4.6vw,20px);line-height:1.25;text-shadow:0 1px 5px #091638;overflow-wrap:anywhere}
+.astro-header-back{width:44px;height:44px;display:grid;place-items:center;flex:none;color:#fff}
+.astro-universe-header .language-picker.language-inline{color:white;min-width:76px;min-height:44px}
+.astro-universe-header .lang-menu{background:#193b76;border-radius:8px;padding:0 8px;color:white}
+.astro-universe-shell .design-astro{height:auto;padding:0 12px 12px;min-height:min-content;color:#193b76}
+.astro-universe-shell .astro-panel{color:#193b76;margin:4px 0 0;padding:0;border:0;background:white;box-shadow:none;backdrop-filter:none}
+.astro-person-picker{display:flex;align-items:flex-end;gap:8px;padding:9px 0;color:#193b76}
+.astro-person-picker label{flex:1;display:grid;gap:5px;min-width:0;font-size:12px;font-weight:700}
+.astro-person-picker button,.astro-result-profile button,.astro-method-link{border:1px solid #d8e0ed;border-radius:10px;background:white;color:#193b76;min-height:44px;padding:6px 10px;font-weight:700;font-size:12px;white-space:normal}
+.astro-result-profile,.astro-chart-card,.astro-dasha-summary{border:1px solid #d8e0ed;border-radius:13px;padding:12px;margin:8px 0;background:white;min-width:0}
+.astro-result-profile{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,120px);column-gap:9px;align-items:center;padding:10px}.astro-result-profile strong{grid-column:1;font-size:16px;overflow-wrap:anywhere}.astro-result-profile p{grid-column:1;margin:3px 0 0;color:#526789;overflow-wrap:anywhere}.astro-result-profile button{grid-column:2;grid-row:1/3;min-height:44px;padding:5px 8px}.astro-saved-announcement{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.astro-universe-shell .astro-panel form{border:1px solid #d8e0ed;background:white;padding:12px;border-radius:13px}
+.astro-universe-shell .astro-panel .primary-action{color:white;background:#193b76;border-color:#193b76;border-radius:10px;box-shadow:none;min-height:44px}
+.astro-universe-shell .astro-panel .birth-location :is(input,select,button){background:#f5f8fd;color:#193b76;border-color:#d8e0ed}
+.astro-universe-shell .astro-panel .kundli-chart{width:min(100%,195px);height:auto;aspect-ratio:1;background:#fffdf9;color:#193b76}
+.astro-chart-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,.46fr);gap:8px;align-items:center}
+.astro-chart-facts{margin:0;min-width:0;overflow-wrap:anywhere}
+.astro-chart-facts dt{font-size:11px;color:#526789}.astro-chart-facts dd{font-size:15px;font-weight:750;margin:4px 0 13px}
+.astro-universe-shell .kundli-heading{display:block}.astro-universe-shell .kundli-heading h2{font-size:18px}
+.astro-universe-shell .kundli-heading p{color:#526789;font-size:11px;margin:2px 0}.astro-universe-shell .astro-panel .chart-legend{font-size:10px;margin:3px 0;color:#526789}.astro-universe-shell .astro-panel .astro-result-profile p{margin:3px 0 0;font-size:11px}
+.astro-dasha-summary{background:#f4f7fc}.astro-dasha-summary h3{font-size:14px;margin:6px 0}.astro-dasha-summary strong{font-size:13px}
+.astro-dasha-summary small{color:#526789;font-size:11px}
+.astro-universe-shell .chart-report-launcher{padding:0;border:0;background:white}
+.astro-universe-shell .chart-report-launcher h3{font-size:19px;margin:8px 0}
+.astro-universe-shell .report-heading-list button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 8px;min-height:56px;border:1px solid #d8e0ed;background:white;color:#193b76;text-align:start}
+.report-heading-list button span small{display:block;font-size:11px;line-height:1.3;color:#526789;margin-top:3px}
+.astro-menu-number{background:#edf2fa;color:#193b76;border-radius:9px;text-align:center;padding:7px 3px;font-weight:750}
+.astro-method-link{margin-top:8px}
+.astro-report-popup.astro-report-screen{background:#fff;color:#193b76;border:0;padding-top:0}
+.astro-report-popup>header.astro-universe-compact{padding:calc(max(0px,env(safe-area-inset-top)) + 8px) 12px 8px;min-height:64px;border:0}
+.astro-universe-compact button{background:#193b76a6;color:white;border:1px solid #e7edfa77}
+.astro-report-popup .report-chat-content article{border-color:#d8e0ed;background:white}
+.astro-report-popup .report-table th,.astro-report-popup .report-table td{border-color:#d8e0ed}
+.astro-report-popup .report-actions button{color:#193b76;background:#f4f7fc;border-color:#d8e0ed}
+.astro-period-list{display:grid;gap:6px}.astro-period-list button{display:grid;gap:4px;text-align:left;border:1px solid #d8e0ed;border-radius:10px;padding:10px;background:white;color:#193b76}
+.astro-period-list button[aria-pressed=true]{background:#edf2fa;border-color:#193b76}
+.astro-period-list small,.astro-period-output span{font-size:11px;color:#526789}
+.astro-period-output{list-style:none;padding:0;margin:8px 0}.astro-period-output li{display:grid;gap:4px;padding:9px;border-bottom:1px solid #d8e0ed}
+@media(max-width:340px){.astro-chart-grid{grid-template-columns:1fr}.astro-chart-facts{display:grid;grid-template-columns:1fr 1fr}.astro-person-picker button{max-width:100px}}

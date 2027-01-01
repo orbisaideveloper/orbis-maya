@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useSyncExternalStore } from 'react'
 import RouteBoundary from './RouteBoundary'
 import ScreenState from './ScreenState'
-import { destinations, readLocation, subscribeToLocation } from './navigation'
+import { destinations, readLocation, subscribeToLocation, readLastPage, rememberLastPage } from './navigation'
 import { text, useLocale,type Locale } from './i18n'
 import { useAuth } from './auth/store'
 import {useAstroDeviceFenced} from './privacy/use-device-account-fence'
@@ -15,6 +15,7 @@ import GuestScreen from './design/GuestScreen'
 import DesignScreen from './design/DesignScreen'
 import BottomNav from './design/BottomNav'
 import Icon from './design/Icon'
+import LanguagePicker from './LanguagePicker'
 import ChatTools from './chat/ChatTools'
 import { useTheme } from './design/theme'
 import { ui, features } from './design/copy'
@@ -53,11 +54,16 @@ function headerLabel(path:string,locale:Locale,copy:ScreenCopy){
  if(path==='/workspace')return copy.workspace
  return text(locale,'account')
 }
+function homeScreen(auth:ScreenAuth,preview:boolean){
+ if(preview||auth.phase==='signed-in')return <HomeScreen/>
+ if(auth.phase==='error')return <AccountScreen/>
+ return <WelcomeScreen/>
+}
 function routeScreen(path:string,preview:boolean,auth:ScreenAuth){
  if(preview&&['/dream','/astro','/chat','/history'].includes(path))return <DesignScreen path={path} preview/>
  if(authenticatedPaths.has(path)&&auth.phase!=='signed-in'&&!preview)return <AccountScreen/>
  switch(path){
-  case '/':return preview||auth.phase==='signed-in'?<HomeScreen/>:<WelcomeScreen/>
+  case '/':return homeScreen(auth,preview)
   case '/welcome':return <WelcomeScreen/>
   case '/guest':return <GuestScreen/>
   case '/dream':return <DreamScreen key={auth.user!.id} userId={auth.user!.id}/>
@@ -107,6 +113,39 @@ function frameViews(path:string,auth:ScreenAuth,preview:boolean,associationBlock
   const welcomeView=path==='/welcome'||path==='/guest'||(path==='/'&&!preview&&auth.phase!=='signed-in')
   return {accountView,welcomeView}
 }
+function useLastPage(auth:ScreenAuth,path:string,preview:boolean,blocked:boolean){
+ const bareLaunch=useRef(window.location.pathname==='/'&&!window.location.hash&&!window.location.search)
+ useEffect(()=>{
+  if(preview||auth.phase==='signed-out'||auth.phase==='unconfigured'){bareLaunch.current=false;return}
+  if(auth.phase!=='signed-in'||!auth.user||blocked)return
+  if(bareLaunch.current){
+   bareLaunch.current=false
+   // Only a bare launch may resume; explicit links and recovery routes take priority.
+   if(path==='/'&&!window.location.hash){
+    const next=readLastPage(auth.user.id)
+    if(next!=='/'){
+     window.history.replaceState(null,'','#'+next)
+     window.dispatchEvent(new HashChangeEvent('hashchange'))
+     return
+    }
+   }
+  }
+  rememberLastPage(auth.user.id,path)
+ },[auth.phase,auth.user,path,preview,blocked])
+}
+function ShellHeader({path,auth,preview,hidden,pageLabel,locale,copy}:Readonly<{path:string;auth:ScreenAuth;preview:boolean;hidden:boolean;pageLabel:string;locale:Locale;copy:ScreenCopy}>){
+ if(hidden||path==='/')return null
+ if(path==='/astro')return <header className="crystal-header astro-universe-header astro-universe-hero"><a href="#/" className="astro-header-back" aria-label={text(locale,'back')}><Icon name="back"/></a><strong>{({bn:'জ্যোতিষ ও জন্মকুণ্ডলী',hi:'ज्योतिष और जन्मकुंडली',en:'Astrology & Kundli'})[locale]}</strong><LanguagePicker/></header>
+ return <header className="app-header crystal-header"><a href="#/" className="icon-button" aria-label={text(locale,'back')}><Icon name="back"/></a><img src="/brand/orbis-maya.png" alt=""/><div className="header-brand"><strong>{copy.title}</strong><small>{pageLabel}</small></div>
+  {path==='/chat'&&auth.phase==='signed-in'&&!preview?<ChatTools key={auth.user!.id} userId={auth.user!.id}/>:<a href="#/notifications" className="icon-button" aria-label={copy.notifications}><Icon name="bell"/></a>}</header>
+}
+function sessionChecking(auth:ScreenAuth,preview:boolean,path:string){
+ return !preview&&auth.phase==='checking'&&!['/reset-password','/delete-account','/account'].includes(path)
+}
+function astroFrame(path:string,theme:string,account:boolean,welcome:boolean){
+ const classes=frameClasses(path,theme,account,welcome)
+ return path==='/astro'&&!account&&!welcome?classes+' astro-universe-shell':classes
+}
 export default function App() {
   const locale=useLocale(),auth=useAuth(),theme=useTheme(),copy=ui(locale)
   const path=useSyncExternalStore(subscribeToLocation,readLocation)
@@ -127,12 +166,13 @@ export default function App() {
   const fenced=useAstroDeviceFenced(auth.user?.id)
   const association=useAstroAssociation(auth.phase==='signed-in'?auth.user?.id:undefined,fenced||preview||path==='/delete-account')
   const associationBlocked=association.value!=='associated'
-  const screen=associationScreen(association,auth,path,preview,fenced,locale)
-  const {accountView,welcomeView}=frameViews(path,auth,preview,associationBlocked,fenced)
-  return <div className={frameClasses(path,theme,accountView,welcomeView)}>
+  useLastPage(auth,path,preview,fenced||associationBlocked)
+ const verifying=sessionChecking(auth,preview,path)
+ const screen=verifying?<ScreenState kind="loading"/>:associationScreen(association,auth,path,preview,fenced,locale)
+  const {accountView,welcomeView}=frameViews(path,auth,preview,associationBlocked||verifying,fenced)
+  return <div className={astroFrame(path,theme,accountView,welcomeView)}>
     <button className="skip-link" type="button" onClick={()=>main.current!.focus()}>{text(locale,'skip')}</button>
-    {path!=='/'&&!accountView&&!welcomeView&&<header className="app-header crystal-header"><a href="#/" className="icon-button" aria-label={text(locale,'back')}><Icon name="back"/></a><img src="/brand/orbis-maya.png" alt=""/><div className="header-brand"><strong>{copy.title}</strong><small>{pageLabel}</small></div>
-      {path==='/chat'&&auth.phase==='signed-in'&&!preview?<ChatTools key={auth.user!.id} userId={auth.user!.id}/>:<a href="#/notifications" className="icon-button" aria-label={copy.notifications}><Icon name="bell"/></a>}</header>}
+    <ShellHeader path={path} auth={auth} preview={preview} hidden={accountView||welcomeView} pageLabel={pageLabel} locale={locale} copy={copy}/>
     <main id="maya-content" ref={main} tabIndex={-1}><RouteBoundary key={path}><Suspense fallback={<ScreenState kind="loading"/>}>{screen}</Suspense></RouteBoundary></main>
     {path!=='/workspace'&&!accountView&&!welcomeView&&<BottomNav path={path}/>}
   </div>

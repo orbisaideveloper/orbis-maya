@@ -1,6 +1,6 @@
-import { calculationTime } from '../src/astro/chartTime'
+import {precisionTime} from '../src/astro/precision/time'
+import {frame,gast} from '../src/astro/precision/frame'
 import { expect,it } from 'vitest'
-import { RotateVector,Rotation_ECT_EQD,Vector,SiderealTime } from 'astronomy-engine'
 import { ascendantAt,ayanamsaAt,calculateChart,normalize } from '../src/astro/calculate'
 const location={label:'Kolkata',latitude:22.57,longitude:88.36,timezone:'Asia/Kolkata'}
 it('agrees within one arcminute with the published 2020 true Lahiri numerical checkpoint',()=>{
@@ -10,9 +10,9 @@ it('agrees within one arcminute with the published 2020 true Lahiri numerical ch
 })
 it('places the ascendant on the geometric horizon, in the eastern half of the sky',()=>{
  for(const longitude of [-120,0,88.36,170])for(const latitude of [-45,0,22.57,60]){
-  const utc='1986-05-09T18:35:00Z',time=calculationTime(utc),lambda=ascendantAt(utc,latitude,longitude)*Math.PI/180
-  const eqd=RotateVector(Rotation_ECT_EQD(time),new Vector(Math.cos(lambda),Math.sin(lambda),0,time))
-  const theta=(SiderealTime(time)*15+longitude)*Math.PI/180,phi=latitude*Math.PI/180
+  const utc='1986-05-09T18:35:00Z',time=precisionTime(utc),lambda=ascendantAt(utc,latitude,longitude)*Math.PI/180
+  const eps=frame(time.tt).eps,eqd={x:Math.cos(lambda),y:Math.sin(lambda)*Math.cos(eps),z:Math.sin(lambda)*Math.sin(eps)}
+  const theta=gast(time.tt,time.ut)+longitude*Math.PI/180,phi=latitude*Math.PI/180
   const up=eqd.x*Math.cos(phi)*Math.cos(theta)+eqd.y*Math.cos(phi)*Math.sin(theta)+eqd.z*Math.sin(phi)
   const east=-eqd.x*Math.sin(theta)+eqd.y*Math.cos(theta)
   expect(Math.abs(up)).toBeLessThan(1e-10);expect(east).toBeGreaterThan(0)

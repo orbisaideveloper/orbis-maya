@@ -31,7 +31,7 @@
         "e2e/maya-all-pages-layout.spec.ts",
         "tests/astro-entry.test.tsx"
       ],
-      "contract": "Public preview is not an authenticated route; private navigation requires verified identity."
+      "contract": "Public preview is not an authenticated route; private navigation requires verified identity. Verified per-user resumable route only on bare launch; explicit recovery/auth links preserved."
     },
     {
       "id": "locale-theme-visual",
@@ -117,7 +117,9 @@
       "sources": [
         "src/astro/",
         "src/design/AstroPanel.tsx",
-        "src/design/Kundli.tsx"
+        "src/design/Kundli.tsx",
+        "tests/fixtures/precision-de441-reference.json",
+        "tests/fixtures/precision-kernel-reference.json"
       ],
       "tests": [
         "tests/astro-calculation.test.ts",
@@ -128,9 +130,14 @@
         "tests/chart-print-download.test.ts",
         "tests/chart-report-actions.test.tsx",
         "tests/saved-chart-boundaries.test.ts",
-        "e2e/maya-layout.spec.ts"
+        "e2e/maya-layout.spec.ts",
+        "tests/astro-periods.test.ts",
+        "tests/astro-progressive-sections.test.tsx",
+        "tests/astro-reference-grid.test.ts",
+        "tests/astro-precision-reference.test.ts",
+        "tests/astro-precision-kernel.test.ts"
       ],
-      "contract": "Deterministic calculations and reproducible date/time/place; separate interpretation; report export reviewed."
+      "contract": "Deterministic direct pinned JPL DE440s with browser SHA-256 verification, IAU 2006/2000A, reproducible civil-time and documented uncertainty, whole-sign and mean nodes. Independent finite matched-time tests; separate interpretation, actual birth/transit cache identity, report export."
     },
     {
       "id": "chat-attachments-voice",
@@ -259,7 +266,8 @@
         "tests/test_sdk_bootstrap.py",
         "e2e/sonar-style-regression.spec.ts",
         "e2e/fixtures/cascade-baseline.spec.ts",
-        "tests/test_internal_qa.py", "tests/test_oqe_dependencies.py"
+        "tests/test_internal_qa.py",
+        "tests/test_oqe_dependencies.py"
       ],
       "contract": "Immutable CI pins, tracked dependency lock, build and source recovery, generated map drift check, living documents and fixtures. Approval before push/release; no secrets or data archive."
     }

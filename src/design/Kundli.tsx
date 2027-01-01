@@ -14,7 +14,7 @@ function selectedDetail(chart:BirthChart|null,selected:number|null,locale:Locale
     const planets=chart.planets.filter(planet=>planet.house===selected).map(planet=>{
      const motion=planet.retrograde?' ℞':''
      return `${names[planet.id]?.[locale]||planet.id} ${planet.degree.toFixed(2)}°${motion}`
-    }).join(', ')||(locale==='bn'?'এই ঘরে গ্রহ নেই।':'No planets in this house.')
+    }).join(', ')||({bn:'এই ঘরে গ্রহ নেই।',hi:'इस भाव में ग्रह नहीं हैं।',en:'No planets in this house.'}[locale])
     body=signs[locale][(Math.floor(chart.ascendant/30)+selected-1)%12]+' — '+planets
    }
    detail=`${label.house} ${number(selected)}: ${body}`
@@ -26,7 +26,7 @@ export default function Kundli({chart=null,onHouseSelect}:Readonly<{chart?:Birth
   const number=(value:number)=>new Intl.NumberFormat(`${locale}-IN`).format(value)
   const detail=selectedDetail(chart,selected,locale,number)
   return <div className="kundli-view">
-    <fieldset className="kundli-chart" aria-label={chart?'12-house whole-sign chart':label.chart}>
+    <fieldset className="kundli-chart" aria-label={chart?({bn:'১২ ঘরের জন্মকুণ্ডলী',hi:'१२ भावों की जन्मकुंडली',en:'12-house whole-sign chart'}[locale]):label.chart}>
       <svg viewBox="0 0 200 200" aria-hidden="true">{selected!==null&&<polygon className="kundli-selection" points={polygons[selected-1]}/>}<path d="M1 1H199V199H1Z M1 1 199 199 M199 1 1 199 M100 1 199 100 100 199 1 100Z"/></svg>
       {centers.map(([x,y],index)=><button key={index} type="button" className="kundli-house" style={{left:`${x/2}%`,top:`${y/2}%`}} aria-label={`${label.house} ${number(index+1)}`} aria-pressed={selected===index+1} onClick={()=>{setSelected(index+1);onHouseSelect?.(index+1)}}>{number(index+1)}{chart&&<small>{number((Math.floor(chart.ascendant/30)+index)%12+1)} · {chart.planets.filter(p=>p.house===index+1).map(p=>short[p.id]?.[locale]||p.id.slice(0,2)).join(' ')}</small>}</button>)}
     </fieldset>

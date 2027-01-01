@@ -247,3 +247,17 @@ Astro allows normal Android screenshots and screen recording by default. Remove 
 **Status: LOCKED**
 
 Owner approved the short public name Astro Kundli for Play, PWA and Android launcher, retaining the ORBIS company logo and Ask Maya companion. Supersedes the public-name portion of D-024 only. Package com.orbisaideveloper.astro, repository orbis-maya, profile and storage keys, identity, routes and backend contracts are unchanged. Same name across English, Bengali and Hindi. No deployment or release authorization is implied by this local naming change.
+
+## D-030 — Owner approved Kundli progressive UI and local resume (1 January 2027 IST)
+
+The first Astrology/Kundli page uses the approved original Universe artwork,
+large header fading to white. Subsequent report headers use the same artwork in
+a compact header; the lower surface remains white, without repeated large
+artwork or unrelated background. One selected saved/new birth profile produces
+one chart. Eight headings progressively expand houses, planets/nakshatra, dasha,
+aspects/strength/yoga, divisional charts, transit, life topics and full report.
+Three locale variants share the same controls. Panchang is separate. No AI/API
+connection introduced by this local batch. Auth remains verified Central ID +
+existing vault; only a safe per-account route is remembered on a bare launch.
+Explicit route/deep links, recovery, deletion and sign-out remain independent;
+an expired or unverifiable session never gains access from a stored route.

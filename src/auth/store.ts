@@ -82,8 +82,9 @@ export function createAuthStore(client: SupabaseClient | null) {
         clearTimeout(scheduled)
         if (!session) publish({ phase: 'signed-out', user: null })
         else {
-          publish({ phase: 'checking', user: null })
-          scheduled = setTimeout(() => { void verify() }, 0)
+          const sameAccount=state.phase==='signed-in'&&session.user?.id===state.user?.id
+          if(!sameAccount)publish({ phase: 'checking', user: null })
+          scheduled = setTimeout(() => { void verify(sameAccount) }, 0)
         }
       })
       stop = () => data.subscription.unsubscribe()

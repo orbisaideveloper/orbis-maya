@@ -33,5 +33,5 @@ export default function ReportPopup({title,back,onDismiss,children}:Readonly<{ti
  },[])
  const close=()=>{if(history.state?.astroReportPopup===tokenRef.current){history.back()}
   dismissRef.current()}
- return createPortal(<dialog open ref={ref} aria-modal="true" tabIndex={-1} className="astro-report-popup astro-report-screen" aria-label={title}><header><button type="button" aria-label={back} onClick={close}>‹</button><h2>{title}</h2></header>{children}</dialog>,document.body)
+ return createPortal(<dialog open ref={ref} aria-modal="true" tabIndex={-1} className="astro-report-popup astro-report-screen" aria-label={title}><header className="astro-universe-header astro-universe-compact"><button type="button" aria-label={back} onClick={close}>‹</button><h2>{title}</h2></header>{children}</dialog>,document.body)
 }

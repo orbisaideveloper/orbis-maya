@@ -3,13 +3,13 @@ import {readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import cascadeBaseline from './fixtures/cascade-baseline.spec'
 const legacyBaseline=JSON.parse(readFileSync(resolve('e2e/fixtures/sonar-style-baseline.json'),'utf8')) as Record<string,string>
-// The approved V2 replaces only the Home snapshot. Its independent reference-token/geometry gate is in maya-layout.spec.ts. Existing non-Home comparisons remain strict.
+// The approved V2 replaces only the Home snapshot. Its independent reference-token/geometry gate is in maya-layout.spec.ts. AA-D067 owner-approved Kundli visual redesign has its own exact responsive and interaction gate in maya-layout.spec.ts. All unrelated comparisons remain strict.
 for(const legacy of [true,false])test(legacy?'CSS consolidation preserves mobile geometry, theme colours and typography on all preview pages':'Cascade layers preserve the published layout and styling without priority flags',async({page})=>{
  const baseline:Record<string,string>=legacy?legacyBaseline:cascadeBaseline
  test.setTimeout(600000)
  await page.goto('/?maya-design=1#/')
  await expect(page.locator('.maya-shell')).toBeVisible()
- for(const [width,height] of (legacy?[[360,780],[412,780]]:[[360,620],[412,780],[1280,900]]))for(const theme of ['astral-blue','astral-gold','plain-light'])for(const path of ['/dream','/astro','/chat','/history','/settings','/profile','/today','/notifications','/workspace','/account']){
+ for(const [width,height] of (legacy?[[360,780],[412,780]]:[[360,620],[412,780],[1280,900]]))for(const theme of ['astral-blue','astral-gold','plain-light'])for(const path of ['/dream','/chat','/history','/settings','/profile','/today','/notifications','/workspace','/account']){
   await page.setViewportSize({width,height})
   const previousTitle=await page.title()
   const previousPath=new URL(page.url()).hash

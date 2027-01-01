@@ -75,3 +75,34 @@ test('approved Universe home: exact visual tokens, 2×3 layout and borderless na
     if(language!=='বাংলা')await picker.click()
   }
 })
+
+// Owner-approved B hero only on the landing result; shared Universe art on compact report headers.
+test('Kundli result, eight menus and detailed reports remain usable in three languages',async({page})=>{
+ await page.setViewportSize({width:393,height:852})
+ await page.addInitScript(()=>{
+  localStorage.setItem('orbis-maya-profile-v1:preview-device-draft',JSON.stringify({name:'Sample profile',birthDate:'2000-01-01',birthTime:'09:30',birthPlace:'Kolkata',birthLocation:{label:'Kolkata',latitude:22.57,longitude:88.36,timezone:'Asia/Kolkata'}}))
+ })
+ await page.goto('/?maya-design=1#/astro')
+ const hero=page.locator('.astro-universe-hero')
+ await expect(hero).toBeVisible()
+ expect(await hero.evaluate(el=>getComputedStyle(el).backgroundImage)).toContain('/art/universe/hero.webp')
+ expect(await hero.evaluate(el=>el.getBoundingClientRect().height)).toBe(178)
+ await page.locator('.astro-panel button[type=submit]').click()
+ await expect(page.locator('.astro-result-profile')).toContainText('Sample profile')
+ await expect(page.locator('.report-heading-list button')).toHaveCount(8)
+ await expect(page.locator('.kundli-house')).toHaveCount(12)
+ const picker=hero.locator('.lang-toggle')
+ for(const lang of ['English','हिन्दी','বাংলা']){
+  await picker.click();await hero.getByRole('button',{name:lang,exact:true}).click()
+  await expect(picker).toContainText(lang)
+  const menu=page.locator('.report-heading-list button').nth(2)
+  await menu.scrollIntoViewIfNeeded();await menu.click()
+  const report=page.locator('.astro-report-screen')
+  await expect(report).toBeVisible();await expect(report.locator('.astro-period-list').first()).toBeVisible()
+  expect(await report.locator('header').evaluate(el=>getComputedStyle(el).backgroundImage)).toContain('/art/universe/hero.webp')
+  expect(await report.locator('header').evaluate(el=>el.getBoundingClientRect().height)).toBeLessThan(178)
+  expect(await report.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)')
+  await report.locator('header button').click();await expect(report).toHaveCount(0)
+ }
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
+})

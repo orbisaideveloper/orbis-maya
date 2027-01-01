@@ -30,7 +30,7 @@ it('shows exactly four birth fields and twelve empty selectable houses without f
   expect(screen.getByText('ঘর ৩: গ্রহের অবস্থান এখনও গণনা করা হয়নি।')).toBeInTheDocument()
   expect(screen.queryByRole('button',{name:'সম্পূর্ণ বিশ্লেষণ দেখুন'})).not.toBeInTheDocument()
   fireEvent.click(screen.getByRole('button',{name:'সংরক্ষণ ও কুণ্ডলী গণনা করুন'}))
-  expect(await screen.findByText('গণনা করা যায়নি। জন্মসময় ও স্থান যাচাই করুন; সমর্থিত বছর ১৯০০–২১০০ এবং অক্ষাংশ ±৬৬°-এর ভিতরে।')).toBeInTheDocument()
+  expect(await screen.findByText('গণনা করা যায়নি। জন্মসময়, স্থান ও গণনার ডেটা যাচাই করুন; সমর্থিত বছর ১৯০০–২১০০ ও অক্ষাংশ ±৬৬°-এর ভিতরে।')).toBeInTheDocument()
   expect(screen.getByRole('group',{name:'১২ ঘরের কুণ্ডলী — গণনা বাকি'})).toBeInTheDocument()
   expect(screen.getByText('ঘর ৩: গ্রহের অবস্থান এখনও গণনা করা হয়নি।')).toBeInTheDocument()
 })

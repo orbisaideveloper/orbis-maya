@@ -24,14 +24,20 @@ it('freshly calculates and persists a complete uncached profile',async()=>{
  expect(await ensureChart('user:alice','self',profile)).toEqual(chart)
  expect(readSavedChart('user:alice','self',profile)).toEqual(chart)
 })
-it.each(['engine','ascendant','ayanamsa','count','duplicate','longitude','sign','degree','house','missing planets'])('rejects corrupt chart data: %s',kind=>{
+it.each(['engine','method','utc','ascendant','ascendant range','ayanamsa','count','duplicate','unknown body','retrograde','longitude','longitude range','sign','degree','house','missing planets'])('rejects corrupt chart data: %s',kind=>{
  const altered=JSON.parse(JSON.stringify(chart))
  if(kind==='engine')altered.engine='untrusted'
+ if(kind==='method')altered.method='untrusted'
+ if(kind==='utc')altered.utc='2000-01-01T00:00:00Z'
  if(kind==='ascendant')altered.ascendant=null
+ if(kind==='ascendant range')altered.ascendant=360
  if(kind==='ayanamsa')altered.ayanamsa=null
  if(kind==='count')altered.planets.pop()
  if(kind==='duplicate')altered.planets[1].id=altered.planets[0].id
+ if(kind==='unknown body')altered.planets[0].id='Fake'
+ if(kind==='retrograde')altered.planets[0].retrograde='false'
  if(kind==='longitude')altered.planets[0].longitude=null
+ if(kind==='longitude range')altered.planets[0].longitude=-1
  if(kind==='sign')altered.planets[0].sign=-1
  if(kind==='degree')altered.planets[0].degree=-1
  if(kind==='house')altered.planets[0].house=0
@@ -42,5 +48,9 @@ it.each(['engine','ascendant','ayanamsa','count','duplicate','longitude','sign',
 it('handles malformed and inaccessible storage',()=>{
  localStorage.setItem(key,'{');expect(readSavedChart('user:alice','self',profile)).toBeNull()
  vi.spyOn(Storage.prototype,'getItem').mockImplementation(()=>{throw new Error('blocked')})
+ expect(readSavedChart('user:alice','self',profile)).toBeNull()
+})
+it('does not reuse the previous approximation after the ephemeris upgrade',()=>{
+ localStorage.setItem(key,JSON.stringify({signature:'iers-true-frame-v1',chart}))
  expect(readSavedChart('user:alice','self',profile)).toBeNull()
 })

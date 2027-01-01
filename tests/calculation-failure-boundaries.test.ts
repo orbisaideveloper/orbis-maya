@@ -1,6 +1,6 @@
 import {afterEach,expect,it,vi} from 'vitest'
 const mock=vi.hoisted(()=>({bad:false}))
-vi.mock('astronomy-engine',async original=>{const actual=await original<typeof import('astronomy-engine')>();return {...actual,Ecliptic:(...args:Parameters<typeof actual.Ecliptic>)=>mock.bad?{elon:Number.NaN,elat:0,vec:args[0]}:actual.Ecliptic(...args)}})
+vi.mock('../src/astro/precision/load',async original=>{const actual=await original<typeof import('../src/astro/precision/load')>();return {...actual,ephemeris:()=>mock.bad?{...actual.ephemeris(),apparent:()=>[NaN,0,0]}:actual.ephemeris()}})
 import {calculateChart} from '../src/astro/calculate'
 import {houseExplanation} from '../src/astro/interpretation'
 afterEach(()=>{mock.bad=false})

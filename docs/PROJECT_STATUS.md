@@ -516,3 +516,132 @@ Main CI-gated offline Internal QA signed artifact workflow; no auto-publish,
 no live integration and production release guard unchanged. Local workflow
 checks and new executable manifest/payload negative tests are required before
 promotion. Hosted signing and actual Play acceptance remain separate.
+
+### AA-D067 — local progressive Kundli and verified route resume (1 January 2027 IST)
+
+Owner-approved design AA-D066 (Drive 1ztezO1TClJ4ohDzk7HGK2zk2MEt3_Fat)
+and subsequent universal header, safe session and 3-language request.
+Exact upstream base f0442e1765ea285c465b34f7e3b1a5ae97c32789, tree
+eeec310a8d347ca61451f25528a3655f152ac17c. Local candidate only, not pushed.
+Uses existing Astronomy Engine and unchanged natal calculation; new nakshatra
+and Vimshottari angular-balance model (365.25-day year, half-open periods,
+BPHS 46.12–16/51.1–2); independent mathematical fixtures and boundaries
+checked. BPHS ch.6 D9 and ch.26 full sign aspects (seven classical planets)
+are model-limited; node aspects, degree-based strength, all remaining divisional
+charts, complete yoga/dosha, exact Sade Sati timing and independent ephemeris/
+cross-calculator equivalence are not established. Never synthesize these from
+the demo fixture. Transits are current UTC snapshot; life topics are traditional
+house explanations, not guaranteed predictive claims. No new AI/API or live
+identity/DB permission changes. No Khata/Foundation/Sync V2 impact.
+
+Primary traditional source locators: BPHS ch.6 (https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-6),
+ch.26 (https://kalkaisa.com/en/shodh/granth/brihat-parashara-hora/26),
+ch.46 (https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-46),
+ch.51 (https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-51).
+Equal-arc calendar reference: https://ignca.gov.in/Asi_data/34958.pdf p.38.
+The chosen angular fraction approximates transit-time birth balance; different
+year/ayanamsa conventions and uncertain birth time can shift results.
+
+AA-D067 local verification: 106 Vitest files, 988/988 tests, statements
+3714/3714, branches 2750/2750, functions 891/891, lines 2268/2268 (100%).
+Focused browser suite 7/7 including three-language progressive Kundli,
+mock Central login/bare launch resume, explicit protected paths/logout and
+mobile widths 360/393/412. Typecheck/build, ESLint, Knip, jscpd zero clones,
+OQE changed-source scoped with zero blockers, dependency metadata unchanged,
+mapping and workflow preflight PASS. Existing exact lockfile package versions
+were reused after fresh offline npm ci failed on missing cache; no lockfile
+change. Real Android warm/cold restart, keyboard, signing, live auth and
+complete hosted Sonar/CI still pending. No gate weakened.
+
+Independent NASA JPL Horizons DE441 public synthetic reference checks:
+Moon tropical longitude at five UTC cases (1986, 2000, 2020, 2024, 2026),
+max absolute residual 1.441635 arcsec; all seven classical planets at
+2000-01-01T00:00Z, max 4.092760 arcsec (Jupiter). Comparison uses apparent
+observer geocentric IAU76/80 ecliptic-of-date quantity 31 versus actual
+candidate tropical output reconstructed from sidereal longitude + ayanamsa;
+residual may include frame/model differences. This does not establish exact
+Swiss sidereal equivalence, exhaustive planetary accuracy, or day-level
+dasha-date accuracy. One arcminute of lunar longitude in a 20-year Venus
+birth balance corresponds to ~9.13 days under the chosen model. Source:
+https://ssd-api.jpl.nasa.gov/doc/horizons.html. No runtime reference API,
+paid service or new distributed dependency.
+
+Expanded independent sidereal reference, 1 Jan 2027: test-only Swiss Ephemeris
+C library from pinned pyswisseph 2.10.3.2 source distribution (SHA256
+c54c305e83dbd5d2b71e58d8a69d8ee41de24c4d3328ce09e2af860a3537624d),
+SE_SIDM_LAHIRI, explicit Moshier (not claimed SWIEPH ephemeris files),
+geocentric, mean nodes, whole-sign ascendant, 37 synthetic UTC charts at
+1900–2026 and several latitudes/longitudes. 333 body comparisons, maximum
+absolute residual 10.554082 arcsec; ascendant maximum 8.250482 arcsec;
+37/37 nakshatra/pada and first mahadasha lord match. At the identical reference
+Moon longitude the independent angular-balance epoch calculation agrees
+within 1 ms. Actual app-versus-reference first mahadasha end UTC calendar date
+matches 34/37; maximum difference 7.302824 hours. These discrepancies are
+explicitly not accepted as exact date certification. No fitting corrections,
+new runtime library or paid provider. Added 37 pinned synthetic reference
+regression fixtures with tighter 15 arcsec finite-position budget, same
+nakshatra/pada/lord and independent same-input epoch test. Day-level result
+differences remain release blockers for any claim of exact date agreement.
+
+Final extended full software coverage: 107/107 files, 1025/1025 tests,
+statements 3714/3714, branches 2750/2750, functions 891/891, lines 2268/2268,
+all 100%; 37 reference fixtures now part of the standard tests. Final browser
+7/7, OQE scoped zero blocking, Lint/build/Knip/duplicate/preflight PASS.
+
+Owner asked whether more advanced calculation is possible. Public
+professional app Astro Gold discloses Swiss Ephemeris
+(https://www.astrogold.io/AG-Android-Help/); no claim about undisclosed
+competitor engines. Proposed next independent precision study, NOT a new
+runtime dependency or adopted method: compact local NASA JPL DE440/441
+planetary/lunar kernel (https://ssd.jpl.nasa.gov/planets/eph_export.html),
+proper apparent-coordinate transforms and IAU SOFA/IERS time/frame
+standards (https://www.iausofa.org/about-us), review redistribution terms,
+size, historical time handling and performance; no recurring ephemeris API
+if technically feasible. Compare using same explicit reference conventions.
+Swiss production use requires separate license review
+(https://www.astro.com/swisseph/swisseph3.htm); only isolated reference
+used here. Define accuracy by precision, boundary uncertainty, independently
+verified date agreement and separate traditional interpretation, not an
+unqualified 100% predictive claim. Current implementation not released;
+time/ayanamsa/date discrepancies and unsupported calculations remain tracked.
+
+## AA-D070 — precision-first local integration (2027-01-01 IST)
+The reviewed AA-D067-R2 UI candidate now uses direct, authenticated local
+NASA JPL DE440s SPK Type 2 coefficients for the actual birth-chart, saved-chart,
+Maya chart context, and current transit entry points. IAU 2006/2000A full
+nutation and Fukushima-Williams frame; GAST; USNO TT/TDB conversion; apparent
+light time, relativity and aberration; Lahiri J2000 fixed mean anchor,
+whole-sign houses, named Meeus mean lunar nodes. Existing reference conventions
+and uncertainty disclosures remain. Cache signature changes to reject stale
+old-engine charts without deleting birth profiles or weakening Central access.
+
+Immutable same-origin data asset (unmodified): 32,726,016 bytes SHA256
+c1c7feeab882263fc493a9d5a5b2ddd71b54826cdf65d8d17a76126b260a49f2.
+App verifies the entire asset before evaluating and fails closed on error.
+Concurrent calculations share one verified load. No user birth data is sent to
+an astronomy service. Native build embeds the asset; Web first load needs
+the same-origin data, full offline Web caching and offline new-location search
+are not certified. NASA attribution, Skyfield MIT and ERFA notices are bundled.
+
+Time policy: historical pre-1972 birth-time labels approximated as UT1, weekly
+Skyfield 1.55 Delta-T samples independently checked at 10,000 random times
+with interpolation residual below 0.001s; 1972+ TT uses IERS leap seconds.
+Precise modern UT1 uses official IERS finals2000A snapshot fetched 2027-01-01
+SHA256 0461f938fbf9c9cf2de7ebea0194c88634c3a768d339b808f4bbae3b3ab51c5f,
+through MJD 61405 measured, predictions after. Existing leap-table expiry
+2027-06-28 remains fail-closed pending official update. Historical timezone
+and civil time uncertainty are not eliminated by better ephemerides.
+
+Independent reproducible reference fixture: 369 synthesized TDB epochs,
+5,166 raw state vectors, 2,583 apparent positions and IAU frame versus
+jplephem/Skyfield/ERFA; 37 independent Swiss Ephemeris DE441 birth-chart
+cases with actual SWIEPH flag checked, same TT and input UT1 reference,
+all first Vimshottari dates match in samples. Original discrepancy came from
+Moshier approximation and using Skyfield's prior UT1 prediction instead of
+the product's IERS snapshot; actual-input reference uses independent ERFA
+GAST and geometric horizon cross product. No Swiss source/data in product.
+Reference data and scripts privately preserved in AA-D069-P1 and AA-D070
+evidence. All claims scoped to test cases, model conventions and time policy,
+not universal prediction accuracy. Source validation, local coverage and
+hosted CI must be verified before publication. Separate AI/V5 and unrelated
+projects unchanged; no release or deployment authorized.

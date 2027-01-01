@@ -13,6 +13,7 @@ export function planAstroDeviceAccount(userId: string, storageKeys: readonly str
     'orbis-maya-profile-v1:' + scope,
     'orbis-maya-family-v1:' + scope,
     'orbis-maya-photo-v1:' + scope,
+    'orbis-maya-last-route-v1:' + user,
   ])
   const prefixed = ['orbis-maya-chat-v1:' + user + ':', 'orbis-maya-chart-v1:' + scope + ':']
   const localStorageKeys = Array.from(new Set(storageKeys.filter(

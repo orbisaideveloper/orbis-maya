@@ -77,6 +77,11 @@ test('mobile login, verified restoration, protected routes and device logout', a
     await expect(page.getByRole('heading', { name: 'Dream Analysis', exact: true })).toBeVisible()
     await page.reload()
     await expect(page.getByRole('heading', { name: 'Dream Analysis', exact: true })).toBeVisible()
+    // A cold/bare app launch must restore the last verified product route, not show login.
+    await page.goto('/')
+    await expect.poll(()=>new URL(page.url()).hash).toBe('#/dream')
+    await expect(page.getByRole('heading', { name: 'Dream Analysis', exact: true })).toBeVisible()
+    await expect(page.getByLabel('পাসওয়ার্ড', { exact: true })).toHaveCount(0)
   })
   await test.step('logout',async()=>{
     console.log('AUTH_CHECKPOINT=logout')
