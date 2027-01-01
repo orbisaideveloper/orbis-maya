@@ -32,7 +32,8 @@ class InternalQa(unittest.TestCase):
         for code, name, floor in [('5', '0.1.5', '5'), ('01', '0.1.5', '5'),
                                   ('2100000001', '1.0.0', '5'), ('6', 'bad;name', '5'),
                                   ('6', '0.1.5', '4'), ('6', '0.1.5', '7'),
-                                  ('6', '0.1.5', '05'), ('6', '0.1', '5')]:
+                                  ('6', '0.1.5', '05'), ('6', '0.1', '5'),
+                                  ('6১', '0.1.5', '5'), ('6', '০.1.5', '5'), ('6', '0.1.5', '5১')]:
             with self.subTest(code=code, name=name, floor=floor), self.assertRaises(ValueError):
                 release.validate_version(code, name, floor)
 

@@ -672,3 +672,6 @@ three-language parity; About contains references and calculation conventions;
 short readable footer states analysis is based on birth data, not a guaranteed
 prediction. No claims of scientific predictive validity, invented book
 citations or AI-generated planetary positions.
+
+### AA-D074 — Quality #40 Strict Sonar correction (2 January 2027 IST)
+P0 Main 91a14fcce4eaa1c4d06b3bf703ed36a4ebb3c9d4, Quality #40 53185828098 all required native/software/E2E and normal Sonar checks PASS; strict rejects six S6353 regex findings and one S7494 dict construction. Use concise ASCII-constrained digit patterns (reject non-ASCII exactly as before) and dictionary comprehension; preserve release validation, no guard weakening. No product logic or dependency changes. Verify targeted regression, mapping, local gates and exact hosted Strict Sonar.

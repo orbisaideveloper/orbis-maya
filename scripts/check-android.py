@@ -9,9 +9,9 @@ root = Path(__file__).resolve().parents[1]
 apk = root / "android/app/build/outputs/apk/debug/app-debug.apk"
 tools = Path(os.environ["ANDROID_HOME"]) / "build-tools/36.0.0"
 output = subprocess.check_output([tools / "aapt", "dump", "badging", apk], text=True)
-dev_version = dict(line.split("=", 1) for line in
-                   (root / "android/gradle.properties").read_text().splitlines()
-                   if line.startswith("astroDevVersion"))
+dev_version = {key: value for key, value in (line.split("=", 1) for line in
+               (root / "android/gradle.properties").read_text().splitlines()
+               if line.startswith("astroDevVersion"))}
 identity = (f"package: name='com.orbisaideveloper.astro' versionCode='{dev_version['astroDevVersionCode']}' "
             f"versionName='{dev_version['astroDevVersionName']}'")
 if not output.startswith(identity) or "targetSdkVersion:'36'" not in output or "application-debuggable" not in output:

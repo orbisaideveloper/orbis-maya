@@ -430,7 +430,7 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "7f53e43804c9ba5a1b4d6c38691a4360198fdf0347f9b57f6d8ad9cd42d633b8"
+      "sha256": "8598af22c3611843594b946809a33f97d987d2707a0b2ffb94ec34bd2c8896ec"
     },
     {
       "path": "docs/QUALITY-GATES.md",
@@ -650,7 +650,7 @@
     {
       "path": "scripts/astro-release-version.py",
       "domain": "governance-build-release",
-      "sha256": "f8dd317edeafaee437f58fa28ee01dd5602ffe6c4ce32b91f3e7506a0d1cb9d2"
+      "sha256": "f8fe73f95b19f03d8d11141e46ff198023a31e948518a37821d6508d84964513"
     },
     {
       "path": "scripts/astro-sdk-bootstrap.sh",
@@ -665,7 +665,7 @@
     {
       "path": "scripts/check-android.py",
       "domain": "governance-build-release",
-      "sha256": "3b611d7e3a1b1e45707641b0593b5038c81a8ff0ccbb2d85d8b31de0a97b5735"
+      "sha256": "b8ea5fd7d1f548749dacd14883552421fa163d50e83cb4e762db199b1c0e5e57"
     },
     {
       "path": "scripts/check-internal-qa.py",
@@ -5824,7 +5824,7 @@
     },
     {
       "path": "tests/test_internal_qa.py",
-      "sha256": "e9c9663a6a2393ac91e71a9f317e0955aa37ee25689f7cfd7a49e9554f453745",
+      "sha256": "6c69e0f4677509783ed32038ee4a405f8149a87155a38a2f4be6b85916b11cda",
       "explicitDomains": [
         "governance-build-release"
       ],
