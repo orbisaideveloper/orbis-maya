@@ -78,5 +78,5 @@ export function TransitDetails({chart,locale}:Readonly<{chart:BirthChart;locale:
 const lifeHouses=[[4,5,9],[10,6],[2,11,12],[7],[2,4],[1,3,8]]
 export function LifeDetails({chart,locale}:Readonly<{chart:BirthChart;locale:ReportLocale}>){
  const c=extraCopy[locale]
- return <><p>{c.lifeLimit}</p>{lifeHouses.map((houses,i)=><details key={c.life[i]}><summary>{c.life[i]}</summary>{houses.map(h=><section key={h}>{houseExplanation(chart,h,locale).map((row,j)=><p key={j}>{row.join(' · ')}</p>)}</section>)}</details>)}</>
+ return <><p>{c.lifeLimit}</p>{lifeHouses.map((houses,i)=><details key={c.life[i]}><summary>{c.life[i]}</summary>{houses.map(h=><section key={h}>{houseExplanation(chart,h,locale).map(row=><p key={JSON.stringify(row)}>{row.join(' · ')}</p>)}</section>)}</details>)}</>
 }

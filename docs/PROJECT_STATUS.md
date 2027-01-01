@@ -645,3 +645,7 @@ evidence. All claims scoped to test cases, model conventions and time policy,
 not universal prediction accuracy. Source validation, local coverage and
 hosted CI must be verified before publication. Separate AI/V5 and unrelated
 projects unchanged; no release or deployment authorized.
+
+## AA-D071 — Quality #37 strict Sonar correction (2027-01-01 22:13 IST)
+
+Main bd7e82cfb27d82b8d37817391aa366d445a80ae0 / ce6afff07a5e492a796aedf18010f2ba2c74c264. Hosted Quality #37 run 53166183084 passed source recovery, native Android 100%, software 100%, OQE, PWA, full mobile E2E, and standard Sonar gate. Strict Sonar failed solely on 2 open issues and 3 uncovered test-bootstrap lines. Public Sonar readback showed S6479 in AstroExtras life rows, S4666 duplicated same-layer coordinates-grid selector, and tests/setup.ts misclassified as production (all runtime files measured 100%). Correct stable content-based React keys and combine identical same-layer CSS selector declarations without changing cascade values. Explicitly classify the actual Vitest bootstrap as a test, not a production source; no coverage exclusion or reduction in production scope. Test-with-change asserts stable unique house rows across languages/reordered planets and actual test source classification. No changes to ephemeris/math, UI design, authentication, data, release, or other ORBIS projects. Hosted strict verification remains required after locally verified corrective Main push.

@@ -7,6 +7,7 @@ import {DashaDetails,DashaSummary,TransitDetails} from '../src/astro/AstroExtras
 import {setLocale} from '../src/i18n'
 import {extraCopy,nakshatraName} from '../src/astro/extraCopy'
 import {getNakshatra} from '../src/astro/periods'
+import {houseExplanation} from '../src/astro/interpretation'
 import {fullSignAspects,navamshaSign,transitHouses,saturnMoonPhase} from '../src/astro/calculatedRelations'
 const profile={name:'Fixture',birthDate:'2000-01-01',birthTime:'09:30',birthPlace:'Kolkata',birthLocation:{label:'Kolkata',latitude:22.57,longitude:88.36,timezone:'Asia/Kolkata'}}
 const chart=calculateChart(profile.birthDate,profile.birthTime,profile.birthLocation)
@@ -94,4 +95,13 @@ it.each([false,true])('ignores a transit completion after the screen closes, fai
  await waitFor(()=>expect(call).toHaveBeenCalled())
  await Promise.resolve()
  expect(screen.queryByRole('table')).toBeNull()
+})
+
+it.each(['bn','hi','en'] as const)('uses distinct content-based life rows for every house in %s',locale=>{
+ for(let house=1;house<=12;house++){
+  const rows=houseExplanation(chart,house,locale)
+  expect(new Set(rows.map(row=>JSON.stringify(row))).size).toBe(rows.length)
+  const reordered={...chart,planets:[...chart.planets].reverse()}
+  expect(houseExplanation(reordered,house,locale).map(row=>JSON.stringify(row)).sort()).toEqual(rows.map(row=>JSON.stringify(row)).sort())
+ }
 })

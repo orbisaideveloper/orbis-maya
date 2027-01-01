@@ -430,7 +430,7 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "09e428fc598831184a24c49aafd3ee1bbe891c40a661cb4f8f4756ce0e1bf8ec"
+      "sha256": "63a77fc11d1117ad6cc53a726b2e1cfbb98cbb4f3234b7f3453da059fde65236"
     },
     {
       "path": "docs/QUALITY-GATES.md",
@@ -775,7 +775,7 @@
     {
       "path": "sonar-project.properties",
       "domain": "governance-build-release",
-      "sha256": "7e1a02b833ee202e4ae4784d5115d0428d8c6668c85491c56f001640834fd84e"
+      "sha256": "3de0da537b34ac8b2794bb6c329ca136320e46bcfd2a6be026102e482c619f3b"
     },
     {
       "path": "src/ai/gateway.ts",
@@ -810,12 +810,12 @@
     {
       "path": "src/astro/astro.css",
       "domain": "birth-chart",
-      "sha256": "b0aa4eb5167dbc2ae09a40e9b931ab707d98a4ef9e1f5cadf9cb8828bbb8a103"
+      "sha256": "b7a954f3ea204c20f4b71b8d88477f86d806b3bc0ad362d55c37ad4d5e88e69b"
     },
     {
       "path": "src/astro/AstroExtras.tsx",
       "domain": "birth-chart",
-      "sha256": "983e3f8041cc97f96d3512f640b071ba5a9a3d673102697c593f4e9206f05ccd"
+      "sha256": "ac23c38646c40f9b42654d08253cc63b6bf83cf7bfd77b813f50851dcef30ecc"
     },
     {
       "path": "src/astro/birth.ts",
@@ -4317,7 +4317,7 @@
     },
     {
       "path": "tests/astro-progressive-sections.test.tsx",
-      "sha256": "36a0d4dd865db16390bf9d2dd30cc9fcee80de77a82e19c8213bf260e0033651",
+      "sha256": "a9556355975871a39360601ee008aa45bc64525b23fc6e51047a9b32c870e97c",
       "explicitDomains": [
         "birth-chart"
       ],
@@ -4327,6 +4327,7 @@
         "src/astro/calculatedRelations.ts",
         "src/astro/ChartReport.tsx",
         "src/astro/extraCopy.ts",
+        "src/astro/interpretation.ts",
         "src/astro/periods.ts",
         "src/i18n.ts"
       ],
@@ -5818,7 +5819,7 @@
     },
     {
       "path": "tests/test_internal_qa.py",
-      "sha256": "426934d3b6eb2d3445dc87db53edd1e8758dc8d83de4c8cde3366c1d1e6491dc",
+      "sha256": "b53a072654dc7c413c4436e30128f9c55b83b35c6b560d244d65ebf2570532d7",
       "explicitDomains": [
         "governance-build-release"
       ],
