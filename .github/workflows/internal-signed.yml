@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       expected_sha:
-        description: Exact green Main commit approved for the selected Internal candidate
+        description: Exact compatible green Main commit approved for the Internal candidate
         required: true
         type: string
       candidate_mode:
@@ -15,7 +15,15 @@ on:
           - offline
           - live-auth
       version_code:
-        description: Expected versionCode from approved source
+        description: New Android versionCode (must exceed highest used Play code)
+        required: true
+        type: string
+      version_name:
+        description: New Android versionName (major.minor.patch)
+        required: true
+        type: string
+      highest_play_code:
+        description: Highest used code verified in Play Console before dispatch
         required: true
         type: string
 permissions:
@@ -43,26 +51,39 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020
         with:
           node-version: '24'
-      - name: Require exact successful Main quality run
+      - name: Require certified reachable source and independent release version
         env:
           GH_TOKEN: ${{ github.token }}
           EXPECTED_SHA: ${{ inputs.expected_sha }}
           EXPECTED_CODE: ${{ inputs.version_code }}
+          EXPECTED_NAME: ${{ inputs.version_name }}
+          PLAY_FLOOR: ${{ inputs.highest_play_code }}
         run: |
           set -euo pipefail
           [[ "$GITHUB_REPOSITORY" == orbisaideveloper/orbis-maya ]]
           [[ "$GITHUB_REF" == refs/heads/main ]]
-          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ && "$EXPECTED_SHA" == "$GITHUB_SHA" ]]
-          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
-          [[ "$EXPECTED_CODE" =~ ^[1-9][0-9]{0,9}$ ]] && (( EXPECTED_CODE <= 2100000000 ))
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$EXPECTED_SHA" "$GITHUB_SHA"
+          # Do not execute an unreviewed/incompatible release mechanism against an old tree.
+          [[ "$(git rev-parse "$EXPECTED_SHA:.github/workflows/internal-signed.yml")" == "$(git rev-parse HEAD:.github/workflows/internal-signed.yml)" ]]
+          [[ "$(git rev-parse "$EXPECTED_SHA:scripts/astro-release-version.py")" == "$(git rev-parse HEAD:scripts/astro-release-version.py)" ]]
+          python3 scripts/astro-release-version.py version "$EXPECTED_CODE" "$EXPECTED_NAME" "$PLAY_FLOOR"
           mkdir -p astro-internal-evidence
-          gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/quality.yml/runs" -f head_sha="$EXPECTED_SHA" -f event=push -f branch=main --jq '.workflow_runs | sort_by(.run_number,.run_attempt) | last | {head_sha,conclusion,status,run_number,id}' > astro-internal-evidence/quality-run.json
-          jq -e --arg sha "$EXPECTED_SHA" '.head_sha == $sha and .status == "completed" and .conclusion == "success"' astro-internal-evidence/quality-run.json >/dev/null
+          gh api --paginate --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/quality.yml/runs" -f head_sha="$EXPECTED_SHA" -f event=push -f branch=main -f per_page=100 | jq -s | python3 scripts/astro-release-version.py quality "$EXPECTED_SHA" > astro-internal-evidence/quality-run.json
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" | jq -s | python3 scripts/astro-release-version.py artifacts "$EXPECTED_CODE"
+          # Local branch only: preflight must still see main while HEAD is the chosen exact commit.
+          git switch -C main "$EXPECTED_SHA"
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
           git show -s --format='%H %T' > astro-internal-evidence/source.txt
+          printf '%s\n' "$GITHUB_SHA" > astro-internal-evidence/orchestration-sha.txt
+          jq -n --arg code "$EXPECTED_CODE" --arg name "$EXPECTED_NAME" --arg floor "$PLAY_FLOOR" \
+            '{versionCode:$code,versionName:$name,ownerVerifiedPlayFloor:$floor}' > astro-internal-evidence/release-version.json
       - name: Bootstrap pinned Android build toolchain
         run: |
           set -euo pipefail
@@ -81,19 +102,24 @@ jobs:
           git diff --exit-code
       - name: Build and inspect unsigned Internal candidate bundle
         env:
-          EXPECTED_CODE: ${{ inputs.version_code }}
+          ORBIS_ASTRO_RELEASE_CODE: ${{ inputs.version_code }}
+          ORBIS_ASTRO_RELEASE_NAME: ${{ inputs.version_name }}
         run: |
           set -euo pipefail
           variant=internalQa; task=bundleInternalQa; manifest_task=processInternalQaManifestForPackage; mode=(); label="Internal QA"
           if [[ "$ORBIS_ASTRO_LIVE_AUTH_CANDIDATE" == enabled ]]; then variant=internalAuth; task=bundleInternalAuth; manifest_task=processInternalAuthManifestForPackage; mode=(--live-auth); label="Internal Auth"; fi
-          (cd android && ./gradlew --no-daemon ":app:$task")
+          (cd android && ./gradlew --no-daemon ":app:$task" :app:writeAstroBundletoolClasspath)
           manifest="android/app/build/intermediates/packaged_manifests/$variant/$manifest_task/AndroidManifest.xml"
           bundle="android/app/build/outputs/bundle/$variant/app-$variant.aab"
           python3 scripts/check-internal-qa.py "${mode[@]}" "$manifest" "$bundle" | tee astro-internal-evidence/unsigned-check.txt
-          grep -Fx "$label manifest and bundle: PASS (versionCode $EXPECTED_CODE)" astro-internal-evidence/unsigned-check.txt
+          grep -Fx "$label manifest and bundle: PASS (versionCode $ORBIS_ASTRO_RELEASE_CODE)" astro-internal-evidence/unsigned-check.txt
+          java -cp "$(cat android/app/build/reports/astro-bundletool-classpath.txt)" com.android.tools.build.bundletool.BundleToolMain dump manifest --bundle="$bundle" --module=base > astro-internal-evidence/bundle-manifest.xml
+          python3 scripts/check-internal-qa.py "${mode[@]}" astro-internal-evidence/bundle-manifest.xml "$bundle" | tee astro-internal-evidence/bundle-manifest-check.txt
           sha256sum "$bundle" > astro-internal-evidence/unsigned-sha256.txt
       - name: Sign with dedicated owner upload key, verify and clean up
         env:
+          ORBIS_ASTRO_RELEASE_CODE: ${{ inputs.version_code }}
+          ORBIS_ASTRO_RELEASE_NAME: ${{ inputs.version_name }}
           ASTRO_UPLOAD_KEYSTORE_BASE64: ${{ secrets.ASTRO_UPLOAD_KEYSTORE_BASE64 }}
           ASTRO_UPLOAD_STORE_PASSWORD: ${{ secrets.ASTRO_UPLOAD_STORE_PASSWORD }}
           ASTRO_UPLOAD_KEY_ALIAS: ${{ secrets.ASTRO_UPLOAD_KEY_ALIAS }}
@@ -112,7 +138,7 @@ jobs:
           variant=internalQa; manifest_task=processInternalQaManifestForPackage; mode=()
           if [[ "$ORBIS_ASTRO_LIVE_AUTH_CANDIDATE" == enabled ]]; then variant=internalAuth; manifest_task=processInternalAuthManifestForPackage; mode=(--live-auth); fi
           bundle="android/app/build/outputs/bundle/$variant/app-$variant.aab"
-          manifest="android/app/build/intermediates/packaged_manifests/$variant/$manifest_task/AndroidManifest.xml"
+          manifest=astro-internal-evidence/bundle-manifest.xml
           "$JAVA_HOME/bin/jarsigner" -keystore "$t/upload.p12" -storetype PKCS12 -storepass:env ASTRO_UPLOAD_STORE_PASSWORD -keypass:env ASTRO_UPLOAD_KEY_PASSWORD -sigalg SHA256withRSA -digestalg SHA-256 -signedjar "$t/signed.aab" "$bundle" "$ASTRO_UPLOAD_KEY_ALIAS"
           unset ASTRO_UPLOAD_STORE_PASSWORD ASTRO_UPLOAD_KEY_PASSWORD ASTRO_UPLOAD_KEY_ALIAS
           "$JAVA_HOME/bin/jarsigner" -verify -verbose -certs "$t/signed.aab" > "$t/verify.log"
@@ -127,7 +153,7 @@ jobs:
       - name: Preserve verified signed Internal QA artifact only
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
         with:
-          name: ${{ inputs.candidate_mode == 'live-auth' && format('astro-internal-auth-signed-{0}-{1}', github.sha, inputs.version_code) || format('astro-internal-qa-signed-{0}-{1}', github.sha, inputs.version_code) }}
+          name: ${{ inputs.candidate_mode == 'live-auth' && format('astro-internal-auth-signed-{0}-{1}', inputs.expected_sha, inputs.version_code) || format('astro-internal-qa-signed-{0}-{1}', inputs.expected_sha, inputs.version_code) }}
           path: astro-internal-evidence/
           if-no-files-found: error
           retention-days: 7

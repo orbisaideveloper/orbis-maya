@@ -162,3 +162,14 @@ Current Google Cloud client inventory is not verified (site unavailable), so do
 not assert that these clients are missing/registered or that Google login is fixed.
 Never alter the shared web OAuth client, nonce checking or Khata clients. V3 source
 versionCode 3 (0.1.2) reserved for signed Internal test only after certification.
+
+### AA-D073 — Independent versioning
+Once certified, the manual Internal signing workflow accepts an exact compatible
+green Main SHA, independent code/name and verified highest used Play code.
+Historical commits with different workflow/validator blobs are rejected.
+No source-version bump or repeat quality run for already certified compatible
+source. The operator must verify the Play code floor and recheck before upload;
+the workflow additionally checks retained artifact codes and V5 baseline.
+Actual AAB manifest is decoded with the existing pinned AGP bundletool,
+and both code and name must match the supplied inputs. Existing key and
+signed payload parity checks remain unchanged. No automatic publication.

@@ -261,3 +261,18 @@ connection introduced by this local batch. Auth remains verified Central ID +
 existing vault; only a safe per-account route is remembered on a bare launch.
 Explicit route/deep links, recovery, deletion and sign-out remain independent;
 an expired or unverifiable session never gains access from a stored route.
+
+## D-031 — Independent Android release inputs (2 January 2027 IST)
+
+The owner approved a one-time release workflow correction before further Astro
+features. Build from a reachable exact green Main push SHA and separately
+supplied validated versionCode/versionName, without modifying product source.
+The selected SHA must contain the identical reviewed release workflow and
+validator; incompatible historical commits fail closed. Stable development
+defaults are not Play version allocations. Before each signing dispatch the
+operator must verify the highest used code in Play Console; the workflow
+enforces that floor, the published V5 baseline and retained signed artifact
+codes. It does not query Play or reserve expired artifacts; reverify the live
+Play floor immediately before publication. No release or deployment is implied.
+Offline and live-auth Internal candidate modes, production block, signing
+certificate, integrity and exact binary manifest verification stay mandatory.

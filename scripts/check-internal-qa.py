@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate a narrow, non-networked Astro Internal QA bundle."""
 import hashlib
+import os
 import pathlib
 import sys
 import xml.etree.ElementTree as ET
@@ -13,11 +14,15 @@ def require(condition, message):
     if not condition:
         raise ValueError(message)
 
-def manifest_check(path, live=False):
+def manifest_check(path, live=False, expected_code=None, expected_name=None):
     root = ET.parse(path).getroot()
     require(root.get('package') == PACKAGE, 'wrong package')
     code = root.get(ANDROID + 'versionCode', '')
     require(code.isdecimal() and 0 < int(code) <= 2100000000, 'invalid version code')
+    require((expected_code is None) == (expected_name is None), 'incomplete expected version')
+    if expected_code is not None:
+        require(code == expected_code, 'unexpected version code')
+        require(root.get(ANDROID + 'versionName') == expected_name, 'unexpected version name')
     app = root.find('application')
     require(app is not None, 'missing application')
     require(app.get(ANDROID + 'debuggable', 'false') == 'false', 'debuggable')
@@ -46,7 +51,10 @@ def main(args):
     if live:
         args = args[1:]
     require(len(args) in (2, 3), 'usage: [--live-auth] manifest unsigned [signed]')
-    code = manifest_check(pathlib.Path(args[0]), live=live)
+    code = manifest_check(
+        pathlib.Path(args[0]), live=live,
+        expected_code=os.environ.get('ORBIS_ASTRO_RELEASE_CODE'),
+        expected_name=os.environ.get('ORBIS_ASTRO_RELEASE_NAME'))
     original = payload(pathlib.Path(args[1]))
     if len(args) == 3:
         require(original == payload(pathlib.Path(args[2])), 'signed payload differs')

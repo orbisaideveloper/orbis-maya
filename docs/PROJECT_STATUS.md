@@ -652,3 +652,23 @@ Main bd7e82cfb27d82b8d37817391aa366d445a80ae0 / ce6afff07a5e492a796aedf18010f2ba
 
 ### AA-D072 — 2027-01-01, V5 Internal version-only candidate
 Owner approved a new signed Internal update after exact Main 0313a42 Quality #38 PASS. Android versionCode 5 / versionName 0.1.4; debug package identity check synchronized and regression verifies source/check agreement. No product runtime, astrology, UI, auth, provider or signing security changes. Because the signing workflow requires an exact green SHA and source version, certify the version-only commit once, then execute the separate live-auth Internal signing workflow; upload solely to Internal Testing and verify. Keep all production/AI guards unchanged.
+
+### AA-D073 — Independent Android release input candidate (2 January 2027 IST)
+Owner requested this P0 before new Astrology features. Prior V5 Internal
+Main c400c4a / Quality #39 successful. Stable local Gradle development
+version, separate owner-approved release inputs, exact selected reachable
+green push SHA, compatible orchestration/validator, verified Play code floor
+and retained artifact code check. Validate actual bundle manifest through
+AGP's already-pinned bundletool plus existing signed payload parity.
+No product calculation, UI, auth, live service, provider, data or Sync v2
+change; no AAB dispatch or Play release implied. Before claiming completion,
+certify exact candidate and inspect the hosted Quality run.
+
+Next owner-approved batch after P0: existing Kundli details, no new menus;
+remove duplicate generic explanations, derive traditional interpretive results
+from the selected verified birth chart; expandable Mahadasha, Antardasha and
+Pratyantardasha detail on the existing period controls. Preserve design and
+three-language parity; About contains references and calculation conventions;
+short readable footer states analysis is based on birth data, not a guaranteed
+prediction. No claims of scientific predictive validity, invented book
+citations or AI-generated planetary positions.

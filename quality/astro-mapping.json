@@ -15,7 +15,7 @@
     {
       "path": ".github/workflows/internal-signed.yml",
       "domain": "governance-build-release",
-      "sha256": "bf399f2267f8c84a21bf94548528703497814afe6cbae84720388c0f87c9fb9d"
+      "sha256": "36c59d92387b64ab3f74c3e1402582cc870f05cfbfbc85142e52d526fc83356c"
     },
     {
       "path": ".github/workflows/quality.yml",
@@ -50,7 +50,7 @@
     {
       "path": "android/app/build.gradle",
       "domain": "android-native",
-      "sha256": "49b9c0902b0a2cec0cce95b16980cfdb5bce7ff26a0018c4cac9a95b4d2eeefa"
+      "sha256": "39c20f47ce187edd1bbd0084cabcd3613925562a8380dd0060fff3b884250430"
     },
     {
       "path": "android/app/capacitor.build.gradle",
@@ -280,7 +280,7 @@
     {
       "path": "android/gradle.properties",
       "domain": "android-native",
-      "sha256": "3bab15c5b8bc4c2f4b6cf525497d15ad4abca53a460e6dd2eb0f0135817d31e6"
+      "sha256": "af6264167d8179fd3aa3a8b241768b7142bae034c541484df985afa36c6dc808"
     },
     {
       "path": "android/gradle/verification-metadata.xml",
@@ -325,7 +325,7 @@
     {
       "path": "docs/ANDROID-READINESS.md",
       "domain": "governance-build-release",
-      "sha256": "eb12ce63a964bfc0589cef52d71c3a255a49eb5641aa8dd2c2651961af9c3e84"
+      "sha256": "3392f67357fa7ea0001f3ea8f8fd5f04a38dd2804f36e98c8124b897d4ed968a"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -365,7 +365,7 @@
     {
       "path": "docs/DECISIONS.md",
       "domain": "governance-build-release",
-      "sha256": "ed9d3527d26570dbaf786213577d636a4f30d3e31a8f19e7abb81eae1cb0a7db"
+      "sha256": "eec6423885ed0015ee563c8b326c6d3facd77fe4e9698ec9b3db0cb9c6cc780a"
     },
     {
       "path": "docs/DREAM-INPUT.md",
@@ -430,7 +430,7 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "2e2e58a2965475d400fe160edcfc32c4f0c52d4bedb4fd6040b06d55e53571fa"
+      "sha256": "7f53e43804c9ba5a1b4d6c38691a4360198fdf0347f9b57f6d8ad9cd42d633b8"
     },
     {
       "path": "docs/QUALITY-GATES.md",
@@ -648,6 +648,11 @@
       "sha256": "7ec3fbe1b7c78f18d0aa573b0fd2ef79201660b7ece7bbe033275321ac6f8ca7"
     },
     {
+      "path": "scripts/astro-release-version.py",
+      "domain": "governance-build-release",
+      "sha256": "f8dd317edeafaee437f58fa28ee01dd5602ffe6c4ce32b91f3e7506a0d1cb9d2"
+    },
+    {
       "path": "scripts/astro-sdk-bootstrap.sh",
       "domain": "governance-build-release",
       "sha256": "6a5a3aa33fbce85fb6a2d5b5445010173a2b68d976af187a334b487667b7d84f"
@@ -660,12 +665,12 @@
     {
       "path": "scripts/check-android.py",
       "domain": "governance-build-release",
-      "sha256": "30a0029c79907444360a6282f6316fb8b886f22cf2da9a2ec13e0a31d0d12cae"
+      "sha256": "3b611d7e3a1b1e45707641b0593b5038c81a8ff0ccbb2d85d8b31de0a97b5735"
     },
     {
       "path": "scripts/check-internal-qa.py",
       "domain": "governance-build-release",
-      "sha256": "11c6a67f4715c7f1b4b265c928779de111ea7cf84e26e89de65e9fb6b806dbff"
+      "sha256": "a48ca233c502689fe7501efba05ee357fbcda919b8c3d2b45582cd08f4c92efc"
     },
     {
       "path": "scripts/check-native-coverage.py",
@@ -5819,7 +5824,7 @@
     },
     {
       "path": "tests/test_internal_qa.py",
-      "sha256": "5b549674402f7d54802898c634338bae37fe630f25c6d37ef61284180a02871c",
+      "sha256": "e9c9663a6a2393ac91e71a9f317e0955aa37ee25689f7cfd7a49e9554f453745",
       "explicitDomains": [
         "governance-build-release"
       ],

@@ -1,5 +1,17 @@
 apply plugin: 'com.android.application'
 
+// The release identity is a build input, not a product-source version bump.
+def releaseCode = System.getenv("ORBIS_ASTRO_RELEASE_CODE")
+def releaseName = System.getenv("ORBIS_ASTRO_RELEASE_NAME")
+if ((releaseCode == null) != (releaseName == null)) {
+    throw new GradleException("Release version code and name must be supplied together")
+}
+if (releaseCode != null &&
+    (!(releaseCode ==~ /[1-9][0-9]{0,9}/) || releaseCode.toLong() > 2100000000L ||
+     !(releaseName ==~ /[0-9]{1,9}[.][0-9]{1,9}[.][0-9]{1,9}/))) {
+    throw new GradleException("Invalid Astro release version")
+}
+
 android {
     buildFeatures { buildConfig = true }
     namespace = "com.orbisaideveloper.astro"
@@ -9,8 +21,8 @@ android {
         applicationId "com.orbisaideveloper.astro"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 5
-        versionName "0.1.4"
+        versionCode((releaseCode ?: providers.gradleProperty("astroDevVersionCode").get()).toInteger())
+        versionName(releaseName ?: providers.gradleProperty("astroDevVersionName").get())
         def host = System.getenv("VITE_ASTRO_LINK_HOST") ?: ""
         if (host && !(host ==~ /[a-z0-9-]+([.][a-z0-9-]+)+/)) throw new GradleException("Invalid App Links host")
         manifestPlaceholders = [linksEnabled: host ? "true" : "false", linkHost: host ?: "disabled.invalid"]
@@ -111,5 +123,18 @@ tasks.register('writeAstroSonarClasspath') {
         }).findAll { file -> file.isFile() && file.name.endsWith('.jar') }.unique()
         if (jars.isEmpty()) throw new GradleException('Missing Android Java analysis classpath')
         report.text = jars.collect { file -> file.absolutePath }.join(',')
+    }
+}
+
+// Uses the already pinned AGP bundletool and its verified classpath; no new dependency.
+tasks.register("writeAstroBundletoolClasspath") {
+    doLast {
+        def jars = rootProject.buildscript.configurations.classpath.files
+        if (!jars.any { it.name == "bundletool-1.18.1.jar" }) {
+            throw new GradleException("Pinned bundletool missing")
+        }
+        def report = layout.buildDirectory.file("reports/astro-bundletool-classpath.txt").get().asFile
+        report.parentFile.mkdirs()
+        report.text = jars.collect { it.absolutePath }.join(File.pathSeparator)
     }
 }

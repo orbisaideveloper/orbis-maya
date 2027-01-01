@@ -8,17 +8,64 @@ import zipfile
 spec = importlib.util.spec_from_file_location('internal_qa', pathlib.Path(__file__).resolve().parents[1] / 'scripts/check-internal-qa.py')
 qa = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(qa)
+release_spec = importlib.util.spec_from_file_location('release_version', pathlib.Path(__file__).resolve().parents[1] / 'scripts/astro-release-version.py')
+release = importlib.util.module_from_spec(release_spec)
+release_spec.loader.exec_module(release)
 
 MANIFEST = '''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.orbisaideveloper.astro" android:versionCode="1"><application android:allowBackup="false" android:usesCleartextTraffic="false"><activity-alias android:name=".AuthReturn" android:enabled="false"/></application></manifest>'''
 
 class InternalQa(unittest.TestCase):
-    def test_debug_identity_matches_android_source_version(self):
+    def test_debug_identity_uses_stable_development_properties(self):
         root = pathlib.Path(__file__).resolve().parents[1]
         gradle = (root / 'android/app/build.gradle').read_text()
-        code = re.search(r'^\s*versionCode (\d+)$', gradle, re.MULTILINE).group(1)
-        name = re.search(r'^\s*versionName "([^"]+)"$', gradle, re.MULTILINE).group(1)
         check = (root / 'scripts/check-android.py').read_text()
-        self.assertIn(f"versionCode='{code}' versionName='{name}'", check)
+        properties = (root / 'android/gradle.properties').read_text()
+        for prop in ('astroDevVersionCode', 'astroDevVersionName'):
+            self.assertIn(prop, gradle)
+            self.assertIn(prop, check)
+            self.assertIn(prop + '=', properties)
+        self.assertIsNone(re.search(r'^\s*versionCode \d+$', gradle, re.MULTILINE))
+
+    def test_release_version_independent_inputs_and_floor(self):
+        release.validate_version('6', '0.1.5', '5')
+        release.validate_version('2100000000', '1.0.0', '20')
+        for code, name, floor in [('5', '0.1.5', '5'), ('01', '0.1.5', '5'),
+                                  ('2100000001', '1.0.0', '5'), ('6', 'bad;name', '5'),
+                                  ('6', '0.1.5', '4'), ('6', '0.1.5', '7'),
+                                  ('6', '0.1.5', '05'), ('6', '0.1', '5')]:
+            with self.subTest(code=code, name=name, floor=floor), self.assertRaises(ValueError):
+                release.validate_version(code, name, floor)
+
+    def test_latest_exact_main_push_must_be_green(self):
+        sha = 'a' * 40
+        base = dict(id=1, head_sha=sha, event='push', head_branch='main', run_number=1,
+                    run_attempt=1, status='completed', conclusion='success')
+        other = dict(base, head_sha='b' * 40, conclusion='failure', run_number=2)
+        self.assertEqual(release.quality_receipt([{'workflow_runs': [base, other]}], sha)['id'], 1)
+        for blocked in [dict(base, run_attempt=2, conclusion='failure'),
+                        dict(base, run_number=2, status='queued', conclusion=None)]:
+            with self.assertRaises(ValueError):
+                release.quality_receipt([{'workflow_runs': [base]}, {'workflow_runs': [blocked]}], sha)
+        for unrelated in [other, dict(base, event='workflow_dispatch'), dict(base, head_branch='test')]:
+            with self.assertRaises(ValueError):
+                release.quality_receipt([{'workflow_runs': [unrelated]}], sha)
+
+    def test_existing_signed_candidate_reserves_version(self):
+        name = 'astro-internal-auth-signed-' + 'a'*40 + '-6'
+        pages = [{'artifacts': [{'name': name}]}]
+        release.validate_artifacts(pages, '7')
+        for code in ['5', '6']:
+            with self.assertRaises(ValueError):
+                release.validate_artifacts(pages, code)
+
+    def test_exact_manifest_version_and_name_required(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / 'manifest.xml'
+            path.write_text(MANIFEST.replace('versionCode="1"', 'versionCode="6" android:versionName="0.1.5"'))
+            self.assertEqual(qa.manifest_check(path, expected_code='6', expected_name='0.1.5'), '6')
+            for code, name in [('5', '0.1.5'), ('6', '0.1.4'), ('6', None)]:
+                with self.assertRaises(ValueError):
+                    qa.manifest_check(path, expected_code=code, expected_name=name)
 
     def test_python_tests_and_vitest_setup_are_sonar_test_sources(self):
         root = pathlib.Path(__file__).resolve().parents[1]
