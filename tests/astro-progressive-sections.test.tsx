@@ -7,7 +7,7 @@ import {DashaDetails,DashaSummary,TransitDetails} from '../src/astro/AstroExtras
 import {setLocale} from '../src/i18n'
 import {extraCopy,nakshatraName} from '../src/astro/extraCopy'
 import {getNakshatra} from '../src/astro/periods'
-import {houseExplanation} from '../src/astro/interpretation'
+import {houseExplanation,interpretationCopy} from '../src/astro/interpretation'
 import {fullSignAspects,navamshaSign,transitHouses,saturnMoonPhase} from '../src/astro/calculatedRelations'
 const profile={name:'Fixture',birthDate:'2000-01-01',birthTime:'09:30',birthPlace:'Kolkata',birthLocation:{label:'Kolkata',latitude:22.57,longitude:88.36,timezone:'Asia/Kolkata'}}
 const chart=calculateChart(profile.birthDate,profile.birthTime,profile.birthLocation)
@@ -20,7 +20,8 @@ it.each(['bn','hi','en'] as const)('shows eight progressive sections and real da
  fireEvent.click(screen.getByRole('button',{name:copy.sections[2]}))
  const dialog=screen.getByRole('dialog',{name:copy.sections[2]})
  expect(within(dialog).getByText(copy.timeline)).toBeInTheDocument()
- expect(within(dialog).getByText(copy.yearMethod,{exact:false})).toBeInTheDocument()
+ expect(within(dialog).getByText(interpretationCopy[locale].periodMeaning)).toBeInTheDocument()
+ expect(within(dialog).getByText(interpretationCopy[locale].footer)).toBeInTheDocument()
  const selectable=within(dialog).getAllByRole('button',{pressed:false})
  fireEvent.click(selectable[0]);expect(selectable[0]).toHaveAttribute('aria-pressed','true')
  expect(dialog).toHaveTextContent(copy.pratyantara)
@@ -75,7 +76,7 @@ it('handles a missing birth Moon and a date outside the supported timeline witho
  vi.spyOn(Date,'now').mockReturnValue(Date.UTC(2300,0,1))
  const old=render(<DashaDetails chart={chart} profile={{...profile,birthLocation:undefined}} locale="en"/>)
  expect(screen.getByText(extraCopy.en.unavailable)).toBeInTheDocument()
- expect(screen.getByText(/UTC/)).toBeInTheDocument()
+ expect(screen.getByText(extraCopy.en.birthBalance,{exact:false})).toBeInTheDocument()
  const lists=old.container.querySelectorAll('.astro-period-list')
  fireEvent.click(lists[1].querySelectorAll('button')[2])
  expect(lists[1].querySelectorAll('button')[2]).toHaveAttribute('aria-pressed','true')
@@ -104,4 +105,21 @@ it.each(['bn','hi','en'] as const)('uses distinct content-based life rows for ev
   const reordered={...chart,planets:[...chart.planets].reverse()}
   expect(houseExplanation(reordered,house,locale).map(row=>JSON.stringify(row)).sort()).toEqual(rows.map(row=>JSON.stringify(row)).sort())
  }
+})
+
+it('selects all three periods and resets lower selections when parent or profile changes',()=>{
+ setLocale('en')
+ vi.spyOn(Date,'now').mockReturnValue(Date.UTC(2300,0,1))
+ const view=render(<DashaDetails chart={chart} profile={profile} locale="en"/>)
+ function choices(){return Array.from(view.container.querySelectorAll('.astro-period-list')).map(list=>Array.from(list.querySelectorAll('button')))}
+ function select(level:number,index:number){fireEvent.click(choices()[level][index]);expect(choices()[level][index]).toHaveAttribute('aria-pressed','true')}
+ select(0,3);select(1,5);select(2,7)
+ const selected=choices()[2][7].querySelector('strong')?.textContent
+ expect(within(screen.getByRole('region',{name:'Pratyantardasha'})).getByRole('heading')).toHaveTextContent(selected!)
+ select(1,2);expect(choices()[2][0]).toHaveAttribute('aria-pressed','true')
+ select(0,4);expect(choices()[1][0]).toHaveAttribute('aria-pressed','true')
+ expect(choices()[2][0]).toHaveAttribute('aria-pressed','true')
+ const other=calculateChart('1999-04-02','07:15',profile.birthLocation)
+ view.rerender(<DashaDetails chart={other} profile={{...profile,birthDate:'1999-04-02'}} locale="en"/>)
+ expect(choices()[0][0]).toHaveAttribute('aria-pressed','true')
 })

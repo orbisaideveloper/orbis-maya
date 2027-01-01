@@ -102,6 +102,16 @@ test('Kundli result, eight menus and detailed reports remain usable in three lan
   expect(await report.locator('header').evaluate(el=>getComputedStyle(el).backgroundImage)).toContain('/art/universe/hero.webp')
   expect(await report.locator('header').evaluate(el=>el.getBoundingClientRect().height)).toBeLessThan(178)
   expect(await report.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)')
+  const periodLists=report.locator('.astro-period-list')
+  await expect(periodLists).toHaveCount(3)
+  for(let level=0;level<3;level++){
+   const button=periodLists.nth(level).locator('button').nth(2)
+   await button.click();await expect(button).toHaveAttribute('aria-pressed','true')
+   await expect(periodLists.nth(level).locator('.astro-period-reading')).toContainText(await button.locator('strong').innerText())
+  }
+  await expect(report.locator('.astro-reading-footer')).toBeVisible()
+  expect(await report.evaluate(el=>el.scrollWidth<=innerWidth+1)).toBe(true)
+
   await report.locator('header button').click();await expect(report).toHaveCount(0)
  }
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)

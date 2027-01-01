@@ -135,9 +135,10 @@
         "tests/astro-progressive-sections.test.tsx",
         "tests/astro-reference-grid.test.ts",
         "tests/astro-precision-reference.test.ts",
-        "tests/astro-precision-kernel.test.ts"
+        "tests/astro-precision-kernel.test.ts",
+        "tests/chart-explanation.test.ts"
       ],
-      "contract": "Deterministic direct pinned JPL DE440s with browser SHA-256 verification, IAU 2006/2000A, reproducible civil-time and documented uncertainty, whole-sign and mean nodes. Independent finite matched-time tests; separate interpretation, actual birth/transit cache identity, report export."
+      "contract": "Deterministic direct pinned JPL DE440s with browser SHA-256 verification, IAU 2006/2000A, reproducible civil-time and documented uncertainty, whole-sign and mean nodes. Independent finite matched-time tests; separate interpretation, actual birth/transit cache identity, report export. Chart-specific traditional house and selected nested-period readings; method provenance separately displayed, no guaranteed outcomes."
     },
     {
       "id": "chat-attachments-voice",

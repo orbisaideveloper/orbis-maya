@@ -19,7 +19,7 @@ afterEach(()=>{cleanup();vi.restoreAllMocks();vi.unstubAllGlobals();vi.useRealTi
 function open(mode='পূর্ণ রিপোর্ট',props:Partial<Parameters<typeof ChartReport>[0]>={}){
  const view=render(<ChartReport chart={chart} profile={profile} {...props}/>);fireEvent.click(screen.getByRole('button',{name:mode}));return view
 }
-it.each(['পূর্ণ রিপোর্ট','গ্রহের বিবরণ','১২ ঘরের বিবরণ','গণনার পদ্ধতি'])('opens and copies the selected report: %s',async(mode)=>{
+it.each(['পূর্ণ রিপোর্ট','গ্রহের বিবরণ','১২ ঘরের বিবরণ','অ্যাপ সম্পর্কে ও গণনার পদ্ধতি'])('opens and copies the selected report: %s',async(mode)=>{
  open(mode);const dialog=screen.getByRole('dialog',{name:mode});const field=within(dialog).getByLabelText('রিপোর্টের সম্পূর্ণ লেখা')
  fireEvent.click(within(dialog).getByRole('button',{name:'রিপোর্ট কপি',exact:true}))
  expect(await within(dialog).findByRole('status')).toHaveTextContent('রিপোর্ট কপি হয়েছে')
@@ -28,7 +28,7 @@ it.each(['পূর্ণ রিপোর্ট','গ্রহের বিব�
  expect((field as HTMLTextAreaElement).selectionEnd).toBe((field as HTMLTextAreaElement).value.length)
 })
 it('copies and exports the full report from any section',async()=>{
- open('গণনার পদ্ধতি');const rows=chartRows(chart,profile,'bn')
+ open('অ্যাপ সম্পর্কে ও গণনার পদ্ধতি');const rows=chartRows(chart,profile,'bn')
  fireEvent.click(screen.getByRole('button',{name:'পূর্ণ রিপোর্ট · রিপোর্ট কপি'}));await screen.findByText('রিপোর্ট কপি হয়েছে।')
  expect(write).toHaveBeenCalledWith(chartText(rows))
  fireEvent.click(screen.getByRole('button',{name:'Excel ডাউনলোড'}));expect(exports.excel).toHaveBeenCalledWith(rows)

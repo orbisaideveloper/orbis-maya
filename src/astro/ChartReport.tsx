@@ -1,4 +1,4 @@
-import {explanationRows,interpretationCopy} from './interpretation'
+import {explanationRows,houseExplanation,interpretationCopy,methodologyRows} from './interpretation'
 import { useCallback,useRef,useState } from 'react'
 import type { BirthChart } from './calculate'
 import type { Profile } from '../profile/store'
@@ -8,7 +8,6 @@ import { useLocale } from '../i18n'
 import { chartRows,chartText,planetName,reportCopy,signNames,type ReportLocale } from './chartReport'
 import { downloadWorkbook,printReport } from './exportChart'
 import ReportPopup from './ReportPopup'
-import {keyedItems} from '../listKeys'
 import {extraCopy,nakshatraName} from './extraCopy'
 import {getNakshatra} from './periods'
 import {AspectDetails,DashaDetails,DivisionDetails,LifeDetails,NakshatraDetails,TransitDetails} from './AstroExtras'
@@ -26,10 +25,10 @@ function houseRows(chart:BirthChart,locale:ReportLocale){
 }
 function reportRows(chart:BirthChart,house:number|null,mode:Mode|null,locale:ReportLocale,rows:string[][],headings:readonly string[]){
  const c=reportCopy[locale]
- if(house!==null)return [[`${c.house} ${house}`,signNames[locale][(Math.floor(chart.ascendant/30)+house-1)%12]],...planetRows(chart,locale,chart.planets.filter(p=>p.house===house)),[c.note],[],...explanationRows(chart,locale,house)]
+ if(house!==null)return [[`${c.house} ${house}`,signNames[locale][(Math.floor(chart.ascendant/30)+house-1)%12]],...planetRows(chart,locale,chart.planets.filter(p=>p.house===house)),[],...explanationRows(chart,locale,house),[interpretationCopy[locale].footer]]
  if(mode==='planets'){const e=extraCopy[locale];return [[headings[1]],...planetRows(chart,locale),[],[c.planet,e.nakshatra,e.pada,e.lord],...chart.planets.map(p=>{const n=getNakshatra(p.longitude);return [planetName(p.id,locale),nakshatraName(n.index,locale),String(n.pada),planetName(n.lord,locale)]})]}
- if(mode==='houses')return [[headings[2]],...houseRows(chart,locale),[],...explanationRows(chart,locale)]
- if(mode==='method')return [[headings[3]],['UTC',chart.utc],['Ayanamsa',chart.ayanamsa.toFixed(4)+'°'],['Engine',chart.engine],['Method',chart.method],['Time policy',chart.timePolicy],[c.note]]
+ if(mode==='houses')return [[headings[2]],...houseRows(chart,locale),[],...explanationRows(chart,locale),[interpretationCopy[locale].footer]]
+ if(mode==='method')return [[headings[3]],['UTC',chart.utc],['Ayanamsa',chart.ayanamsa.toFixed(4)+'°'],...methodologyRows(chart,locale)]
  return rows
 }
 function PlanetTable({planets,locale}:Readonly<{planets:BirthChart['planets'];locale:ReportLocale}>){
@@ -57,6 +56,18 @@ function reportPlanets(chart:BirthChart,house:number|null){return house===null?c
 function reportVisibility(house:number|null,mode:Mode|null){
  return {showIdentity:house===null&&(mode==='full'||mode==='method'),showPlanets:house!==null||mode==='full'||mode==='planets',showHouses:house===null&&(mode==='full'||mode==='houses'),showExplanation:house!==null||mode==='houses',showNakshatra:house===null&&mode==='planets'}
 }
+function ReadingRows({rows}:Readonly<{rows:string[][]}>){
+ return <>{rows.map(row=><p key={JSON.stringify(row)}>{row.join(' · ')}</p>)}</>
+}
+function HouseReadings({chart,house,locale}:Readonly<{chart:BirthChart;house:number|null;locale:ReportLocale}>){
+ const c=interpretationCopy[locale]
+ return <section aria-label={c.title}><h3>{c.title}</h3><p>{c.local}</p>
+ {house===null?houseNumbers.map(h=>{
+  const [title,...rows]=houseExplanation(chart,h,locale)
+  return <details key={h}><summary>{title[0]}</summary><ReadingRows rows={rows}/></details>
+ }):<ReadingRows rows={houseExplanation(chart,house,locale)}/>}
+ </section>
+}
 function ReportDetails({chart,profile,house,mode,locale}:Readonly<{chart:BirthChart;profile:Profile;house:number|null;mode:Mode|null;locale:ReportLocale}>){
  const c=reportCopy[locale],planets=reportPlanets(chart,house)
  const {showIdentity,showPlanets,showHouses,showExplanation,showNakshatra}=reportVisibility(house,mode)
@@ -67,8 +78,9 @@ function ReportDetails({chart,profile,house,mode,locale}:Readonly<{chart:BirthCh
  {showPlanets&&<PlanetTable planets={planets} locale={locale}/>}
  {showNakshatra&&<NakshatraDetails chart={chart} locale={locale}/>}
  {showHouses&&<HouseTable chart={chart} locale={locale}/>}
- {showIdentity&&<><p>UTC: {chart.utc} · Ayanamsa: {chart.ayanamsa.toFixed(4)}°</p><p>{chart.engine} · {chart.method}</p></>}<p>{c.note}</p>
- {showExplanation&&<section aria-label={interpretationCopy[locale].title}><h3>{interpretationCopy[locale].title}</h3>{keyedItems(explanationRows(chart,locale,house??undefined).filter(row=>row.length),row=>row.join(' · ')).map(({item:row,key})=><p key={key}>{row.join(' · ')}</p>)}</section>}
+ {showIdentity&&<p>UTC: {chart.utc} · Ayanamsa: {chart.ayanamsa.toFixed(4)}°</p>}
+ {mode==='method'&&<ReadingRows rows={methodologyRows(chart,locale)}/>}
+ {showExplanation&&<HouseReadings chart={chart} house={house} locale={locale}/>}
  </>
 }
 
@@ -99,6 +111,7 @@ export default function ChartReport({chart,profile,house=null,onHouseClose,onImp
  {active&&<ReportPopup title={title} back={back} onDismiss={dismiss}><main className="report-chat-content"><article><h3>{title}</h3>
  {newMode?<><p>{profile.name} · {profile.birthDate} · {profile.birthPlace}</p>
  <ExtraDisplay mode={mode as ExtraMode} chart={chart} profile={profile} locale={locale}/></>:<ReportDetails chart={chart} profile={profile} house={house} mode={mode} locale={locale}/>}
+ <small className="astro-reading-footer">{interpretationCopy[locale].footer}</small>
  {!newMode&&<div className="report-actions report-message-actions"><button type="button" aria-label={c.copy} title={c.copy} onClick={()=>{void copy()}}>⧉</button><button type="button" aria-label={like} title={like} aria-pressed={votes[key]==='like'} onClick={()=>setVotes({...votes,[key]:votes[key]==='like'?undefined:'like'})}>👍</button><button type="button" aria-label={dislike} title={dislike} aria-pressed={votes[key]==='dislike'} onClick={()=>setVotes({...votes,[key]:votes[key]==='dislike'?undefined:'dislike'})}>👎</button><button type="button" aria-label={c.pdf} title={c.pdf} onClick={()=>pdf()}>↓</button></div>}
  </article>{!newMode&&<details><summary>{c.text}</summary><textarea readOnly value={text} aria-label={c.text} onFocus={event=>event.currentTarget.select()}/></details>}{status&&<output className="status-message">{status}</output>}</main>
  <footer className="report-popup-footer"><div className="report-actions"><button type="button" onClick={()=>{void copy(true)}}>{headings[0]} · {c.copy}</button><button type="button" onClick={()=>pdf(true)}>{c.pdf}</button><button type="button" onClick={excel}>{c.excel}</button><button type="button" onClick={json}>JSON ↓</button><button type="button" disabled={!onImport} onClick={()=>input.current?.click()}>{importLabel} ↑</button></div> <input ref={input} type="file" accept=".json,application/json" hidden onChange={event=>{const file=event.target.files?.[0];event.target.value='';if(file)void importFile(file)}}/></footer></ReportPopup>}

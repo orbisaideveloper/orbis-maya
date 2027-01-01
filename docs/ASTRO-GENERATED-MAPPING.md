@@ -4,8 +4,8 @@ This is a deterministic source inventory, not a claim of 100% product testing. N
 
 ## Inventory
 
-- 275 tracked source/config/asset/governance/document files mapped to one explicit domain.
-- 180 static interactive JSX anchors (dynamic/runtime controls and native interactions require separate acceptance).
+- 276 tracked source/config/asset/governance/document files mapped to one explicit domain.
+- 181 static interactive JSX anchors (dynamic/runtime controls and native interactions require separate acceptance).
 - 9 static API string anchors; computed/template URLs require review against the contract.
 - 25 public configuration references.
 - 125 test files inventoried; 125 domain-linked by explicit reference and/or direct source anchors, 0 unlinked.
@@ -19,7 +19,7 @@ This is a deterministic source inventory, not a claim of 100% product testing. N
 | central-auth-association | 16 | 33 | 36 | Central password and explicit Google exchange, same verified Auth subject and canonical receipt, explicit Astro association only, no AI grant or independent identity. Production issuer and actual signup require staging evidence. |
 | privacy-deletion-fence | 8 | 7 | 13 | Scoped deletion, authenticated status, account write fence, native-only local cleanup after actual completed receipt; no other app or identity erased. |
 | dream-analysis | 5 | 15 | 9 | Validated input, authenticated server response, explicit local save, cancellation and private history. |
-| birth-chart | 28 | 37 | 40 | Deterministic direct pinned JPL DE440s with browser SHA-256 verification, IAU 2006/2000A, reproducible civil-time and documented uncertainty, whole-sign and mean nodes. Independent finite matched-time tests; separate interpretation, actual birth/transit cache identity, report export. |
+| birth-chart | 29 | 38 | 40 | Deterministic direct pinned JPL DE440s with browser SHA-256 verification, IAU 2006/2000A, reproducible civil-time and documented uncertainty, whole-sign and mean nodes. Independent finite matched-time tests; separate interpretation, actual birth/transit cache identity, report export. Chart-specific traditional house and selected nested-period readings; method provenance separately displayed, no guaranteed outcomes. |
 | chat-attachments-voice | 10 | 22 | 35 | Bounded authenticated transport, attachments/voice, no pending write after logout or fence. |
 | ai-gateway-safety-report | 3 | 5 | 19 | Foundation server-only routing, validated receipts/report, explicit consent; actual moderator queue and provider acceptance separate. |
 | history-storage | 4 | 7 | 15 | IndexedDB same-user scope, retention, deletion explicit, no cross-account leakage. |

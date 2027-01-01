@@ -1,6 +1,6 @@
 import {expect,it} from 'vitest'
 import {calculateChart} from '../src/astro/calculate'
-import {explanationRows,houseExplanation} from '../src/astro/interpretation'
+import {explanationRows,houseExplanation,methodologyRows,periodReading,periodContext,interpretationCopy} from '../src/astro/interpretation'
 const chart=calculateChart('1986-05-10','00:05',{label:'Krishnanagar',latitude:23.40576,longitude:88.49073,timezone:'Asia/Kolkata'})
 it('explains actual house occupancy and traditional ruler links, including an empty house',()=>{
  const rows=houseExplanation(chart,4,'bn').flat().join(' ')
@@ -8,7 +8,28 @@ it('explains actual house occupancy and traditional ruler links, including an em
  expect(houseExplanation(chart,9,'bn').flat().join(' ')).toContain('এর অর্থ এই জীবনের বিষয়টি নেই')
  expect(()=>houseExplanation(chart,13,'bn')).toThrow('INVALID_HOUSE')
 })
-it('keeps unsupported event timing explicit and localizes the complete explanation',()=>{
- for(const locale of ['bn','en','hi'] as const){const rows=explanationRows(chart,locale);expect(rows.some(row=>row.includes(chart.timePolicy))).toBe(true);expect(rows.filter(row=>row.some(cell=>cell.includes('https://www.wisdomlib.org')))).toHaveLength(2)}
- expect(explanationRows(chart,'bn').flat().join(' ')).toContain('দশা, গোচর')
+it.each(['bn','en','hi'] as const)('keeps provenance in About, and contextual facts and guidance in readings: %s',locale=>{
+ const rows=explanationRows(chart,locale),method=methodologyRows(chart,locale)
+ expect(rows.flat().join(' ')).not.toContain('https://')
+ expect(method.some(row=>row.includes(chart.timePolicy))).toBe(true)
+ expect(method.some(row=>row.includes(chart.engine))).toBe(true)
+ expect(method.filter(row=>row.some(cell=>cell.startsWith('https://')))).toHaveLength(12)
+ expect(method.flat()).toContain(interpretationCopy[locale].limits)
+ expect(rows.flat()).toContain(interpretationCopy[locale].houseFocus[9])
+ const jupiter=periodReading(chart,'Jupiter',locale),saturn=periodReading(chart,'Saturn',locale)
+ expect(jupiter).not.toEqual(saturn)
+ expect(jupiter.flat().join(' ')).toContain(interpretationCopy[locale].planetThemes.Jupiter)
+ expect(periodReading({...chart,planets:[]},'Jupiter',locale).flat()).toContain(interpretationCopy[locale].missingPlacement)
+ expect(periodReading(chart,'Rahu',locale).map(row=>row[0])).not.toContain(interpretationCopy[locale].owned)
+})
+it('does not invent meanings for uncatalogued bodies or assign node house ownership',()=>{
+ const fixture={...chart,planets:[...chart.planets,{id:'Unknown',longitude:0,sign:0,degree:0,house:1,retrograde:false}]}
+ expect(houseExplanation(fixture,1,'en').flat().join(' ')).not.toContain('undefined')
+ expect(periodReading(chart,'Ketu','en').flat()).not.toContain(interpretationCopy.en.owned)
+})
+
+it('derives parent-period context from known natal placements and does not invent missing placements',()=>{
+ expect(periodContext(chart,['Jupiter','Jupiter','Saturn'],'en')).toHaveLength(2)
+ expect(periodContext(chart,['Jupiter'],'en')[0]).toContain('House')
+ expect(periodContext({...chart,planets:[]},['Jupiter'],'en')).toEqual(['Jupiter'])
 })

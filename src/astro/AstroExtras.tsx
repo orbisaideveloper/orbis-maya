@@ -1,4 +1,4 @@
-import {useEffect,useState} from 'react'
+import {Fragment,useEffect,useState,type ReactNode} from 'react'
 import {useLocale} from '../i18n'
 import type {BirthChart} from './calculate'
 import type {Profile} from '../profile/store'
@@ -6,7 +6,7 @@ import {planetName,reportCopy,signNames,type ReportLocale} from './chartReport'
 import {extraCopy,nakshatraName} from './extraCopy'
 import {currentDasha,dashaChildren,getNakshatra,vimshottariTimeline,type DashaPeriod} from './periods'
 import {fullSignAspects,navamshaSign,saturnMoonPhase,transitHouses} from './calculatedRelations'
-import {houseExplanation} from './interpretation'
+import {houseExplanation,interpretationCopy,periodReading,periodContext} from './interpretation'
 
 function natalPeriods(chart:BirthChart,now:number){
  const moon=chart.planets.find(p=>p.id==='Moon')
@@ -22,30 +22,47 @@ export function DashaSummary({chart}:Readonly<{chart:BirthChart}>){
  return <section className="astro-dasha-summary" aria-label={c.current}>
  <p>{c.nakshatra}: <strong>{nakshatraName(nak.index,locale)}</strong> · {c.pada} {nak.pada}</p>
  <h3>{c.current}</h3>{current?<><strong>{planetName(current.maha.lord,locale)} · {c.maha}</strong><p>{planetName(current.antara.lord,locale)} · {c.antara} / {planetName(current.pratyantara.lord,locale)} · {c.pratyantara}</p></>:<p>{c.unavailable}</p>}
- <small>{c.underReview}</small></section>
+ </section>
 }
 function formatPeriod(p:DashaPeriod,locale:ReportLocale,timezone:string){
  const f=new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short',timeZone:timezone})
  return f.format(p.startMs)+' – '+f.format(p.endMs)
 }
-function PeriodButtons({periods,selected,onSelect,locale,timezone}:Readonly<{periods:readonly DashaPeriod[];selected:number;onSelect:(index:number)=>void;locale:ReportLocale;timezone:string}>){
- return <div className="astro-period-list">{periods.map((p,i)=><button type="button" key={p.startMs} aria-pressed={selected===i} onClick={()=>onSelect(i)}><strong>{planetName(p.lord,locale)}</strong><small>{formatPeriod(p,locale,timezone)}</small></button>)}</div>
+function PeriodButtons({periods,selected,onSelect,locale,timezone,detail}:Readonly<{periods:readonly DashaPeriod[];selected:number;onSelect:(index:number)=>void;locale:ReportLocale;timezone:string;detail:ReactNode}>){
+ return <div className="astro-period-list">{periods.map((p,i)=><Fragment key={p.startMs}><button type="button" aria-pressed={selected===i} onClick={()=>onSelect(i)}><strong>{planetName(p.lord,locale)}</strong><small>{formatPeriod(p,locale,timezone)}</small></button>{selected===i&&detail}</Fragment>)}</div>
 }
-export function DashaDetails({chart,profile,locale}:Readonly<{chart:BirthChart;profile:Profile;locale:ReportLocale}>){
- const c=extraCopy[locale],[now]=useState(Date.now),data=natalPeriods(chart,now)
- const [mahaIndex,setMahaIndex]=useState<number|null>(null),[antaraIndex,setAntaraIndex]=useState<number|null>(null)
+function SelectedPeriod({chart,period,locale,level,timezone,parents}:Readonly<{chart:BirthChart;period:DashaPeriod;locale:ReportLocale;level:string;timezone:string;parents:readonly DashaPeriod['lord'][]}>){
+ const context=periodContext(chart,parents,locale)
+ return <section className="astro-period-reading" aria-label={level}>
+ <h5>{planetName(period.lord,locale)} · {level}</h5>
+ <p>{formatPeriod(period,locale,timezone)}</p>
+ {context.length>0&&<p>{interpretationCopy[locale].context} {context.join(' · ')}</p>}
+ {periodReading(chart,period.lord,locale).map(row=><p key={JSON.stringify(row)}>{row.join(' · ')}</p>)}
+ </section>
+}
+function selectedIndex(periods:readonly DashaPeriod[],explicit:number|null,current:DashaPeriod|undefined){
+ return explicit??Math.max(0,periods.findIndex(p=>p.startMs===current?.startMs))
+}
+function DashaTree({chart,profile,locale}:Readonly<{chart:BirthChart;profile:Profile;locale:ReportLocale}>){
+ const c=extraCopy[locale],reading=interpretationCopy[locale],[now]=useState(Date.now),data=natalPeriods(chart,now)
+ const [mahaIndex,setMahaIndex]=useState<number|null>(null),[antaraIndex,setAntaraIndex]=useState<number|null>(null),[pratyantaraIndex,setPratyantaraIndex]=useState<number|null>(null)
  if(!data)return <p>{c.unavailable}</p>
  const tz=profile.birthLocation?.timezone??'UTC'
- const mahaChoice=mahaIndex??Math.max(0,data.timeline.findIndex(p=>p.startMs===data.current?.maha.startMs))
- const maha=data.timeline[mahaChoice]
- const antaras=dashaChildren(maha),antaraChoice=antaraIndex??Math.max(0,antaras.findIndex(p=>p.startMs===data.current?.antara.startMs))
- const antara=antaras[antaraChoice]
- return <section className="astro-dasha-details"><DashaSummary chart={chart}/><p>{c.yearMethod} ({tz})</p>
+ const mahaChoice=selectedIndex(data.timeline,mahaIndex,data.current?.maha)
+ const maha=data.timeline[mahaChoice],antaras=dashaChildren(maha)
+ const antaraChoice=selectedIndex(antaras,antaraIndex,data.current?.antara)
+ const antara=antaras[antaraChoice],pratyantaras=dashaChildren(antara)
+ const pratyantaraChoice=selectedIndex(pratyantaras,pratyantaraIndex,data.current?.pratyantara)
+ return <section className="astro-dasha-details"><DashaSummary chart={chart}/><p>{reading.periodMeaning}</p>
  <p>{c.birthBalance}: {formatPeriod({ ...data.timeline[0], startMs:Date.parse(chart.utc) },locale,tz)}</p>
- <h4>{c.timeline}</h4><PeriodButtons periods={data.timeline} selected={mahaChoice} onSelect={i=>{setMahaIndex(i);setAntaraIndex(null)}} locale={locale} timezone={tz}/>
- <h4>{planetName(maha.lord,locale)} · {c.antara}</h4><PeriodButtons periods={antaras} selected={antaraChoice} onSelect={setAntaraIndex} locale={locale} timezone={tz}/>
- <h4>{planetName(antara.lord,locale)} · {c.pratyantara}</h4><ul className="astro-period-output">{dashaChildren(antara).map(p=><li key={p.startMs}><strong>{planetName(p.lord,locale)}</strong><span>{formatPeriod(p,locale,tz)}</span></li>)}</ul>
- <p>{c.underReview}</p></section>
+ <h4>{c.timeline}</h4><PeriodButtons periods={data.timeline} selected={mahaChoice} onSelect={i=>{setMahaIndex(i);setAntaraIndex(null);setPratyantaraIndex(null)}} locale={locale} timezone={tz} detail={<SelectedPeriod chart={chart} period={maha} locale={locale} level={c.maha} timezone={tz} parents={[]}/>}/>
+ <h4>{planetName(maha.lord,locale)} · {c.antara}</h4><PeriodButtons periods={antaras} selected={antaraChoice} onSelect={i=>{setAntaraIndex(i);setPratyantaraIndex(null)}} locale={locale} timezone={tz} detail={<SelectedPeriod chart={chart} period={antara} locale={locale} level={c.antara} timezone={tz} parents={[maha.lord]}/>}/>
+ <h4>{planetName(antara.lord,locale)} · {c.pratyantara}</h4><PeriodButtons periods={pratyantaras} selected={pratyantaraChoice} onSelect={setPratyantaraIndex} locale={locale} timezone={tz} detail={<SelectedPeriod chart={chart} period={pratyantaras[pratyantaraChoice]} locale={locale} level={c.pratyantara} timezone={tz} parents={[maha.lord,antara.lord]}/>}/>
+ </section>
+}
+export function DashaDetails(props:Readonly<{chart:BirthChart;profile:Profile;locale:ReportLocale}>){
+ const {chart}=props
+ return <DashaTree key={JSON.stringify([chart.utc,chart.ascendant,chart.planets])} {...props}/>
 }
 export function NakshatraDetails({chart,locale}:Readonly<{chart:BirthChart;locale:ReportLocale}>){
  const c=extraCopy[locale],r=reportCopy[locale]
@@ -53,11 +70,11 @@ export function NakshatraDetails({chart,locale}:Readonly<{chart:BirthChart;local
 }
 export function AspectDetails({chart,locale}:Readonly<{chart:BirthChart;locale:ReportLocale}>){
  const c=extraCopy[locale],r=reportCopy[locale]
- return <><h4>{c.signAspect}</h4><div className="report-table"><table><thead><tr><th>{r.planet}</th><th>{c.from}</th><th>{c.to}</th></tr></thead><tbody>{fullSignAspects(chart).map(p=><tr key={p.id}><th scope="row">{planetName(p.id,locale)}</th><td>{p.from}</td><td>{p.to.join(', ')}</td></tr>)}</tbody></table></div><p>{c.aspectLimit}</p><p>{c.underReview}</p></>
+ return <><h4>{c.signAspect}</h4><div className="report-table"><table><thead><tr><th>{r.planet}</th><th>{c.from}</th><th>{c.to}</th></tr></thead><tbody>{fullSignAspects(chart).map(p=><tr key={p.id}><th scope="row">{planetName(p.id,locale)}</th><td>{p.from}</td><td>{p.to.join(', ')}</td></tr>)}</tbody></table></div><p>{c.aspectLimit}</p></>
 }
 export function DivisionDetails({chart,locale}:Readonly<{chart:BirthChart;locale:ReportLocale}>){
  const c=extraCopy[locale],r=reportCopy[locale]
- return <><h4>{c.navamsa}</h4><p>{r.asc}: {signNames[locale][navamshaSign(chart.ascendant)]}</p><div className="report-table"><table><thead><tr><th>{r.planet}</th><th>{r.sign}</th><th>D9</th></tr></thead><tbody>{chart.planets.map(p=><tr key={p.id}><th scope="row">{planetName(p.id,locale)}</th><td>{signNames[locale][p.sign]}</td><td>{signNames[locale][navamshaSign(p.longitude)]}</td></tr>)}</tbody></table></div><p>{c.vargaLimit}</p><p>{c.underReview}</p></>
+ return <><h4>{c.navamsa}</h4><p>{r.asc}: {signNames[locale][navamshaSign(chart.ascendant)]}</p><div className="report-table"><table><thead><tr><th>{r.planet}</th><th>{r.sign}</th><th>D9</th></tr></thead><tbody>{chart.planets.map(p=><tr key={p.id}><th scope="row">{planetName(p.id,locale)}</th><td>{signNames[locale][p.sign]}</td><td>{signNames[locale][navamshaSign(p.longitude)]}</td></tr>)}</tbody></table></div><p>{c.vargaLimit}</p></>
 }
 export function TransitDetails({chart,locale}:Readonly<{chart:BirthChart;locale:ReportLocale}>){
  const c=extraCopy[locale],r=reportCopy[locale]
@@ -73,9 +90,9 @@ export function TransitDetails({chart,locale}:Readonly<{chart:BirthChart;locale:
  if(failed)return <><p>{c.unavailable}</p><button type="button" onClick={()=>{setFailed(false);setAttempt(n=>n+1)}}>{c.retry}</button></>
  if(!result)return <output>{c.loading}</output>
  const phase=saturnMoonPhase(chart,result)
- return <><p>{c.transitTime}: {result.utc}</p><h4>{c.sade}: {phase?c.phases[phase]:c.unavailable}</h4><div className="report-table"><table><thead><tr><th>{r.planet}</th><th>{r.sign}</th><th>{r.house}</th><th>{r.degree}</th></tr></thead><tbody>{transitHouses(chart,result).map(p=><tr key={p.id}><th scope="row">{planetName(p.id,locale)}</th><td>{signNames[locale][p.sign]}</td><td>{p.house}</td><td>{p.degree.toFixed(2)}°</td></tr>)}</tbody></table></div><p>{c.transitLimit}</p><p>{c.underReview}</p></>
+ return <><p>{c.transitTime}: {result.utc}</p><h4>{c.sade}: {phase?c.phases[phase]:c.unavailable}</h4><div className="report-table"><table><thead><tr><th>{r.planet}</th><th>{r.sign}</th><th>{r.house}</th><th>{r.degree}</th></tr></thead><tbody>{transitHouses(chart,result).map(p=><tr key={p.id}><th scope="row">{planetName(p.id,locale)}</th><td>{signNames[locale][p.sign]}</td><td>{p.house}</td><td>{p.degree.toFixed(2)}°</td></tr>)}</tbody></table></div><p>{c.transitLimit}</p></>
 }
-const lifeHouses=[[4,5,9],[10,6],[2,11,12],[7],[2,4],[1,3,8]]
+const lifeHouses=[[5,9],[10,6],[2,11,12],[7],[4],[1,3,8]]
 export function LifeDetails({chart,locale}:Readonly<{chart:BirthChart;locale:ReportLocale}>){
  const c=extraCopy[locale]
  return <><p>{c.lifeLimit}</p>{lifeHouses.map((houses,i)=><details key={c.life[i]}><summary>{c.life[i]}</summary>{houses.map(h=><section key={h}>{houseExplanation(chart,h,locale).map(row=><p key={JSON.stringify(row)}>{row.join(' · ')}</p>)}</section>)}</details>)}</>

@@ -678,3 +678,20 @@ P0 Main 91a14fcce4eaa1c4d06b3bf703ed36a4ebb3c9d4, Quality #40 53185828098 all re
 
 ### AA-D075 — Quality #41 conflicting Sonar property-parser rules (2 January 2027 IST)
 Main c7d165a1c11c77ae64755a9a0638b8bb9ecec5e3, run 53190146869. All required gates except Strict Sonar passed; six digit-pattern issues and original S7494 cleared, but reverse recommendation S7500 on the debug property dictionary. Replace both conflicting dictionary forms with direct exact-key extraction, rejecting missing, empty or duplicate properties and preserving debug APK identity verification. Test actual script entry point with disposable synthetic APK/signature-check fixture. No release validator, Gradle, product, dependency, quality threshold or version change.
+
+### AA-D076 — Existing Kundli detail improvement (2 January 2027 IST)
+P0 version workflow exact Main 80929d72d8302b868f747f657cf1f6c3e0efde8a,
+Quality #42 run 53192828012 passed all required gates including Strict Sonar.
+This next candidate keeps deterministic JPL/Lahiri/period calculations unchanged.
+The existing eight sections and cosmic headers remain: individual house readings
+use natal sign, ruler location, occupant identities and classical full aspects;
+Life topics group all twelve houses without duplicate grouping. Existing
+Mahadasha, Antardasha and Pratyantardasha buttons expand the selected reading
+inline, with reset on parent/profile changes, local dates and parent context.
+The traditional themes are original paraphrases/reflection, not event promises,
+scientific forecasts or comprehensive classical yoga/strength assessment.
+About retains actual engine and time policy, period conventions and source
+locators; detailed reports have a short localized disclaimer. English, Bengali
+and Hindi supported equally. No new routes, APIs, AI, data, auth or other repos.
+Required local and hosted certification and real owner device review remain
+distinct. Publish only the authorized Internal AAB after exact final green.
