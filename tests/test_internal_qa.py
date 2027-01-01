@@ -1,8 +1,11 @@
 import importlib.util
+import os
+import runpy
 import pathlib
 import re
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 
 spec = importlib.util.spec_from_file_location('internal_qa', pathlib.Path(__file__).resolve().parents[1] / 'scripts/check-internal-qa.py')
@@ -25,6 +28,38 @@ class InternalQa(unittest.TestCase):
             self.assertIn(prop, check)
             self.assertIn(prop + '=', properties)
         self.assertIsNone(re.search(r'^\s*versionCode \d+$', gradle, re.MULTILINE))
+
+    def test_debug_entrypoint_uses_exact_properties_and_rejects_ambiguity(self):
+        source = pathlib.Path(__file__).resolve().parents[1] / 'scripts/check-android.py'
+        with tempfile.TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            script = root / 'scripts/check-android.py'
+            script.parent.mkdir()
+            script.write_text(source.read_text())
+            properties = root / 'android/gradle.properties'
+            assets = root / 'android/app/src/main/assets/public'
+            assets.mkdir(parents=True)
+            (assets / 'index.html').write_text('fixture')
+            apk = root / 'android/app/build/outputs/apk/debug/app-debug.apk'
+            apk.parent.mkdir(parents=True)
+            with zipfile.ZipFile(apk, 'w') as archive:
+                archive.writestr('assets/public/index.html', 'fixture')
+            valid = 'astroDevVersionCode=5\nastroDevVersionName=0.1.4\n'
+            properties.write_text(valid)
+            badging = ("package: name='com.orbisaideveloper.astro' versionCode='5' versionName='0.1.4' "
+                       "targetSdkVersion:'36' application-debuggable application-label:'Astro Kundli'")
+            with mock.patch.dict(os.environ, {'ANDROID_HOME': str(root)}), \
+                 mock.patch('subprocess.check_output', return_value=badging), \
+                 mock.patch('subprocess.run') as verify:
+                runpy.run_path(str(script))
+                self.assertEqual(verify.call_count, 1)
+                for invalid in [valid + 'astroDevVersionCode=6\n',
+                                valid.replace('astroDevVersionName=0.1.4', ''),
+                                valid.replace('astroDevVersionCode=5', 'astroDevVersionCode='),
+                                valid.replace('astroDevVersionCode=5', 'astroDevVersionCode=6')]:
+                    properties.write_text(invalid)
+                    with self.assertRaises(SystemExit):
+                        runpy.run_path(str(script))
 
     def test_release_version_independent_inputs_and_floor(self):
         release.validate_version('6', '0.1.5', '5')

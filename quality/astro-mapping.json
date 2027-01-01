@@ -430,7 +430,7 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "8598af22c3611843594b946809a33f97d987d2707a0b2ffb94ec34bd2c8896ec"
+      "sha256": "201d081acea98db7047550dfb3763ad1ca43886e2b1575fea457d988b1ecf544"
     },
     {
       "path": "docs/QUALITY-GATES.md",
@@ -665,7 +665,7 @@
     {
       "path": "scripts/check-android.py",
       "domain": "governance-build-release",
-      "sha256": "b8ea5fd7d1f548749dacd14883552421fa163d50e83cb4e762db199b1c0e5e57"
+      "sha256": "54823f83f85263405b0d171b55e3f4f0ae8da5846c32a8073e329c48d829aa40"
     },
     {
       "path": "scripts/check-internal-qa.py",
@@ -5824,7 +5824,7 @@
     },
     {
       "path": "tests/test_internal_qa.py",
-      "sha256": "6c69e0f4677509783ed32038ee4a405f8149a87155a38a2f4be6b85916b11cda",
+      "sha256": "57c3f36696f3ee806dc6fa303017ddfd25cedd64f89b651743e6385669195366",
       "explicitDomains": [
         "governance-build-release"
       ],

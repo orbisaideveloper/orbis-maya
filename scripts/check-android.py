@@ -5,15 +5,23 @@ from pathlib import Path
 import subprocess
 import zipfile
 
+def development_property(lines, key):
+    prefix = key + "="
+    values = [line.removeprefix(prefix) for line in lines if line.startswith(prefix)]
+    if len(values) != 1 or not values[0]:
+        raise SystemExit("Missing or ambiguous debug property: " + key)
+    return values[0]
+
+
 root = Path(__file__).resolve().parents[1]
 apk = root / "android/app/build/outputs/apk/debug/app-debug.apk"
 tools = Path(os.environ["ANDROID_HOME"]) / "build-tools/36.0.0"
 output = subprocess.check_output([tools / "aapt", "dump", "badging", apk], text=True)
-dev_version = {key: value for key, value in (line.split("=", 1) for line in
-               (root / "android/gradle.properties").read_text().splitlines()
-               if line.startswith("astroDevVersion"))}
-identity = (f"package: name='com.orbisaideveloper.astro' versionCode='{dev_version['astroDevVersionCode']}' "
-            f"versionName='{dev_version['astroDevVersionName']}'")
+dev_properties = (root / "android/gradle.properties").read_text().splitlines()
+dev_code = development_property(dev_properties, "astroDevVersionCode")
+dev_name = development_property(dev_properties, "astroDevVersionName")
+identity = (f"package: name='com.orbisaideveloper.astro' versionCode='{dev_code}' "
+            f"versionName='{dev_name}'")
 if not output.startswith(identity) or "targetSdkVersion:'36'" not in output or "application-debuggable" not in output:
     raise SystemExit("Wrong application identity, debug flag or target")
 if "application-label:'Astro Kundli'" not in output:

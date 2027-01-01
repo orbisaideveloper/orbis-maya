@@ -675,3 +675,6 @@ citations or AI-generated planetary positions.
 
 ### AA-D074 — Quality #40 Strict Sonar correction (2 January 2027 IST)
 P0 Main 91a14fcce4eaa1c4d06b3bf703ed36a4ebb3c9d4, Quality #40 53185828098 all required native/software/E2E and normal Sonar checks PASS; strict rejects six S6353 regex findings and one S7494 dict construction. Use concise ASCII-constrained digit patterns (reject non-ASCII exactly as before) and dictionary comprehension; preserve release validation, no guard weakening. No product logic or dependency changes. Verify targeted regression, mapping, local gates and exact hosted Strict Sonar.
+
+### AA-D075 — Quality #41 conflicting Sonar property-parser rules (2 January 2027 IST)
+Main c7d165a1c11c77ae64755a9a0638b8bb9ecec5e3, run 53190146869. All required gates except Strict Sonar passed; six digit-pattern issues and original S7494 cleared, but reverse recommendation S7500 on the debug property dictionary. Replace both conflicting dictionary forms with direct exact-key extraction, rejecting missing, empty or duplicate properties and preserving debug APK identity verification. Test actual script entry point with disposable synthetic APK/signature-check fixture. No release validator, Gradle, product, dependency, quality threshold or version change.
