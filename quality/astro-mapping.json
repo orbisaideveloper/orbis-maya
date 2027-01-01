@@ -50,7 +50,7 @@
     {
       "path": "android/app/build.gradle",
       "domain": "android-native",
-      "sha256": "78eed3ec2c89b4f3453190bcaa3a1614651df0c1cf469718ff4a47f1e74646e6"
+      "sha256": "49b9c0902b0a2cec0cce95b16980cfdb5bce7ff26a0018c4cac9a95b4d2eeefa"
     },
     {
       "path": "android/app/capacitor.build.gradle",
@@ -430,7 +430,7 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "63a77fc11d1117ad6cc53a726b2e1cfbb98cbb4f3234b7f3453da059fde65236"
+      "sha256": "2e2e58a2965475d400fe160edcfc32c4f0c52d4bedb4fd6040b06d55e53571fa"
     },
     {
       "path": "docs/QUALITY-GATES.md",
@@ -660,7 +660,7 @@
     {
       "path": "scripts/check-android.py",
       "domain": "governance-build-release",
-      "sha256": "51261d267a89a6aac099a0e6d1be80622e9c896f4f57e78bb799120fd100a7da"
+      "sha256": "30a0029c79907444360a6282f6316fb8b886f22cf2da9a2ec13e0a31d0d12cae"
     },
     {
       "path": "scripts/check-internal-qa.py",
@@ -5819,7 +5819,7 @@
     },
     {
       "path": "tests/test_internal_qa.py",
-      "sha256": "b53a072654dc7c413c4436e30128f9c55b83b35c6b560d244d65ebf2570532d7",
+      "sha256": "5b549674402f7d54802898c634338bae37fe630f25c6d37ef61284180a02871c",
       "explicitDomains": [
         "governance-build-release"
       ],

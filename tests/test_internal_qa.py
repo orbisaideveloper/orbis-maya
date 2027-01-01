@@ -1,5 +1,6 @@
 import importlib.util
 import pathlib
+import re
 import tempfile
 import unittest
 import zipfile
@@ -11,6 +12,14 @@ spec.loader.exec_module(qa)
 MANIFEST = '''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.orbisaideveloper.astro" android:versionCode="1"><application android:allowBackup="false" android:usesCleartextTraffic="false"><activity-alias android:name=".AuthReturn" android:enabled="false"/></application></manifest>'''
 
 class InternalQa(unittest.TestCase):
+    def test_debug_identity_matches_android_source_version(self):
+        root = pathlib.Path(__file__).resolve().parents[1]
+        gradle = (root / 'android/app/build.gradle').read_text()
+        code = re.search(r'^\s*versionCode (\d+)$', gradle, re.MULTILINE).group(1)
+        name = re.search(r'^\s*versionName "([^"]+)"$', gradle, re.MULTILINE).group(1)
+        check = (root / 'scripts/check-android.py').read_text()
+        self.assertIn(f"versionCode='{code}' versionName='{name}'", check)
+
     def test_python_tests_and_vitest_setup_are_sonar_test_sources(self):
         root = pathlib.Path(__file__).resolve().parents[1]
         properties = dict(
