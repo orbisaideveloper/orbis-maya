@@ -53,6 +53,7 @@ public class SpeechInputTest {
         boolean service = true;
         boolean failStart;
         boolean failStop;
+        boolean completeDuringStop;
         int prompts, stops;
         RecognitionListener callbacks;
         Intent request;
@@ -67,6 +68,7 @@ public class SpeechInputTest {
             callbacks = callback; request = intent;
         }
         @Override void stopRecognition(SpeechRecognizer recognizer) {
+            if (completeDuringStop) callbacks.onResults(results("final"));
             if (failStop) throw new IllegalStateException("fixture stop failure");
             stops++;
         }
@@ -186,6 +188,9 @@ public class SpeechInputTest {
                 }
                 Call stopped = voice.start(); voice.failStop = true;
                 voice.stop(voice.control(ID)); stopped.failed(SERVICE);
+                voice.completeDuringStop = true;
+                Call synchronous = voice.start(); voice.stop(voice.control(ID)); synchronous.success("final");
+                voice.completeDuringStop = false;
                 Call cancelled = voice.start(); voice.abort(voice.control("unknown"));
                 assertEquals(0, cancelled.replies);
                 voice.abort(voice.control(ID)); cancelled.failed(CANCELLED);

@@ -85,7 +85,7 @@
     {
       "path": "android/app/src/main/java/com/orbisaideveloper/astro/OrbisSpeechInput.java",
       "domain": "android-native",
-      "sha256": "b49976afc7c3342aaaf56758ecae4eaca1b4e1a63df78d0b3fadc8fbb28c9e7d"
+      "sha256": "940faf6366716e17cb71eef89ead3b50b8f40d682ab9528f827d1138d9e9d87e"
     },
     {
       "path": "android/app/src/main/java/com/orbisaideveloper/astro/SessionVault.java",
@@ -855,7 +855,7 @@
     {
       "path": "src/astro/ChartReport.tsx",
       "domain": "birth-chart",
-      "sha256": "4d9608ab2e1d5e660229b93b865239979433c47311cfd567500c9ad0fcb57a7c"
+      "sha256": "62d03e6da0f4a18b193ffd1cc4a3cacb56d60101529686295247ee3d2e41117d"
     },
     {
       "path": "src/astro/chartTime.ts",
@@ -1100,7 +1100,7 @@
     {
       "path": "src/ChatScreen.tsx",
       "domain": "chat-attachments-voice",
-      "sha256": "cd8548dda47cd6026899326c469392e3e1aaeacb49174b5ebdc4a54486db0d95"
+      "sha256": "b1ba63fa89f5b954a40be7332733cf0dd4f818c0c02b61a1ce2fc1d92ecee214"
     },
     {
       "path": "src/design/Artwork.tsx",
@@ -1120,7 +1120,7 @@
     {
       "path": "src/design/ChatComposer.tsx",
       "domain": "chat-attachments-voice",
-      "sha256": "d1e72ca835882df8e68a348ae39cd532292f902c46e4e08537b9bcedfc474f94"
+      "sha256": "923b121268c9b90b16dc110a80d3f93b5b8ce8c1d2895895e9122036867993a3"
     },
     {
       "path": "src/design/copy.ts",
@@ -4285,7 +4285,7 @@
     },
     {
       "path": "android/app/src/androidTest/java/com/orbisaideveloper/astro/SpeechInputTest.java",
-      "sha256": "f8d8c54c91e9daa15dbcbd1c3199cfd8cb5309e8cb55446c1b5e3ed6388e5114",
+      "sha256": "cde7c58b7bf76b65eef8c64d3ef9f23e74257402035f029165d2b217fb652185",
       "explicitDomains": [
         "android-native"
       ],

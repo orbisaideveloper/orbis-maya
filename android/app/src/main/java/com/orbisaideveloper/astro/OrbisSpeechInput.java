@@ -86,13 +86,13 @@ public class OrbisSpeechInput extends Plugin {
 
     RecognitionListener listener(PluginCall call) {
         return new RecognitionListener() {
-            @Override public void onReadyForSpeech(Bundle params) {}
-            @Override public void onBeginningOfSpeech() {}
-            @Override public void onRmsChanged(float rmsdB) {}
-            @Override public void onBufferReceived(byte[] buffer) {}
-            @Override public void onEndOfSpeech() {}
-            @Override public void onPartialResults(Bundle partialResults) {}
-            @Override public void onEvent(int eventType, Bundle params) {}
+            @Override public void onReadyForSpeech(Bundle params) { /* The pending call already represents the listening state. */ }
+            @Override public void onBeginningOfSpeech() { /* The frontend stays in listening state until a final result. */ }
+            @Override public void onRmsChanged(float rmsdB) { /* No volume meter is exposed; avoid collecting audio telemetry. */ }
+            @Override public void onBufferReceived(byte[] buffer) { /* Do not retain or transmit raw audio buffers. */ }
+            @Override public void onEndOfSpeech() { /* Wait for final results or a recognition error; never auto-send. */ }
+            @Override public void onPartialResults(Bundle partialResults) { /* Only the final transcript becomes a draft. */ }
+            @Override public void onEvent(int eventType, Bundle params) { /* No application-specific speech service events are consumed. */ }
             @Override public void onResults(Bundle results) { succeed(call, transcript(results)); }
             @Override public void onError(int error) {
                 if (error == SpeechRecognizer.ERROR_NO_MATCH || error == SpeechRecognizer.ERROR_SPEECH_TIMEOUT) succeed(call, "");
@@ -139,11 +139,12 @@ public class OrbisSpeechInput extends Plugin {
 
     @PluginMethod public void stop(PluginCall call) {
         onMain(() -> {
-            if (matches(call)) {
-                if (recognizer == null) succeed(pending, "");
+            PluginCall active = pending;
+            if (active != null && matches(active, call)) {
+                if (recognizer == null) succeed(active, "");
                 else {
                     try { stopRecognition(recognizer); }
-                    catch (RuntimeException unavailable) { fail(pending, SERVICE); }
+                    catch (RuntimeException unavailable) { fail(active, SERVICE); }
                 }
             }
             call.resolve();
@@ -152,17 +153,19 @@ public class OrbisSpeechInput extends Plugin {
 
     @PluginMethod public void abort(PluginCall call) {
         onMain(() -> {
-            if (matches(call)) cancel();
+            PluginCall active = pending;
+            if (active != null && matches(active, call)) cancel();
             call.resolve();
         });
     }
 
-    private boolean matches(PluginCall call) {
-        return pending != null && pending.getString("id", "").equals(call.getString("id"));
+    private boolean matches(PluginCall active, PluginCall call) {
+        return active.getString("id", "").equals(call.getString("id"));
     }
 
     private void cancel() {
-        if (pending != null) fail(pending, "VOICE_CANCELLED");
+        PluginCall active = pending;
+        if (active != null) fail(active, "VOICE_CANCELLED");
     }
 
     @Override protected void handleOnStop() { cancel(); }

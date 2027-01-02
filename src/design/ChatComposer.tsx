@@ -19,7 +19,7 @@ export default function ChatComposer({messages=[],mode='chat',value,onChange,onS
   const dream=mode==='dream',maxLength=dream?8000:4000,heading=dream?copy.writeDream:copy.ask
   const voice=useDictation({draft,setDraft,maxLength,locale,label})
   return <section className="glass inner-panel chat-panel" aria-label={dream?copy.dream:copy.conversation}>
-    <ChatTranscript messages={messages} mode={mode} heading={heading} pending={copy.pending} canSend={!!onSend} children={children} progress={progress} disabled={disabled||voice.listening} onProfileChoice={onProfileChoice}/>
+    <ChatTranscript messages={messages} mode={mode} heading={heading} pending={copy.pending} canSend={!!onSend} progress={progress} disabled={disabled||voice.listening} onProfileChoice={onProfileChoice}>{children}</ChatTranscript>
     <ComposerControls value={draft} onChange={setDraft} onSend={onSend} disabled={disabled} inputLabel={inputLabel??heading} placeholder={dream?copy.dreamPlaceholder:copy.askPlaceholder} maxLength={maxLength} attachmentControl={attachmentControl} voice={voice} label={label} pending={copy.pending}/>
   </section>
 }

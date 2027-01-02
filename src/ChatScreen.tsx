@@ -32,7 +32,7 @@ function Conversation({userId}:Readonly<{userId:string}>){
    addClarification(userId,thread,c.choose,saved.map(p=>({id:p.id,name:p.profile.name,relation:p.relation})));return
   }
   const target=explicit??matches[0]?.id??relations[0]?.id??(own?'self':chat.personId)
-  const selected=family.people.find(p=>p.id===target)
+  const selected=family.people.some(p=>p.id===target)
   if(!selected){
    addClarification(userId,thread,c.missing)
    return
