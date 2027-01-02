@@ -107,3 +107,22 @@ it('remounts on account change and removes private UI on logout without clearing
   expect(within(screen.getByRole('main')).getByLabelText('ইমেইল')).toBeInTheDocument()
   expect(mock.clear).not.toHaveBeenCalled()
 })
+
+it('shows only valid saved charts for this account and opens the chosen chart',async()=>{
+ const {calculateChart}=await import('../src/astro/calculate')
+ const {saveChart}=await import('../src/astro/savedChart')
+ const {addPerson,readFamily}=await import('../src/profile/family')
+ const location={label:'Kolkata',latitude:22.57,longitude:88.36,timezone:'Asia/Kolkata'}
+ const profile={name:'Chart fixture',birthDate:'2000-01-01',birthTime:'09:30',birthPlace:'Kolkata',birthLocation:location}
+ const chart=calculateChart(profile.birthDate,profile.birthTime,location)
+ localStorage.setItem('orbis-maya-profile-v1:user%3Aalice',JSON.stringify(profile));saveChart('user:alice','self',profile,chart)
+ render(<HistoryScreen userId="alice"/>)
+ const link=screen.getByRole('link',{name:'জন্মকুণ্ডলী দেখুন'});expect(link).toHaveAttribute('href','#/astro')
+ fireEvent.click(link);expect(readFamily('user:alice').active).toBe('self')
+ let alternate='';act(()=>{alternate=addPerson('user:alice')})
+ expect(readFamily('user:alice').active).toBe(alternate)
+ const current=screen.getByRole('link',{name:'বর্তমান বিশ্লেষণ'});expect(current).toHaveAttribute('href','#/current')
+ fireEvent.click(current);expect(readFamily('user:alice').active).toBe('self')
+ cleanup();render(<HistoryScreen userId="another"/>);expect(screen.queryByText('Chart fixture')).toBeNull()
+ localStorage.clear()
+})

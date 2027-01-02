@@ -19,6 +19,7 @@ import Icon from './design/Icon'
 import LanguagePicker from './LanguagePicker'
 import ChatTools from './chat/ChatTools'
 import { useTheme } from './design/theme'
+import {syncStatusBar} from './design/statusBar'
 import { ui, features } from './design/copy'
 import './App.css'
 import './design/universe/welcome.css'
@@ -142,19 +143,25 @@ function useLastPage(auth:ScreenAuth,path:string,preview:boolean,blocked:boolean
   rememberLastPage(auth.user.id,path)
  },[auth.phase,auth.user,path,preview,blocked])
 }
+function universeTitle(path:string,locale:Locale,copy:ScreenCopy,pageLabel:string){
+ if(path==='/astro')return ({bn:'জ্যোতিষ ও জন্মকুণ্ডলী',hi:'ज्योतिष और जन्मकुंडली',en:'Astrology & Kundli'})[locale]
+ if(path==='/today'||path==='/current')return routeTitle(path,locale,copy)
+ if(path==='/history')return ({bn:'সংরক্ষিত বিশ্লেষণ',en:'Saved analyses',hi:'सहेजे गए विश्लेषण'})[locale]
+ return pageLabel
+}
 function ShellHeader({path,auth,preview,hidden,pageLabel,locale,copy}:Readonly<{path:string;auth:ScreenAuth;preview:boolean;hidden:boolean;pageLabel:string;locale:Locale;copy:ScreenCopy}>){
  if(hidden||path==='/')return null
- if(path==='/today'||path==='/current')return <header className="crystal-header astro-universe-header astro-universe-compact"><a href="#/" className="astro-header-back" aria-label={text(locale,'back')}><Icon name="back"/></a><strong>{routeTitle(path,locale,copy)}</strong><LanguagePicker/></header>
- if(path==='/astro')return <header className="crystal-header astro-universe-header astro-universe-hero"><a href="#/" className="astro-header-back" aria-label={text(locale,'back')}><Icon name="back"/></a><strong>{({bn:'জ্যোতিষ ও জন্মকুণ্ডলী',hi:'ज्योतिष और जन्मकुंडली',en:'Astrology & Kundli'})[locale]}</strong><LanguagePicker/></header>
- return <header className="app-header crystal-header"><a href="#/" className="icon-button" aria-label={text(locale,'back')}><Icon name="back"/></a><img src="/brand/orbis-maya.png" alt=""/><div className="header-brand"><strong>{copy.title}</strong><small>{pageLabel}</small></div>
-  {path==='/chat'&&auth.phase==='signed-in'&&!preview?<ChatTools key={auth.user!.id} userId={auth.user!.id}/>:<a href="#/notifications" className="icon-button" aria-label={copy.notifications}><Icon name="bell"/></a>}</header>
+ if(path==='/workspace')return <header className="app-header crystal-header"><a href="#/" className="icon-button" aria-label={text(locale,'back')}><Icon name="back"/></a><img src="/brand/orbis-maya.png" alt=""/><div className="header-brand"><strong>{copy.title}</strong><small>{pageLabel}</small></div><a href="#/notifications" className="icon-button" aria-label={copy.notifications}><Icon name="bell"/></a></header>
+ const title=universeTitle(path,locale,copy,pageLabel)
+ return <header className={`crystal-header astro-universe-header ${['/chat','/dream'].includes(path)?'astro-universe-compact':'astro-universe-hero'}`}><a href="#/" className="astro-header-back" aria-label={text(locale,'back')}><Icon name="back"/></a><strong>{title}</strong><LanguagePicker/>
+ {path==='/chat'&&auth.phase==='signed-in'&&!preview?<ChatTools key={auth.user!.id} userId={auth.user!.id}/>:['/dream','/history','/settings','/profile','/notifications'].includes(path)&&<a href="#/notifications" className="astro-header-back" aria-label={copy.notifications}><Icon name="bell"/></a>}</header>
 }
 function sessionChecking(auth:ScreenAuth,preview:boolean,path:string){
  return !preview&&auth.phase==='checking'&&!['/reset-password','/delete-account','/account'].includes(path)
 }
 function astroFrame(path:string,theme:string,account:boolean,welcome:boolean){
  const classes=frameClasses(path,theme,account,welcome)
- return ['/astro','/today','/current'].includes(path)&&!account&&!welcome?classes+' astro-universe-shell':classes
+ return path!=='/'&&path!=='/workspace'&&!account&&!welcome?classes+' astro-universe-shell':classes
 }
 export default function App() {
   const locale=useLocale(),auth=useAuth(),theme=useTheme(),copy=ui(locale)
@@ -180,6 +187,7 @@ export default function App() {
  const verifying=sessionChecking(auth,preview,path)
  const screen=verifying?<ScreenState kind="loading"/>:associationScreen(association,auth,path,preview,fenced,locale)
   const {accountView,welcomeView}=frameViews(path,auth,preview,associationBlocked||verifying,fenced)
+  useEffect(()=>{void syncStatusBar(theme)},[path,theme,accountView,welcomeView,auth.phase])
   return <div className={astroFrame(path,theme,accountView,welcomeView)}>
     <button className="skip-link" type="button" onClick={()=>main.current!.focus()}>{text(locale,'skip')}</button>
     <ShellHeader path={path} auth={auth} preview={preview} hidden={accountView||welcomeView} pageLabel={pageLabel} locale={locale} copy={copy}/>

@@ -111,7 +111,19 @@
     "periodMeaning": "দশাধিপতির জন্মকালীন অবস্থান ও সংশ্লিষ্ট ঘর থেকে এই বিষয়টি সক্রিয় বলে পড়া হয়।",
     "transitMeaning": "গোচর যে ঘরে অবস্থান করে বা পূর্ণ দৃষ্টি দেয়, সেই জীবনের বিষয়টিকে আলোচনায় আনে। জন্মচন্দ্র থেকে তার অনুকূলতা আলাদাভাবে বিচার করা হয়েছে।",
     "guidance": "বাস্তব জীবনে কী বিবেচনা করবেন",
-    "strengthLimit": "রাশিগত মর্যাদা মোট গ্রহবল নয়।"
+    "strengthLimit": "রাশিগত মর্যাদা মোট গ্রহবল নয়।",
+    "calendarDate": "পঞ্চাঙ্গের তারিখ",
+    "calendarPlace": "পঞ্চাঙ্গ দেখার স্থান",
+    "calendarHint": "আজকের বা পছন্দের দিনের পঞ্চাঙ্গ। যে শহরের পঞ্চাঙ্গ দেখতে চান, সেই শহর বাছুন। জন্মতথ্য লাগবে না।",
+    "calendarNow": "আজ",
+    "calendarIntro": "দিন ও স্থান বেছে নিন",
+    "calendarResult": "দিনের পঞ্চাঙ্গ",
+    "birthDetails": "জন্মের তথ্য",
+    "currentTime": "বর্তমান তারিখ ও সময়",
+    "editSelection": "তারিখ ও স্থান পরিবর্তন",
+    "showCalendar": "পঞ্চাঙ্গ দেখুন",
+    "birthDateTime": "জন্মতারিখ ও সময়",
+    "birthPlaceLabel": "জন্মস্থান"
   },
   "en": {
     "today": "Today's personal guidance",
@@ -225,7 +237,19 @@
     "periodMeaning": "The natal placement and house links of the period lord are read as activating this subject during the period.",
     "transitMeaning": "A transit in or fully aspecting the natal house draws attention to its life topic. Its Moon-relative tendency is evaluated separately.",
     "guidance": "Practical considerations",
-    "strengthLimit": "Sign dignity alone is not total planetary strength."
+    "strengthLimit": "Sign dignity alone is not total planetary strength.",
+    "calendarDate": "Panchanga date",
+    "calendarPlace": "Location for Panchanga",
+    "calendarHint": "Choose today or any date and the city whose Panchanga you want. No birth information is needed.",
+    "calendarNow": "Today",
+    "calendarIntro": "Choose date and location",
+    "calendarResult": "Daily Panchanga",
+    "birthDetails": "Birth information",
+    "currentTime": "Current date and time",
+    "editSelection": "Change date and location",
+    "showCalendar": "View Panchanga",
+    "birthDateTime": "Birth date and time",
+    "birthPlaceLabel": "Birthplace"
   },
   "hi": {
     "today": "आज की व्यक्तिगत दिशा",
@@ -339,6 +363,18 @@
     "periodMeaning": "दशा स्वामी की जन्म स्थिति और भाव संबंध इस अवधि में विषय को सक्रिय मानने का आधार हैं।",
     "transitMeaning": "गोचर जिस जन्म भाव में है या पूर्ण दृष्टि देता है, उस जीवन विषय को सामने लाता है। जन्म चंद्र से अनुकूलता अलग जाँची गई है।",
     "guidance": "जीवन में क्या विचार करें",
-    "strengthLimit": "राशिगत गरिमा ही कुल ग्रहबल नहीं है।"
+    "strengthLimit": "राशिगत गरिमा ही कुल ग्रहबल नहीं है।",
+    "calendarDate": "पंचांग की तारीख",
+    "calendarPlace": "पंचांग देखने का स्थान",
+    "calendarHint": "आज या मनचाही तारीख और जिस शहर का पंचांग देखना है, उसे चुनें। जन्म विवरण की आवश्यकता नहीं है।",
+    "calendarNow": "आज",
+    "calendarIntro": "तारीख और स्थान चुनें",
+    "calendarResult": "दिन का पंचांग",
+    "birthDetails": "जन्म विवरण",
+    "currentTime": "वर्तमान तारीख और समय",
+    "editSelection": "तारीख और स्थान बदलें",
+    "showCalendar": "पंचांग देखें",
+    "birthDateTime": "जन्म तारीख और समय",
+    "birthPlaceLabel": "जन्मस्थान"
   }
 }

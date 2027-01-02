@@ -119,13 +119,14 @@ test('Kundli result, eight menus and detailed reports remain usable in three lan
 
 // AA-D078 owner-approved new daily screen design: no arbitrary CSS delta.
 // Exact same Universe art, foreground/background and responsive frame contract.
-test('personal guidance and Panchanga use a consistent compact Universe header in all locales',async({page})=>{
+test('personal guidance and Panchanga use the approved full Kundli Universe hero in all locales',async({page})=>{
  for(const width of [320,393,720]){
   await page.setViewportSize({width,height:780})
   for(const path of ['/today','/current']){
    await page.goto('/?maya-design=1#'+path)
-   const header=page.locator('.astro-universe-compact')
+   const header=page.locator('.astro-universe-hero')
    await expect(header).toBeVisible()
+   expect(await header.evaluate(el=>Math.round(el.getBoundingClientRect().height))).toBe(178)
    await expect(page.locator('.astro-daily-screen')).toBeVisible()
    expect(await header.evaluate(el=>getComputedStyle(el).backgroundImage)).toContain('/art/universe/hero.webp')
    expect(await header.evaluate(el=>getComputedStyle(el).color)).toBe('rgb(255, 255, 255)')
@@ -136,6 +137,33 @@ test('personal guidance and Panchanga use a consistent compact Universe header i
     await expect(header.locator('strong')).toHaveText(expected)
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
     const box=await header.boundingBox();expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(width+1)
+   }
+  }
+ }
+})
+
+test('Universe header and white surface replace the legacy public shell in every language and mobile size',async({page})=>{
+ test.setTimeout(120000)
+ for(const width of [320,360,393,412]){
+  await page.setViewportSize({width,height:780})
+  for(const path of ['/dream','/chat','/history','/settings','/profile','/notifications']){
+   await page.goto('/?maya-design=1#'+path)
+   const header=page.locator('.astro-universe-header'),shell=page.locator('.astro-universe-shell')
+   await expect(header).toBeVisible()
+   if(['/chat','/dream'].includes(path))await expect(header).toHaveClass(/astro-universe-compact/)
+   else {await expect(header).toHaveClass(/astro-universe-hero/);expect(await header.evaluate(el=>Math.round(el.getBoundingClientRect().height))).toBe(178)}
+   expect(await header.evaluate(el=>getComputedStyle(el).backgroundImage)).toContain('/art/universe/hero.webp')
+   expect(await header.evaluate(el=>getComputedStyle(el).color)).toBe('rgb(255, 255, 255)')
+   expect(await header.evaluate(el=>parseFloat(getComputedStyle(el).paddingTop))).toBeGreaterThanOrEqual(30)
+   expect(await shell.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)')
+   expect(await shell.evaluate(el=>getComputedStyle(el,'::before').display)).toBe('none')
+   await expect(page.locator('.lang-toggle')).toHaveCount(1)
+   for(const language of ['English','हिन्दी','বাংলা']){
+    await header.locator('.lang-toggle').click()
+    await header.getByRole('button',{name:language,exact:true}).click()
+    await expect(page.locator('.dashboard-bottom-nav')).toBeVisible()
+    const box=await header.boundingBox();expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(width+1)
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
    }
   }
  }

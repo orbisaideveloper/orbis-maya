@@ -41,6 +41,7 @@
         "src/LanguagePicker.tsx",
         "src/design/copy.ts",
         "src/design/theme.ts",
+        "src/design/statusBar.ts",
         "src/design/ThemeSelector.tsx",
         "public/",
         "src/design/universe/"
@@ -52,9 +53,10 @@
         "e2e/sonar-style-regression.spec.ts",
         "e2e/fixtures/cascade-baseline.spec.ts",
         "tests/universe-design.test.tsx",
-        "tests/universe-assets.test.ts"
+        "tests/universe-assets.test.ts",
+        "tests/status-bar.test.ts"
       ],
-      "contract": "Three supported languages and responsive visual checks; static asset inventory is not pixel parity."
+      "contract": "Three supported languages, responsive shared Universe hero and status bar contrast; static asset inventory is not pixel parity. Native phone acceptance is separate."
     },
     {
       "id": "central-auth-association",

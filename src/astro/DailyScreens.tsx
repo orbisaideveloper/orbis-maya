@@ -53,8 +53,8 @@ export function BirthPanchanga({chart,timezone,location}:Readonly<{chart:BirthCh
 function CalendarView({calendar,location}:Readonly<{calendar:Calendar;location:BirthLocation}>){
  const locale=useLocale(),c=copy[locale],format=new Intl.DateTimeFormat(locale,{timeStyle:'short',timeZone:calendar.timezone})
  return <article className="astro-chart-card">
- <h3>{calendar.date} · {calendar.timezone}</h3>
- <p>{c.sunrise} {format.format(calendar.rise!)} · {c.sunset} {format.format(calendar.set!)}</p>
+ <h2 className="panchanga-heading">{c.calendarResult}</h2><h3>{location.label}</h3><p className="panchanga-meta">{new Intl.DateTimeFormat(locale,{dateStyle:"long",timeZone:calendar.timezone}).format(calendar.at)} · {calendar.timezone}</p>
+ <div className="panchanga-solar"><div>{c.sunrise}<strong>{format.format(calendar.rise!)}</strong></div><div>{c.sunset}<strong>{format.format(calendar.set!)}</strong></div></div>
  <PanchangaTable limbs={calendar.limbs} at={calendar.at} timezone={calendar.timezone} changes={calendar.changes}/>
  {Object.entries(calendar.timeline).map(([kind,events])=>events.length>0&&<details key={kind}><summary>{c[kind as keyof Calendar['timeline']]} · {c.until}</summary>{events.map(event=><p key={event.at}>{new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short',timeZone:calendar.timezone}).format(event.at)} → {limbRows(event.limbs,locale).find(row=>row.kind===kind)?.value}</p>)}</details>)}
  <p>{c.sunrise} · {signNames[locale][calendar.limbs.sunSign]} ({planetName('Sun',locale)}) · {signNames[locale][calendar.limbs.moonSign]} ({planetName('Moon',locale)})</p>
@@ -73,28 +73,37 @@ function GeneralRashi({at,location}:Readonly<{at:number;location:BirthLocation}>
  const title={bn:'সাধারণ রাশিফল (জন্মছক নয়)',en:'General Moon-sign guidance (not personal)',hi:'सामान्य चंद्र राशि मार्गदर्शन (व्यक्तिगत नहीं)'}[locale]
  return <section><h3>{title}</h3><label>{title}<select value={sign} onChange={e=>setSign(Number(e.target.value))}>{signNames[locale].map((name,i)=><option key={name} value={i}>{name}</option>)}</select></label>{sky?sky.planets.map(p=><p key={p.id}>{planetName(p.id,locale)} · {c[moonTransitTendency(p.id,(p.sign-sign+12)%12+1)]}</p>):<p>{extraCopy[locale].unavailable}</p>}</section>
 }
-function CalendarResult({calendar,location}:Readonly<{calendar:Calendar|null|undefined;location:BirthLocation|undefined}>){
+function CalendarResult({calendar,location}:Readonly<{calendar:Calendar|null|undefined;location:BirthLocation}>){
  const locale=useLocale()
- if(!location)return <p>{copy[locale].noLocation}</p>
  if(calendar)return <CalendarView calendar={calendar} location={location}/>
  return <output className="status-message">{calendar===undefined?extraCopy[locale].loading:extraCopy[locale].unavailable}</output>
 }
 export function DailyPanchangaScreen(){
- const locale=useLocale(),c=copy[locale],{profile}=useProfile(),instant=useEvaluationTime()
- const [selection,setSelection]=useState(()=>profile.birthLocation?{place:profile.birthPlace,location:profile.birthLocation}:blankLocation)
- const [date,setDate]=useState(''),[state,setState]=useState<{key:string;calendar:Calendar|null}|null>(null)
- const location=validLocation(selection.location)?selection.location:undefined,day=date||localDayAt(instant,location?.timezone??Intl.DateTimeFormat().resolvedOptions().timeZone)
+ const locale=useLocale(),c=copy[locale],instant=useEvaluationTime()
+ const [selection,setSelection]=useState(blankLocation),[date,setDate]=useState(''),[submitted,setSubmitted]=useState(false)
+ const [state,setState]=useState<{key:string;calendar:Calendar|null}|null>(null)
+ const location=validLocation(selection.location)?selection.location:undefined
+ const timezone=location?.timezone??Intl.DateTimeFormat().resolvedOptions().timeZone,day=date||localDayAt(instant,timezone)
  const key=JSON.stringify([day,location])
  useEffect(()=>{
-  if(!location)return
+  if(!location||!submitted)return
   let active=true
   void dailyPanchanga(day,location).then(calendar=>{if(active)setState({key,calendar})}).catch(()=>{if(active)setState({key,calendar:null})})
   return ()=>{active=false}
- },[day,location,key])
+ },[day,location,key,submitted])
  const calendar=state?.key===key?state.calendar:undefined
- return <section className="astro-daily-screen"><div className="astro-chart-card"><label>{c.date}<input type="date" value={day} onChange={e=>setDate(e.target.value)}/></label><BirthLocationField place={selection.place} location={selection.location} placeLabel={c.place} onChange={(place,next)=>setSelection({place,location:next})}/></div>
- <CalendarResult calendar={calendar} location={location}/>
+ if(submitted&&location)return <section className="astro-daily-screen"><button type="button" onClick={()=>setSubmitted(false)}>{c.editSelection}</button><CalendarResult calendar={calendar} location={location}/></section>
+ return <section className="astro-daily-screen"><div className="astro-chart-card panchanga-intro"><h2>{c.calendarIntro}</h2><p>{c.calendarHint}</p>
+ <div className="panchanga-date-row"><label>{c.calendarDate}<input type="date" value={day} onChange={e=>setDate(e.target.value)}/></label><button type="button" onClick={()=>setDate('')}>{c.calendarNow}</button></div>
+ <p className="panchanga-meta">{new Intl.DateTimeFormat(locale,{dateStyle:"long",timeZone:"UTC"}).format(Date.parse(day+"T12:00:00Z"))}</p>
+ <BirthLocationField place={selection.place} location={selection.location} placeLabel={c.calendarPlace} onChange={(place,next)=>setSelection({place,location:next})}/>
+ {location?<><p className="panchanga-meta">{c.currentTime}: {new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeStyle:'short',timeZone:timezone}).format(instant)} ({timezone})</p><button type="button" onClick={()=>setSubmitted(true)}>{c.showCalendar}</button></>:<p>{c.noLocation}</p>}
+ </div>
  </section>
+}
+function localDateTime(at:number,timezone:string){
+ const clock=new Intl.DateTimeFormat('en-GB',{timeZone:timezone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(at)
+ return localDayAt(at,timezone)+'T'+clock
 }
 function chosenInstant(selected:string,location:BirthLocation|undefined,instant:number){
  if(!selected||!location)return {at:instant,invalid:false}
@@ -115,7 +124,7 @@ export default function PersonalToday(){
  const location=profile.birthLocation
  const {at,invalid}=chosenInstant(selected,location,instant)
  const reading=useCurrentReading(invalid?null:natal,location,at)
- return <section className="astro-daily-screen"><div className="astro-chart-card"><PersonPicker scope={scope}/><p>{person.profile.name} · {location?.timezone}</p><label>{c.date}<input type="datetime-local" value={selected} onChange={e=>setSelected(e.target.value)}/></label><button type="button" onClick={()=>setSelected('')}>{c.now}</button></div>
+ return <section className="astro-daily-screen"><div className="astro-chart-card"><PersonPicker scope={scope}/><div className="natal-current-context"><strong>{c.birthDetails}</strong><span>{person.profile.name}</span><span>{c.birthDateTime}: {profile.birthDate||"—"} · {profile.birthTime||"—"}</span><span>{c.birthPlaceLabel}: {profile.birthPlace||"—"} {location?.timezone}</span></div><label>{c.date}<input type="datetime-local" value={selected||localDateTime(instant,location?.timezone??Intl.DateTimeFormat().resolvedOptions().timeZone)} onChange={e=>setSelected(e.target.value)}/></label><button type="button" onClick={()=>setSelected('')}>{c.now}</button></div>
  <PersonalResult natal={natal} location={location} invalid={invalid} reading={reading}/>
  </section>
 }

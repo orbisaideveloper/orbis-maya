@@ -5,7 +5,6 @@ import ChatComposer from './ChatComposer'
 import AstroPanel from './AstroPanel'
 import Icon from './Icon'
 import ThemeSelector from './ThemeSelector'
-import LanguagePicker from '../LanguagePicker'
 import AccountSummary from '../profile/AccountSummary'
 export default function DesignScreen({path,preview=false}:Readonly<{path:string;preview?:boolean}>) {
   const locale=useLocale(),copy=ui(locale)
@@ -20,7 +19,7 @@ export default function DesignScreen({path,preview=false}:Readonly<{path:string;
     {path==='/chat'&&<ChatComposer/>}
     {path==='/history'&&<section className="glass inner-panel"><Icon name="saved"/><h2>{copy.savedEmpty}</h2><p>{copy.savedLogin}</p><a className="primary-action" href="#/account">{text(locale,'login')}</a></section>}
     {path==='/notifications'&&<section className="glass inner-panel"><p>{copy.noNotifications}</p><p>{copy.notificationsBody}</p></section>}
-    {path==='/settings'&&<section className="glass inner-panel"><AccountSummary/><a className="settings-profile-link settings-row" href="#/profile">{copy.profile}<Icon name="arrow"/></a><ThemeSelector/><LanguagePicker/>
+    {path==='/settings'&&<section className="glass inner-panel"><AccountSummary/><a className="settings-profile-link settings-row" href="#/profile">{copy.profile}<Icon name="arrow"/></a><ThemeSelector/>
       <details className="settings-row"><summary>{copy.notifications}</summary><p>{copy.notificationsBody}</p></details>
       <details className="settings-row"><summary>{copy.privacy}</summary><p>{copy.privacyBody}</p></details>
     </section>}

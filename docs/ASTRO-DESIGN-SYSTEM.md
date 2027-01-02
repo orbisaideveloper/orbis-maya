@@ -27,6 +27,15 @@ Reference is a design/demo fixture, not evidence of real authentication.
   public/art/universe/{hero,account,dream,astro,maya,saved,today,palm}.webp.
   Assets taken from approved HTML; no arbitrary replacements. UI source:
   src/design/universe/, src/LanguagePicker.tsx, src/auth/AccountEntryForm.tsx.
+- AA-D079 (2 Jan 2027): use the existing 178px Kundli Universe hero (same image,
+  vertical gradient, white fade, and safe-area padding) on feature landing pages,
+  including Panchanga and personal guidance. Keep chat, dream conversations, and
+  report drilldowns compact with the identical artwork and gradient, not the old
+  purple full-page background. Content and bottom navigation remain white.
+- Android top StatusBar text/icons follow the displayed header contrast through
+  the existing Capacitor SystemBars bridge; dark Universe artwork requires light
+  icons even in phone light mode. Navigation bar and IME insets stay unchanged.
+  Native instrumentation and physical phone acceptance are separate evidence.
 - Record screenshot comparison, route/language/control mapping, unit/browser tests,
   accessibility focus and actual Android evidence separately. Exact visual parity
   is not implied by static source mapping; changes require approval and test-with-change.
@@ -36,3 +45,8 @@ Use portable ORBIS Quality Engine Core (Foundation commit
 077675a49962529048634786dd3e67f765a30e10) and JS adapter plus Astro-specific
 changed source/module/function constraints. Local first, no suppression; existing
 Sonar, coverage, test, Android and mapping requirements remain independent.
+- AA-D079 voice acceptance: Bengali, Hindi and English dictation uses the
+  selected speech locale. Speech results and recognition-end/Stop events only
+  update the editable draft; Send is disabled while listening. Only explicit
+  user Send activates the existing chat request. Browser speech mocks do not
+  imply physical Android microphone support; validate on a real device.

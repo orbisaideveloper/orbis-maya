@@ -22,3 +22,28 @@ it('ignores errors and end events from an obsolete session',()=>{render(<ChatCom
 it('uses the prefixed browser implementation when needed',()=>{vi.stubGlobal('SpeechRecognition',undefined);vi.stubGlobal('webkitSpeechRecognition',FakeSpeech);render(<ChatComposer/>);start();expect(sessions).toHaveLength(1)})
 it('bounds dream dictation to the dream input limit',()=>{render(<ChatComposer mode="dream"/>);start();act(()=>sessions[0].onresult?.({resultIndex:0,results:[{isFinal:true,0:{transcript:'x'.repeat(8100)}}]}));expect((screen.getByRole('textbox') as HTMLTextAreaElement).value).toHaveLength(8000)})
 it('aborts old recognition on a language change and ignores its callbacks',()=>{const view=render(<ChatComposer/>);start();const old=sessions[0];act(()=>setLocale('hi'));view.rerender(<ChatComposer/>);expect(old.abort).toHaveBeenCalledOnce();act(()=>old.onresult?.({resultIndex:0,results:[{isFinal:true,0:{transcript:'stale'}}]}));expect(screen.getByRole('textbox')).toHaveValue('')})
+it.each([
+ {locale:'bn',start:'মাইক চালু করুন',stop:'কথা বলা শেষ — Stop',send:'পাঠান',text:'আমার বারো নম্বর ঘর'},
+ {locale:'hi',start:'माइक शुरू करें',stop:'बोलना रोकें',send:'भेजें',text:'मेरे बारहवें भाव में कौन है'},
+ {locale:'en',start:'Start microphone',stop:'Stop dictation',send:'Send',text:'Who is in my twelfth house'}
+] as const)('keeps $locale dictation as an editable draft until manual Send',({locale,start,stop,send,text})=>{
+ setLocale(locale)
+ const onSend=vi.fn()
+ render(<ChatComposer onSend={onSend}/>)
+ fireEvent.click(screen.getByRole('button',{name:start}))
+ expect(sessions[0].lang).toBe(locale+'-IN')
+ act(()=>sessions[0].onresult?.({resultIndex:0,results:[{isFinal:true,0:{transcript:text}}]}))
+ expect(screen.getByRole('textbox')).toHaveValue(text)
+ expect(screen.getByRole('button',{name:send})).toBeDisabled()
+ expect(onSend).not.toHaveBeenCalled()
+ act(()=>sessions[0].onend?.())
+ expect(onSend).not.toHaveBeenCalled()
+ expect(screen.getByRole('textbox')).toHaveValue(text)
+ fireEvent.click(screen.getByRole('button',{name:stop}))
+ act(()=>sessions[1].onend?.())
+ expect(screen.getByRole('textbox')).not.toHaveAttribute('readonly')
+ expect(screen.getByRole('textbox')).toHaveValue(text)
+ expect(onSend).not.toHaveBeenCalled()
+ fireEvent.click(screen.getByRole('button',{name:send}))
+ expect(onSend).toHaveBeenCalledOnce()
+})

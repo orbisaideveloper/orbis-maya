@@ -2,10 +2,18 @@ import { useEffect, useRef, useState } from 'react'
 import { text, useLocale } from './i18n'
 import { createLocalHistory } from './storage/history'
 import HistoryContent from './HistoryContent'
+import {useFamily,selectPerson} from './profile/family'
+import {readSavedChart} from './astro/savedChart'
 
 type History = ReturnType<typeof createLocalHistory>
 type Entry = Awaited<ReturnType<History['list']>>[number]
 
+function SavedBirthCharts({userId}:Readonly<{userId:string}>){
+ const locale=useLocale(),scope=`user:${userId}`,family=useFamily(scope)
+ const c={bn:{title:'সংরক্ষিত জন্মকুণ্ডলী',empty:'এখনও কোনো জন্মকুণ্ডলী সংরক্ষণ করা হয়নি।',open:'জন্মকুণ্ডলী দেখুন',current:'বর্তমান বিশ্লেষণ'},en:{title:'Saved birth charts',empty:'No saved birth charts yet.',open:'Open birth chart',current:'Current analysis'},hi:{title:'सहेजी गई जन्मकुंडली',empty:'अभी कोई जन्मकुंडली सहेजी नहीं गई है।',open:'जन्मकुंडली देखें',current:'वर्तमान विश्लेषण'}}[locale]
+ const people=family.people.filter(person=>readSavedChart(scope,person.id,person.profile))
+ return <section className="saved-birth-charts"><h2>{c.title}</h2>{people.length===0?<p>{c.empty}</p>:people.map(person=><article className="journey-card" key={person.id}><h3>{person.profile.name}</h3><p>{person.profile.birthDate} · {person.profile.birthTime} · {person.profile.birthPlace}</p><div className="saved-chart-actions"><a href="#/astro" onClick={()=>selectPerson(scope,person.id)}>{c.open}</a><a href="#/current" onClick={()=>selectPerson(scope,person.id)}>{c.current}</a></div></article>)}</section>
+}
 export default function HistoryScreen({ userId }: Readonly<{ userId: string }>) {
   const locale = useLocale()
   const [history] = useState(() => createLocalHistory(userId))
@@ -44,7 +52,9 @@ export default function HistoryScreen({ userId }: Readonly<{ userId: string }>) 
 
   return <section className="feature-screen history-screen glass inner-panel" aria-labelledby="history-title" aria-busy={loading || busy}>
     <p className="hero-kicker">{text(locale, 'historyEyebrow')}</p>
-    <h1 id="history-title">{text(locale, 'historyTitle')}</h1>
+    <h1 id="history-title">{({bn:'সংরক্ষিত বিশ্লেষণ',en:'Saved analyses',hi:'सहेजे गए विश्लेषण'})[locale]}</h1>
+    <SavedBirthCharts userId={userId}/>
+    <h2>{({bn:"স্বপ্ন ও Maya কথোপকথন",en:"Dreams and Maya conversations",hi:"सपने और Maya बातचीत"})[locale]}</h2>
     <p className="hero-copy">{text(locale, 'localOnly')}</p>
     {loading && <output>{text(locale, 'loading')}</output>}
     {failed && <div role="alert"><p>{text(locale, 'historyFailed')}</p>

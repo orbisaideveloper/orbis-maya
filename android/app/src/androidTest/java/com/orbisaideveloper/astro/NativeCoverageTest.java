@@ -12,6 +12,10 @@ import android.webkit.WebSettings;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowCompat;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.platform.app.InstrumentationRegistry;
 import com.getcapacitor.JSObject;
@@ -59,6 +63,27 @@ public class NativeCoverageTest {
         return new SessionVault() {
             @Override public Context getContext() { return context; }
         };
+    }
+
+    @Test public void universeHeaderUsesWhiteNativeStatusBarContent() throws InterruptedException {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            AtomicBoolean contrast = new AtomicBoolean(false);
+            for (int attempt = 0; attempt < 20 && !contrast.get(); attempt++) {
+                CountDownLatch read = new CountDownLatch(1);
+                scenario.onActivity(activity -> activity.getWindow().getDecorView().postDelayed(() ->
+                    activity.getBridge().getWebView().evaluateJavascript(
+                    "Boolean(document.querySelector('.astro-universe-header,.universe-home,.welcome-universe,.universe-account'))",
+                    ready -> {
+                        if ("true".equals(ready)) {
+                            contrast.set(!WindowCompat.getInsetsController(activity.getWindow(),
+                                    activity.getWindow().getDecorView()).isAppearanceLightStatusBars());
+                        }
+                        read.countDown();
+                    }), 250));
+                assertTrue("WebView status bar probe did not return", read.await(2, TimeUnit.SECONDS));
+            }
+            assertTrue("Universe top status bar must show white text and icons", contrast.get());
+        }
     }
 
     @Test public void actualActivityAllowsCaptureAndSecuresWebViewAndInsets() {

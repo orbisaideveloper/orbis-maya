@@ -8,6 +8,7 @@ import {calculateChart} from '../src/astro/calculate'
 import {setLocale} from '../src/i18n'
 import {natalDignity,moonTransitTendency} from '../src/astro/currentReading'
 import copy from '../src/astro/currentCopy.json'
+import * as birth from '../src/astro/birth'
 
 const mock=vi.hoisted(()=>({id:'alice'}))
 vi.mock('../src/auth/store',()=>({useAuth:()=>({phase:'signed-in',user:{id:mock.id,email:'test@example.com'}})}))
@@ -16,6 +17,14 @@ const profile={name:'Synthetic Person',birthDate:'1986-05-10',birthTime:'00:05',
 const natal=calculateChart(profile.birthDate,profile.birthTime,location)
 beforeEach(()=>{mock.id='alice';localStorage.clear();vi.spyOn(Date,'now').mockReturnValue(Date.parse('2027-01-02T03:47:00Z'));window.history.replaceState(null,'','/#/');setLocale('en')})
 afterEach(()=>{cleanup();vi.restoreAllMocks();localStorage.clear()})
+async function chooseCalendar(locale:'bn'|'en'|'hi'='en'){
+ vi.spyOn(birth,'searchBirthPlaces').mockResolvedValueOnce([location])
+ fireEvent.change(screen.getByLabelText(copy[locale].calendarPlace),{target:{value:'Kolkata'}})
+ fireEvent.click(screen.getByRole('button',{name:{bn:'জায়গা খুঁজুন',en:'Find place',hi:'स्थान खोजें'}[locale]}))
+ const picker=await screen.findByRole('combobox')
+ fireEvent.change(picker,{target:{value:'0'}})
+ fireEvent.click(screen.getByRole('button',{name:copy[locale].showCalendar}))
+}
 function seed(){localStorage.setItem('orbis-maya-profile-v1:user%3Aalice',JSON.stringify(profile));saveChart('user:alice','self',profile,natal)}
 it.each(['bn','en','hi'] as const)('keeps personal and general daily destinations distinct in %s',async locale=>{
  seed();setLocale(locale)
@@ -32,6 +41,7 @@ it.each(['bn','en','hi'] as const)('keeps personal and general daily destination
  expect(section.getByText(copy[locale].why)).toBeInTheDocument()
  p.unmount()
  render(<DailyPanchangaScreen/>)
+ await chooseCalendar(locale)
  await screen.findByRole('table',{}, {timeout:10000})
  expect(screen.getByRole('table').querySelectorAll('tbody tr')).toHaveLength(5)
  expect(screen.getByText(copy[locale].tithi)).toBeInTheDocument()
@@ -69,19 +79,23 @@ it('uses sign dignity and Moon-relative rules without scoring disputed nodes',()
 
 it('updates general date/location and Moon-sign selection without changing the personal chart',async()=>{
  seed();const view=render(<DailyPanchangaScreen/>)
+ await chooseCalendar()
  await screen.findByRole('table',{}, {timeout:10000})
  const control=screen.getByLabelText('General Moon-sign guidance (not personal)')
  fireEvent.change(control,{target:{value:'7'}});expect(control).toHaveValue('7')
- fireEvent.change(screen.getByLabelText(copy.en.date),{target:{value:'2027-01-03'}})
- await waitFor(()=>expect(view.container.querySelector('.astro-chart-card h3')).toHaveTextContent('2027-01-03'))
- fireEvent.change(screen.getByLabelText(copy.en.place),{target:{value:'Unknown place'}})
+ fireEvent.click(screen.getByRole('button',{name:copy.en.editSelection}));fireEvent.change(screen.getByLabelText(copy.en.calendarDate),{target:{value:'2027-01-03'}});fireEvent.click(screen.getByRole('button',{name:copy.en.showCalendar}))
+ await waitFor(()=>expect(view.container.querySelector('.panchanga-meta')).toHaveTextContent('January 3, 2027'))
+ fireEvent.click(screen.getByRole('button',{name:copy.en.editSelection}));fireEvent.click(screen.getByRole('button',{name:copy.en.calendarNow}))
+ expect(screen.getByLabelText(copy.en.calendarDate)).toHaveValue('2027-01-02')
+ fireEvent.change(screen.getByLabelText(copy.en.calendarPlace),{target:{value:'Unknown place'}})
  expect(screen.getByText(copy.en.noLocation)).toBeInTheDocument()
  expect(screen.queryByRole('table')).toBeNull()
 })
 it('fails clearly if the requested date is outside verified time data',async()=>{
  seed();const view=render(<DailyPanchangaScreen/>)
+ await chooseCalendar()
  await screen.findByRole('table',{}, {timeout:10000})
- fireEvent.change(screen.getByLabelText(copy.en.date),{target:{value:'2099-01-01'}})
+ fireEvent.click(screen.getByRole('button',{name:copy.en.editSelection}));fireEvent.change(screen.getByLabelText(copy.en.calendarDate),{target:{value:'2099-01-01'}});fireEvent.click(screen.getByRole('button',{name:copy.en.showCalendar}))
  await waitFor(()=>expect(screen.getByRole('status')).toHaveTextContent('This calculation is unavailable.'), {timeout:10000})
  view.unmount();render(<PersonalToday/>)
  await screen.findByText('10. Career & business')

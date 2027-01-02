@@ -15,12 +15,27 @@
 
 .astro-report-screen{display:flex;flex-direction:column;z-index:2147483000;inset:0;width:100%;max-width:none;height:100dvh;max-height:100dvh;margin:0;border-radius:0;padding-top:env(safe-area-inset-top)}}@layer maya-overrides{.kundli-house{line-height:1.05}.astro-panel .chart-legend{font-size:10px}.birth-location .coordinates-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.birth-location .coordinates-grid>label{width:auto;margin-top:0}.birth-location .coordinates-grid input{width:100%}}
 
-/* AA-D067: one shared Universe image; full hero only on the first Astro screen. */
+/* AA-D079: reuse the approved full Kundli Universe hero on feature landing pages; compact conversation/report header preserves usable reading space. */
 .astro-universe-shell{background:#fff;color:#193b76;--ink:#193b76;--muted:#526789;--field:#f5f8fd;--field-ink:#193b76;--line:#d8e0ed;--surface:#fff;gap:0;padding:0 0 max(12px,env(safe-area-inset-bottom));width:min(100%,540px)}
 .astro-universe-shell::before{display:none}
-.astro-universe-header{display:flex;align-items:center;gap:8px;color:#fff;background-color:#193b76;background-image:linear-gradient(90deg,#142d60f2,#10284777),url('/art/universe/hero.webp');background-size:100% 100%,100% auto;background-position:center,center 18%;background-repeat:no-repeat;flex-shrink:0}
-.astro-universe-hero{border:0;border-radius:0;box-shadow:none;backdrop-filter:none;height:178px;min-height:178px;position:relative;align-items:flex-end;padding:max(16px,env(safe-area-inset-top)) 12px 24px;background-image:linear-gradient(180deg,#10264444,transparent 42%,#142b5bc4 80%,#fff 100%),url('/art/universe/hero.webp');background-position:center,center top}
+.astro-universe-header{display:flex;align-items:center;gap:8px;color:#fff;background-color:#193b76;background-image:linear-gradient(180deg,#10264444,transparent 42%,#142b5bc4 80%,#fff 100%),url('/art/universe/hero.webp');background-size:100% 100%,100% auto;background-position:center,center top;background-repeat:no-repeat;flex-shrink:0}
+.astro-universe-hero{border:0;border-radius:0;box-shadow:none;backdrop-filter:none;height:178px;min-height:178px;position:relative;align-items:flex-end;padding:max(30px,env(safe-area-inset-top)) 12px 24px;background-image:linear-gradient(180deg,#10264444,transparent 42%,#142b5bc4 80%,#fff 100%),url('/art/universe/hero.webp');background-position:center,center top}
 .astro-universe-hero>strong{flex:1;min-width:0;font-size:clamp(16px,4.6vw,20px);line-height:1.25;text-shadow:0 1px 5px #091638;overflow-wrap:anywhere}
+.astro-universe-header.astro-universe-compact{min-height:88px;padding:max(30px,env(safe-area-inset-top)) 10px 14px;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;background-position:center,center top}
+.astro-universe-compact>strong{flex:1;min-width:0;font-size:clamp(16px,4.3vw,20px);line-height:1.3;overflow-wrap:anywhere;text-shadow:0 1px 5px #091638}
+.astro-universe-header .chat-tools{color:#fff}
+.astro-universe-shell .feature-screen{color:#193b76}
+.astro-universe-shell :is(.history-screen,.design-chat .chat-panel,.design-dream .chat-panel,.journey-card){background:#fff;color:#193b76;border-color:#d8e0ed;box-shadow:none;backdrop-filter:none}
+.astro-universe-shell :is(.chat-message,.chat-composer,.chat-analysis-time){background:#f5f8fd;color:#193b76;border-color:#d8e0ed}
+.astro-universe-shell .history-screen{margin:12px}
+.saved-birth-charts{border-bottom:1px solid #d8e0ed;padding-bottom:12px}
+.saved-birth-charts h2,.history-screen>h2{font-size:17px;color:#193b76}
+.saved-chart-actions{display:flex;flex-wrap:wrap;gap:10px;font-size:13px}
+.saved-chart-actions a{padding:8px;border:1px solid #d8e0ed;border-radius:8px;text-decoration:none;color:#193b76}
+.astro-universe-shell .design-chat,.astro-universe-shell .design-dream{padding:8px 12px}
+.astro-universe-shell .chat-tools>summary{color:#fff;background:#193b76a6}
+.astro-universe-shell .chat-analysis-time{padding:8px;border:1px solid #d8e0ed;border-radius:10px}
+.astro-universe-shell .chat-panel :is(textarea,button){color:#193b76}
 .astro-header-back{width:44px;height:44px;display:grid;place-items:center;flex:none;color:#fff}
 .astro-universe-header .language-picker.language-inline{color:white;min-width:76px;min-height:44px}
 .astro-universe-header .lang-menu{background:#193b76;border-radius:8px;padding:0 8px;color:white}
@@ -49,7 +64,7 @@
 .astro-menu-number{background:#edf2fa;color:#193b76;border-radius:9px;text-align:center;padding:7px 3px;font-weight:750}
 .astro-method-link{margin-top:8px}
 .astro-report-popup.astro-report-screen{background:#fff;color:#193b76;border:0;padding-top:0}
-.astro-report-popup>header.astro-universe-compact{padding:calc(max(0px,env(safe-area-inset-top)) + 8px) 12px 8px;min-height:64px;border:0}
+.astro-report-popup>header.astro-universe-compact{padding:max(30px,env(safe-area-inset-top)) 12px 8px;min-height:88px;border:0}
 .astro-universe-compact button{background:#193b76a6;color:white;border:1px solid #e7edfa77}
 .astro-report-popup .report-chat-content article{border-color:#d8e0ed;background:white}
 .astro-report-popup .report-table th,.astro-report-popup .report-table td{border-color:#d8e0ed}
@@ -63,6 +78,15 @@
 .astro-daily-screen{padding:12px;min-width:0;color:#193b76}
 .astro-daily-screen .astro-chart-card label{display:grid;gap:5px}
 .astro-daily-screen :is(input,select,button){min-height:44px;max-width:100%;color:#193b76;border:1px solid #d8e0ed;border-radius:10px;padding:8px;background:#f5f8fd}
+.panchanga-intro{padding:12px;display:grid;gap:10px}
+.panchanga-intro h2,.panchanga-intro p{margin:0}
+.panchanga-intro p,.panchanga-meta{color:#526789;font-size:13px;line-height:1.6}
+.panchanga-date-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.panchanga-heading{color:#193b76;font-size:19px;margin:0 0 8px}
+.panchanga-solar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.panchanga-solar div{display:grid;gap:4px;border:1px solid #d8e0ed;border-radius:12px;padding:10px;background:#f5f8fd;font-size:13px}
+.panchanga-solar strong{font-size:19px;color:#193b76}
+.natal-current-context{margin:4px 0 12px;display:grid;gap:6px;padding:10px;background:#f5f8fd;border-radius:10px;font-size:13px;overflow-wrap:anywhere}
 .astro-current-result details{border-block-start:1px solid #d8e0ed;padding:10px 0}
 .astro-current-result summary{font-weight:700;cursor:pointer}
 .astro-current-result section p{overflow-wrap:anywhere}

@@ -42,7 +42,7 @@ jobs:
       VITE_MAYA_RESPONSE_REPORTS: ''
       VITE_SUPABASE_URL: ${{ inputs.candidate_mode == 'live-auth' && 'https://aqcwhqdzniruvoqwfsij.supabase.co' || '' }}
       VITE_SUPABASE_ANON_KEY: ${{ inputs.candidate_mode == 'live-auth' && vars.ASTRO_CENTRAL_PUBLISHABLE_KEY || '' }}
-      VITE_MAYA_GATEWAY_URL: ''
+      VITE_MAYA_GATEWAY_URL: ${{ inputs.candidate_mode == 'live-auth' && 'https://orbis-foundation.onrender.com/api/maya/request' || '' }}
       VITE_ORBIS_CUSTOMER_API_URL: ${{ inputs.candidate_mode == 'live-auth' && 'https://orbis-admin-staging.onrender.com' || '' }}
       VITE_ASTRO_LINK_HOST: ''
       VITE_MAYA_DESIGN_WORKSPACE: ''
@@ -99,6 +99,7 @@ jobs:
           npm run mapping:verify
           if [[ "$ORBIS_ASTRO_LIVE_AUTH_CANDIDATE" == enabled ]]; then node scripts/validate-live-auth-config.mjs; fi
           npm run android:sync
+          if [[ "$ORBIS_ASTRO_LIVE_AUTH_CANDIDATE" == enabled ]]; then grep -rlF -- "$VITE_MAYA_GATEWAY_URL" android/app/src/main/assets/public/assets >/dev/null; fi
           git diff --exit-code
       - name: Build and inspect unsigned Internal candidate bundle
         env:
