@@ -101,7 +101,22 @@ export default function ChartReport({chart,profile,house=null,onHouseClose}:Read
  function pdf(full=false){try{printReport(full?rows:explainedRows,locale);setStatus(c.pdfHint)}catch{setStatus(c.exportFailed)}}
  const actions={bn:{save:'রিপোর্ট সেভ',print:'প্রিন্ট',share:'রিপোর্ট শেয়ার',pdf:'PDF সেভ',full:'পূর্ণ রিপোর্ট কপি'},en:{save:'Save report',print:'Print',share:'Share report',pdf:'Save PDF',full:'Copy full report'},hi:{save:'रिपोर्ट सहेजें',print:'प्रिंट',share:'रिपोर्ट शेयर',pdf:'PDF सहेजें',full:'पूर्ण रिपोर्ट कॉपी'}}[locale]
  function save(){try{const url=URL.createObjectURL(new Blob([chartText(rows)],{type:'text/plain;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='Astro-Kundli-Report.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus('')}catch{setStatus(c.exportFailed)}}
- async function share(){try{const content=chartText(rows);if(android){await shareAndroid(content)}else if(navigator.share){await navigator.share({title:'Astro Kundli',text:content})}else {await copy(true);return}setStatus('')}catch{setStatus(c.exportFailed)}}
+ async function share(){
+  try {
+   const content=chartText(rows)
+   if (android) {
+    await shareAndroid(content)
+   } else if (navigator.share) {
+    await navigator.share({title:'Astro Kundli',text:content})
+   } else {
+    await copy(true)
+    return
+   }
+   setStatus('')
+  } catch {
+   setStatus(c.exportFailed)
+  }
+ }
  const like={bn:'পছন্দ',hi:'पसंद',en:'Like'}[locale],dislike={bn:'অপছন্দ',hi:'नापसंद',en:'Dislike'}[locale]
  return <section className="chart-report chart-report-launcher" aria-label={c.title}><h3>{extra.detail}</h3><div className="report-heading-list">{menuModes.map((item,i)=><button key={item} type="button" aria-label={headingFor(item)} onClick={()=>open(item)}><small className="astro-menu-number">{String(i+1).padStart(2,'0')}</small><span><strong>{headingFor(item)}</strong><small>{extra.descriptions[i]}</small></span><span aria-hidden="true">›</span></button>)}</div><button className="astro-method-link" type="button" onClick={()=>open('method')}>{extra.method}</button>{status&&!active&&<output className="status-message">{status}</output>}
  {active&&<ReportPopup title={title} back={back} onDismiss={dismiss}><main className="report-chat-content"><article><h3>{title}</h3>
