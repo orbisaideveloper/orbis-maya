@@ -189,10 +189,19 @@ test('Universe header and white surface replace the legacy public shell in every
 })
 
 test('downloads the current transit report rather than natal data',async({page})=>{
+ await page.setViewportSize({width:393,height:852})
+ await page.addInitScript(()=>{
+  localStorage.setItem('orbis-maya-profile-v1:preview-device-draft',JSON.stringify({name:'Transit fixture',birthDate:'2000-01-01',birthTime:'09:30',birthPlace:'Kolkata',birthLocation:{label:'Kolkata',latitude:22.57,longitude:88.36,timezone:'Asia/Kolkata'}}))
+ })
  await page.goto('/?maya-design=1#/astro')
+ const hero=page.locator('.astro-universe-hero')
+ await expect(hero).toBeVisible()
  await page.locator('.astro-panel button[type=submit]').click()
- const picker=page.locator('.astro-universe-hero .lang-toggle')
- await picker.click();await page.getByRole('button',{name:'English',exact:true}).click()
+ await expect(page.locator('.astro-result-profile')).toContainText('Transit fixture')
+ await expect(page.locator('.report-heading-list button')).toHaveCount(8)
+ const picker=hero.locator('.lang-toggle')
+ await picker.click();await hero.getByRole('button',{name:'English',exact:true}).click()
+ await expect(picker).toContainText('English')
  await page.locator('.report-heading-list button').nth(5).click()
  const report=page.getByRole('dialog',{name:'Transits & Sade Sati'})
  const time=report.getByText(/Transit time \(UTC\):/)

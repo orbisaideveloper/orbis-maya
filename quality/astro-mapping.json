@@ -445,7 +445,7 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "c49a75dd927b1bb24c5108c76a8aaf7a14321fb864215713222e7aacd2dbd2e8"
+      "sha256": "1c385365b74a479d997ff655a177f54cc454bbe46634c89763e3661bc67fd367"
     },
     {
       "path": "docs/QUALITY-GATES.md",
@@ -4396,7 +4396,7 @@
     },
     {
       "path": "e2e/maya-layout.spec.ts",
-      "sha256": "4a77c7a56cbe93ffc8122d26bd029383a1636ac2a9b659faeb90ada015f2c5aa",
+      "sha256": "1e1fdcc39bcaa6c5251486dcaea1ecb25867ad9607077c9190e1e1945c2098e4",
       "explicitDomains": [
         "locale-theme-visual",
         "birth-chart"
