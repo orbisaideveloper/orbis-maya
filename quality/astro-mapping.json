@@ -430,7 +430,7 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "a3dad84f831705cff7d3bedb2b6247110d1835803f239e3bfbb809b2d96aaaad"
+      "sha256": "255ddd339844d0a2136c96f7511c9fd12f26c62d4194115cc69b9c8de1274fcd"
     },
     {
       "path": "docs/QUALITY-GATES.md",
@@ -875,7 +875,7 @@
     {
       "path": "src/astro/DailyScreens.tsx",
       "domain": "birth-chart",
-      "sha256": "2a4e5bf48926e76a10b69deee4661ba88ff098cfde733a7762c4c73c773831b1"
+      "sha256": "c50cf2364deb99bd689c2024e7e7fa466548f108aa8401cc60b1fe0365371afc"
     },
     {
       "path": "src/astro/earthOrientation.ts",
@@ -910,7 +910,7 @@
     {
       "path": "src/astro/panchanga.ts",
       "domain": "birth-chart",
-      "sha256": "7c200892055bc46f04e7bc7209f08a12b24ef9ef5b3d56ddf71583adbb8c2816"
+      "sha256": "d2d112a92ed23b60ba3d081c095b5398f99e23dd05259644e8937165a32e8b1d"
     },
     {
       "path": "src/astro/periods.ts",
@@ -1090,7 +1090,7 @@
     {
       "path": "src/ChatScreen.tsx",
       "domain": "chat-attachments-voice",
-      "sha256": "0a78bf2dc774f55cbf2ff7d1da4b5d59003a0d5cd812a542baf632eb8af46bee"
+      "sha256": "5b09a594095b2a491017e0f4c2b26a8c95cc84f2788ac89c41c12eda75ca850f"
     },
     {
       "path": "src/design/Artwork.tsx",
@@ -1330,7 +1330,7 @@
     {
       "path": "src/profile/family.ts",
       "domain": "profile-family",
-      "sha256": "e6cb94579812d42dde38d683960da4cecaf10f0e9ac758d0e1624111969ef295"
+      "sha256": "69763351ab9d73cbfee6e5d189bbd5aa9b2043e830815040ed2e3d14c0cf60c9"
     },
     {
       "path": "src/profile/PersonPicker.tsx",
@@ -2691,7 +2691,7 @@
     {
       "id": "src/ChatScreen.tsx:ffbaafa6f1041afb:1",
       "file": "src/ChatScreen.tsx",
-      "line": 44,
+      "line": 56,
       "tag": "summary",
       "domain": "chat-attachments-voice",
       "attributes": [],
@@ -2700,7 +2700,7 @@
     {
       "id": "src/ChatScreen.tsx:64d7041dd8d22c65:1",
       "file": "src/ChatScreen.tsx",
-      "line": 44,
+      "line": 56,
       "tag": "input",
       "domain": "chat-attachments-voice",
       "attributes": [
@@ -2714,7 +2714,7 @@
     {
       "id": "src/ChatScreen.tsx:b20e10c12b1b42b4:1",
       "file": "src/ChatScreen.tsx",
-      "line": 44,
+      "line": 56,
       "tag": "button",
       "domain": "chat-attachments-voice",
       "attributes": [
@@ -2727,7 +2727,7 @@
     {
       "id": "src/ChatScreen.tsx:e80463f324e8e4ba:1",
       "file": "src/ChatScreen.tsx",
-      "line": 45,
+      "line": 57,
       "tag": "ChatComposer",
       "domain": "chat-attachments-voice",
       "attributes": [
@@ -2745,7 +2745,7 @@
     {
       "id": "src/ChatScreen.tsx:ba45cfde21dc4dd8:1",
       "file": "src/ChatScreen.tsx",
-      "line": 45,
+      "line": 57,
       "tag": "AttachmentPicker",
       "domain": "chat-attachments-voice",
       "attributes": [
@@ -5284,7 +5284,7 @@
     },
     {
       "path": "tests/daily-screens.test.tsx",
-      "sha256": "76aa3e5ad4a4a4ef416ccca3719912abdd4495c294f5786db61f1aab7771fbcb",
+      "sha256": "d46715f0dea08c7d82942e20df77f5fb21105047c2959dfe410e53b7b30f8cba",
       "explicitDomains": [
         "shell-navigation",
         "birth-chart"
@@ -5517,7 +5517,7 @@
     },
     {
       "path": "tests/family-boundaries.test.tsx",
-      "sha256": "c11b41abbcdf5105f58ccd91039e7867cdf9e556510eaceed4289ac9c07b5f13",
+      "sha256": "9be98c68c5f08ea52207a6497cc8cba7c39882d99b79649b637b3fbbfbebe7be",
       "explicitDomains": [
         "profile-family"
       ],

@@ -34,9 +34,21 @@ function Conversation({userId}:Readonly<{userId:string}>){
   }
   const target=matches[0]?.id??relations[0]?.id??(own?'self':chat.personId)
   const selected=family.people.find(p=>p.id===target)
-  if(!selected){addClarification(userId,thread,c.missing);return}
+  if(!selected){
+   addClarification(userId,thread,c.missing)
+   return
+  }
   let instant:number|undefined
-  if(evaluation){const profile=selected.profile;try{if(!profile.birthLocation)throw new Error('MISSING');instant=Date.parse(birthUtc(evaluation.slice(0,10),evaluation.slice(11,16),profile.birthLocation.timezone))}catch{addClarification(userId,thread,({bn:'সঠিক বিশ্লেষণের সময় ও জন্মস্থান দিন।',en:'Enter a valid evaluation time and birth location.',hi:'सही विश्लेषण समय और जन्मस्थान दें।'})[locale]);return}}
+  if(evaluation){
+   const profile=selected.profile
+   try{
+    if(!profile.birthLocation)throw new Error('MISSING')
+    instant=Date.parse(birthUtc(evaluation.slice(0,10),evaluation.slice(11,16),profile.birthLocation.timezone))
+   }catch{
+    addClarification(userId,thread,({bn:'সঠিক বিশ্লেষণের সময় ও জন্মস্থান দিন।',en:'Enter a valid evaluation time and birth location.',hi:'सही विश्लेषण समय और जन्मस्थान दें।'})[locale])
+    return
+   }
+  }
   if(instant===undefined)void sendChat(userId,thread,locale,target)
   else void sendChat(userId,thread,locale,target,[],instant)
  }

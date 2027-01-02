@@ -42,3 +42,14 @@ it.each(['bn','hi','en'] as const)('localizes unnamed profiles and disables unau
  setLocale(locale);const view=render(<PersonPicker scope={null}/>);expect(screen.getByRole('combobox')).toBeDisabled()
  view.rerender(<PersonPicker scope="user:alice" disabled/>);expect(screen.getByRole('combobox')).toBeDisabled()
 })
+
+it('rejects a forged selection and does not overwrite the current account or other family storage',()=>{
+ const id=addPerson('user:alice');savePerson('user:alice',id,profile,'Sister')
+ const other=addPerson('user:bob'),before=localStorage.getItem(key)
+ for(const forged of [other,'__proto__','"><script>bad</script>','self\u0000']){
+  expect(()=>selectPerson('user:alice',forged)).toThrow('UNKNOWN_PERSON')
+  expect(localStorage.getItem(key)).toBe(before)
+ }
+ expect(readFamily('user:alice').active).toBe(id)
+ expect(readFamily('user:bob').active).toBe(other)
+})

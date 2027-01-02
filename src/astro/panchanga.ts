@@ -58,7 +58,8 @@ function solarCrossing(low:number,high:number,altitude:Altitude,rising:boolean){
 }
 export function solarEvents(begin:number,end:number,altitude:Altitude){
  let rise:number|null=null,set:number|null=null,left=begin,leftAlt=altitude(left)-horizon
- for(let right=Math.min(end,left+15*minute);left<end;right=Math.min(end,left+15*minute)){
+ while(left<end){
+  const right=Math.min(end,left+15*minute)
   const rightAlt=altitude(right)-horizon,rising=leftAlt<0&&rightAlt>=0,setting=leftAlt>=0&&rightAlt<0
   if(rising||setting){
    const crossing=solarCrossing(left,right,altitude,rising)

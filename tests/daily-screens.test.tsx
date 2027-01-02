@@ -82,11 +82,11 @@ it('fails clearly if the requested date is outside verified time data',async()=>
  seed();const view=render(<DailyPanchangaScreen/>)
  await screen.findByRole('table',{}, {timeout:10000})
  fireEvent.change(screen.getByLabelText(copy.en.date),{target:{value:'2099-01-01'}})
- await screen.findByText('This calculation is unavailable.',{}, {timeout:10000})
+ await waitFor(()=>expect(screen.getByRole('status')).toHaveTextContent('This calculation is unavailable.'), {timeout:10000})
  view.unmount();render(<PersonalToday/>)
  await screen.findByText('10. Career & business')
  fireEvent.change(screen.getByLabelText(copy.en.date),{target:{value:'1980-01-01T00:00'}})
- await screen.findByText('This calculation is unavailable.',{}, {timeout:10000})
+ await waitFor(()=>expect(screen.getByRole('status')).toHaveTextContent('This calculation is unavailable.'), {timeout:10000})
 })
 it('shows chart birth Panchanga unavailable if location or Moon is missing',()=>{
  render(<BirthPanchanga chart={{...natal,planets:natal.planets.filter(p=>p.id!=='Moon')}} timezone={location.timezone}/>)

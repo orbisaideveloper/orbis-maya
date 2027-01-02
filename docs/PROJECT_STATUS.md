@@ -695,3 +695,6 @@ locators; detailed reports have a short localized disclaimer. English, Bengali
 and Hindi supported equally. No new routes, APIs, AI, data, auth or other repos.
 Required local and hosted certification and real owner device review remain
 distinct. Publish only the authorized Internal AAB after exact final green.
+
+### AA-D078 — Quality #44 Sonar remediation (2 January 2027 IST)
+Main ac3614bcc99119d31a48fca2a9f7a46ff57ec631, run 53264331973, exact source recovery and Android, software 100% coverage, mobile E2E and local gates passed. Sonar security rating B due S8475 raw UI selection flowing to browser storage, plus five maintainability findings. Resolve by persisting the canonical account-local matched ID, not the event string; assert foreign/forged IDs leave storage unchanged. Use semantic output for daily statuses with existing layout class, match React state setter name, brace chat time parsing, and equivalent solar-event while loop. No numeric change, new provider, dependency, security rule, certification threshold, release workflow or product scope change. Full local and hosted certification required.

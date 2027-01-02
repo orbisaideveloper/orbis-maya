@@ -67,8 +67,8 @@ function CalendarView({calendar,location}:Readonly<{calendar:Calendar;location:B
  </article>
 }
 function GeneralRashi({at,location}:Readonly<{at:number;location:BirthLocation}>){
- const locale=useLocale(),c=copy[locale],[state,setSky]=useState<{at:number;chart:BirthChart|null}|null>(null),[sign,setSign]=useState(0)
- useEffect(()=>{let active=true;void calculateSkyAt(at,location).then(next=>{if(active)setSky({at,chart:next})}).catch(()=>{if(active)setSky({at,chart:null})});return ()=>{active=false}},[at,location])
+ const locale=useLocale(),c=copy[locale],[state,setState]=useState<{at:number;chart:BirthChart|null}|null>(null),[sign,setSign]=useState(0)
+ useEffect(()=>{let active=true;void calculateSkyAt(at,location).then(next=>{if(active)setState({at,chart:next})}).catch(()=>{if(active)setState({at,chart:null})});return ()=>{active=false}},[at,location])
  const sky=state?.at===at?state.chart:null
  const title={bn:'সাধারণ রাশিফল (জন্মছক নয়)',en:'General Moon-sign guidance (not personal)',hi:'सामान्य चंद्र राशि मार्गदर्शन (व्यक्तिगत नहीं)'}[locale]
  return <section><h3>{title}</h3><label>{title}<select value={sign} onChange={e=>setSign(Number(e.target.value))}>{signNames[locale].map((name,i)=><option key={name} value={i}>{name}</option>)}</select></label>{sky?sky.planets.map(p=><p key={p.id}>{planetName(p.id,locale)} · {c[moonTransitTendency(p.id,(p.sign-sign+12)%12+1)]}</p>):<p>{extraCopy[locale].unavailable}</p>}</section>
@@ -77,7 +77,7 @@ function CalendarResult({calendar,location}:Readonly<{calendar:Calendar|null|und
  const locale=useLocale()
  if(!location)return <p>{copy[locale].noLocation}</p>
  if(calendar)return <CalendarView calendar={calendar} location={location}/>
- return <p role="status">{calendar===undefined?extraCopy[locale].loading:extraCopy[locale].unavailable}</p>
+ return <output className="status-message">{calendar===undefined?extraCopy[locale].loading:extraCopy[locale].unavailable}</output>
 }
 export function DailyPanchangaScreen(){
  const locale=useLocale(),c=copy[locale],{profile}=useProfile(),instant=useEvaluationTime()
@@ -106,7 +106,7 @@ function PersonalResult({natal,location,invalid,reading}:Readonly<{natal:BirthCh
  if(!natal||!location)return <p><a href="#/astro">{c.missing}</a></p>
  if(invalid)return <p role="alert">{extraCopy[locale].unavailable}</p>
  if(reading)return <article className="astro-chart-card"><CurrentResult reading={reading} timezone={location.timezone}/></article>
- return <p role="status">{reading===undefined?extraCopy[locale].loading:extraCopy[locale].unavailable}</p>
+ return <output className="status-message">{reading===undefined?extraCopy[locale].loading:extraCopy[locale].unavailable}</output>
 }
 export default function PersonalToday(){
  const locale=useLocale(),c=copy[locale],{scope}=useProfile(),family=useFamily(scope),person=family.people.find(p=>p.id===family.active)!

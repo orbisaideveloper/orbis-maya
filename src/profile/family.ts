@@ -16,8 +16,12 @@ function decode(value:string){
 }
 export function readFamily(scope:string){return decode(raw(scope))}
 function write(scope:string,value:ReturnType<typeof decode>){requireAstroScopeWritable(scope);localStorage.setItem(key(scope),JSON.stringify({active:value.active,people:value.people.filter(p=>p.id!=='self')}));window.dispatchEvent(new Event('maya-family'))}
-export function selectPerson(scope:string,id:string){const f=readFamily(scope);if(!f.people.some(p=>p.id===id)){throw new Error('UNKNOWN_PERSON')}
- write(scope,{...f,active:id})}
+export function selectPerson(scope:string,id:string){
+ const f=readFamily(scope),selected=f.people.find(p=>p.id===id)
+ if(!selected)throw new Error('UNKNOWN_PERSON')
+ // Persist only the canonical member ID from this account, never the raw UI value.
+ write(scope,{...f,active:selected.id})
+}
 export function addPerson(scope:string){const f=readFamily(scope);if(f.people.length>=31){throw new Error('PROFILE_LIMIT')}
  const id=crypto.randomUUID();write(scope,{active:id,people:[...f.people,{id,relation:'',profile:blank}]});return id}
 export function savePerson(scope:string,id:string,profile:Profile,relation:string){
