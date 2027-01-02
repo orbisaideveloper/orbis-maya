@@ -29,7 +29,8 @@
         "tests/workspace-release-boundaries.test.tsx",
         "e2e/maya-home.spec.ts",
         "e2e/maya-all-pages-layout.spec.ts",
-        "tests/astro-entry.test.tsx"
+        "tests/astro-entry.test.tsx",
+        "tests/daily-screens.test.tsx"
       ],
       "contract": "Public preview is not an authenticated route; private navigation requires verified identity. Verified per-user resumable route only on bare launch; explicit recovery/auth links preserved."
     },
@@ -136,9 +137,13 @@
         "tests/astro-reference-grid.test.ts",
         "tests/astro-precision-reference.test.ts",
         "tests/astro-precision-kernel.test.ts",
-        "tests/chart-explanation.test.ts"
+        "tests/chart-explanation.test.ts",
+        "tests/panchanga.test.ts",
+        "tests/current-reading.test.ts",
+        "tests/daily-screens.test.tsx",
+        "tests/current-reading-ui-boundaries.test.tsx"
       ],
-      "contract": "Deterministic direct pinned JPL DE440s with browser SHA-256 verification, IAU 2006/2000A, reproducible civil-time and documented uncertainty, whole-sign and mean nodes. Independent finite matched-time tests; separate interpretation, actual birth/transit cache identity, report export. Chart-specific traditional house and selected nested-period readings; method provenance separately displayed, no guaranteed outcomes."
+      "contract": "Deterministic direct pinned JPL DE440s with browser SHA-256 verification, IAU 2006/2000A, reproducible civil-time and documented uncertainty, whole-sign and mean nodes. Independent finite matched-time tests; separate interpretation, actual birth/transit cache identity, report export. Chart-specific traditional house and selected nested-period readings; method provenance separately displayed, no guaranteed outcomes. Separate current personal evaluation and location/date Panchanga (sunrise boundaries, five limbs, source reference), same deterministic chart facts and classical Moon-relative transit context. No total strength or guaranteed result assertion."
     },
     {
       "id": "chat-attachments-voice",

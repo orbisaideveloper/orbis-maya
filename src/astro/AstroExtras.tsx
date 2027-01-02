@@ -6,6 +6,9 @@ import {planetName,reportCopy,signNames,type ReportLocale} from './chartReport'
 import {extraCopy,nakshatraName} from './extraCopy'
 import {currentDasha,dashaChildren,getNakshatra,vimshottariTimeline,type DashaPeriod} from './periods'
 import {fullSignAspects,navamshaSign,saturnMoonPhase,transitHouses} from './calculatedRelations'
+import {CurrentResult} from './CurrentDetails'
+import {useEvaluationTime} from './useCurrentReading'
+import {currentReading} from './currentReading'
 import {houseExplanation,interpretationCopy,periodReading,periodContext} from './interpretation'
 
 function natalPeriods(chart:BirthChart,now:number){
@@ -15,7 +18,7 @@ function natalPeriods(chart:BirthChart,now:number){
  return {moon,timeline,current:currentDasha(timeline,now,Date.parse(chart.utc))}
 }
 export function DashaSummary({chart}:Readonly<{chart:BirthChart}>){
- const locale=useLocale(),c=extraCopy[locale],[now]=useState(Date.now)
+ const locale=useLocale(),c=extraCopy[locale],now=useEvaluationTime()
  const result=natalPeriods(chart,now)
  if(!result)return null
  const nak=getNakshatra(result.moon.longitude),current=result.current
@@ -44,7 +47,7 @@ function selectedIndex(periods:readonly DashaPeriod[],explicit:number|null,curre
  return explicit??Math.max(0,periods.findIndex(p=>p.startMs===current?.startMs))
 }
 function DashaTree({chart,profile,locale}:Readonly<{chart:BirthChart;profile:Profile;locale:ReportLocale}>){
- const c=extraCopy[locale],reading=interpretationCopy[locale],[now]=useState(Date.now),data=natalPeriods(chart,now)
+ const c=extraCopy[locale],reading=interpretationCopy[locale],now=useEvaluationTime(),data=natalPeriods(chart,now)
  const [mahaIndex,setMahaIndex]=useState<number|null>(null),[antaraIndex,setAntaraIndex]=useState<number|null>(null),[pratyantaraIndex,setPratyantaraIndex]=useState<number|null>(null)
  if(!data)return <p>{c.unavailable}</p>
  const tz=profile.birthLocation?.timezone??'UTC'
@@ -76,21 +79,30 @@ export function DivisionDetails({chart,locale}:Readonly<{chart:BirthChart;locale
  const c=extraCopy[locale],r=reportCopy[locale]
  return <><h4>{c.navamsa}</h4><p>{r.asc}: {signNames[locale][navamshaSign(chart.ascendant)]}</p><div className="report-table"><table><thead><tr><th>{r.planet}</th><th>{r.sign}</th><th>D9</th></tr></thead><tbody>{chart.planets.map(p=><tr key={p.id}><th scope="row">{planetName(p.id,locale)}</th><td>{signNames[locale][p.sign]}</td><td>{signNames[locale][navamshaSign(p.longitude)]}</td></tr>)}</tbody></table></div><p>{c.vargaLimit}</p></>
 }
-export function TransitDetails({chart,locale}:Readonly<{chart:BirthChart;locale:ReportLocale}>){
- const c=extraCopy[locale],r=reportCopy[locale]
+const utcLocation={label:'UTC',latitude:0,longitude:0,timezone:'UTC'}
+export function TransitDetails({chart,locale,profile}:Readonly<{chart:BirthChart;locale:ReportLocale;profile?:Profile}>){
+ const c=extraCopy[locale],r=reportCopy[locale],instant=useEvaluationTime(),location=profile?.birthLocation??utcLocation
  const [result,setResult]=useState<BirthChart|null>(null),[attempt,setAttempt]=useState(0),[failed,setFailed]=useState(false)
  useEffect(()=>{
   let active=true
-  void import('./calculate').then(async({calculatePreciseChart})=>{
-   const stamp=new Date().toISOString(),next=await calculatePreciseChart(stamp.slice(0,10),stamp.slice(11,16),{label:'UTC',latitude:0,longitude:0,timezone:'UTC'})
+  void import('./calculate').then(async({calculateSkyAt})=>{
+   const next=await calculateSkyAt(instant,location)
    if(active)setResult(next)
   }).catch(()=>{if(active)setFailed(true)})
   return()=>{active=false}
- },[attempt])
+ },[attempt,instant,location])
  if(failed)return <><p>{c.unavailable}</p><button type="button" onClick={()=>{setFailed(false);setAttempt(n=>n+1)}}>{c.retry}</button></>
  if(!result)return <output>{c.loading}</output>
- const phase=saturnMoonPhase(chart,result)
- return <><p>{c.transitTime}: {result.utc}</p><h4>{c.sade}: {phase?c.phases[phase]:c.unavailable}</h4><div className="report-table"><table><thead><tr><th>{r.planet}</th><th>{r.sign}</th><th>{r.house}</th><th>{r.degree}</th></tr></thead><tbody>{transitHouses(chart,result).map(p=><tr key={p.id}><th scope="row">{planetName(p.id,locale)}</th><td>{signNames[locale][p.sign]}</td><td>{p.house}</td><td>{p.degree.toFixed(2)}°</td></tr>)}</tbody></table></div><p>{c.transitLimit}</p></>
+ const phase=saturnMoonPhase(chart,result),moon=chart.planets.find(p=>p.id==='Moon'),saturn=result.planets.find(p=>p.id==='Saturn')
+ return <><p>{c.transitTime}: {result.utc}</p><h4>{c.sade}: {phase?c.phases[phase]:c.unavailable}</h4>{moon&&saturn&&<p>{planetName('Moon',locale)} ({signNames[locale][moon.sign]}) · {planetName('Saturn',locale)} ({signNames[locale][saturn.sign]})</p>}<div className="report-table"><table><thead><tr><th>{r.planet}</th><th>{r.sign}</th><th>{r.house}</th><th>{r.degree}</th></tr></thead><tbody>{transitHouses(chart,result).map(p=><tr key={p.id}><th scope="row">{planetName(p.id,locale)}</th><td>{signNames[locale][p.sign]}</td><td>{p.house}</td><td>{p.degree.toFixed(2)}°</td></tr>)}</tbody></table></div><p>{c.transitLimit}</p>
+ {profile?.birthLocation&&moon&&<TransitCurrent chart={chart} sky={result} timezone={location.timezone}/>}</>
+}
+function TransitCurrent({chart,sky,timezone}:Readonly<{chart:BirthChart;sky:BirthChart;timezone:string}>){
+ const locale=useLocale()
+ let reading:ReturnType<typeof currentReading>
+ try{reading=currentReading(chart,sky,Date.parse(sky.utc))}
+ catch{return <p>{extraCopy[locale].unavailable}</p>}
+ return <CurrentResult reading={reading} timezone={timezone}/>
 }
 const lifeHouses=[[5,9],[10,6],[2,11,12],[7],[4],[1,3,8]]
 export function LifeDetails({chart,locale}:Readonly<{chart:BirthChart;locale:ReportLocale}>){

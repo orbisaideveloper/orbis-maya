@@ -19,7 +19,6 @@ export default function DesignScreen({path,preview=false}:Readonly<{path:string;
     {path==='/astro'&&<AstroPanel/>}
     {path==='/chat'&&<ChatComposer/>}
     {path==='/history'&&<section className="glass inner-panel"><Icon name="saved"/><h2>{copy.savedEmpty}</h2><p>{copy.savedLogin}</p><a className="primary-action" href="#/account">{text(locale,'login')}</a></section>}
-    {path==='/today'&&<section className="glass inner-panel"><Icon name="today"/><h2>{copy.guidanceEmpty}</h2><p>{copy.pending}</p></section>}
     {path==='/notifications'&&<section className="glass inner-panel"><p>{copy.noNotifications}</p><p>{copy.notificationsBody}</p></section>}
     {path==='/settings'&&<section className="glass inner-panel"><AccountSummary/><a className="settings-profile-link settings-row" href="#/profile">{copy.profile}<Icon name="arrow"/></a><ThemeSelector/><LanguagePicker/>
       <details className="settings-row"><summary>{copy.notifications}</summary><p>{copy.notificationsBody}</p></details>

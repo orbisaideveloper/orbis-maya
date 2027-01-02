@@ -21,6 +21,9 @@ const interpretationSources=[
  ['BPHS ch. 51 — subperiods','https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-51'],
  ['BPHS ch. 24 — house lords','https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-24'],
  ['BPHS ch. 47 — contextual dasha interpretation','https://vedicpupil.in/library/books/brihat-parashara-hora-shastra/chapter-47'],
+ ['Surya Siddhanta II.64–69 — Panchanga','https://vedicpupil.in/library/books/surya-siddhanta/chapter-2?page=2'],
+ ['India Meteorological Department — Rashtriya Panchang','https://packolkata.imd.gov.in/panchang/en/explanation'],
+ ['Brihat Samhita ch. 104 — Moon-relative transit rules','https://www.wisdomlib.org/hinduism/book/brihat-samhita/d/doc229368.html'],
 ] as const
 
 type PlanetId=DashaPeriod['lord']

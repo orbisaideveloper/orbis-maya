@@ -18,7 +18,7 @@ export function readLocation() {
   return window.location.hash.slice(1) || (window.location.pathname==='/delete-account'?'/delete-account':'/')
 }
 
-const resumablePaths = new Set(['/', '/dream', '/astro', '/chat', '/history', '/settings', '/profile', '/today', '/notifications'])
+const resumablePaths = new Set(['/', '/dream', '/astro', '/chat', '/history', '/settings', '/profile', '/today', '/current', '/notifications'])
 const routeKey = (userId:string) => 'orbis-maya-last-route-v1:' + encodeURIComponent(userId)
 
 export function readLastPage(userId:string):string {

@@ -83,7 +83,7 @@ it('handles a missing birth Moon and a date outside the supported timeline witho
  expect(nakshatraName(-1,'en')).toBe(extraCopy.en.unavailable)
 })
 it('reports transit calculation failure and retries without stale output',async()=>{
- setLocale('en');vi.spyOn(calculator,'calculatePreciseChart').mockImplementationOnce(()=>{throw Error('fixture failure')})
+ setLocale('en');vi.spyOn(calculator,'calculateSkyAt').mockImplementationOnce(()=>{throw Error('fixture failure')})
  render(<TransitDetails chart={{...chart,planets:chart.planets.filter(p=>p.id!=='Moon')}} locale="en"/>)
  await screen.findByText(extraCopy.en.unavailable)
  fireEvent.click(screen.getByRole('button',{name:extraCopy.en.retry}))
@@ -91,7 +91,7 @@ it('reports transit calculation failure and retries without stale output',async(
  expect(screen.getByText(extraCopy.en.sade+': '+extraCopy.en.unavailable)).toBeInTheDocument()
 })
 it.each([false,true])('ignores a transit completion after the screen closes, failure=%s',async(failure)=>{
- const call=vi.spyOn(calculator,'calculatePreciseChart').mockImplementationOnce(async()=>{if(failure)throw Error('closed screen');return chart})
+ const call=vi.spyOn(calculator,'calculateSkyAt').mockImplementationOnce(async()=>{if(failure)throw Error('closed screen');return chart})
  const view=render(<TransitDetails chart={chart} locale="en"/>);view.unmount()
  await waitFor(()=>expect(call).toHaveBeenCalled())
  await Promise.resolve()

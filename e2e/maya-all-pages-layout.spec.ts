@@ -2,7 +2,7 @@ import {expect,test} from '@playwright/test'
 for(const width of [360,393,412]){
  test(`all Maya pages fit and center at ${width}px`,async({page})=>{
   await page.setViewportSize({width,height:780});
-  for(const route of ['/','/astro','/dream','/chat','/history','/today','/settings','/profile','/notifications','/account','/welcome']){
+  for(const route of ['/','/astro','/dream','/chat','/history','/today','/current','/settings','/profile','/notifications','/account','/welcome']){
    await page.goto(`/?maya-design=1#${route}`);await expect(page.locator('.maya-shell')).toBeVisible();
    if(route==='/')await expect(page.locator('.dashboard-card')).toHaveCount(6);
    if(['/astro','/dream','/chat','/history','/profile'].includes(route))await expect(page.locator('.maya-shell.entry-shell')).toHaveCount(0);

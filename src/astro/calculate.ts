@@ -40,6 +40,9 @@ export function calculateChart(date:string,time:string,location:BirthLocation):B
  const utc=birthUtc(date,time,location.timezone),year=new Date(utc).getUTCFullYear()
  if(year<1900||year>2100)throw new Error('UNSUPPORTED_DATE')
  if(Date.parse(utc)>Date.now())throw new Error('FUTURE_BIRTH_DATE')
+ return chartAtUtc(utc,location)
+}
+function chartAtUtc(utc:string,location:BirthLocation):BirthChart{
  const instant=precisionTime(utc),f=frame(instant.tt),ayan=ayanamsa(f.ecliptic)
  const ascendant=normalize(tropicalAscendant(instant.tt,instant.ut,location.latitude,location.longitude,f.eps)-ayan),ascendantSign=Math.floor(ascendant/30)
  const current=bodyLongitudes(instant.tt),before=bodyLongitudes(instant.tt-1/24),after=bodyLongitudes(instant.tt+1/24)
@@ -59,4 +62,29 @@ export function calculateChart(date:string,time:string,location:BirthLocation):B
 export async function calculatePreciseChart(date:string,time:string,location:BirthLocation){
  await prepareEphemeris()
  return calculateChart(date,time,location)
+}
+
+// The evaluation instant is not a birth date. Future evaluation still fails
+// closed if the pinned time-scale/Earth-orientation evidence is unavailable.
+export async function calculateSkyAt(instant:number,location:BirthLocation):Promise<BirthChart>{
+ if(!Number.isSafeInteger(instant)||!validLocation(location))throw new Error('INVALID_SKY_INPUT')
+ const utc=new Date(instant).toISOString(),year=new Date(instant).getUTCFullYear()
+ if(year<1900||year>2100)throw new Error('UNSUPPORTED_DATE')
+ await prepareEphemeris()
+ return chartAtUtc(utc,location)
+}
+
+// Same authenticated JPL kernel and Lahiri frame as the birth chart;
+// avoid calculating every planet and its motion for each calendar boundary.
+export function solarLunarAt(instant:number){
+ const {tt}=precisionTime(new Date(instant).toISOString()),matrix=frame(tt).ecliptic,ayan=ayanamsa(matrix),kernel=ephemeris(),et=tdBSeconds(tt)
+ const at=(id:number)=>normalize(longitude(rotate(matrix,kernel.apparent(id,et)))-ayan)
+ return {sun:at(10),moon:at(301)}
+}
+export function solarAltitudeAt(instant:number,location:BirthLocation){
+ const {tt,ut}=precisionTime(new Date(instant).toISOString())
+ const [x,y,z]=rotate(frame(tt).eq,ephemeris().apparent(10,tdBSeconds(tt)))
+ const theta=gast(tt,ut)+location.longitude*rad,phi=location.latitude*rad
+ const altitude=(x*Math.cos(phi)*Math.cos(theta)+y*Math.cos(phi)*Math.sin(theta)+z*Math.sin(phi))/Math.hypot(x,y,z)
+ return Math.asin(Math.max(-1,Math.min(1,altitude)))/rad
 }

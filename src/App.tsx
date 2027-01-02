@@ -11,6 +11,7 @@ import WelcomeScreen from './auth/WelcomeScreen'
 import ProfilePanel from './profile/ProfilePanel'
 import FeatureScreen from './FeatureScreen'
 import HomeScreen from './design/HomeScreen'
+import currentCopy from './astro/currentCopy.json'
 import GuestScreen from './design/GuestScreen'
 import DesignScreen from './design/DesignScreen'
 import BottomNav from './design/BottomNav'
@@ -27,17 +28,20 @@ import './design/universe/account.css'
 const DreamScreen=lazy(()=>import('./DreamScreen'))
 const ChatScreen=lazy(()=>import('./ChatScreen'))
 const HistoryScreen=lazy(()=>import('./HistoryScreen'))
+const PersonalToday=lazy(()=>import('./astro/DailyScreens'))
+const DailyPanchangaScreen=lazy(()=>import('./astro/DailyScreens').then(m=>({default:m.DailyPanchangaScreen})))
 const Workspace=lazy(()=>import('./design/Workspace'))
 
 type ScreenAuth=ReturnType<typeof useAuth>
 type ScreenCopy=ReturnType<typeof ui>
-const authenticatedPaths=new Set(['/dream','/astro','/chat','/history','/profile'])
+const authenticatedPaths=new Set(['/dream','/astro','/chat','/history','/profile','/current','/today'])
 function routeTitle(path:string,locale:Locale,copy:ScreenCopy){
  const destination=destinations.find(item=>item.path===path)
  if(destination)return text(locale,`${destination.key}Title`)
  switch(path){
   case '/profile':return copy.profile
-  case '/today':return copy.today
+  case '/today':return currentCopy[locale].panchang
+  case '/current':return currentCopy[locale].today
   case '/notifications':return copy.notifications
   case '/workspace':return copy.workspace
   case '/welcome':return copy.title
@@ -59,6 +63,10 @@ function homeScreen(auth:ScreenAuth,preview:boolean){
  if(auth.phase==='error')return <AccountScreen/>
  return <WelcomeScreen/>
 }
+function dailyScreen(path:string,auth:ScreenAuth){
+ if(path==='/today')return <DailyPanchangaScreen key={auth.user?.id??'preview'}/>
+ return <PersonalToday key={auth.user?.id??'preview'}/>
+}
 function routeScreen(path:string,preview:boolean,auth:ScreenAuth){
  if(preview&&['/dream','/astro','/chat','/history'].includes(path))return <DesignScreen path={path} preview/>
  if(authenticatedPaths.has(path)&&auth.phase!=='signed-in'&&!preview)return <AccountScreen/>
@@ -71,7 +79,8 @@ function routeScreen(path:string,preview:boolean,auth:ScreenAuth){
   case '/chat':return <ChatScreen key={auth.user!.id} userId={auth.user!.id}/>
   case '/astro':case '/settings':return <FeatureScreen path={path}/>
   case '/profile':return <ProfilePanel/>
-  case '/today':case '/notifications':return <DesignScreen path={path}/>
+  case '/today':case '/current':return dailyScreen(path,auth)
+  case '/notifications':return <DesignScreen path={path}/>
   case '/delete-account':return <AccountScreen key={path} privacyOnly/>
   case '/account':return <AccountScreen key={path}/>
   case '/reset-password':return <AccountScreen key={path} reset/>
@@ -135,6 +144,7 @@ function useLastPage(auth:ScreenAuth,path:string,preview:boolean,blocked:boolean
 }
 function ShellHeader({path,auth,preview,hidden,pageLabel,locale,copy}:Readonly<{path:string;auth:ScreenAuth;preview:boolean;hidden:boolean;pageLabel:string;locale:Locale;copy:ScreenCopy}>){
  if(hidden||path==='/')return null
+ if(path==='/today'||path==='/current')return <header className="crystal-header astro-universe-header astro-universe-compact"><a href="#/" className="astro-header-back" aria-label={text(locale,'back')}><Icon name="back"/></a><strong>{routeTitle(path,locale,copy)}</strong><LanguagePicker/></header>
  if(path==='/astro')return <header className="crystal-header astro-universe-header astro-universe-hero"><a href="#/" className="astro-header-back" aria-label={text(locale,'back')}><Icon name="back"/></a><strong>{({bn:'জ্যোতিষ ও জন্মকুণ্ডলী',hi:'ज्योतिष और जन्मकुंडली',en:'Astrology & Kundli'})[locale]}</strong><LanguagePicker/></header>
  return <header className="app-header crystal-header"><a href="#/" className="icon-button" aria-label={text(locale,'back')}><Icon name="back"/></a><img src="/brand/orbis-maya.png" alt=""/><div className="header-brand"><strong>{copy.title}</strong><small>{pageLabel}</small></div>
   {path==='/chat'&&auth.phase==='signed-in'&&!preview?<ChatTools key={auth.user!.id} userId={auth.user!.id}/>:<a href="#/notifications" className="icon-button" aria-label={copy.notifications}><Icon name="bell"/></a>}</header>
@@ -144,7 +154,7 @@ function sessionChecking(auth:ScreenAuth,preview:boolean,path:string){
 }
 function astroFrame(path:string,theme:string,account:boolean,welcome:boolean){
  const classes=frameClasses(path,theme,account,welcome)
- return path==='/astro'&&!account&&!welcome?classes+' astro-universe-shell':classes
+ return ['/astro','/today','/current'].includes(path)&&!account&&!welcome?classes+' astro-universe-shell':classes
 }
 export default function App() {
   const locale=useLocale(),auth=useAuth(),theme=useTheme(),copy=ui(locale)

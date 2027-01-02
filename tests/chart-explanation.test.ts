@@ -13,7 +13,13 @@ it.each(['bn','en','hi'] as const)('keeps provenance in About, and contextual fa
  expect(rows.flat().join(' ')).not.toContain('https://')
  expect(method.some(row=>row.includes(chart.timePolicy))).toBe(true)
  expect(method.some(row=>row.includes(chart.engine))).toBe(true)
- expect(method.filter(row=>row.some(cell=>cell.startsWith('https://')))).toHaveLength(12)
+ const sourceRows=method.filter(row=>row.some(cell=>cell.startsWith('https://')))
+ expect(sourceRows).toHaveLength(15)
+ expect(sourceRows.map(row=>row[0])).toEqual(expect.arrayContaining([
+  'Surya Siddhanta II.64–69 — Panchanga',
+  'India Meteorological Department — Rashtriya Panchang',
+  'Brihat Samhita ch. 104 — Moon-relative transit rules',
+ ]))
  expect(method.flat()).toContain(interpretationCopy[locale].limits)
  expect(rows.flat()).toContain(interpretationCopy[locale].houseFocus[9])
  const jupiter=periodReading(chart,'Jupiter',locale),saturn=periodReading(chart,'Saturn',locale)

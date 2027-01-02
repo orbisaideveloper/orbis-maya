@@ -418,3 +418,42 @@ test('approved sign-in and signup use the Universe layout and independent passwo
  await expect(page.locator('input[name=confirmation]')).toHaveAttribute('type','password')
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
 })
+
+test('personal daily reading, separate Panchanga and Maya contextual question share the same real chart', async ({page})=>{
+ test.setTimeout(90_000)
+ await page.addInitScript(({sessionValue,id,profile})=>{
+  localStorage.setItem('orbis-maya-auth-v1',JSON.stringify(sessionValue))
+  localStorage.setItem('orbis-maya-profile-v1:'+encodeURIComponent('user:'+id),JSON.stringify(profile))
+ },{sessionValue:session(),id:user.id,profile:{name:'Calendar fixture',birthDate:'2000-01-01',birthTime:'09:30',birthPlace:'Kolkata',birthLocation:{label:'Kolkata',latitude:22.57,longitude:88.36,timezone:'Asia/Kolkata'}}})
+ await page.route('https://maya-auth.invalid/**',route=>route.request().url().endsWith('/user')?route.fulfill({json:user}):route.abort())
+ let captured:Record<string,unknown>|null=null
+ await page.route('https://maya-gateway.invalid/api/maya/request',async route=>{
+  const headers={'Access-Control-Allow-Origin':'http://127.0.0.1:4174','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type'}
+  if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers})
+  const body=route.request().postDataJSON();captured=body.input
+  return route.fulfill({headers,json:{version:'maya.v1',success:true,capability:body.capability,language:body.language,result:{reply:'Contextual response fixture'}}})
+ })
+ await page.goto('/#/astro')
+ await page.locator('.lang-toggle').click();await page.getByRole('button',{name:'English',exact:true}).click()
+ await page.getByRole('button',{name:'Save and calculate chart',exact:true}).click()
+ await expect(page.getByText('Calculated with verified JPL data')).toBeVisible({timeout:20000})
+ await page.goto('/#/')
+ await expect(page.locator('.universe-guidance a')).toHaveAttribute('href','#/current')
+ await page.locator('.universe-guidance a').click()
+ await expect(page.locator('.astro-current-result')).toBeVisible({timeout:20000})
+ await page.getByText('10. Career & business',{exact:true}).click()
+ await expect(page.locator('.astro-current-result>details[open]').getByText('Why this interpretation?',{exact:true})).toBeVisible()
+ await page.locator('input[type=datetime-local]').fill('2027-01-02T09:17')
+ await expect(page.locator('.astro-current-result')).toContainText('January 2, 2027')
+ await page.goto('/#/today')
+ await expect(page.getByRole('table')).toBeVisible({timeout:20000})
+ await expect(page.getByText('Daily Panchanga',{exact:true}).first()).toBeVisible()
+ await expect(page.getByText('Tithi',{exact:true})).toBeVisible()
+ await expect(page.locator('.astro-current-result')).toHaveCount(0)
+ await page.goto('/#/chat')
+ await page.getByRole('textbox').fill('My current career and dasha?')
+ await page.getByRole('button',{name:'Send',exact:true}).click()
+ await expect(page.getByText('Contextual response fixture')).toBeVisible({timeout:20000})
+ expect(captured).toMatchObject({chart:{engine:'NASA JPL DE440s + IAU 2006/2000A'},currentContext:{version:'parashara-samhita-v1'}})
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
+})

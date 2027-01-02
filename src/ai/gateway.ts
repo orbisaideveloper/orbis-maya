@@ -1,10 +1,9 @@
 import type {Attachment} from '../chat/attachments'
-import type {BirthChart} from '../astro/calculate'
-type ChartFacts=Pick<BirthChart,'utc'|'ascendant'|'ayanamsa'|'engine'|'method'|'timePolicy'|'planets'>
+import type {ChartFacts,MayaCurrentContext} from '../astro/mayaContext'
 type Language = 'bn' | 'en' | 'hi'
 type Request = { version: 'maya.v1'; language: Language } & (
   { capability: 'dream.analysis'; input: { dream: string; title?: string; context?: string; emotion?: string } }
-  | { capability: 'astro.interpretation'; input: {messages: {role:'user'|'assistant';content:string}[];chart:ChartFacts} }
+  | { capability: 'astro.interpretation'; input: {messages: {role:'user'|'assistant';content:string}[];chart:ChartFacts;currentContext?:MayaCurrentContext} }
   | { capability: 'general.chat'; input: { messages: { role: 'user' | 'assistant'; content: string }[];attachments?:Attachment[] } }
 )
 export type DreamResult = { symbols: string[]; themes: string[]; emotions: string[]; interpretation: string; reflectionQuestions: string[] }
@@ -70,6 +69,8 @@ function parseResult(request: Request, value: unknown): Result {
   return parseDreamResult(result)
 }
 
+function requestLimit(input:Request){return input.capability==='general.chat'&&input.input.attachments?.length?2097152:32768}
+
 function httpFailure(status: number): Failure {
   if (status === 401) return 'authentication'
   if (status === 403) return 'authorization'
@@ -111,7 +112,7 @@ export function createMayaGateway(options: {
       if (controller.signal.aborted) throw new MayaGatewayError('cancelled')
       let body: string
       try { body = JSON.stringify(input) } catch { throw new MayaGatewayError('invalid-input') }
-      if (new TextEncoder().encode(body).byteLength > (input.capability==='general.chat'&&input.input.attachments?.length?2097152:32768)) throw new MayaGatewayError('invalid-input')
+      if (new TextEncoder().encode(body).byteLength > requestLimit(input)) throw new MayaGatewayError('invalid-input')
       const response = await transport(url!, {
         method: 'POST', credentials: 'omit', cache: 'no-store', redirect: 'error',
         headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', ...(options.receipt?{'X-Maya-Receipt':'v1'}:{}) },

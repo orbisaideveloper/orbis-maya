@@ -4,7 +4,7 @@ import { useLocale } from '../i18n'
 import { searchBirthPlaces,validLocation,type BirthLocation } from './birth'
 const copy={bn:{place:'জন্মস্থান',search:'জায়গা খুঁজুন',busy:'খুঁজছি…',failed:'জায়গা খোঁজা যায়নি। সংযোগ দেখে আবার চেষ্টা করুন।',none:'মিল পাওয়া যায়নি। শহর ও রাজ্য/দেশ দিয়ে খুঁজুন।',hint:'শুধু জায়গার নাম সার্চে পাঠানো হবে। সঠিক ফল বেছে নিন। শহরের coordinates আনুমানিক; জানা থাকলে জন্মস্থানের সঠিক coordinates সংশোধন করুন।',latitude:'অক্ষাংশ (Latitude)',longitude:'দ্রাঘিমাংশ (Longitude)',timezone:'Timezone',invalid:'Coordinates বা timezone সঠিক নয়।'},en:{place:'Birthplace',search:'Find place',busy:'Searching…',failed:'Place search failed. Check the connection and retry.',none:'No matching place. Try a city and state/country.',hint:'Only the place query is sent. Select the correct result. City coordinates are approximate; correct them if you know the exact birth location.',latitude:'Latitude',longitude:'Longitude',timezone:'Timezone',invalid:'Invalid coordinates or timezone.'},hi:{place:'जन्मस्थान',search:'स्थान खोजें',busy:'खोज रहे हैं…',failed:'स्थान नहीं मिला। कनेक्शन जाँचकर प्रयास करें।',none:'मिलान नहीं मिला। शहर और राज्य/देश लिखें।',hint:'केवल स्थान का नाम भेजा जाएगा। सही परिणाम चुनें। शहर के निर्देशांक अनुमानित हैं; सही जन्मस्थान ज्ञात हो तो सुधारें।',latitude:'अक्षांश',longitude:'देशांतर',timezone:'समय क्षेत्र',invalid:'निर्देशांक या समय क्षेत्र सही नहीं है।'}}
 function numericCoordinate(value:string){return value.trim()?Number(value):Number.NaN}
-export default function BirthLocationField({place,location,onChange}:Readonly<{place:string;location?:BirthLocation;onChange:(place:string,location?:BirthLocation)=>void}>){
+export default function BirthLocationField({place,location,onChange,placeLabel}:Readonly<{place:string;location?:BirthLocation;placeLabel?:string;onChange:(place:string,location?:BirthLocation)=>void}>){
  const locale=useLocale(),label=copy[locale]
  const [results,setResults]=useState<BirthLocation[]>([]),[busy,setBusy]=useState(false),[status,setStatus]=useState('')
  const request=useRef<AbortController|null>(null)
@@ -21,7 +21,7 @@ export default function BirthLocationField({place,location,onChange}:Readonly<{p
   const next={...selected,[key]:key==='timezone'?value:numericCoordinate(value)}
   onChange(place,next);setStatus(validLocation(next)?'':label.invalid)
  }
- return <div className="birth-location"><label>{label.place}<input type="text" maxLength={200} value={place} onChange={event=>{cancel();onChange(event.target.value)}}/></label>
+ return <div className="birth-location"><label>{placeLabel??label.place}<input type="text" maxLength={200} value={place} onChange={event=>{cancel();onChange(event.target.value)}}/></label>
   <button type="button" disabled={busy||place.trim().length<2} onClick={()=>{void search()}}>{busy?label.busy:label.search}</button>
 
   {results.length>0&&<label className="place-results">{{bn:'সঠিক স্থান বেছে নিন',hi:'सही स्थान चुनें',en:'Select the correct place'}[locale]}<select value="" onChange={event=>{const value=event.target.value;if(!/^\d+$/.test(value)){return}

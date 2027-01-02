@@ -276,3 +276,6 @@ codes. It does not query Play or reserve expired artifacts; reverify the live
 Play floor immediately before publication. No release or deployment is implied.
 Offline and live-auth Internal candidate modes, production block, signing
 certificate, integrity and exact binary manifest verification stay mandatory.
+
+## AA-D078 — Current daily guidance versus Panchanga
+Owner approved 2027-01-02: do not combine daily personal birth-chart analysis and general Panchanga. Reuse the universe theme and one computed context for current reading, house/transit view and future Ask Maya discussion; date/time and location are explicit, past saved results remain historical. Actual JPL astronomy is primary, classical explanations are interpretive and cite defined rules. Existing auth, private storage, Foundation-only AI routing and independent green-source Android signing remain unchanged. Full certification and separate Internal release evidence recorded independently.

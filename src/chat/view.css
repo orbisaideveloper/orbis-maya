@@ -71,3 +71,5 @@ body:has(.design-chat) {position:fixed;inset:0;width:100%}
 .design-chat .chat-panel {height:auto}
 
 .chat-tools-popover,.chat-tools-popover * {text-shadow:none}}
+
+.chat-analysis-time{font-size:12px;padding:4px 10px;color:inherit}.chat-analysis-time label{display:grid;gap:4px}.chat-analysis-time input{min-width:0;max-width:100%;min-height:36px}

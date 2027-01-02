@@ -330,7 +330,7 @@
     {
       "path": "docs/ARCHITECTURE.md",
       "domain": "governance-build-release",
-      "sha256": "6a06afb96128cf33011a4395d097012fd1c21926dfa66cc6665aa66139bfa604"
+      "sha256": "7720f99de81d13136fc8fbcc8971b0d3934fbfb1659709c75220f04c1dd06217"
     },
     {
       "path": "docs/ASTRO-DESIGN-SYSTEM.md",
@@ -365,7 +365,7 @@
     {
       "path": "docs/DECISIONS.md",
       "domain": "governance-build-release",
-      "sha256": "eec6423885ed0015ee563c8b326c6d3facd77fe4e9698ec9b3db0cb9c6cc780a"
+      "sha256": "a19d4edb3ad49bb1ffe7ebebd8ebe53aa5958201b3f525f0c61ada486ac4fc5c"
     },
     {
       "path": "docs/DREAM-INPUT.md",
@@ -620,12 +620,12 @@
     {
       "path": "quality/astro-contract-map.json",
       "domain": "governance-build-release",
-      "sha256": "5ba855f00c51a8cc21753d0d19283e7ec16d2eb901702dcb90a00d974968c385"
+      "sha256": "92714ddc7d24745fdcc2925be63e87f575c0e5958b2c9215598f9618c0b2bf85"
     },
     {
       "path": "quality/astro-domain-registry.json",
       "domain": "governance-build-release",
-      "sha256": "f3a15e10c5f79b56f4c84fb36b87e8ad1b1e44270c8c81f25c72f68e2d74920c"
+      "sha256": "9791480c927fe03a7932637890e7c6e3d44577aac0124f841f1987ddbe7a336f"
     },
     {
       "path": "README.md",
@@ -785,7 +785,7 @@
     {
       "path": "src/ai/gateway.ts",
       "domain": "ai-gateway-safety-report",
-      "sha256": "dd1e1a8eaa6b6b003f8a390ee487632ac0cf23ec1f7d6bfcb99b494f91162e27"
+      "sha256": "a45eaac4af64b2b2f0032741975dba0e41e941b5bf421ddfc0460334a1d9b8c6"
     },
     {
       "path": "src/ai/report.ts",
@@ -810,17 +810,17 @@
     {
       "path": "src/App.tsx",
       "domain": "shell-navigation",
-      "sha256": "827c1146dac10c64b5af2abcfd63f29a03c4e406898d26b86501b7171cdb3d91"
+      "sha256": "104deefe8a56631d21bb064d5e429277fd603e0af60c2c1a4ac42008e6df7bfe"
     },
     {
       "path": "src/astro/astro.css",
       "domain": "birth-chart",
-      "sha256": "46b577867cb8ac70b8c5836eaccbb8096b451049a8c746bfd68e93d394f09f46"
+      "sha256": "cf7219cd420fe473e494d4cf8cb37a65fa6f21eed492dc820769a0218279cc8f"
     },
     {
       "path": "src/astro/AstroExtras.tsx",
       "domain": "birth-chart",
-      "sha256": "03611ffbc09e790e106586624229f157e8a6891ef0d71b1a52e3c7640388bb8b"
+      "sha256": "b55776389412f69e839d2c727b3247c98d3446684f4f277c0ac8baadcf3dd7ec"
     },
     {
       "path": "src/astro/birth.ts",
@@ -830,12 +830,12 @@
     {
       "path": "src/astro/BirthLocationField.tsx",
       "domain": "birth-chart",
-      "sha256": "435b9b48f43fe8ca7d6a7cfe6bfc1494a5b83e213d0b5d4e377a624c4546be75"
+      "sha256": "82f9d18d5eab92fe74464840fbaca1abd562543c70dd103b5a7a045b56fb72ba"
     },
     {
       "path": "src/astro/calculate.ts",
       "domain": "birth-chart",
-      "sha256": "47a8dafb3efc25cb7d0ab0a91575e312ae0bb516f3ed61f12f7e6558a0a9964a"
+      "sha256": "76658e236ffe71bfb3697c9fe65104a5b2674f59210baaaefef895b4c6e923dd"
     },
     {
       "path": "src/astro/calculatedRelations.ts",
@@ -850,12 +850,32 @@
     {
       "path": "src/astro/ChartReport.tsx",
       "domain": "birth-chart",
-      "sha256": "ac2e1b346ddf97114d4799e793c5f643cdf7b5c60a2e3f80890da1c92ba7c2c6"
+      "sha256": "bf54374df7a388c00b56f0fae61aa440af6f3811b229d987c0e59e3eaca2713d"
     },
     {
       "path": "src/astro/chartTime.ts",
       "domain": "birth-chart",
       "sha256": "a4355b5894be2881afae3a454a992b1dbadfc34364153b8ea803cad2a61f4b2c"
+    },
+    {
+      "path": "src/astro/currentCopy.json",
+      "domain": "birth-chart",
+      "sha256": "71a5ef23ae220a86afb5e55eb111005118cff794da5180a630aa89cc5c8f05cc"
+    },
+    {
+      "path": "src/astro/CurrentDetails.tsx",
+      "domain": "birth-chart",
+      "sha256": "38895f6f4bc729d5afa0b050c5c91f725ee1400fb59c649aaacca8509c5202ab"
+    },
+    {
+      "path": "src/astro/currentReading.ts",
+      "domain": "birth-chart",
+      "sha256": "e1270c2ed926aadc57aed1e4cfdecead1714975d254d9ebebae99f91594b8fe6"
+    },
+    {
+      "path": "src/astro/DailyScreens.tsx",
+      "domain": "birth-chart",
+      "sha256": "2a4e5bf48926e76a10b69deee4661ba88ff098cfde733a7762c4c73c773831b1"
     },
     {
       "path": "src/astro/earthOrientation.ts",
@@ -870,17 +890,27 @@
     {
       "path": "src/astro/extraCopy.ts",
       "domain": "birth-chart",
-      "sha256": "c17953635c7c87963838a475d28312260fd8faad27fd736bce3651b262adcb4c"
+      "sha256": "3cd87bfe2b2c9c92cc0805838ca6ffe5d2be82a968faee2a43959013d6215882"
     },
     {
       "path": "src/astro/interpretation.ts",
       "domain": "birth-chart",
-      "sha256": "fe3b77dab6dbac837cd17897d53faba7b2082abc0a331e3d32980171ab476419"
+      "sha256": "ff2a489b8296267576f3736b3e5bc1e5a4fb41430e01e30bc7831f2841a77980"
     },
     {
       "path": "src/astro/interpretationCopy.json",
       "domain": "birth-chart",
       "sha256": "ff105c66e6bf04995ef74294576af8012f2cbfb8559c390f89b2a6794403e6c3"
+    },
+    {
+      "path": "src/astro/mayaContext.ts",
+      "domain": "birth-chart",
+      "sha256": "f85fa3f59db8ab2704bd83475f41c6dacf467ae8db1f2135c10361f2e4db1ee0"
+    },
+    {
+      "path": "src/astro/panchanga.ts",
+      "domain": "birth-chart",
+      "sha256": "7c200892055bc46f04e7bc7209f08a12b24ef9ef5b3d56ddf71583adbb8c2816"
     },
     {
       "path": "src/astro/periods.ts",
@@ -936,6 +966,11 @@
       "path": "src/astro/savedChart.ts",
       "domain": "birth-chart",
       "sha256": "25d37c608bf92acceaaf1cfc9c3113ade141783fa1ee43aa90487184f1d12bf8"
+    },
+    {
+      "path": "src/astro/useCurrentReading.ts",
+      "domain": "birth-chart",
+      "sha256": "516b1872f9de4b164cb65058d5be783c5f4a7b04c35472c7c01a274e276771a7"
     },
     {
       "path": "src/auth/AccountEntryForm.tsx",
@@ -1040,7 +1075,7 @@
     {
       "path": "src/chat/session.ts",
       "domain": "chat-attachments-voice",
-      "sha256": "b6654c0b6a8083a9c76527ba3e1cddfdc5b7e1ad523648066e4310522cedf431"
+      "sha256": "093dfdaa4cf2c49b125e89898a916a661f1782f9a1ae9bfc83c635fed0cf6309"
     },
     {
       "path": "src/chat/transcript.ts",
@@ -1050,12 +1085,12 @@
     {
       "path": "src/chat/view.css",
       "domain": "chat-attachments-voice",
-      "sha256": "a2351b3d1da120676f2a77b4e236af46d96e9729ef24d080b84b63dcdeaddef3"
+      "sha256": "78ad7f4db902d03951bd1224491609903e0eec4e963e06dfe10e4810352d1837"
     },
     {
       "path": "src/ChatScreen.tsx",
       "domain": "chat-attachments-voice",
-      "sha256": "3b3616779b7358763efca0d9da9c4393e3200b5f27de34a04f40a5b1bba9db08"
+      "sha256": "0a78bf2dc774f55cbf2ff7d1da4b5d59003a0d5cd812a542baf632eb8af46bee"
     },
     {
       "path": "src/design/Artwork.tsx",
@@ -1085,7 +1120,7 @@
     {
       "path": "src/design/DesignScreen.tsx",
       "domain": "shell-navigation",
-      "sha256": "f40f94c62524a546a6a3a57c97c2ae3b8458a2477aebbb86306d3ffd1b45ab87"
+      "sha256": "e13445bd3ae7dcd783caefab4181fb1b864205354c9e613b0ea966078397ce99"
     },
     {
       "path": "src/design/GuestScreen.tsx",
@@ -1095,7 +1130,7 @@
     {
       "path": "src/design/HomeScreen.tsx",
       "domain": "shell-navigation",
-      "sha256": "209b074c9f8eee9f491a27393e10fbd9ce6af0d717419ed31b30f4e388747985"
+      "sha256": "b6dab1bac5c487e71b575becf68696556c45c1d759fca70332efc74250a7b000"
     },
     {
       "path": "src/design/Icon.tsx",
@@ -1135,7 +1170,7 @@
     {
       "path": "src/design/universe/home-copy.ts",
       "domain": "locale-theme-visual",
-      "sha256": "4b24a87cc963d480e8865fc852dc8d3f52e47a04834f5df2d9c66eea4908cdd4"
+      "sha256": "c2f1070cb24583b710b9f859fd4c585d86c217b1e9af755eb0722bd2987aefc4"
     },
     {
       "path": "src/design/universe/home.css",
@@ -1230,7 +1265,7 @@
     {
       "path": "src/navigation.ts",
       "domain": "shell-navigation",
-      "sha256": "ff4fd649a8269cd940bb1afe9b3c4d08d6975758c5d7f9466818e6a7fa13a345"
+      "sha256": "cc18eb2425d22020107010b21d1a6a8e7184edf0206551bdf77ca057839aae72"
     },
     {
       "path": "src/privacy/deletion-api.ts",
@@ -1454,7 +1489,7 @@
     {
       "id": "src/App.tsx:1867698489f6cde8:1",
       "file": "src/App.tsx",
-      "line": 106,
+      "line": 115,
       "tag": "button",
       "domain": "shell-navigation",
       "attributes": [
@@ -1466,7 +1501,7 @@
     {
       "id": "src/App.tsx:678033cc436d62a1:1",
       "file": "src/App.tsx",
-      "line": 106,
+      "line": 115,
       "tag": "a",
       "domain": "shell-navigation",
       "attributes": [
@@ -1477,7 +1512,20 @@
     {
       "id": "src/App.tsx:243d93a46f89e8e7:1",
       "file": "src/App.tsx",
-      "line": 138,
+      "line": 147,
+      "tag": "a",
+      "domain": "shell-navigation",
+      "attributes": [
+        "aria-label",
+        "className",
+        "href"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/App.tsx:243d93a46f89e8e7:2",
+      "file": "src/App.tsx",
+      "line": 148,
       "tag": "a",
       "domain": "shell-navigation",
       "attributes": [
@@ -1490,7 +1538,7 @@
     {
       "id": "src/App.tsx:2f9af28b616bbeb8:1",
       "file": "src/App.tsx",
-      "line": 139,
+      "line": 149,
       "tag": "a",
       "domain": "shell-navigation",
       "attributes": [
@@ -1503,7 +1551,7 @@
     {
       "id": "src/App.tsx:d64e995d9c2221ba:1",
       "file": "src/App.tsx",
-      "line": 140,
+      "line": 150,
       "tag": "a",
       "domain": "shell-navigation",
       "attributes": [
@@ -1516,7 +1564,7 @@
     {
       "id": "src/App.tsx:735d56c24b46efb0:1",
       "file": "src/App.tsx",
-      "line": 174,
+      "line": 184,
       "tag": "button",
       "domain": "shell-navigation",
       "attributes": [
@@ -1529,7 +1577,7 @@
     {
       "id": "src/astro/AstroExtras.tsx:b903f6b3d383dc6f:1",
       "file": "src/astro/AstroExtras.tsx",
-      "line": 32,
+      "line": 35,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1542,7 +1590,7 @@
     {
       "id": "src/astro/AstroExtras.tsx:e09397f424c2603f:1",
       "file": "src/astro/AstroExtras.tsx",
-      "line": 90,
+      "line": 94,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1554,7 +1602,7 @@
     {
       "id": "src/astro/AstroExtras.tsx:ffbaafa6f1041afb:1",
       "file": "src/astro/AstroExtras.tsx",
-      "line": 98,
+      "line": 110,
       "tag": "summary",
       "domain": "birth-chart",
       "attributes": [],
@@ -1682,7 +1730,7 @@
     {
       "id": "src/astro/ChartReport.tsx:ffbaafa6f1041afb:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 67,
+      "line": 69,
       "tag": "summary",
       "domain": "birth-chart",
       "attributes": [],
@@ -1691,7 +1739,7 @@
     {
       "id": "src/astro/ChartReport.tsx:a902a3707eb756dd:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 110,
+      "line": 113,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1705,7 +1753,7 @@
     {
       "id": "src/astro/ChartReport.tsx:5c41e98b6188fd07:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 110,
+      "line": 113,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1718,7 +1766,7 @@
     {
       "id": "src/astro/ChartReport.tsx:90eb848a3643ae19:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 115,
+      "line": 118,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1732,7 +1780,7 @@
     {
       "id": "src/astro/ChartReport.tsx:dd5d3f814a4ed755:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 115,
+      "line": 118,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1747,7 +1795,7 @@
     {
       "id": "src/astro/ChartReport.tsx:1144f06c1921794e:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 115,
+      "line": 118,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1762,7 +1810,7 @@
     {
       "id": "src/astro/ChartReport.tsx:eb42d06cbaad9a01:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 115,
+      "line": 118,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1776,7 +1824,7 @@
     {
       "id": "src/astro/ChartReport.tsx:ffbaafa6f1041afb:2",
       "file": "src/astro/ChartReport.tsx",
-      "line": 116,
+      "line": 119,
       "tag": "summary",
       "domain": "birth-chart",
       "attributes": [],
@@ -1785,7 +1833,7 @@
     {
       "id": "src/astro/ChartReport.tsx:6714a00349431008:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 116,
+      "line": 119,
       "tag": "textarea",
       "domain": "birth-chart",
       "attributes": [
@@ -1799,7 +1847,7 @@
     {
       "id": "src/astro/ChartReport.tsx:8681ca65ac65ecb7:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 117,
+      "line": 120,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1811,7 +1859,7 @@
     {
       "id": "src/astro/ChartReport.tsx:078ee5d43acb9602:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 117,
+      "line": 120,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1823,7 +1871,7 @@
     {
       "id": "src/astro/ChartReport.tsx:258501bc0a5fe9da:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 117,
+      "line": 120,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1835,7 +1883,7 @@
     {
       "id": "src/astro/ChartReport.tsx:28e2f99de8a89b28:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 117,
+      "line": 120,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1847,7 +1895,7 @@
     {
       "id": "src/astro/ChartReport.tsx:9417d5752275c502:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 117,
+      "line": 120,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1860,7 +1908,7 @@
     {
       "id": "src/astro/ChartReport.tsx:30b1745ef6844354:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 117,
+      "line": 120,
       "tag": "input",
       "domain": "birth-chart",
       "attributes": [
@@ -1868,6 +1916,117 @@
         "hidden",
         "onChange",
         "ref",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/astro/CurrentDetails.tsx:ffbaafa6f1041afb:1",
+      "file": "src/astro/CurrentDetails.tsx",
+      "line": 25,
+      "tag": "summary",
+      "domain": "birth-chart",
+      "attributes": [],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/astro/CurrentDetails.tsx:ffbaafa6f1041afb:2",
+      "file": "src/astro/CurrentDetails.tsx",
+      "line": 35,
+      "tag": "summary",
+      "domain": "birth-chart",
+      "attributes": [],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/astro/DailyScreens.tsx:ffbaafa6f1041afb:1",
+      "file": "src/astro/DailyScreens.tsx",
+      "line": 51,
+      "tag": "summary",
+      "domain": "birth-chart",
+      "attributes": [],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/astro/DailyScreens.tsx:ffbaafa6f1041afb:2",
+      "file": "src/astro/DailyScreens.tsx",
+      "line": 59,
+      "tag": "summary",
+      "domain": "birth-chart",
+      "attributes": [],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/astro/DailyScreens.tsx:f0a7f85b9c9fd7c2:1",
+      "file": "src/astro/DailyScreens.tsx",
+      "line": 74,
+      "tag": "select",
+      "domain": "birth-chart",
+      "attributes": [
+        "onChange",
+        "value"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/astro/DailyScreens.tsx:c06f5f21b21189a2:1",
+      "file": "src/astro/DailyScreens.tsx",
+      "line": 95,
+      "tag": "input",
+      "domain": "birth-chart",
+      "attributes": [
+        "onChange",
+        "type",
+        "value"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/astro/DailyScreens.tsx:14d9e2ef20a43e61:1",
+      "file": "src/astro/DailyScreens.tsx",
+      "line": 95,
+      "tag": "BirthLocationField",
+      "domain": "birth-chart",
+      "attributes": [
+        "location",
+        "onChange",
+        "place",
+        "placeLabel"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/astro/DailyScreens.tsx:0a11d98e2ce3b471:1",
+      "file": "src/astro/DailyScreens.tsx",
+      "line": 106,
+      "tag": "a",
+      "domain": "birth-chart",
+      "attributes": [
+        "href"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/astro/DailyScreens.tsx:307dc84a19c4e639:1",
+      "file": "src/astro/DailyScreens.tsx",
+      "line": 118,
+      "tag": "input",
+      "domain": "birth-chart",
+      "attributes": [
+        "onChange",
+        "type",
+        "value"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/astro/DailyScreens.tsx:27918eaa8e5c3aad:1",
+      "file": "src/astro/DailyScreens.tsx",
+      "line": 118,
+      "tag": "button",
+      "domain": "birth-chart",
+      "attributes": [
+        "onClick",
         "type"
       ],
       "evidence": "domain-linked; control-specific runtime proof not inferred"
@@ -2530,9 +2689,45 @@
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
+      "id": "src/ChatScreen.tsx:ffbaafa6f1041afb:1",
+      "file": "src/ChatScreen.tsx",
+      "line": 44,
+      "tag": "summary",
+      "domain": "chat-attachments-voice",
+      "attributes": [],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/ChatScreen.tsx:64d7041dd8d22c65:1",
+      "file": "src/ChatScreen.tsx",
+      "line": 44,
+      "tag": "input",
+      "domain": "chat-attachments-voice",
+      "attributes": [
+        "disabled",
+        "onChange",
+        "type",
+        "value"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
+      "id": "src/ChatScreen.tsx:b20e10c12b1b42b4:1",
+      "file": "src/ChatScreen.tsx",
+      "line": 44,
+      "tag": "button",
+      "domain": "chat-attachments-voice",
+      "attributes": [
+        "disabled",
+        "onClick",
+        "type"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
       "id": "src/ChatScreen.tsx:e80463f324e8e4ba:1",
       "file": "src/ChatScreen.tsx",
-      "line": 37,
+      "line": 45,
       "tag": "ChatComposer",
       "domain": "chat-attachments-voice",
       "attributes": [
@@ -2550,7 +2745,7 @@
     {
       "id": "src/ChatScreen.tsx:ba45cfde21dc4dd8:1",
       "file": "src/ChatScreen.tsx",
-      "line": 37,
+      "line": 45,
       "tag": "AttachmentPicker",
       "domain": "chat-attachments-voice",
       "attributes": [
@@ -2790,7 +2985,7 @@
     {
       "id": "src/design/DesignScreen.tsx:e1791bd180295637:1",
       "file": "src/design/DesignScreen.tsx",
-      "line": 24,
+      "line": 23,
       "tag": "a",
       "domain": "shell-navigation",
       "attributes": [
@@ -2802,7 +2997,7 @@
     {
       "id": "src/design/DesignScreen.tsx:ffbaafa6f1041afb:1",
       "file": "src/design/DesignScreen.tsx",
-      "line": 25,
+      "line": 24,
       "tag": "summary",
       "domain": "shell-navigation",
       "attributes": [],
@@ -2811,7 +3006,7 @@
     {
       "id": "src/design/DesignScreen.tsx:ffbaafa6f1041afb:2",
       "file": "src/design/DesignScreen.tsx",
-      "line": 26,
+      "line": 25,
       "tag": "summary",
       "domain": "shell-navigation",
       "attributes": [],
@@ -2863,9 +3058,20 @@
       "evidence": "domain-linked; control-specific runtime proof not inferred"
     },
     {
+      "id": "src/design/HomeScreen.tsx:0de4b6ac22df38ca:1",
+      "file": "src/design/HomeScreen.tsx",
+      "line": 28,
+      "tag": "a",
+      "domain": "shell-navigation",
+      "attributes": [
+        "href"
+      ],
+      "evidence": "domain-linked; control-specific runtime proof not inferred"
+    },
+    {
       "id": "src/design/HomeScreen.tsx:d72a4590fbaae939:1",
       "file": "src/design/HomeScreen.tsx",
-      "line": 36,
+      "line": 54,
       "tag": "a",
       "domain": "shell-navigation",
       "attributes": [
@@ -3745,7 +3951,7 @@
   "apiAnchors": [
     {
       "file": "src/ai/gateway.ts",
-      "line": 34,
+      "line": 33,
       "domain": "ai-gateway-safety-report",
       "path": "/api/maya/request"
     },
@@ -3801,7 +4007,7 @@
   "configAnchors": [
     {
       "file": "src/ai/gateway.ts",
-      "line": 13,
+      "line": 12,
       "domain": "ai-gateway-safety-report",
       "name": "VITE_MAYA_RESPONSE_REPORTS"
     },
@@ -3825,13 +4031,13 @@
     },
     {
       "file": "src/App.tsx",
-      "line": 154,
+      "line": 164,
       "domain": "shell-navigation",
       "name": "DEV"
     },
     {
       "file": "src/App.tsx",
-      "line": 154,
+      "line": 164,
       "domain": "shell-navigation",
       "name": "VITE_MAYA_DESIGN_WORKSPACE"
     },
@@ -3885,7 +4091,7 @@
     },
     {
       "file": "src/chat/session.ts",
-      "line": 61,
+      "line": 62,
       "domain": "chat-attachments-voice",
       "name": "VITE_MAYA_GATEWAY_URL"
     },
@@ -4034,7 +4240,7 @@
     },
     {
       "path": "e2e/maya-all-pages-layout.spec.ts",
-      "sha256": "51b7bc45eaa52221bbe27a4980693be62456c3658a071eaac665616c5cdec9f7",
+      "sha256": "a5bc5745af8a1b42a07f820ff234e76584a8d01144a8dc0398f22b19a1bf88b5",
       "explicitDomains": [
         "shell-navigation"
       ],
@@ -4045,7 +4251,7 @@
     },
     {
       "path": "e2e/maya-auth.spec.ts",
-      "sha256": "f9a44a69f029c67fdd0e48cf4efdcc045ed3e62f50fb55157560c03769801e04",
+      "sha256": "ad6298a05e9fdd36a72c90ef9d8001a97b8bb76b88b0132c8ba0a6067294c8c7",
       "explicitDomains": [
         "central-auth-association",
         "dream-analysis",
@@ -4073,7 +4279,7 @@
     },
     {
       "path": "e2e/maya-layout.spec.ts",
-      "sha256": "fbfdfb3e9fce3771aa4752a54c8a06de9f086c3d7adc828e61099232aabc891c",
+      "sha256": "c4d8ebe21a20fc7fb44496a2d7f6f7f1a10f9eecebb3d0dccc346c34febaee23",
       "explicitDomains": [
         "locale-theme-visual",
         "birth-chart"
@@ -4086,7 +4292,7 @@
     },
     {
       "path": "e2e/sonar-style-regression.spec.ts",
-      "sha256": "6c8a736387d39a26c11542e25743b9e56f53e283409179b1b0ff3d13fc2b6c44",
+      "sha256": "e90c053e12c876581e8accad52ce1f3b460e5e9464557403f11188d089c754cd",
       "explicitDomains": [
         "locale-theme-visual",
         "governance-build-release"
@@ -4164,12 +4370,13 @@
     },
     {
       "path": "tests/app-route-boundaries.test.tsx",
-      "sha256": "70aebe50f3d49c0916abf1127035245a5fd51fd5ff882cab42cee60dfd0dfb19",
+      "sha256": "7c7c0866357fa4003a7b8fcf4b3ca6336f86426c4eb330036e86e2cb8dba7ac5",
       "explicitDomains": [
         "shell-navigation"
       ],
       "directSourceAnchors": [
         "src/App.tsx",
+        "src/astro/DailyScreens.tsx",
         "src/auth/AccountScreen.tsx",
         "src/auth/store.ts",
         "src/auth/WelcomeScreen.tsx",
@@ -4186,6 +4393,7 @@
         "src/profile/ProfilePanel.tsx"
       ],
       "domains": [
+        "birth-chart",
         "central-auth-association",
         "chat-attachments-voice",
         "dream-analysis",
@@ -4335,7 +4543,7 @@
     },
     {
       "path": "tests/astro-progressive-sections.test.tsx",
-      "sha256": "6f7c408647b9fa1ad13013af1bef6bd519c0e355328c0a7c2577b2952538e63c",
+      "sha256": "577633c050bdaed3129d1fc98032f639f690e64cc2f1e1b87ede224b1c34cfaf",
       "explicitDomains": [
         "birth-chart"
       ],
@@ -4573,11 +4781,12 @@
     },
     {
       "path": "tests/chart-discussion.test.tsx",
-      "sha256": "2a78bbc8409132e6bd12aa74d1d1dd5fe2022dfd1939b17b5466672b19a191b9",
+      "sha256": "a0ce5a27b2cbf96fbec7a11e530664b7e175cdf323b05321cab3b2a609b0b067",
       "explicitDomains": [],
       "directSourceAnchors": [
         "src/ai/gateway.ts",
         "src/astro/calculate.ts",
+        "src/astro/currentReading.ts",
         "src/astro/savedChart.ts",
         "src/ChatScreen.tsx",
         "src/i18n.ts"
@@ -4608,7 +4817,7 @@
     },
     {
       "path": "tests/chart-explanation.test.ts",
-      "sha256": "d5c3c0508b030015832e800a8849f90abe51d8f3bdfc13a7ef907647b785e4ba",
+      "sha256": "b95015949d66ab026ed4813c957fbfd560785de24f1227ca8860823ffcbd3640",
       "explicitDomains": [
         "birth-chart"
       ],
@@ -4636,7 +4845,7 @@
     },
     {
       "path": "tests/chart-popup.test.tsx",
-      "sha256": "c80ccdef58a5f5260992035683aa0bad841e4f737d8b256f0156dc9f36074090",
+      "sha256": "082263382a8894df087c4968678b42ec0b2b2d983ec275fb7fbf650a15c6f9f7",
       "explicitDomains": [],
       "directSourceAnchors": [
         "src/astro/calculate.ts",
@@ -5031,6 +5240,74 @@
       ]
     },
     {
+      "path": "tests/current-reading-ui-boundaries.test.tsx",
+      "sha256": "4f20873297d2d305e144ca6362feede9aa36fb273090f949e8a37f083b99d263",
+      "explicitDomains": [
+        "birth-chart"
+      ],
+      "directSourceAnchors": [
+        "src/astro/AstroExtras.tsx",
+        "src/astro/calculate.ts",
+        "src/astro/chartReport.ts",
+        "src/astro/currentCopy.json",
+        "src/astro/CurrentDetails.tsx",
+        "src/astro/currentReading.ts",
+        "src/astro/DailyScreens.tsx",
+        "src/astro/extraCopy.ts",
+        "src/astro/panchanga.ts",
+        "src/astro/savedChart.ts",
+        "src/astro/useCurrentReading.ts",
+        "src/auth/store.ts",
+        "src/design/HomeScreen.tsx",
+        "src/i18n.ts"
+      ],
+      "domains": [
+        "birth-chart",
+        "central-auth-association",
+        "locale-theme-visual",
+        "shell-navigation"
+      ]
+    },
+    {
+      "path": "tests/current-reading.test.ts",
+      "sha256": "15bb3494510b941078bd34072cdc30ca24170fed8f5a5f34973e5e44ed6570a7",
+      "explicitDomains": [
+        "birth-chart"
+      ],
+      "directSourceAnchors": [
+        "src/astro/calculate.ts",
+        "src/astro/currentReading.ts"
+      ],
+      "domains": [
+        "birth-chart"
+      ]
+    },
+    {
+      "path": "tests/daily-screens.test.tsx",
+      "sha256": "76aa3e5ad4a4a4ef416ccca3719912abdd4495c294f5786db61f1aab7771fbcb",
+      "explicitDomains": [
+        "shell-navigation",
+        "birth-chart"
+      ],
+      "directSourceAnchors": [
+        "src/astro/calculate.ts",
+        "src/astro/currentCopy.json",
+        "src/astro/currentReading.ts",
+        "src/astro/DailyScreens.tsx",
+        "src/astro/savedChart.ts",
+        "src/auth/store.ts",
+        "src/design/HomeScreen.tsx",
+        "src/design/universe/display-name.ts",
+        "src/i18n.ts"
+      ],
+      "domains": [
+        "birth-chart",
+        "central-auth-association",
+        "locale-theme-visual",
+        "shell-navigation"
+      ]
+    },
+    {
       "path": "tests/device-account-cleanup.test.ts",
       "sha256": "c3fbe4e6888b08b286718ce994e7a3b1d41c8a7a70ddd4cc851349545eb8545b",
       "explicitDomains": [
@@ -5373,7 +5650,7 @@
     },
     {
       "path": "tests/maya-design.test.tsx",
-      "sha256": "db494236c5ac48ed30d569f4f63d61f34cd7e3c4e2dd377bbc5797096f758f97",
+      "sha256": "6502226d2c9653c5e7fd15295f0d0f4d7b675e3e5dc6273714a8080c1ac1761c",
       "explicitDomains": [
         "shell-navigation",
         "locale-theme-visual"
@@ -5460,6 +5737,20 @@
       "domains": [
         "central-auth-association",
         "locale-theme-visual"
+      ]
+    },
+    {
+      "path": "tests/panchanga.test.ts",
+      "sha256": "19ef49ca827af10ebbf34f590bfd8b5f079696b24089a6ac38469bbc709d42da",
+      "explicitDomains": [
+        "birth-chart"
+      ],
+      "directSourceAnchors": [
+        "src/astro/calculate.ts",
+        "src/astro/panchanga.ts"
+      ],
+      "domains": [
+        "birth-chart"
       ]
     },
     {
@@ -5986,7 +6277,8 @@
         "tests/workspace-release-boundaries.test.tsx",
         "e2e/maya-home.spec.ts",
         "e2e/maya-all-pages-layout.spec.ts",
-        "tests/astro-entry.test.tsx"
+        "tests/astro-entry.test.tsx",
+        "tests/daily-screens.test.tsx"
       ],
       "contract": "Public preview is not an authenticated route; private navigation requires verified identity. Verified per-user resumable route only on bare launch; explicit recovery/auth links preserved."
     },
@@ -6093,9 +6385,13 @@
         "tests/astro-reference-grid.test.ts",
         "tests/astro-precision-reference.test.ts",
         "tests/astro-precision-kernel.test.ts",
-        "tests/chart-explanation.test.ts"
+        "tests/chart-explanation.test.ts",
+        "tests/panchanga.test.ts",
+        "tests/current-reading.test.ts",
+        "tests/daily-screens.test.tsx",
+        "tests/current-reading-ui-boundaries.test.tsx"
       ],
-      "contract": "Deterministic direct pinned JPL DE440s with browser SHA-256 verification, IAU 2006/2000A, reproducible civil-time and documented uncertainty, whole-sign and mean nodes. Independent finite matched-time tests; separate interpretation, actual birth/transit cache identity, report export. Chart-specific traditional house and selected nested-period readings; method provenance separately displayed, no guaranteed outcomes."
+      "contract": "Deterministic direct pinned JPL DE440s with browser SHA-256 verification, IAU 2006/2000A, reproducible civil-time and documented uncertainty, whole-sign and mean nodes. Independent finite matched-time tests; separate interpretation, actual birth/transit cache identity, report export. Chart-specific traditional house and selected nested-period readings; method provenance separately displayed, no guaranteed outcomes. Separate current personal evaluation and location/date Panchanga (sunrise boundaries, five limbs, source reference), same deterministic chart facts and classical Moon-relative transit context. No total strength or guaranteed result assertion."
     },
     {
       "id": "chat-attachments-voice",
@@ -6342,12 +6638,14 @@
         "clientSources": [
           "src/ai/gateway.ts",
           "src/dream/service.ts",
-          "src/chat/session.ts"
+          "src/chat/session.ts",
+          "src/astro/mayaContext.ts",
+          "src/astro/currentReading.ts"
         ],
         "owner": "orbis-foundation",
         "storage": "Response receipt optional; local dream/chat history by default",
-        "security": "Product/capability, bearer, origin, rate and request validation; no provider key in client; receipt feature flag default off",
-        "acceptance": "Fixture gateway tests; live paid provider not invoked"
+        "security": "Product/capability, bearer, origin, rate and request validation; no provider key in client; receipt feature flag default off; exact JPL/legacy metadata pair, bounded typed current context, no names or account identifiers in chart payload; same person switch resets model history",
+        "acceptance": "Local client/gateway fixtures; Foundation paired server validation and real provider response required before release."
       },
       {
         "id": "C08",

@@ -116,3 +116,27 @@ test('Kundli result, eight menus and detailed reports remain usable in three lan
  }
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
 })
+
+// AA-D078 owner-approved new daily screen design: no arbitrary CSS delta.
+// Exact same Universe art, foreground/background and responsive frame contract.
+test('personal guidance and Panchanga use a consistent compact Universe header in all locales',async({page})=>{
+ for(const width of [320,393,720]){
+  await page.setViewportSize({width,height:780})
+  for(const path of ['/today','/current']){
+   await page.goto('/?maya-design=1#'+path)
+   const header=page.locator('.astro-universe-compact')
+   await expect(header).toBeVisible()
+   await expect(page.locator('.astro-daily-screen')).toBeVisible()
+   expect(await header.evaluate(el=>getComputedStyle(el).backgroundImage)).toContain('/art/universe/hero.webp')
+   expect(await header.evaluate(el=>getComputedStyle(el).color)).toBe('rgb(255, 255, 255)')
+   expect(await page.locator('.astro-universe-shell').evaluate(el=>getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)')
+   for(const [language,bn,en,hi] of [['English','দৈনিক পঞ্চাঙ্গ','Daily Panchanga','दैनिक पंचांग'],['हिन्दी','দৈনিক পঞ্চাঙ্গ','Daily Panchanga','दैनिक पंचांग'],['বাংলা','দৈনিক পঞ্চাঙ্গ','Daily Panchanga','दैनिक पंचांग']]){
+    const picker=header.locator('.lang-toggle');await picker.click();await header.getByRole('button',{name:language,exact:true}).click()
+    const expected=path==='/today'?(language==='English'?en:language==='हिन्दी'?hi:bn):(language==='English'?"Today's personal guidance":language==='हिन्दी'?'आज की व्यक्तिगत दिशा':'আজকের ব্যক্তিগত দিশা')
+    await expect(header.locator('strong')).toHaveText(expected)
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
+    const box=await header.boundingBox();expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(width+1)
+   }
+  }
+ }
+})

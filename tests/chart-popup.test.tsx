@@ -8,12 +8,12 @@ vi.mock('../src/i18n',()=>({useLocale:()=> 'bn'}))
 const profile={name:'Ajay Saha',birthDate:'1986-05-10',birthTime:'00:05',birthPlace:'Krishnanagar',birthLocation:{label:'Krishnanagar',latitude:23.40576,longitude:88.49073,timezone:'Asia/Kolkata'}}
 const chart=calculateChart(profile.birthDate,profile.birthTime,profile.birthLocation)
 afterEach(()=>{cleanup();vi.restoreAllMocks()})
-it('keeps tables off the main page, opens a report dialog and closes it with Back',()=>{
+it('keeps tables off the main page, opens a report dialog and closes it with Back',async()=>{
  vi.spyOn(history,'back').mockImplementation(()=>{})
  render(<ChartReport chart={chart} profile={profile}/>)
  expect(screen.queryByRole('table')).toBeNull()
  fireEvent.click(screen.getByRole('button',{name:'পূর্ণ রিপোর্ট'}))
- expect(screen.getByRole('dialog',{name:'পূর্ণ রিপোর্ট'})).toBeTruthy();expect(screen.getAllByRole('table')).toHaveLength(2)
+ expect(screen.getByRole('dialog',{name:'পূর্ণ রিপোর্ট'})).toBeTruthy();expect(screen.getAllByRole('table')).toHaveLength(2);const birth=screen.getByText('জন্মপঞ্চাঙ্গ');fireEvent.click(birth);fireEvent(birth.parentElement!,new Event('toggle'));expect(await screen.findByText('করণ')).toBeInTheDocument();expect(screen.getAllByRole('table')).toHaveLength(3)
  fireEvent.click(screen.getByRole('button',{name:'পছন্দ'}));expect(screen.getByRole('button',{name:'পছন্দ'}).getAttribute('aria-pressed')).toBe('true')
  fireEvent.click(screen.getByRole('button',{name:'ফিরুন'}));expect(screen.queryByRole('dialog')).toBeNull();expect(screen.queryByRole('table')).toBeNull()
 })
@@ -39,4 +39,13 @@ it('survives StrictMode effect replay and changing dismiss callback without back
  fireEvent.click(screen.getByRole('button',{name:'ফিরুন'}))
  expect(back).toHaveBeenCalledTimes(1)
  expect(screen.queryByRole('dialog')).toBeNull()
+})
+
+it('does not invent a birth calendar for a legacy profile without a birth location',()=>{
+ vi.spyOn(history,'back').mockImplementation(()=>{})
+ render(<ChartReport chart={chart} profile={{...profile,birthLocation:undefined}}/>)
+ fireEvent.click(screen.getByRole('button',{name:'পূর্ণ রিপোর্ট'}))
+ const summary=screen.getByText('জন্মপঞ্চাঙ্গ')
+ expect(summary.parentElement).toHaveTextContent('এই তথ্যের গণনা উপলব্ধ নয়।')
+ expect(summary.parentElement?.querySelector('table')).toBeNull()
 })

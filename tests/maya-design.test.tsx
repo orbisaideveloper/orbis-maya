@@ -18,7 +18,7 @@ it('keeps the five functional route links and the forthcoming Palmistry card in 
     expect(view.container.firstChild).toHaveClass(`theme-${theme}`)
   }
 })
-it.each([['/dream','স্বপ্ন বিশ্লেষণ'],['/astro','জ্যোতিষ নির্দেশনা'],['/chat','Ask Maya'],['/history','সংরক্ষিত ইনসাইট'],['/today','আজকের শুভ নির্দেশ'],['/settings','সেটিংস']])('opens design route %s with persistent navigation', (path,title)=>{
+it.each([['/dream','স্বপ্ন বিশ্লেষণ'],['/astro','জ্যোতিষ নির্দেশনা'],['/chat','Ask Maya'],['/history','সংরক্ষিত ইনসাইট'],['/settings','সেটিংস']])('opens design route %s with persistent navigation', (path,title)=>{
   render(<App/>);route(path)
   expect(screen.getByRole('heading',{name:title,level:1})).toBeInTheDocument()
   expect(screen.getByRole('navigation',{name:'Maya bottom navigation'})).toBeInTheDocument()
@@ -63,4 +63,12 @@ it('keeps a configured Published frame on its distinct origin and never enables 
   expect(screen.getByRole('button',{name:'Publish',exact:true})).toBeDisabled()
   fireEvent.click(screen.getByRole('button',{name:'Development view'}))
   expect(screen.getByTitle('Development view')).toHaveAttribute('src','/?maya-design=1#/')
+})
+
+it('renders the approved separate daily and personal preview routes without fake results',async()=>{
+ render(<App/>);route('/today');await screen.findByText('পঞ্চাঙ্গের স্থান নির্বাচন করুন')
+ expect(screen.getByText('দৈনিক পঞ্চাঙ্গ',{exact:true})).toBeInTheDocument()
+ route('/current');await screen.findByText('আগে নিজের জন্মতথ্য সংরক্ষণ করুন')
+ expect(screen.getByText('আজকের ব্যক্তিগত দিশা',{exact:true})).toBeInTheDocument()
+ expect(screen.getByRole('navigation',{name:'Maya bottom navigation'})).toBeInTheDocument()
 })

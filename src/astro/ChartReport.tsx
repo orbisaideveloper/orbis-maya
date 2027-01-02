@@ -10,6 +10,8 @@ import { downloadWorkbook,printReport } from './exportChart'
 import ReportPopup from './ReportPopup'
 import {extraCopy,nakshatraName} from './extraCopy'
 import {getNakshatra} from './periods'
+import {CurrentHouse} from './CurrentDetails'
+import {BirthPanchanga} from './DailyScreens'
 import {AspectDetails,DashaDetails,DivisionDetails,LifeDetails,NakshatraDetails,TransitDetails} from './AstroExtras'
 type ExtraMode='dasha'|'aspects'|'divisions'|'transits'|'life'
 type Mode='full'|'planets'|'houses'|'method'|ExtraMode
@@ -44,7 +46,7 @@ function ExtraDisplay({mode,chart,profile,locale}:Readonly<{mode:ExtraMode;chart
  case 'dasha':return <DashaDetails chart={chart} profile={profile} locale={locale}/>
  case 'aspects':return <AspectDetails chart={chart} locale={locale}/>
  case 'divisions':return <DivisionDetails chart={chart} locale={locale}/>
- case 'transits':return <TransitDetails chart={chart} locale={locale}/>
+ case 'transits':return <TransitDetails chart={chart} locale={locale} profile={profile}/>
  case 'life':return <LifeDetails chart={chart} locale={locale}/>
  }
 }
@@ -74,13 +76,14 @@ function ReportDetails({chart,profile,house,mode,locale}:Readonly<{chart:BirthCh
 
  return <>
  {house!==null&&<p>{c.sign}: {signNames[locale][(Math.floor(chart.ascendant/30)+house-1)%12]} · {planets.length?planets.map(p=>planetName(p.id,locale)).join(', '):c.empty}</p>}
- {showIdentity&&<ReportIdentity chart={chart} profile={profile} locale={locale}/>}
+ {showIdentity&&<><ReportIdentity chart={chart} profile={profile} locale={locale}/><BirthPanchanga key={chart.utc+JSON.stringify(profile.birthLocation)} chart={chart} timezone={profile.birthLocation?.timezone??'UTC'} location={profile.birthLocation}/></>}
  {showPlanets&&<PlanetTable planets={planets} locale={locale}/>}
  {showNakshatra&&<NakshatraDetails chart={chart} locale={locale}/>}
  {showHouses&&<HouseTable chart={chart} locale={locale}/>}
  {showIdentity&&<p>UTC: {chart.utc} · Ayanamsa: {chart.ayanamsa.toFixed(4)}°</p>}
  {mode==='method'&&<ReadingRows rows={methodologyRows(chart,locale)}/>}
  {showExplanation&&<HouseReadings chart={chart} house={house} locale={locale}/>}
+ {house!==null&&<CurrentHouse chart={chart} location={profile.birthLocation} house={house}/>}
  </>
 }
 

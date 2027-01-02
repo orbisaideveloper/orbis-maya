@@ -8,6 +8,7 @@ vi.mock('../src/auth/WelcomeScreen',()=>({default:()=> <p data-testid="welcome">
 vi.mock('../src/profile/ProfilePanel',()=>({default:()=> <p data-testid="profile">profile</p>}))
 vi.mock('../src/FeatureScreen',()=>({default:()=> <p data-testid="feature">feature</p>}))
 vi.mock('../src/design/HomeScreen',()=>({default:()=> <p data-testid="home">home</p>}))
+vi.mock('../src/astro/DailyScreens',()=>({default:()=> <p data-testid="personal">personal</p>,DailyPanchangaScreen:()=> <p data-testid="panchanga">panchanga</p>}))
 vi.mock('../src/design/DesignScreen',()=>({default:()=> <p data-testid="design">design</p>}))
 vi.mock('../src/chat/ChatTools',()=>({default:()=> <p data-testid="tools">tools</p>}))
 vi.mock('../src/DreamScreen',()=>({default:()=> <p data-testid="dream">dream</p>}))
@@ -20,13 +21,13 @@ import {setLocale} from '../src/i18n'
 function route(path:string,preview=false){window.history.replaceState(null,'',`/${preview?'?maya-design=1':''}#${path}`)}
 beforeEach(()=>{mock.auth={phase:'signed-in',user:{id:'owner',email:'owner@example.com'}};setLocale('en')})
 afterEach(()=>{cleanup();vi.restoreAllMocks();vi.unstubAllEnvs()})
-it.each([['/','home'],['/dream','dream'],['/chat','chat'],['/history','history'],['/astro','feature'],['/profile','profile'],['/settings','feature'],['/today','design'],['/notifications','design'],['/reset-password','account'],['/workspace','workspace']])('routes signed-in users to %s',async(path,target)=>{
+it.each([['/','home'],['/dream','dream'],['/chat','chat'],['/history','history'],['/astro','feature'],['/profile','profile'],['/settings','feature'],['/today','panchanga'],['/current','personal'],['/notifications','design'],['/reset-password','account'],['/workspace','workspace']])('routes signed-in users to %s',async(path,target)=>{
  route(path);render(<App/>);expect(await screen.findByTestId(target,{}, {timeout:5000})).toBeInTheDocument()
  fireEvent.click(screen.getByRole('button',{name:'Skip to main content'}));expect(document.activeElement).toBe(document.querySelector('#maya-content'))
  if(path==='/chat')expect(screen.getByTestId('tools')).toBeInTheDocument()
  if(path==='/reset-password')expect(screen.getByTestId('account')).toHaveTextContent('reset')
 })
-it.each(['/dream','/chat','/history','/astro','/profile'])('protects signed-out route %s',path=>{
+it.each(['/dream','/chat','/history','/astro','/profile','/current','/today'])('protects signed-out route %s',path=>{
  mock.auth={phase:'signed-out',user:null};route(path);const view=render(<App/>);expect(screen.getByTestId('account')).toBeInTheDocument();expect(view.container.firstChild).toHaveClass('entry-shell');expect(screen.queryByRole('navigation')).toBeNull()
 })
 it.each(['/','/welcome'])('opens public welcome at %s',path=>{mock.auth={phase:'signed-out',user:null};route(path);render(<App/>);expect(screen.getByTestId('welcome')).toBeInTheDocument()})

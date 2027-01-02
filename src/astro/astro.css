@@ -59,3 +59,10 @@
 .astro-period-list small{font-size:11px;color:#526789}
 .astro-period-reading{margin:12px 0;padding:12px;border-inline-start:3px solid #193b76;background:#f4f7fc;border-radius:8px;overflow-wrap:anywhere}.astro-period-reading h5{font-size:15px;margin:0 0 8px}.astro-reading-footer{display:block;font-size:12px;color:#526789;margin:16px 0;line-height:1.6}
 @media(max-width:340px){.astro-chart-grid{grid-template-columns:1fr}.astro-chart-facts{display:grid;grid-template-columns:1fr 1fr}.astro-person-picker button{max-width:100px}}
+
+.astro-daily-screen{padding:12px;min-width:0;color:#193b76}
+.astro-daily-screen .astro-chart-card label{display:grid;gap:5px}
+.astro-daily-screen :is(input,select,button){min-height:44px;max-width:100%;color:#193b76;border:1px solid #d8e0ed;border-radius:10px;padding:8px;background:#f5f8fd}
+.astro-current-result details{border-block-start:1px solid #d8e0ed;padding:10px 0}
+.astro-current-result summary{font-weight:700;cursor:pointer}
+.astro-current-result section p{overflow-wrap:anywhere}
