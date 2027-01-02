@@ -29,6 +29,7 @@ AUTH_FIXTURE = {
     "VITE_SUPABASE_URL": "https://aqcwhqdzniruvoqwfsij.supabase.co",
     "VITE_SUPABASE_ANON_KEY": "sb_publishable_synthetic_oqe_metadata_only",
     "VITE_MAYA_DELETION": "enabled",
+    "VITE_MAYA_GATEWAY_URL": "https://orbis-foundation.onrender.com/api/maya/request",
 }
 
 

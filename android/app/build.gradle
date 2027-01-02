@@ -96,8 +96,8 @@ tasks.matching { it.name == "preInternalQaBuild" }.configureEach {
     }
 }
 
-// Separate opt-in, non-production live identity candidate. Offline QA and
-// production release guards remain unchanged. No AI/provider release authorization.
+// Separate opt-in, non-production live identity and approved Foundation Maya
+// candidate. Offline QA and production release guards remain unchanged.
 tasks.matching { it.name == "preInternalAuthBuild" }.configureEach {
     doFirst {
         if (System.getenv("ORBIS_ASTRO_LIVE_AUTH_CANDIDATE") != "enabled" ||
@@ -105,7 +105,8 @@ tasks.matching { it.name == "preInternalAuthBuild" }.configureEach {
             System.getenv("VITE_SUPABASE_URL") != "https://aqcwhqdzniruvoqwfsij.supabase.co" ||
             !System.getenv("VITE_SUPABASE_ANON_KEY") ||
             System.getenv("VITE_MAYA_DELETION") != "enabled" ||
-            ["VITE_MAYA_GATEWAY_URL", "VITE_MAYA_RESPONSE_REPORTS", "VITE_ASTRO_LINK_HOST",
+            System.getenv("VITE_MAYA_GATEWAY_URL") != "https://orbis-foundation.onrender.com/api/maya/request" ||
+            ["VITE_MAYA_RESPONSE_REPORTS", "VITE_ASTRO_LINK_HOST",
              "VITE_MAYA_DESIGN_WORKSPACE", "VITE_MAYA_PUBLISHED_URL", "VITE_MAYA_PUBLISHED_REVISION"].any { System.getenv(it) }) {
             throw new GradleException("Live identity candidate configuration invalid")
         }

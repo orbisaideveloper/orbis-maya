@@ -50,7 +50,7 @@
     {
       "path": "android/app/build.gradle",
       "domain": "android-native",
-      "sha256": "39c20f47ce187edd1bbd0084cabcd3613925562a8380dd0060fff3b884250430"
+      "sha256": "4abf7dc3ca103d021b0bc574a649a99736c6cbf895d07bc3378b0b84a3420034"
     },
     {
       "path": "android/app/capacitor.build.gradle",
@@ -325,7 +325,7 @@
     {
       "path": "docs/ANDROID-READINESS.md",
       "domain": "governance-build-release",
-      "sha256": "3392f67357fa7ea0001f3ea8f8fd5f04a38dd2804f36e98c8124b897d4ed968a"
+      "sha256": "5eb905c6e949513141adc360fab92e6d52d2f3a0a4281cafd8c04c9ddacaf497"
     },
     {
       "path": "docs/ARCHITECTURE.md",
@@ -710,7 +710,7 @@
     {
       "path": "scripts/oqe/dependencies.py",
       "domain": "governance-build-release",
-      "sha256": "2305025f155ba718e26fcc6a09cf3d963fc842d96cb824014947fd56f63acd1e"
+      "sha256": "cf0db3ff79671b66c32ca04ebae85c1d23d2e28248e80205800c2997c6e655a7"
     },
     {
       "path": "scripts/oqe/dependency-graph.init.gradle",
@@ -6215,7 +6215,7 @@
     },
     {
       "path": "tests/test_internal_qa.py",
-      "sha256": "57c3f36696f3ee806dc6fa303017ddfd25cedd64f89b651743e6385669195366",
+      "sha256": "e2863536790e1f4268b97125e4819df391bef10b96b44fd6ba6552617ae8568b",
       "explicitDomains": [
         "governance-build-release"
       ],
@@ -6237,7 +6237,7 @@
     },
     {
       "path": "tests/test_oqe_dependencies.py",
-      "sha256": "ab2cc4c59f0599f13aeb77f5966fc34b286384aaf2ec319462e8611ea0cb4511",
+      "sha256": "7dab3181e1f451160e4ff7e158ba98f7d36d778811be3828d7571731e857e927",
       "explicitDomains": [
         "governance-build-release"
       ],

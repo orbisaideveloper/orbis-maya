@@ -18,6 +18,27 @@ release_spec.loader.exec_module(release)
 MANIFEST = '''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.orbisaideveloper.astro" android:versionCode="1"><application android:allowBackup="false" android:usesCleartextTraffic="false"><activity-alias android:name=".AuthReturn" android:enabled="false"/></application></manifest>'''
 
 class InternalQa(unittest.TestCase):
+    def test_live_maya_gateway_guard_agrees_with_signed_workflow_and_offline_policy(self):
+        root = pathlib.Path(__file__).resolve().parents[1]
+        gradle = (root / 'android/app/build.gradle').read_text()
+        validator = (root / 'scripts/validate-live-auth-config.mjs').read_text()
+        workflow = (root / '.github/workflows/internal-signed.yml').read_text()
+        offline = gradle.split('it.name == "preInternalQaBuild"', 1)[1].split('it.name == "preInternalAuthBuild"', 1)[0]
+        live = gradle.split('it.name == "preInternalAuthBuild"', 1)[1].split("tasks.register('writeAstroSonarClasspath')", 1)[0]
+        gateway = 'https://orbis-foundation.onrender.com/api/maya/request'
+        self.assertIn(f'System.getenv("VITE_MAYA_GATEWAY_URL") != "{gateway}"', live)
+        self.assertIn(f"env.VITE_MAYA_GATEWAY_URL==='{gateway}'", validator)
+        self.assertIn(f"'live-auth' && '{gateway}' || ''", workflow)
+        denied = re.search(r'\[([^\]]+)\]\.any', live)
+        self.assertIsNotNone(denied)
+        self.assertEqual(set(re.findall(r'"(VITE_[A-Z_]+)"', denied.group(1))),
+                         {'VITE_MAYA_RESPONSE_REPORTS', 'VITE_ASTRO_LINK_HOST',
+                          'VITE_MAYA_DESIGN_WORKSPACE', 'VITE_MAYA_PUBLISHED_URL',
+                          'VITE_MAYA_PUBLISHED_REVISION'})
+        self.assertIn('"VITE_MAYA_GATEWAY_URL"', offline)
+        self.assertIn('Internal QA requires offline-only configuration', offline)
+        self.assertIn('Release blocked: see docs/ANDROID-READINESS.md', gradle)
+
     def test_debug_identity_uses_stable_development_properties(self):
         root = pathlib.Path(__file__).resolve().parents[1]
         gradle = (root / 'android/app/build.gradle').read_text()

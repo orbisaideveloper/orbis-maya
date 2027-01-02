@@ -173,3 +173,16 @@ the workflow additionally checks retained artifact codes and V5 baseline.
 Actual AAB manifest is decoded with the existing pinned AGP bundletool,
 and both code and name must match the supplied inputs. Existing key and
 signed payload parity checks remain unchanged. No automatic publication.
+
+
+### AA-D080 — exact Foundation endpoint for live Internal candidate (2 January 2027 IST)
+
+Signed V8 run 53289690793/job165031083899 failed before signing at
+preInternalAuthBuild: the already-approved, exact Foundation Maya gateway
+passed the JavaScript validator but the older native guard denied any URL.
+Require that one exact HTTPS endpoint in live-auth and reject missing or other
+URLs. Offline Internal QA continues to reject all gateway URLs; production
+release remains blocked. Other existing identity/configuration denials and
+public-key validation remain unchanged. No new provider, key, permission,
+version code or application feature is introduced. Cross-layer regression
+must pass, followed by exact green Main and independent Internal signed build.

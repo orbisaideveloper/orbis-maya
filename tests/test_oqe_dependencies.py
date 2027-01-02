@@ -100,6 +100,8 @@ class DependencyTests(unittest.TestCase):
             self.assertTrue(all(c[1]["GRADLE_USER_HOME"] != "/stale/cache" for c in calls))
             self.assertTrue(all(c[1]["VITE_SUPABASE_ANON_KEY"] == "" for c in calls[:3]))
             self.assertEqual(calls[-1][1]["VITE_SUPABASE_ANON_KEY"], dep.AUTH_FIXTURE["VITE_SUPABASE_ANON_KEY"])
+            self.assertTrue(all(c[1]["VITE_MAYA_GATEWAY_URL"] == "" for c in calls[:3]))
+            self.assertEqual(calls[-1][1]["VITE_MAYA_GATEWAY_URL"], "https://orbis-foundation.onrender.com/api/maya/request")
             self.assertIn("--dependency-verification", calls[2][0])
             self.assertIn("strict", calls[2][0])
             self.assertIn(":app:oqeResolveTestPlatformMetadata", calls[2][0])
