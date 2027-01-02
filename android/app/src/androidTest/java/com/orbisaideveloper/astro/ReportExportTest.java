@@ -242,9 +242,13 @@ public class ReportExportTest {
         assertEquals(5,calls[0]);
         PrintDocumentAdapter broken = new PrintDocumentAdapter() {
             @Override public void onLayout(PrintAttributes oldAttrs, PrintAttributes newAttrs,
-                CancellationSignal signal, LayoutResultCallback callback, Bundle extras) { }
+                CancellationSignal signal, LayoutResultCallback callback, Bundle extras) {
+                    throw new AssertionError("This finish-only fixture must not be laid out");
+                }
             @Override public void onWrite(PageRange[] pages, ParcelFileDescriptor dest,
-                CancellationSignal signal, WriteResultCallback callback) { }
+                CancellationSignal signal, WriteResultCallback callback) {
+                    throw new AssertionError("This finish-only fixture must not write");
+                }
             @Override public void onFinish() { throw new IllegalStateException("fixture finish failure"); }
         };
         ReportPrintAdapter failing = new ReportPrintAdapter(broken, () -> calls[0]++);

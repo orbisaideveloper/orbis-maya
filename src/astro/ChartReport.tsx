@@ -98,7 +98,14 @@ export default function ChartReport({chart,profile,house=null,onHouseClose}:Read
  },[active,selectedRows])
  async function copy(){try{const text=chartText(selectedRows());await navigator.clipboard.writeText(text);setStatus(c.copied)}catch{setStatus(c.failed)}}
  async function excel(){try{const data=selectedRows();if(android){setStatus(await nativeSave(workbookBytes(data),fileName+'.xlsx','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet')?saved:'')}else{downloadWorkbook(data,fileName);setStatus(started)}}catch{setStatus(c.exportFailed)}}
- async function pdf(){try{const data=selectedRows();if(android)await nativePrint(reportHtml(data,locale,title),fileName);else printReport(data,locale,title);setStatus(c.pdfHint)}catch{setStatus(c.exportFailed)}}
+ async function pdf(){
+  try{
+   const data=selectedRows()
+   if(android){await nativePrint(reportHtml(data,locale,title),fileName)}
+   else{printReport(data,locale,title)}
+   setStatus(c.pdfHint)
+  }catch{setStatus(c.exportFailed)}
+ }
  const actions={bn:{save:'রিপোর্ট সেভ',print:'প্রিন্ট',share:'রিপোর্ট শেয়ার',pdf:'PDF সেভ',full:'পূর্ণ রিপোর্ট কপি'},en:{save:'Save report',print:'Print',share:'Share report',pdf:'Save PDF',full:'Copy full report'},hi:{save:'रिपोर्ट सहेजें',print:'प्रिंट',share:'रिपोर्ट शेयर',pdf:'PDF सहेजें',full:'पूर्ण रिपोर्ट कॉपी'}}[locale]
  async function save(){try{const content=chartText(selectedRows());if(android){setStatus(await nativeSave(new TextEncoder().encode(content).buffer,fileName+'.txt','text/plain')?saved:'')}else{const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download=fileName+'.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus(started)}}catch{setStatus(c.exportFailed)}}
  async function share(){

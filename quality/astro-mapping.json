@@ -445,7 +445,7 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "1c385365b74a479d997ff655a177f54cc454bbe46634c89763e3661bc67fd367"
+      "sha256": "f65ab9493c37a2648e026ef90fedf3d489480714a9572419bb3eff0dccada194"
     },
     {
       "path": "docs/QUALITY-GATES.md",
@@ -835,7 +835,7 @@
     {
       "path": "src/astro/ChartReport.tsx",
       "domain": "birth-chart",
-      "sha256": "015fed912cb292c3cca33761783f3e1b971ab43fa377e8635e64eed9efc2c94a"
+      "sha256": "6cfececb16c70dfb0a5522d65932160a677c15f9ade9de1e7739669b26db94b8"
     },
     {
       "path": "src/astro/chartTime.ts",
@@ -1755,7 +1755,7 @@
     {
       "id": "src/astro/ChartReport.tsx:a902a3707eb756dd:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 121,
+      "line": 128,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1769,7 +1769,7 @@
     {
       "id": "src/astro/ChartReport.tsx:5c41e98b6188fd07:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 121,
+      "line": 128,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1782,7 +1782,7 @@
     {
       "id": "src/astro/ChartReport.tsx:90eb848a3643ae19:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 126,
+      "line": 133,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1796,7 +1796,7 @@
     {
       "id": "src/astro/ChartReport.tsx:dd5d3f814a4ed755:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 126,
+      "line": 133,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1811,7 +1811,7 @@
     {
       "id": "src/astro/ChartReport.tsx:1144f06c1921794e:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 126,
+      "line": 133,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1826,7 +1826,7 @@
     {
       "id": "src/astro/ChartReport.tsx:6dc7993d6459e0c2:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 126,
+      "line": 133,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1840,7 +1840,7 @@
     {
       "id": "src/astro/ChartReport.tsx:ffbaafa6f1041afb:2",
       "file": "src/astro/ChartReport.tsx",
-      "line": 127,
+      "line": 134,
       "tag": "summary",
       "domain": "birth-chart",
       "attributes": [],
@@ -1849,7 +1849,7 @@
     {
       "id": "src/astro/ChartReport.tsx:2a5d2d75fbd38362:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 127,
+      "line": 134,
       "tag": "textarea",
       "domain": "birth-chart",
       "attributes": [
@@ -1863,7 +1863,7 @@
     {
       "id": "src/astro/ChartReport.tsx:e0100dc5743c173d:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 129,
+      "line": 136,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1877,7 +1877,7 @@
     {
       "id": "src/astro/ChartReport.tsx:f41e84cfcd11b416:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 130,
+      "line": 137,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1891,7 +1891,7 @@
     {
       "id": "src/astro/ChartReport.tsx:a6b65f1833687b1a:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 131,
+      "line": 138,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1905,7 +1905,7 @@
     {
       "id": "src/astro/ChartReport.tsx:e962f5e3f2ca6db8:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 132,
+      "line": 139,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1919,7 +1919,7 @@
     {
       "id": "src/astro/ChartReport.tsx:346ca841f55bba4c:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 133,
+      "line": 140,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -1933,7 +1933,7 @@
     {
       "id": "src/astro/ChartReport.tsx:6fce6790d15c43cc:1",
       "file": "src/astro/ChartReport.tsx",
-      "line": 134,
+      "line": 141,
       "tag": "button",
       "domain": "birth-chart",
       "attributes": [
@@ -4276,7 +4276,7 @@
     },
     {
       "path": "android/app/src/androidTest/java/com/orbisaideveloper/astro/ReportExportTest.java",
-      "sha256": "8d127fc072ab8dc4e56eaa351b36ef8ea8045b33c1995234990b35296b78b02b",
+      "sha256": "10a724772dd5ca8397e0e190e70d77bda4247703db48f199a640683ca654705d",
       "explicitDomains": [
         "android-native"
       ],
