@@ -101,7 +101,7 @@ AI does not replace calculation.
 
 ## 8. Release architecture
 
-Development begins locally in Termux.
+Development begins in a verified local Termux or authorized Cloud working tree, under the owner-approved 2027-01-02 workflow.
 
 Maya uses a single active Git branch:
 

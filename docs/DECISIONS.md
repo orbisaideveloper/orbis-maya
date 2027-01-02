@@ -74,17 +74,17 @@ Maya does not create a second independent admin dashboard.
 
 ORBIS Admin remains the central owner/control plane.
 
-## D-011 — Termux-controlled source workflow
+## D-011 — Owner-controlled Termux or Cloud source workflow
 **Status: LOCKED**
 
-After the one-time initial docs bootstrap, source changes entering Maya Git history originate from the owner's Android Termux checkout.
+Owner-approved revision 2027-01-02 16:14 IST supersedes the 2026-09-30 Termux-only restriction. Implementation may originate from the owner’s Termux checkout or an authorized Cloud working tree based on current Main. After reviewed local verification and explicit owner approval, commit/push through either path, verifying exact parent/tree, non-force ref update and remote readback. All quality, security and separate release/deploy authorizations remain unchanged.
 
 ## D-012 — Single-branch main workflow
 **Status: LOCKED**
 
 Maya uses `main` as its single active Git branch.
 
-Implementation happens first in the owner's local working tree.
+Implementation happens first in the owner’s Termux or authorized Cloud working tree.
 
 After local server/manual checks where applicable, automated local verification and explicit owner approval, the verified commit is pushed directly to `main`.
 
@@ -129,7 +129,7 @@ Expected identity, to verify after import:
 ## D-016 — Quality model
 **Status: LOCKED**
 
-Maya adopts the strict quality posture used by ORBIS Admin, combined with the simpler owner-controlled Termux workflow used successfully in other ORBIS work.
+Maya adopts the strict quality posture used by ORBIS Admin, combined with the owner-controlled Termux or authorized Cloud workflow used successfully in other ORBIS work.
 
 No production code begins before the quality foundation is defined and Sonar isolation is verified.
 

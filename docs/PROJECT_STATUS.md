@@ -698,3 +698,28 @@ distinct. Publish only the authorized Internal AAB after exact final green.
 
 ### AA-D078 — Quality #44 Sonar remediation (2 January 2027 IST)
 Main ac3614bcc99119d31a48fca2a9f7a46ff57ec631, run 53264331973, exact source recovery and Android, software 100% coverage, mobile E2E and local gates passed. Sonar security rating B due S8475 raw UI selection flowing to browser storage, plus five maintainability findings. Resolve by persisting the canonical account-local matched ID, not the event string; assert foreign/forged IDs leave storage unchanged. Use semantic output for daily statuses with existing layout class, match React state setter name, brace chat time parsing, and equivalent solar-event while loop. No numeric change, new provider, dependency, security rule, certification threshold, release workflow or product scope change. Full local and hosted certification required.
+
+
+### AA-D080 — Astro V8 and owner-authorized Cloud workflow (2 January 2027 IST)
+
+Main baseline 0a29e50a238a2aaea66efd6ed20683f270b2165b, tree
+cb633b4296c52ee4a70f228c704a2bef73c57c11. All preceding approved Astro
+UI, Panchanga, Maya endpoint and voice draft changes already reside on Main.
+Quality #46 attempt 2 passed native instrumentation/coverage, 1133 software
+tests, mapping, PWA and local gates but failed one retired Settings header
+selector. The same source recovered from verified CI evidence, with only the
+localized E2E selector/assertions and generated mapping corrected, passed
+39/39 local browser tests. Hosted exact-lock certification remains required.
+
+Foundation Main a4fcf5fc766789beae0d94fad7bb284cacec96a8, CI #547 green;
+approved Render deployment dep-dcscnbnlot8c739l6iu0 live; one synthetic
+Hindi natal-aspect question verified against its actual chart, HTTP 200.
+
+Owner at 16:14 IST explicitly approved updating AGENTS.md and allowing the
+Cloud path as well as Termux, reviewing current local history against Main and
+publishing one coherent verified batch. D-011 and all active workflow docs
+now reflect this. No quality/security gate, application logic or dependency
+changed in this repair. Verify mapping and exact non-force Main push; monitor
+CI until green, then separately build the authorized signed Astro Internal
+AAB from the exact green SHA. Do not release to Closed/production or modify
+Admin, Khata, customer data or Sync v2.

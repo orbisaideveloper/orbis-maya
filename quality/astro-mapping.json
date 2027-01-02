@@ -35,7 +35,7 @@
     {
       "path": "AGENTS.md",
       "domain": "governance-build-release",
-      "sha256": "0f363513770031149d52012cbac8d3a9af9aadcb9debc2de63843ee339284567"
+      "sha256": "c2060afa21f5a87f95b98f5789e9fd3e95fcb205857a69e6f2f5292235299fb1"
     },
     {
       "path": "android/.gitignore",
@@ -330,7 +330,7 @@
     {
       "path": "docs/ARCHITECTURE.md",
       "domain": "governance-build-release",
-      "sha256": "7720f99de81d13136fc8fbcc8971b0d3934fbfb1659709c75220f04c1dd06217"
+      "sha256": "6a04a695b1698c7693ef34b8b23407dbc1f121ae013bb9b48ee8edd8ac762197"
     },
     {
       "path": "docs/ASTRO-DESIGN-SYSTEM.md",
@@ -365,7 +365,7 @@
     {
       "path": "docs/DECISIONS.md",
       "domain": "governance-build-release",
-      "sha256": "a19d4edb3ad49bb1ffe7ebebd8ebe53aa5958201b3f525f0c61ada486ac4fc5c"
+      "sha256": "b6ce2318d3fc7527eee6e97f4bb3efed98ac0c05a7017352ca59735e14862b93"
     },
     {
       "path": "docs/DREAM-INPUT.md",
@@ -395,7 +395,7 @@
     {
       "path": "docs/LOCAL_DEVELOPMENT.md",
       "domain": "governance-build-release",
-      "sha256": "6fd047c64b7f097b013c2573af61df50256366177e914e30e3577948570f8ce5"
+      "sha256": "50ad0f1edc80cdc2a7aa0abcd7575699001263c0943a6ef30cacd505603984ce"
     },
     {
       "path": "docs/LOCAL-HISTORY.md",
@@ -430,7 +430,7 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "255ddd339844d0a2136c96f7511c9fd12f26c62d4194115cc69b9c8de1274fcd"
+      "sha256": "dcf55d5eb2ce2e38b8c3b9ba12f3789b9d3da713b12510190a4e4aee6ccef7fc"
     },
     {
       "path": "docs/QUALITY-GATES.md",
@@ -450,12 +450,12 @@
     {
       "path": "docs/SONAR-RUNBOOK.md",
       "domain": "governance-build-release",
-      "sha256": "9bfa674f061e440903368063c7c1b5a5be7bef44e2aca9f0e073ff8e25a6011b"
+      "sha256": "4e1554b0b761ca6631b4c13ea68c5993b3299e6543e603bd2f13fea451f8eedc"
     },
     {
       "path": "docs/TERMUX-WORKFLOW.md",
       "domain": "governance-build-release",
-      "sha256": "8b0f9e6a1c58dc10ea6b8d7d85de48e6babf904a2099939c46f449be62653242"
+      "sha256": "8167a413cf6fc258e524b01c38cb5616aad3774a9c9eb788310a9ed218a90893"
     },
     {
       "path": "docs/THEME.md",
@@ -630,7 +630,7 @@
     {
       "path": "README.md",
       "domain": "governance-build-release",
-      "sha256": "235749e3a68ab7acbfb6121a8e3f51cd6dc8b49a21e3ce5f1a82065dd8473bdf"
+      "sha256": "ca0bce22f6fc730301d8b702f5b0a06ef01f2d83119ec58c2efb9d884ba79e6c"
     },
     {
       "path": "scripts/android-assets.mjs",
@@ -4316,7 +4316,7 @@
     },
     {
       "path": "e2e/maya-auth.spec.ts",
-      "sha256": "96676d55551f2088a12c017473dc75a5368a8a72fa504bc4a964ed7b82ac1a54",
+      "sha256": "24cfeb18300ac65eb0bdeb7135898ba54e7a318693a3a7a18139b2482cd65b7f",
       "explicitDomains": [
         "central-auth-association",
         "dream-analysis",

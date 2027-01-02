@@ -57,7 +57,7 @@ Do not install Java/Sonar CLI in Termux or Ubuntu merely to duplicate the GitHub
 2. Run local server/manual checks when applicable.
 3. Run the complete applicable local quality certification.
 4. Obtain explicit owner approval.
-5. Commit and push `main` from Termux.
+5. Commit and push the exact verified tree to `main` from Termux or authorized Cloud; verify the expected head and use non-force publication.
 6. GitHub Actions runs the repository quality gates.
 7. SonarQube Cloud analyzes `main` and waits for the Quality Gate.
 8. The strict Sonar verifier checks the required Maya quality targets.
@@ -72,9 +72,9 @@ It must fail closed when required Sonar configuration is absent.
 
 Do not silently skip Sonar on the `main` release path.
 
-A red GitHub Actions or Sonar result blocks release/deployment eligibility but does not trigger history rewriting. Fixes originate locally in Termux as new verified commits.
+A red GitHub Actions or Sonar result blocks release/deployment eligibility but does not trigger history rewriting. Fixes originate in Termux or an authorized Cloud working tree as new verified commits.
 
-The workflow takes the strongest useful parts of ORBIS Admin's strict gate while preserving Maya's owner-controlled Termux release workflow.
+The workflow takes the strongest useful parts of ORBIS Admin's strict gate while preserving Maya's owner-controlled Termux or authorized Cloud release workflow.
 
 ## 8. Python test source accounting
 

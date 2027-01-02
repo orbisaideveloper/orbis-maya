@@ -63,11 +63,11 @@ Initial Maya product areas:
 
 ## Git and release model
 
-After this one-time owner-approved documentation bootstrap, repository source changes are made from the owner's Android Termux checkout.
+The owner-approved 2027-01-02 workflow permits both Android Termux and authorized Cloud working trees; the initial documentation bootstrap is historical. Review exact current Main and local changes first, verify locally, obtain explicit approval and publish only the exact reviewed commit using a non-force update.
 
 Expected flow:
 
-**Termux local work → targeted checks → local preview → final verification → owner approval → Termux commit/push → GitHub Actions + SonarQube Cloud → fix until green → separately authorized release/deployment**
+**Termux or authorized Cloud local work → targeted checks → local preview where applicable → local verification → owner approval → exact non-force commit/push → GitHub Actions + SonarQube Cloud → fix until green → separately authorized release/deployment**
 
 Branch policy:
 

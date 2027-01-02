@@ -40,23 +40,22 @@ Do not create implicit cross-product database coupling.
 
 Do not duplicate central identity/accounting administration. Owner-approved Maya design/release-preview workspace belongs in this product; real release execution remains authorized server-side.
 
-## 4. Permanent Termux workflow
+## 4. Owner-approved Termux or Cloud workflow
 
-The owner develops from Android Termux.
+Termux remains an available owner development environment. The owner explicitly superseded the Termux-only restriction on 2027-01-02 (16:14 IST): authorized Cloud execution is an equally valid development and push path. The initial 2026-09-30 docs bootstrap remains historical context.
 
-The initial docs-only GitHub bootstrap on 2026-09-30 is a one-time owner-approved exception used to establish the repository baseline before the first local clone.
+For either path:
 
-After that bootstrap:
-
-- repository source changes entering Git history originate from the owner's local Termux checkout;
-- remote tools may inspect, audit and report;
-- do not silently mutate Maya repository files through GitHub web/connector paths;
+- implement in a verified working tree (Termux or authorized Cloud) based on the current exact Main SHA;
+- inspect current Main, existing local history and pending changes; reconcile only reviewed, relevant work, never overwrite or discard unknown owner changes;
+- after applicable local verification and explicit owner approval, authorized Cloud Git or GitHub connector operations may publish the exact reviewed commit/tree; no silent remote mutations;
+- verify the remote parent, tree and branch head; use a non-force update and stop if the expected head changed;
 - do not push, merge, publish or deploy without explicit owner approval;
 - never force-push or rewrite history without explicit authorization for the exact recovery action.
 
 Expected path:
 
-Termux local change → targeted checks → preview → final certification → owner approval → Termux commit/push → GitHub Actions/Sonar → repair until green → separately authorized release/deployment.
+Verified Termux or Cloud local change → targeted checks → preview where applicable → local verification → owner approval → one coherent non-force Main push → GitHub Actions/Sonar → repair until green → separately authorized release/deployment.
 
 ## 5. Branch model
 
@@ -76,9 +75,9 @@ Do not introduce PR Preview or staging by default. Add either only when the owne
 
 Primary environment:
 
-- Android Termux for Git/source workflow and compatible local development.
+- Android Termux or authorized Cloud Linux for Git/source workflow and compatible local development.
 - Ubuntu `proot-distro` for standard-Linux/glibc-dependent tooling.
-- evidence-producing or long commands write timestamped reports to `$HOME/storage/downloads/`.
+- evidence-producing or long commands preserve timestamped reports in Termux Downloads or the corresponding private Cloud evidence location, with verified Drive handoff.
 
 Inspect shared tools before installing/upgrading anything. Do not break other ORBIS repositories by replacing working shared tooling.
 

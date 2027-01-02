@@ -2,9 +2,7 @@
 
 Owner workflow, 2026-10-08 (Asia/Kolkata).
 
-Develop and preview from the owner's Termux checkout, using localhost. The owner
-runs all application tests and shares reports; assistant prepares guarded patches
-and reviews results. Keep existing servers alive. Check tracked PID, cwd and port
+Develop and preview from the owner's Termux checkout or an authorized Cloud working tree, using localhost. The owner or authorized assistant executes applicable checks and preserves evidence; inspect the exact Main baseline and pending local changes before preparing a coherent, owner-approved push. Keep existing servers alive. Check tracked PID, cwd and port
 before any server restart; never kill by process-name wildcard. Do not reinstall
 shared tooling by default. Do not silently use production credentials or bypass
 identity/authorization to make a local chat work.
@@ -13,7 +11,7 @@ Run checks with visible foreground stage output. Store working output as
 `.running`, publish a timestamped final `.txt` under `~/storage/downloads` after
 all invoked work exits. Preserve real failure status; a command receipt or health
 response does not prove application tests or AI generation succeeded. A separate
-Termux session keeps existing dev servers running and available for phone preview.
+Termux session keeps existing dev servers running and available for phone preview. Cloud checks preserve equivalent timestamped private evidence and verified Drive handoff.
 
 Persistent report command (available in this repository):
 
@@ -23,7 +21,7 @@ bash scripts/orbis-local-report.sh lint npm run lint
 ```
 
 Run targeted tests for each coherent change; use the repository's complete Linux
-certification before push. Do not weaken coverage, lint, duplicate or security
+certification before push, in Ubuntu/proot or authorized Cloud Linux. Do not weaken coverage, lint, duplicate or security
 gates. Existing Ubuntu/proot tooling is used for Linux-only checks. Remote
 GitHub Actions/Sonar verifies the pushed main commit; deploy only after required
 remote gates pass and deployment is authorized. No automatic commit/push/deploy

@@ -1,12 +1,8 @@
-# Maya Termux Workflow
+# Maya Termux and authorized Cloud workflow
 
 ## 1. Primary rule
 
-The owner's Android Termux checkout is the normal write source for Maya.
-
-The initial docs-only GitHub bootstrap on 2026-09-30 is a one-time owner-approved exception before the first local clone.
-
-After the first clone, source changes entering Git history originate from Termux.
+The owner may develop from Android Termux or an authorized Cloud working tree. The 2026-09-30 bootstrap is historical; the owner superseded the Termux-only restriction on 2027-01-02 (16:14 IST). Both paths require exact current Main baseline, reviewed local diff, applicable local verification, explicit approval, non-force push with expected head, remote readback and CI/Sonar certification. Never overwrite unreviewed owner-local work.
 
 ## 2. Expected local path
 
@@ -70,15 +66,17 @@ Do not change another ORBIS repository while working on Maya.
 7. update `docs/PROJECT_STATUS.md`;
 8. when the owner declares work ready, run final certification;
 9. obtain explicit approval;
-10. commit/push from Termux;
+10. commit/push the exact reviewed local tree using Termux or authorized Cloud;
 11. inspect GitHub Actions/Sonar;
-12. fix any failure through Termux and repeat.
+12. diagnose any failure and repair through the chosen authorized environment; no blind retry.
 
 ## 5. Reports
 
 Evidence-producing commands should write timestamped reports to:
 
 `$HOME/storage/downloads/`
+
+For authorized Cloud, retain equivalent timestamped reports privately and update the canonical Drive handoff with verified readback.
 
 Reports should include, where useful:
 
@@ -133,7 +131,7 @@ A failing `main` run is repaired through a new locally verified commit. Do not d
 
 Verified through 2026-10-01:
 
-- native Termux is the canonical Maya Git/source environment;
+- native Termux was the canonical Maya Git/source environment at that historical checkpoint; authorized Cloud is also permitted under the 2027-01-02 owner decision;
 - native Termux Node is available for compatible development work;
 - Ubuntu/proot is installed;
 - Ubuntu is 26.04 LTS on aarch64;
