@@ -8,8 +8,8 @@ import {readFamily} from '../profile/family'
 import {chartFacts,mayaCurrentContext,type ChartFacts,type MayaCurrentContext} from '../astro/mayaContext'
 import {readCurrent} from '../astro/currentReading'
 import type {Locale} from '../i18n'
-import {responseLanguage} from '../dream/record'
-export type Message=Readonly<{id:string;role:'user'|'assistant';text:string;reference?:ResponseReference}>
+export type ProfileChoice=Readonly<{id:string;name:string;relation:string}>
+export type Message=Readonly<{id:string;role:'user'|'assistant';text:string;reference?:ResponseReference;profileChoices?:readonly ProfileChoice[]}>
 type State=Readonly<{messages:readonly Message[];draft:string;busy:boolean;failure:MayaGatewayError['code']|null;storageFailed:boolean;signature:string;personId:string}>
 const sessions=new Map<string,State>(),listeners=new Map<string,Set<()=>void>>(),requests=new Map<string,AbortController>()
 const closedState:State={messages:[],draft:'',busy:false,failure:null,storageFailed:false,signature:'',personId:'self'}
@@ -81,46 +81,45 @@ function publishFailure(user:string,person:string,cause:unknown,stage:string,sig
  console.warn('MAYA_CHAT_FAILURE_STAGE:',stage)
  update(user,person,{failure:cause instanceof MayaGatewayError?cause.code:'network'})
 }
-async function preparedContext(user:string,targetPerson:string,profile:ReturnType<typeof readFamily>['people'][number]['profile'],attachments:readonly Attachment[],evaluation?:number){
+async function preparedContext(user:string,targetPerson:string,profile:ReturnType<typeof readFamily>['people'][number]['profile'],attachments:readonly Attachment[],sentAt:number){
  const chart=attachments.length?undefined:await ensureChart(`user:${user}`,targetPerson,profile)
  const facts=chart?chartFacts(chart):undefined
  let currentContext:MayaCurrentContext|undefined
- // A default current calculation can become unavailable when time data expires.
- // Explicitly selected time must fail clearly, not silently use the wrong instant.
+ // Capture the instant at Send; unavailable current data must not be invented.
  if(chart&&profile.birthLocation){
-  try{currentContext=mayaCurrentContext(await readCurrent(chart,evaluation??Date.now(),profile.birthLocation))}
-  catch{if(evaluation!==undefined)throw new MayaGatewayError('invalid-input')}
+  try{currentContext=mayaCurrentContext(await readCurrent(chart,sentAt,profile.birthLocation))}
+  catch{/* The gateway receives natal facts only, never fabricated current facts. */}
  }
  return {facts,currentContext}
 }
-type SendContext=Readonly<{user:string;person:string;locale:Locale;targetPerson:string;attachments:readonly Attachment[];evaluation?:number;initial:State;k:string;controller:AbortController}>
+type SendContext=Readonly<{user:string;person:string;locale:Locale;targetPerson:string;attachments:readonly Attachment[];sentAt:number;initial:State;k:string;controller:AbortController}>
 function isActive(ctx:SendContext){return !ctx.controller.signal.aborted&&requests.get(ctx.k)===ctx.controller}
 async function executeSend(ctx:SendContext,phase:{stage:string}){
- const {user,person,locale,targetPerson,attachments,evaluation,initial,controller}=ctx
+ const {user,person,locale,targetPerson,attachments,sentAt,initial,controller}=ctx
  const profile=readFamily(`user:${user}`).people.find(p=>p.id===targetPerson)?.profile
  if(!profile)throw new MayaGatewayError('invalid-input')
- const baseSignature=birthSignature(profile),signature=evaluation===undefined?baseSignature:JSON.stringify([baseSignature,evaluation])
+ const signature=birthSignature(profile)
  const next:Message={id:crypto.randomUUID(),role:'user',text:initial.draft.trim()}
  const last=initial.messages.at(-1),full=last?.role==='user'&&last.text===next.text?[...initial.messages]:[...initial.messages,next]
  update(user,person,{messages:full,personId:targetPerson})
  phase.stage='chart-preparation'
- const {facts,currentContext}=await preparedContext(user,targetPerson,profile,attachments,evaluation)
+ const {facts,currentContext}=await preparedContext(user,targetPerson,profile,attachments,sentAt)
  if(!isActive(ctx))return
  const sameContext=initial.signature===signature&&initial.personId===targetPerson
  const messages=modelHistory(sameContext?full:[next],{facts,currentContext})
  phase.stage='gateway'
- const result=await requestReply(user,responseLanguage(next.text,locale),messages,facts,currentContext,attachments,controller.signal)
+ const result=await requestReply(user,locale,messages,facts,currentContext,attachments,controller.signal)
  if(controller.signal.aborted)return
  update(user,person,{messages:[...full,{id:crypto.randomUUID(),role:'assistant',text:result.reply,...(result.reference?{reference:result.reference}:{})}],draft:'',signature})
  return true
 }
-export async function sendChat(user:string,person:string,locale:Locale,targetPerson=person,attachments:readonly Attachment[]=[],evaluation?:number){
+export async function sendChat(user:string,person:string,locale:Locale,targetPerson=person,attachments:readonly Attachment[]=[]){
  if(isAstroDeviceFenced(user))return
  const k=key(user,person),initial=read(user,person);if(requests.has(k)||!initial.draft.trim())return
- const controller=new AbortController();requests.set(k,controller);update(user,person,{busy:true,failure:null})
+ const sentAt=Date.now(),controller=new AbortController();requests.set(k,controller);update(user,person,{busy:true,failure:null})
  const auth=authClient?.auth.onAuthStateChange((_event,session)=>{if(session?.user.id!==user)controller.abort()})
  const phase={stage:'profile'}
- try{return await executeSend({user,person,locale,targetPerson,attachments,evaluation,initial,k,controller},phase)}
+ try{return await executeSend({user,person,locale,targetPerson,attachments,sentAt,initial,k,controller},phase)}
  catch(cause){publishFailure(user,person,cause,phase.stage,controller.signal)}
  finally{auth?.data.subscription.unsubscribe();if(requests.get(k)===controller){
    requests.delete(k)
@@ -128,7 +127,7 @@ export async function sendChat(user:string,person:string,locale:Locale,targetPer
  }}
 }
 
-export function addClarification(user:string,thread:string,reply:string){const s=read(user,thread);update(user,thread,{messages:[...s.messages,{id:crypto.randomUUID(),role:'user',text:s.draft},{id:crypto.randomUUID(),role:'assistant',text:reply}],draft:''})}
+export function addClarification(user:string,thread:string,reply:string,profileChoices?:readonly ProfileChoice[]){const s=read(user,thread);update(user,thread,{messages:[...s.messages,{id:crypto.randomUUID(),role:'user',text:s.draft},{id:crypto.randomUUID(),role:'assistant',text:reply,...(profileChoices?{profileChoices}:{})}],draft:''})}
 
 export function quiesceAstroChats(user:string){
  const prefix=`orbis-maya-chat-v1:${encodeURIComponent(user)}:`

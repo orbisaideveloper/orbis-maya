@@ -437,10 +437,11 @@ test('personal daily reading, separate Panchanga and Maya contextual question sh
  },{sessionValue:session(),id:user.id,profile:{name:'Calendar fixture',birthDate:'2000-01-01',birthTime:'09:30',birthPlace:'Kolkata',birthLocation:{label:'Kolkata',latitude:22.57,longitude:88.36,timezone:'Asia/Kolkata'}}})
  await page.route('https://maya-auth.invalid/**',route=>route.request().url().endsWith('/user')?route.fulfill({json:user}):route.abort())
  let captured:Record<string,unknown>|null=null
+ let responseLocale:string|undefined
  await page.route('https://maya-gateway.invalid/api/maya/request',async route=>{
   const headers={'Access-Control-Allow-Origin':'http://127.0.0.1:4174','Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Authorization, Content-Type'}
   if(route.request().method()==='OPTIONS')return route.fulfill({status:204,headers})
-  const body=route.request().postDataJSON();captured=body.input
+  const body=route.request().postDataJSON();captured=body.input;responseLocale=body.language
   return route.fulfill({headers,json:{version:'maya.v1',success:true,capability:body.capability,language:body.language,result:{reply:'Contextual response fixture'}}})
  })
  await page.goto('/#/astro')
@@ -472,9 +473,16 @@ test('personal daily reading, separate Panchanga and Maya contextual question sh
  await page.goto('/#/chat')
  await expect(page.locator('.astro-universe-header')).toBeVisible()
  await expect(page.locator('.astro-universe-shell')).toBeVisible()
+ await expect(page.locator('input[type=datetime-local]')).toHaveCount(0)
+ await page.locator('.lang-toggle').click();await page.getByRole('button',{name:'বাংলা',exact:true}).click()
  await page.getByRole('textbox').fill('My current career and dasha?')
- await page.getByRole('button',{name:'Send',exact:true}).click()
+ await page.getByRole('button',{name:'পাঠান',exact:true}).click()
  await expect(page.getByText('Contextual response fixture')).toBeVisible({timeout:20000})
+ expect(responseLocale).toBe('bn')
+ await expect(page.locator('.chat-panel')).toHaveCSS('border-top-width','0px')
+ await expect(page.locator('.chat-message[data-role=user]')).toHaveCSS('align-self','flex-end')
+ await expect(page.locator('.chat-message[data-role=assistant]')).toHaveCSS('align-self','flex-start')
+ await expect(page.getByText('AI উত্তর নিয়ে অভিযোগ',{exact:true})).toHaveCount(0)
  expect(captured).toMatchObject({chart:{engine:'NASA JPL DE440s + IAU 2006/2000A'},currentContext:{version:'parashara-samhita-v1'}})
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true)
 })

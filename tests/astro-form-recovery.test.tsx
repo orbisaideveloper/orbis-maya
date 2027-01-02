@@ -12,7 +12,7 @@ vi.mock('../src/profile/PersonPicker',()=>({default:()=>null}))
 vi.mock('../src/astro/savedChart',()=>({readSavedChart:mock.read,saveChart:mock.saveChart}))
 vi.mock('../src/design/Kundli',()=>({default:({chart,onHouseSelect}:{chart:unknown;onHouseSelect?:(house:number)=>void})=><button onClick={()=>onHouseSelect?.(5)}>{chart?'Calculated chart':'Pending chart'}</button>}))
 vi.mock('../src/astro/BirthLocationField',()=>({default:({onChange}:{onChange:(place:string,location?:typeof location)=>void})=><button type="button" onClick={()=>onChange('Other')}>Remove selected location</button>}))
-vi.mock('../src/astro/ChartReport',()=>({default:({house,onHouseClose,onImport}:{house:number|null;onHouseClose:()=>void;onImport:(profile:Profile)=>Promise<void>})=><div><span>Selected house: {String(house)}</span><button onClick={onHouseClose}>Close house</button><button onClick={()=>{void onImport({...initial,name:'Imported'}).catch(mock.house)}}>Import valid birth</button><button onClick={()=>{void onImport({...initial,birthLocation:undefined}).catch(mock.house)}}>Import without location</button></div>}))
+vi.mock('../src/astro/ChartReport',()=>({default:({house,onHouseClose}:{house:number|null;onHouseClose:()=>void})=><div><span>Selected house: {String(house)}</span><button onClick={onHouseClose}>Close house</button></div>}))
 beforeEach(()=>{setLocale('en');mock.scope='user:alice';mock.initial={...initial};mock.read.mockReset().mockReturnValue(null);mock.savePerson.mockReset();mock.saveChart.mockReset();mock.house.mockReset();mock.addPerson.mockReset();mock.count=1})
 afterEach(()=>{cleanup();vi.restoreAllMocks()})
 function save(){fireEvent.click(screen.getByRole('button',{name:'Save and calculate chart'}))}
@@ -43,11 +43,12 @@ it.each(['date','time','storage'])('reports %s failure without displaying an unv
  expect(screen.getByText('Pending chart')).toBeTruthy();expect(screen.queryByText('private storage detail')).toBeNull()
 })
 it('disables saving without account scope',()=>{mock.scope=null;render(<AstroPanel/>);expect(screen.getByRole('button',{name:'Save and calculate chart'})).toBeDisabled();expect(screen.getByRole('status').textContent).toContain('Sign in')})
-it('imports by recalculating birth inputs and rejects imports without a location',async()=>{
+it('updates a saved profile only through the editable birth form and fresh calculation',async()=>{
  render(<AstroPanel/>);save();await screen.findByText(/Birth details saved. UTC/,{}, {timeout:10000})
- fireEvent.click(screen.getByText('Import valid birth'));await waitFor(()=>expect(mock.savePerson).toHaveBeenCalledWith('user:alice','self',{...initial,name:'Imported'},'self'))
- expect(screen.getByText('Imported')).toBeInTheDocument()
- fireEvent.click(screen.getByText('Import without location'));await waitFor(()=>expect(mock.house).toHaveBeenCalled());expect(mock.house.mock.calls[0][0].message).toBe('INVALID')
+ fireEvent.click(screen.getByRole('button',{name:'Edit birth details'}))
+ fireEvent.change(screen.getByLabelText('Name'),{target:{value:'Edited profile'}})
+ save();await waitFor(()=>expect(mock.savePerson).toHaveBeenCalledWith('user:alice','self',{...initial,name:'Edited profile'},'self'))
+ expect(screen.getByText('Edited profile')).toBeInTheDocument()
 })
 it.each(['bn','hi'] as const)('localizes the calculation action in %s',async locale=>{
  setLocale(locale);render(<AstroPanel/>);fireEvent.submit(document.querySelector('form')!)

@@ -66,13 +66,13 @@
 .astro-report-popup.astro-report-screen{background:#fff;color:#193b76;border:0;padding-top:0}
 .astro-report-popup>header.astro-universe-compact{padding:max(30px,env(safe-area-inset-top)) 12px 8px;min-height:88px;border:0}
 .astro-universe-compact button{background:#193b76a6;color:white;border:1px solid #e7edfa77}
-.astro-report-popup .report-chat-content article{border-color:#d8e0ed;background:white}
+.astro-report-popup .report-chat-content article{border:0;border-radius:0;padding:0;background:transparent}
 .astro-report-popup .report-table th,.astro-report-popup .report-table td{border-color:#d8e0ed}
-.astro-report-popup .report-actions button{color:#193b76;background:#f4f7fc;border-color:#d8e0ed}
-.astro-period-list{display:grid;gap:6px}.astro-period-list button{display:grid;gap:4px;text-align:left;border:1px solid #d8e0ed;border-radius:10px;padding:10px;background:white;color:#193b76}
-.astro-period-list button[aria-pressed=true]{background:#edf2fa;border-color:#193b76}
+.astro-report-popup .report-actions button{color:#193b76;background:transparent;border:0;box-shadow:none;padding:6px;min-width:44px;min-height:44px}.astro-report-popup .report-actions .maya-icon{width:21px;height:21px}.report-popup-footer .report-actions{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0}.astro-explanation-row strong,.astro-explanation-row span{display:block}.astro-explanation-row strong{margin-bottom:3px;font-size:14px}.astro-explanation-row span+span{margin-top:3px}
+.astro-period-list{display:grid;gap:6px}.astro-period-list button{display:grid;gap:4px;text-align:left;border:0;border-radius:0;padding:10px 0;background:white;color:#193b76}
+.astro-period-list button[aria-pressed=true]{font-weight:750;color:#193b76;background:#edf2fa}
 .astro-period-list small{font-size:11px;color:#526789}
-.astro-period-reading{margin:12px 0;padding:12px;border-inline-start:3px solid #193b76;background:#f4f7fc;border-radius:8px;overflow-wrap:anywhere}.astro-period-reading h5{font-size:15px;margin:0 0 8px}.astro-reading-footer{display:block;font-size:12px;color:#526789;margin:16px 0;line-height:1.6}
+.astro-period-reading{margin:12px 0 20px;padding:0;overflow-wrap:anywhere}.astro-period-reading h5{font-size:15px;margin:0 0 8px}.astro-reading-footer{display:block;font-size:12px;color:#526789;margin:16px 0;line-height:1.6}
 @media(max-width:340px){.astro-chart-grid{grid-template-columns:1fr}.astro-chart-facts{display:grid;grid-template-columns:1fr 1fr}.astro-person-picker button{max-width:100px}}
 
 .astro-daily-screen{padding:12px;min-width:0;color:#193b76}

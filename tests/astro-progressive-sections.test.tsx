@@ -123,3 +123,11 @@ it('selects all three periods and resets lower selections when parent or profile
  view.rerender(<DashaDetails chart={other} profile={{...profile,birthDate:'1999-04-02'}} locale="en"/>)
  expect(choices()[0][0]).toHaveAttribute('aria-pressed','true')
 })
+
+it('does not claim current-period interpretation outside its supported timeline',async()=>{
+ setLocale('en')
+ vi.spyOn(calculator,'calculateSkyAt').mockResolvedValue({...chart,utc:'2300-01-01T00:00:00.000Z'})
+ render(<TransitDetails chart={chart} locale="en" profile={profile}/>)
+ await screen.findByText(/Transit time \(UTC\)/)
+ expect(screen.getByText(extraCopy.en.unavailable)).toBeInTheDocument()
+})

@@ -122,7 +122,8 @@
         "src/design/AstroPanel.tsx",
         "src/design/Kundli.tsx",
         "tests/fixtures/precision-de441-reference.json",
-        "tests/fixtures/precision-kernel-reference.json"
+        "tests/fixtures/precision-kernel-reference.json",
+        "src/astro/ReadingRows.tsx"
       ],
       "tests": [
         "tests/astro-calculation.test.ts",
@@ -153,7 +154,9 @@
         "src/ChatScreen.tsx",
         "src/chat/",
         "src/design/ChatComposer.tsx",
-        "src/design/speech-text.ts"
+        "src/design/speech-text.ts",
+        "src/design/speech-session.ts",
+        "src/design/useDictation.ts"
       ],
       "tests": [
         "tests/chat-runtime.test.tsx",
@@ -165,7 +168,8 @@
         "tests/attachment-picker.test.tsx",
         "tests/speech-text.test.ts",
         "tests/voice-error-boundaries.test.tsx",
-        "tests/voice-locale-stop-recovery.test.tsx"
+        "tests/voice-locale-stop-recovery.test.tsx",
+        "tests/android-speech.test.tsx"
       ],
       "contract": "Bounded authenticated transport, attachments/voice, no pending write after logout or fence."
     },
@@ -236,7 +240,8 @@
         "android/app/src/test/java/com/orbisaideveloper/astro/OrbisGoogleIdentityTest.java",
         "android/app/src/androidTest/java/com/orbisaideveloper/astro/InstalledTest.java",
         "android/app/src/androidTest/java/com/orbisaideveloper/astro/GoogleIdentityTest.java",
-        "android/app/src/androidTest/java/com/orbisaideveloper/astro/NativeCoverageTest.java"
+        "android/app/src/androidTest/java/com/orbisaideveloper/astro/NativeCoverageTest.java",
+        "android/app/src/androidTest/java/com/orbisaideveloper/astro/SpeechInputTest.java"
       ],
       "contract": "Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; capture allowed by default; physical device and signed publishing separately required."
     },

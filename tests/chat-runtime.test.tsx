@@ -17,3 +17,7 @@ it('keeps Send disabled without a configured gateway and shows no invented answe
  mock.configured=false;render(<ChatScreen userId="alice"/>);fireEvent.change(screen.getByRole('textbox'),{target:{value:'hello'}})
  expect(screen.getByRole('button',{name:'পাঠান'})).toBeDisabled();expect(mock.request).not.toHaveBeenCalled()
 })
+
+it.each([['bn','পাঠান'],['hi','भेजें'],['en','Send']] as const)('uses selected %s language even when the question is English',async(locale,label)=>{
+ setLocale(locale);render(<ChatScreen userId={'language-'+locale}/>);fireEvent.change(screen.getByRole('textbox'),{target:{value:'Hello Maya'}});fireEvent.click(screen.getByRole('button',{name:label}));await screen.findByText('এটি একটি বাস্তব gateway response fixture।');expect(mock.request.mock.calls[0][0].language).toBe(locale)
+})

@@ -38,8 +38,6 @@ function BirthForm({scope,personId,relation,initial}:Readonly<{scope:string|null
  const resultChart=editing?null:chart
  const calculateLabel={bn:'সংরক্ষণ ও কুণ্ডলী গণনা করুন',hi:'सहेजें और कुंडली गणना करें',en:'Save and calculate chart'}[locale]
  const closeHouse=useCallback(()=>setReportHouse(null),[])
- async function importBirth(next:Profile){if(!scope||!next.birthLocation){throw new Error('INVALID')}
- const {calculatePreciseChart}=await import('../astro/calculate');const result=await calculatePreciseChart(next.birthDate,next.birthTime,next.birthLocation);savePerson(scope,personId,next,relation);saveChart(scope,personId,next,result);setValue(next);setChart(result);setReportHouse(null);setEditing(false)}
  function update(key:'name'|'birthDate'|'birthTime',next:string){setValue({...value,[key]:next});setStatus('');setChart(null)}
  async function save(){setBusy(true);setChart(null);setReportHouse(null);try{
   if(!scope||!validLocation(value.birthLocation)||!value.birthDate||!value.birthTime)throw new Error('INVALID')
@@ -57,7 +55,7 @@ function BirthForm({scope,personId,relation,initial}:Readonly<{scope:string|null
   <output className="status-message">{status||(!scope?label.login:'')}</output></form>}
   {resultChart&&status&&<output className="status-message astro-saved-announcement">{status}</output>}
   {(!editing||!chart)&&<ChartOverview chart={chart} locale={locale} title={label.chart} pending={label.pending} calculated={calculatedLabel} onHouseSelect={setReportHouse}/>}
-  {resultChart&&<><DashaSummary chart={resultChart}/><ChartReport chart={resultChart} profile={value} house={reportHouse} onHouseClose={closeHouse} onImport={importBirth}/>
+  {resultChart&&<><DashaSummary chart={resultChart}/><ChartReport chart={resultChart} profile={value} house={reportHouse} onHouseClose={closeHouse}/>
   <details className="chart-method"><summary>{methodLabel}</summary><p>{resultChart.engine} · {resultChart.method}</p><p>UTC: {resultChart.utc} · Ayanamsa: {resultChart.ayanamsa.toFixed(4)}° · Ascendant: {resultChart.ascendant.toFixed(4)}°</p><p>{methodNote}</p></details></>}
 
  </section>

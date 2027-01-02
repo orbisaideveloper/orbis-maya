@@ -9,7 +9,8 @@ import {fullSignAspects,navamshaSign,saturnMoonPhase,transitHouses} from './calc
 import {CurrentResult} from './CurrentDetails'
 import {useEvaluationTime} from './useCurrentReading'
 import {currentReading} from './currentReading'
-import {houseExplanation,interpretationCopy,periodReading,periodContext} from './interpretation'
+import {houseExplanation,interpretationCopy,periodReading} from './interpretation'
+import ReadingRows from './ReadingRows'
 
 function natalPeriods(chart:BirthChart,now:number){
  const moon=chart.planets.find(p=>p.id==='Moon')
@@ -35,12 +36,10 @@ function PeriodButtons({periods,selected,onSelect,locale,timezone,detail}:Readon
  return <div className="astro-period-list">{periods.map((p,i)=><Fragment key={p.startMs}><button type="button" aria-pressed={selected===i} onClick={()=>onSelect(i)}><strong>{planetName(p.lord,locale)}</strong><small>{formatPeriod(p,locale,timezone)}</small></button>{selected===i&&detail}</Fragment>)}</div>
 }
 function SelectedPeriod({chart,period,locale,level,timezone,parents}:Readonly<{chart:BirthChart;period:DashaPeriod;locale:ReportLocale;level:string;timezone:string;parents:readonly DashaPeriod['lord'][]}>){
- const context=periodContext(chart,parents,locale)
  return <section className="astro-period-reading" aria-label={level}>
  <h5>{planetName(period.lord,locale)} · {level}</h5>
  <p>{formatPeriod(period,locale,timezone)}</p>
- {context.length>0&&<p>{interpretationCopy[locale].context} {context.join(' · ')}</p>}
- {periodReading(chart,period.lord,locale).map(row=><p key={JSON.stringify(row)}>{row.join(' · ')}</p>)}
+ <ReadingRows rows={periodReading(chart,period.lord,locale,parents)}/>
  </section>
 }
 function selectedIndex(periods:readonly DashaPeriod[],explicit:number|null,current:DashaPeriod|undefined){
@@ -107,5 +106,5 @@ function TransitCurrent({chart,sky,timezone}:Readonly<{chart:BirthChart;sky:Birt
 const lifeHouses=[[5,9],[10,6],[2,11,12],[7],[4],[1,3,8]]
 export function LifeDetails({chart,locale}:Readonly<{chart:BirthChart;locale:ReportLocale}>){
  const c=extraCopy[locale]
- return <><p>{c.lifeLimit}</p>{lifeHouses.map((houses,i)=><details key={c.life[i]}><summary>{c.life[i]}</summary>{houses.map(h=><section key={h}>{houseExplanation(chart,h,locale).map(row=><p key={JSON.stringify(row)}>{row.join(' · ')}</p>)}</section>)}</details>)}</>
+ return <><p>{c.lifeLimit}</p>{lifeHouses.map((houses,i)=><details key={c.life[i]}><summary>{c.life[i]}</summary>{houses.map(h=><section key={h}><ReadingRows rows={houseExplanation(chart,h,locale)}/></section>)}</details>)}</>
 }

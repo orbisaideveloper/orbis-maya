@@ -12,3 +12,9 @@ it('does not attempt a turn anchor if the DOM question is missing',()=>{
  vi.spyOn(HTMLElement.prototype,'querySelectorAll').mockImplementation(function(this:HTMLElement,selector:string){if(selector==='[data-question-id]')return original.call(this,'[data-no-such-question]');return original.call(this,selector)})
  const view=render(<ChatComposer messages={[{id:'q',role:'user',text:'question'}]}/>);expect((view.container.querySelector('.chat-conversation') as HTMLElement).scrollTop).toBe(0)
 })
+
+it('keeps the report control out of the transcript until Dislike, with opposite message roles',()=>{
+ const view=render(<ChatComposer messages={[{id:'q',role:'user',text:'Question'},{id:'a',role:'assistant',text:'Answer'}]}/>)
+ expect(view.container.querySelector('[data-role="user"]')).toHaveTextContent('Question');expect(view.container.querySelector('[data-role="assistant"]')).toHaveTextContent('Answer')
+ expect(screen.queryByText('Report AI response')).toBeNull();fireEvent.click(screen.getByRole('button',{name:'Dislike'}));expect(screen.getByText('Report AI response')).toBeInTheDocument();fireEvent.click(screen.getByRole('button',{name:'Like'}));expect(screen.queryByText('Report AI response')).toBeNull()
+})

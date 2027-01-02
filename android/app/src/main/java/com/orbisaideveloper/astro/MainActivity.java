@@ -14,7 +14,10 @@ public class MainActivity extends BridgeActivity {
     }
 
     static void registerIdentity(String buildType, java.util.function.Consumer<Class<? extends com.getcapacitor.Plugin>> register) {
-        if (!"internalQa".equals(buildType)) register.accept(OrbisGoogleIdentity.class);
+        if (!"internalQa".equals(buildType)) {
+            register.accept(OrbisGoogleIdentity.class);
+            register.accept(OrbisSpeechInput.class);
+        }
     }
 
     void configureBridge(Bridge candidate) {

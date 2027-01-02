@@ -26,9 +26,12 @@ if not output.startswith(identity) or "targetSdkVersion:'36'" not in output or "
     raise SystemExit("Wrong application identity, debug flag or target")
 if "application-label:'Astro Kundli'" not in output:
     raise SystemExit("Wrong public application label")
+if "uses-permission: name='android.permission.RECORD_AUDIO'" not in output:
+    raise SystemExit("Microphone permission missing")
 for line in output.splitlines():
     if line.startswith("uses-permission:") and line.split("'")[1] not in {
         "android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.RECORD_AUDIO",
         "com.orbisaideveloper.astro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
     }:
         raise SystemExit("Unexpected permission: " + line)

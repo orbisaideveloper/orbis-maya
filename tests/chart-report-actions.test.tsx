@@ -4,13 +4,14 @@ import ChartReport from '../src/astro/ChartReport'
 import {calculateChart} from '../src/astro/calculate'
 import {chartRows,chartText,reportCopy} from '../src/astro/chartReport'
 import {setLocale} from '../src/i18n'
-const exports=vi.hoisted(()=>({excel:vi.fn(),print:vi.fn()}))
+const exports=vi.hoisted(()=>({excel:vi.fn(),print:vi.fn(),shareAndroid:vi.fn(),android:false}))
+vi.mock('../src/android',()=>({get android(){return exports.android},shareAndroid:exports.shareAndroid}))
 vi.mock('../src/astro/exportChart',()=>({downloadWorkbook:exports.excel,printReport:exports.print}))
 const profile={name:'Owner',birthDate:'1986-05-10',birthTime:'00:05',birthPlace:'Krishnanagar',birthLocation:{label:'Krishnanagar',latitude:23.40576,longitude:88.49073,timezone:'Asia/Kolkata'}}
 const chart=calculateChart(profile.birthDate,profile.birthTime,profile.birthLocation)
 const write=vi.fn()
 beforeEach(()=>{
- setLocale('bn');vi.clearAllMocks();exports.excel.mockReset();exports.print.mockReset();write.mockReset().mockResolvedValue(undefined)
+ setLocale('bn');exports.android=false;Object.defineProperty(navigator,'share',{configurable:true,value:undefined});vi.clearAllMocks();exports.excel.mockReset();exports.print.mockReset();write.mockReset().mockResolvedValue(undefined)
  vi.spyOn(history,'back').mockImplementation(()=>{})
  Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:write}})
  history.replaceState(null,'',location.href)
@@ -29,17 +30,17 @@ it.each(['পূর্ণ রিপোর্ট','গ্রহের বিব�
 })
 it('copies and exports the full report from any section',async()=>{
  open('অ্যাপ সম্পর্কে ও গণনার পদ্ধতি');const rows=chartRows(chart,profile,'bn')
- fireEvent.click(screen.getByRole('button',{name:'পূর্ণ রিপোর্ট · রিপোর্ট কপি'}));await screen.findByText('রিপোর্ট কপি হয়েছে।')
+ fireEvent.click(screen.getByRole('button',{name:'পূর্ণ রিপোর্ট কপি'}));await screen.findByText('রিপোর্ট কপি হয়েছে।')
  expect(write).toHaveBeenCalledWith(chartText(rows))
  fireEvent.click(screen.getByRole('button',{name:'Excel ডাউনলোড'}));expect(exports.excel).toHaveBeenCalledWith(rows)
- fireEvent.click(screen.getAllByRole('button',{name:'PDF সেভ / প্রিন্ট'})[1]);expect(exports.print).toHaveBeenCalledWith(rows,'bn')
+ fireEvent.click(screen.getByRole('button',{name:'PDF সেভ',exact:true}));expect(exports.print).toHaveBeenCalledWith(rows,'bn')
  expect(screen.getByRole('status')).toHaveTextContent('Save as PDF')
 })
 it('shows recovery text when clipboard or export fails',async()=>{
  write.mockRejectedValue(new Error('CLIPBOARD'));open()
  fireEvent.click(screen.getByRole('button',{name:'রিপোর্ট কপি',exact:true}));expect(await screen.findByRole('status')).toHaveTextContent('কপি করা যায়নি')
  exports.excel.mockImplementation(()=>{throw new Error('EXCEL')});fireEvent.click(screen.getByRole('button',{name:'Excel ডাউনলোড'}));expect(screen.getByRole('status')).toHaveTextContent('এক্সপোর্ট করা যায়নি')
- exports.print.mockImplementation(()=>{throw new Error('PRINT')});fireEvent.click(screen.getAllByRole('button',{name:'PDF সেভ / প্রিন্ট'})[0]);expect(screen.getByRole('status')).toHaveTextContent('এক্সপোর্ট করা যায়নি')
+ exports.print.mockImplementation(()=>{throw new Error('PRINT')});fireEvent.click(screen.getByRole('button',{name:'PDF সেভ / প্রিন্ট',exact:true}));expect(screen.getByRole('status')).toHaveTextContent('এক্সপোর্ট করা যায়নি')
 })
 it.each([3,5])('shows only selected-house facts and toggles feedback: house %s',(house)=>{
  const close=vi.fn();render(<ChartReport chart={chart} profile={profile} house={house} onHouseClose={close}/>)
@@ -53,38 +54,31 @@ it.each([3,5])('shows only selected-house facts and toggles feedback: house %s',
 it.each(['en','hi'] as const)('localizes the report dialog in %s',(locale)=>{
  setLocale(locale);open(locale==='en'?'Full report':'पूर्ण रिपोर्ट');expect(screen.getByRole('button',{name:reportCopy[locale].copy,exact:true})).toBeInTheDocument()
 })
-function choose(view:ReturnType<typeof render>,content:string,size?:number){
- const file=Object.assign(new File([content],'birth.json',{type:'application/json'}),{text:async()=>content})
- if(size!==undefined)Object.defineProperty(file,'size',{value:size})
- fireEvent.change(view.container.ownerDocument.querySelector('.report-popup-footer input')!,{target:{files:[file]}})
-}
-it('imports only validated birth fields and requires fresh calculation',async()=>{
- const onImport=vi.fn().mockResolvedValue(undefined),close=vi.fn();const view=open('পূর্ণ রিপোর্ট',{onImport,onHouseClose:close})
- choose(view,JSON.stringify({format:'orbis-astro-birth-v1',birth:{...profile,extra:'ignored'},calculation:{fabricated:true}}))
- expect(await screen.findByRole('status')).toHaveTextContent('নতুন গণনা হয়েছে')
- expect(onImport).toHaveBeenCalledWith(profile);expect(close).toHaveBeenCalledOnce();expect(screen.queryByRole('dialog')).toBeNull()
+it('does not expose birth JSON import/export or a hidden file input',()=>{
+ open();expect(screen.queryByRole('button',{name:/JSON|import/i})).toBeNull()
+ expect(document.querySelector('input[type=file]')).toBeNull()
 })
-it.each([
- ['large','{}',65537],['syntax','broken',undefined],['null','null',undefined],['primitive','42',undefined],
- ['wrong format',JSON.stringify({format:'other',birth:profile}),undefined],
- ['missing birth',JSON.stringify({format:'orbis-astro-birth-v1'}),undefined],
- ['invalid date',JSON.stringify({format:'orbis-astro-birth-v1',birth:{...profile,birthDate:'bad'}}),undefined],
- ['missing location',JSON.stringify({format:'orbis-astro-birth-v1',birth:{...profile,birthLocation:undefined}}),undefined],
- ['missing date',JSON.stringify({format:'orbis-astro-birth-v1',birth:{...profile,birthDate:''}}),undefined],
- ['missing time',JSON.stringify({format:'orbis-astro-birth-v1',birth:{...profile,birthTime:''}}),undefined],
-] as const)('rejects unsafe birth imports: %s',async(_name,content,size)=>{
- void _name;const onImport=vi.fn();const view=open('পূর্ণ রিপোর্ট',{onImport});choose(view,content,size)
- expect(await screen.findByRole('status')).toHaveTextContent('Import করা যায়নি');expect(onImport).not.toHaveBeenCalled()
+it('saves plain report text and releases its object URL',()=>{
+ vi.useFakeTimers();const create=vi.fn().mockReturnValue('blob:report'),revoke=vi.fn();vi.stubGlobal('URL',Object.assign(class extends URL {},{createObjectURL:create,revokeObjectURL:revoke}))
+ const click=vi.spyOn(HTMLAnchorElement.prototype,'click').mockImplementation(()=>{});open();fireEvent.click(screen.getByRole('button',{name:'রিপোর্ট সেভ'}))
+ expect(create).toHaveBeenCalledWith(expect.any(Blob));expect(create.mock.calls[0][0].type).toContain('text/plain');expect(click).toHaveBeenCalledOnce();expect(document.querySelector('a[download]')).toBeNull()
+ vi.advanceTimersByTime(1000);expect(revoke).toHaveBeenCalledWith('blob:report')
+ create.mockImplementation(()=>{throw new Error('SAVE')});fireEvent.click(screen.getByRole('button',{name:'রিপোর্ট সেভ'}));expect(screen.getByRole('status')).toHaveTextContent('এক্সপোর্ট করা যায়নি')
 })
-it('handles import calculation failure and a cancelled file chooser',async()=>{
- const onImport=vi.fn().mockRejectedValue(new Error('CALCULATION'));const view=open('পূর্ণ রিপোর্ট',{onImport})
- const input=document.querySelector('.report-popup-footer input')!;fireEvent.change(input,{target:{files:[]}});expect(onImport).not.toHaveBeenCalled()
- const click=vi.spyOn(input as HTMLInputElement,'click');fireEvent.click(screen.getByRole('button',{name:'জন্মতথ্য import ↑'}));expect(click).toHaveBeenCalledOnce()
- choose(view,JSON.stringify({format:'orbis-astro-birth-v1',birth:profile}));expect(await screen.findByRole('status')).toHaveTextContent('Import করা যায়নি')
+it('offers a separate print icon',()=>{
+ open();fireEvent.click(screen.getByRole('button',{name:'প্রিন্ট',exact:true}));expect(exports.print).toHaveBeenCalledWith(chartRows(chart,profile,'bn'),'bn')
 })
-it('exports a JSON file and releases its object URL',()=>{
- vi.useFakeTimers();const create=vi.fn().mockReturnValue('blob:birth'),revoke=vi.fn();vi.stubGlobal('URL',Object.assign(class extends URL {},{createObjectURL:create,revokeObjectURL:revoke}))
- vi.spyOn(HTMLAnchorElement.prototype,'click').mockImplementation(()=>{});open();fireEvent.click(screen.getByRole('button',{name:'JSON ↓'}))
- expect(create).toHaveBeenCalledWith(expect.any(Blob));expect(document.querySelector('a[download]')).toBeNull()
- vi.advanceTimersByTime(1000);expect(revoke).toHaveBeenCalledWith('blob:birth')
+it('shares the complete report with the device share sheet, browser share, or clipboard fallback',async()=>{
+ const rows=chartText(chartRows(chart,profile,'bn')),share=vi.fn().mockResolvedValue(undefined)
+ Object.defineProperty(navigator,'share',{configurable:true,value:share});open()
+ const button=screen.getByRole('button',{name:'রিপোর্ট শেয়ার'});fireEvent.click(button);expect(share).toHaveBeenCalledWith({title:'Astro Kundli',text:rows})
+ exports.android=true;fireEvent.click(button);expect(exports.shareAndroid).toHaveBeenCalledWith(rows)
+ exports.android=false;Object.defineProperty(navigator,'share',{configurable:true,value:undefined});fireEvent.click(button);expect(await screen.findByRole('status')).toHaveTextContent('রিপোর্ট কপি হয়েছে')
+ Object.defineProperty(navigator,'share',{configurable:true,value:vi.fn().mockRejectedValue(new Error('SHARE'))});fireEvent.click(button);expect(await screen.findByText('এক্সপোর্ট করা যায়নি। আবার চেষ্টা করুন।')).toBeInTheDocument()
+})
+
+it('keeps the copy confirmation visible after closing the report',async()=>{
+ open();fireEvent.click(screen.getByRole('button',{name:'পূর্ণ রিপোর্ট কপি'}));await screen.findByText('রিপোর্ট কপি হয়েছে।')
+ fireEvent.click(screen.getByRole('button',{name:'ফিরুন'}));expect(screen.queryByRole('dialog')).toBeNull()
+ expect(screen.getByRole('status')).toHaveTextContent('রিপোর্ট কপি হয়েছে')
 })

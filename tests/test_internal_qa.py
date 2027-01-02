@@ -68,7 +68,8 @@ class InternalQa(unittest.TestCase):
             valid = 'astroDevVersionCode=5\nastroDevVersionName=0.1.4\n'
             properties.write_text(valid)
             badging = ("package: name='com.orbisaideveloper.astro' versionCode='5' versionName='0.1.4' "
-                       "targetSdkVersion:'36' application-debuggable application-label:'Astro Kundli'")
+                       "targetSdkVersion:'36' application-debuggable application-label:'Astro Kundli'\n"
+                       "uses-permission: name='android.permission.RECORD_AUDIO'")
             with mock.patch.dict(os.environ, {'ANDROID_HOME': str(root)}), \
                  mock.patch('subprocess.check_output', return_value=badging), \
                  mock.patch('subprocess.run') as verify:
@@ -155,6 +156,7 @@ class InternalQa(unittest.TestCase):
             MANIFEST.replace('usesCleartextTraffic="false"', 'usesCleartextTraffic="true"'),
             MANIFEST.replace('<application ', '<uses-permission android:name="android.permission.INTERNET"/><application '),
             MANIFEST.replace('<application ', '<uses-permission android:name="com.google.android.gms.permission.AD_ID"/><application '),
+            MANIFEST.replace('<application ', '<uses-permission android:name="android.permission.RECORD_AUDIO"/><application '),
             MANIFEST.replace('enabled="false"', 'enabled="true"'),
             MANIFEST.replace('<activity-alias android:name=".AuthReturn" android:enabled="false"/>', ''),
         ]
@@ -172,12 +174,12 @@ class InternalQa(unittest.TestCase):
             path.write_text(MANIFEST)
             with self.assertRaises(ValueError):
                 qa.manifest_check(path, live=True)
-            live = MANIFEST.replace('<application ', '<uses-permission android:name="android.permission.INTERNET"/><application ')
+            live = MANIFEST.replace('<application ', '<uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.RECORD_AUDIO"/><application ')
             path.write_text(live)
             self.assertEqual(qa.manifest_check(path, live=True), '1')
             with self.assertRaises(ValueError):
                 qa.manifest_check(path)
-            for mutation in [live.replace('allowBackup="false"', 'allowBackup="true"'), live.replace('enabled="false"', 'enabled="true"'), live.replace('<application ', '<uses-permission android:name="com.google.android.gms.permission.AD_ID"/><application ')]:
+            for mutation in [live.replace('<uses-permission android:name="android.permission.RECORD_AUDIO"/>', ''), live.replace('allowBackup="false"', 'allowBackup="true"'), live.replace('enabled="false"', 'enabled="true"'), live.replace('<application ', '<uses-permission android:name="com.google.android.gms.permission.AD_ID"/><application ')]:
                 path.write_text(mutation)
                 with self.assertRaises(ValueError):
                     qa.manifest_check(path, live=True)

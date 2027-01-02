@@ -109,9 +109,27 @@ test('Kundli result, eight menus and detailed reports remain usable in three lan
    await button.click();await expect(button).toHaveAttribute('aria-pressed','true')
    await expect(periodLists.nth(level).locator('.astro-period-reading')).toContainText(await button.locator('strong').innerText())
   }
+  const positive=lang==='English'?'Possible supportive expression':lang==='हिन्दी'?'अनुकूल संभावनाएँ':'ভালো সম্ভাবনা'
+  const challenge=lang==='English'?'Possible challenges':lang==='हिन्दी'?'संभावित चुनौतियाँ':'সম্ভাব্য অসুবিধা'
+  const selected=periodLists.nth(2).locator('.astro-period-reading')
+  await expect(selected.getByText(positive,{exact:true}).first()).toBeVisible()
+  await expect(selected.getByText(challenge,{exact:true}).first()).toBeVisible()
+  expect(await selected.evaluate(el=>getComputedStyle(el).borderInlineStartWidth)).toBe('0px')
+  expect(await report.locator('article').evaluate(el=>getComputedStyle(el).borderTopWidth)).toBe('0px')
+  const actions=report.locator('.report-popup-footer button')
+  await expect(actions).toHaveCount(6)
+  await expect(report.locator('.report-popup-footer svg')).toHaveCount(6)
+  expect(await actions.first().evaluate(el=>getComputedStyle(el).borderTopWidth)).toBe('0px')
+  await expect(report.locator('input[type=file]')).toHaveCount(0)
   await expect(report.locator('.astro-reading-footer')).toBeVisible()
   expect(await report.evaluate(el=>el.scrollWidth<=innerWidth+1)).toBe(true)
 
+  await report.locator('header button').click();await expect(report).toHaveCount(0)
+  await page.locator('.report-heading-list button').nth(6).click()
+  await expect(report).toBeVisible()
+  await report.locator('.report-chat-content details summary').first().click()
+  await expect(report.getByText(positive,{exact:true}).first()).toBeVisible()
+  await expect(report.getByText(challenge,{exact:true}).first()).toBeVisible()
   await report.locator('header button').click();await expect(report).toHaveCount(0)
  }
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)

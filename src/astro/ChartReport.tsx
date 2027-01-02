@@ -1,12 +1,13 @@
 import {explanationRows,houseExplanation,interpretationCopy,methodologyRows} from './interpretation'
-import { useCallback,useRef,useState } from 'react'
+import { useCallback,useState } from 'react'
 import type { BirthChart } from './calculate'
 import type { Profile } from '../profile/store'
-import { validProfile } from '../profile/store'
-import { validLocation } from './birth'
 import { useLocale } from '../i18n'
 import { chartRows,chartText,planetName,reportCopy,signNames,type ReportLocale } from './chartReport'
 import { downloadWorkbook,printReport } from './exportChart'
+import ReadingRows from './ReadingRows'
+import Icon from '../design/Icon'
+import {android,shareAndroid} from '../android'
 import ReportPopup from './ReportPopup'
 import {extraCopy,nakshatraName} from './extraCopy'
 import {getNakshatra} from './periods'
@@ -58,9 +59,6 @@ function reportPlanets(chart:BirthChart,house:number|null){return house===null?c
 function reportVisibility(house:number|null,mode:Mode|null){
  return {showIdentity:house===null&&(mode==='full'||mode==='method'),showPlanets:house!==null||mode==='full'||mode==='planets',showHouses:house===null&&(mode==='full'||mode==='houses'),showExplanation:house!==null||mode==='houses',showNakshatra:house===null&&mode==='planets'}
 }
-function ReadingRows({rows}:Readonly<{rows:string[][]}>){
- return <>{rows.map(row=><p key={JSON.stringify(row)}>{row.join(' · ')}</p>)}</>
-}
 function HouseReadings({chart,house,locale}:Readonly<{chart:BirthChart;house:number|null;locale:ReportLocale}>){
  const c=interpretationCopy[locale]
  return <section aria-label={c.title}><h3>{c.title}</h3><p>{c.local}</p>
@@ -87,8 +85,8 @@ function ReportDetails({chart,profile,house,mode,locale}:Readonly<{chart:BirthCh
  </>
 }
 
-export default function ChartReport({chart,profile,house=null,onHouseClose,onImport}:Readonly<{chart:BirthChart;profile:Profile;house?:number|null;onHouseClose?:()=>void;onImport?:(profile:Profile)=>Promise<void>}>){
- const locale=useLocale(),c=reportCopy[locale],[mode,setMode]=useState<Mode|null>(null),[status,setStatus]=useState(''),[votes,setVotes]=useState<Record<string,'like'|'dislike'|undefined>>({}),input=useRef<HTMLInputElement>(null)
+export default function ChartReport({chart,profile,house=null,onHouseClose}:Readonly<{chart:BirthChart;profile:Profile;house?:number|null;onHouseClose?:()=>void}>){
+ const locale=useLocale(),c=reportCopy[locale],[mode,setMode]=useState<Mode|null>(null),[status,setStatus]=useState(''),[votes,setVotes]=useState<Record<string,'like'|'dislike'|undefined>>({})
  const back={bn:'ফিরুন',hi:'वापस',en:'Back'}[locale]
  const extra=extraCopy[locale],headingFor=(item:Mode)=>item==='method'?extra.method:extra.sections[menuModes.indexOf(item)]
  const headings=[headingFor('full'),headingFor('planets'),headingFor('houses'),headingFor('method')]
@@ -101,23 +99,25 @@ export default function ChartReport({chart,profile,house=null,onHouseClose,onImp
  async function copy(full=false){try{await navigator.clipboard.writeText(full?chartText(rows):text);setStatus(c.copied)}catch{setStatus(c.failed)}}
  function excel(){try{downloadWorkbook(rows);setStatus('')}catch{setStatus(c.exportFailed)}}
  function pdf(full=false){try{printReport(full?rows:explainedRows,locale);setStatus(c.pdfHint)}catch{setStatus(c.exportFailed)}}
- function json(){const url=URL.createObjectURL(new Blob([JSON.stringify({format:'orbis-astro-birth-v1',birth:profile,calculation:chart},null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download='Orbis-Astro-Birth.json';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}
- async function importFile(file:File){try{
-  if(file.size>65536)throw new Error('SIZE')
-  const data:unknown=JSON.parse(await file.text());if(!data||typeof data!=='object')throw new Error('FORMAT')
-  const record=data as {format?:unknown;birth?:unknown};if(record.format!=='orbis-astro-birth-v1'||!record.birth||typeof record.birth!=='object')throw new Error('FORMAT')
-  const p=record.birth as Profile;if(!validProfile(p)||!validLocation(p.birthLocation)||!p.birthDate||!p.birthTime||!onImport)throw new Error('INVALID')
-  await onImport({name:p.name,birthDate:p.birthDate,birthTime:p.birthTime,birthPlace:p.birthPlace,birthLocation:{label:p.birthLocation.label,latitude:p.birthLocation.latitude,longitude:p.birthLocation.longitude,timezone:p.birthLocation.timezone}});setMode(null);onHouseClose?.();setStatus({bn:'জন্মতথ্য import ও নতুন গণনা হয়েছে।',hi:'जन्म विवरण आयात और नई गणना हुई।',en:'Birth details imported and recalculated.'}[locale])
- }catch{setStatus({bn:'Import করা যায়নি। সঠিক Orbis জন্মতথ্যের JSON ফাইল দিন।',hi:'आयात विफल। सही Orbis जन्म विवरण JSON फ़ाइल दें।',en:'Import failed. Use a valid Orbis birth-details JSON file.'}[locale])}}
- const like={bn:'পছন্দ',hi:'पसंद',en:'Like'}[locale],dislike={bn:'অপছন্দ',hi:'नापसंद',en:'Dislike'}[locale],importLabel={bn:'জন্মতথ্য import',hi:'जन्म विवरण आयात करें',en:'Import birth details'}[locale]
+ const actions={bn:{save:'রিপোর্ট সেভ',print:'প্রিন্ট',share:'রিপোর্ট শেয়ার',pdf:'PDF সেভ',full:'পূর্ণ রিপোর্ট কপি'},en:{save:'Save report',print:'Print',share:'Share report',pdf:'Save PDF',full:'Copy full report'},hi:{save:'रिपोर्ट सहेजें',print:'प्रिंट',share:'रिपोर्ट शेयर',pdf:'PDF सहेजें',full:'पूर्ण रिपोर्ट कॉपी'}}[locale]
+ function save(){try{const url=URL.createObjectURL(new Blob([chartText(rows)],{type:'text/plain;charset=utf-8'})),link=document.createElement('a');link.href=url;link.download='Astro-Kundli-Report.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);setStatus('')}catch{setStatus(c.exportFailed)}}
+ async function share(){try{const content=chartText(rows);if(android)await shareAndroid(content);else if(navigator.share)await navigator.share({title:'Astro Kundli',text:content});else {await copy(true);return}setStatus('')}catch{setStatus(c.exportFailed)}}
+ const like={bn:'পছন্দ',hi:'पसंद',en:'Like'}[locale],dislike={bn:'অপছন্দ',hi:'नापसंद',en:'Dislike'}[locale]
  return <section className="chart-report chart-report-launcher" aria-label={c.title}><h3>{extra.detail}</h3><div className="report-heading-list">{menuModes.map((item,i)=><button key={item} type="button" aria-label={headingFor(item)} onClick={()=>open(item)}><small className="astro-menu-number">{String(i+1).padStart(2,'0')}</small><span><strong>{headingFor(item)}</strong><small>{extra.descriptions[i]}</small></span><span aria-hidden="true">›</span></button>)}</div><button className="astro-method-link" type="button" onClick={()=>open('method')}>{extra.method}</button>{status&&!active&&<output className="status-message">{status}</output>}
  {active&&<ReportPopup title={title} back={back} onDismiss={dismiss}><main className="report-chat-content"><article><h3>{title}</h3>
  {newMode?<><p>{profile.name} · {profile.birthDate} · {profile.birthPlace}</p>
  <ExtraDisplay mode={mode as ExtraMode} chart={chart} profile={profile} locale={locale}/></>:<ReportDetails chart={chart} profile={profile} house={house} mode={mode} locale={locale}/>}
  <small className="astro-reading-footer">{interpretationCopy[locale].footer}</small>
- {!newMode&&<div className="report-actions report-message-actions"><button type="button" aria-label={c.copy} title={c.copy} onClick={()=>{void copy()}}>⧉</button><button type="button" aria-label={like} title={like} aria-pressed={votes[key]==='like'} onClick={()=>setVotes({...votes,[key]:votes[key]==='like'?undefined:'like'})}>👍</button><button type="button" aria-label={dislike} title={dislike} aria-pressed={votes[key]==='dislike'} onClick={()=>setVotes({...votes,[key]:votes[key]==='dislike'?undefined:'dislike'})}>👎</button><button type="button" aria-label={c.pdf} title={c.pdf} onClick={()=>pdf()}>↓</button></div>}
+ {!newMode&&<div className="report-actions report-message-actions"><button type="button" aria-label={c.copy} title={c.copy} onClick={()=>{void copy()}}><Icon name="copy"/></button><button type="button" aria-label={like} title={like} aria-pressed={votes[key]==='like'} onClick={()=>setVotes({...votes,[key]:votes[key]==='like'?undefined:'like'})}><Icon name="like"/></button><button type="button" aria-label={dislike} title={dislike} aria-pressed={votes[key]==='dislike'} onClick={()=>setVotes({...votes,[key]:votes[key]==='dislike'?undefined:'dislike'})}><Icon name="dislike"/></button><button type="button" aria-label={c.pdf} title={c.pdf} onClick={()=>pdf()}><Icon name="download"/></button></div>}
  </article>{!newMode&&<details><summary>{c.text}</summary><textarea readOnly value={text} aria-label={c.text} onFocus={event=>event.currentTarget.select()}/></details>}{status&&<output className="status-message">{status}</output>}</main>
- <footer className="report-popup-footer"><div className="report-actions"><button type="button" onClick={()=>{void copy(true)}}>{headings[0]} · {c.copy}</button><button type="button" onClick={()=>pdf(true)}>{c.pdf}</button><button type="button" onClick={excel}>{c.excel}</button><button type="button" onClick={json}>JSON ↓</button><button type="button" disabled={!onImport} onClick={()=>input.current?.click()}>{importLabel} ↑</button></div> <input ref={input} type="file" accept=".json,application/json" hidden onChange={event=>{const file=event.target.files?.[0];event.target.value='';if(file)void importFile(file)}}/></footer></ReportPopup>}
+ <footer className="report-popup-footer"><div className="report-actions">
+ <button type="button" aria-label={actions.full} title={actions.full} onClick={()=>{void copy(true)}}><Icon name="copy"/></button>
+ <button type="button" aria-label={actions.pdf} title={actions.pdf} onClick={()=>pdf(true)}><Icon name="download"/></button>
+ <button type="button" aria-label={actions.save} title={actions.save} onClick={save}><Icon name="save"/></button>
+ <button type="button" aria-label={actions.print} title={actions.print} onClick={()=>pdf(true)}><Icon name="print"/></button>
+ <button type="button" aria-label={actions.share} title={actions.share} onClick={()=>{void share()}}><Icon name="share"/></button>
+ <button type="button" aria-label={c.excel} title={c.excel} onClick={excel}><Icon name="spreadsheet"/></button>
+ </div></footer></ReportPopup>}
 
  </section>
 }

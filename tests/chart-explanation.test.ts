@@ -24,7 +24,7 @@ it.each(['bn','en','hi'] as const)('keeps provenance in About, and contextual fa
  expect(rows.flat()).toContain(interpretationCopy[locale].houseFocus[9])
  const jupiter=periodReading(chart,'Jupiter',locale),saturn=periodReading(chart,'Saturn',locale)
  expect(jupiter).not.toEqual(saturn)
- expect(jupiter.flat().join(' ')).toContain(interpretationCopy[locale].planetThemes.Jupiter)
+ expect(jupiter.flat().join(' ')).toContain(interpretationCopy[locale].planetPositive.Jupiter)
  expect(periodReading({...chart,planets:[]},'Jupiter',locale).flat()).toContain(interpretationCopy[locale].missingPlacement)
  expect(periodReading(chart,'Rahu',locale).map(row=>row[0])).not.toContain(interpretationCopy[locale].owned)
 })
@@ -38,4 +38,34 @@ it('derives parent-period context from known natal placements and does not inven
  expect(periodContext(chart,['Jupiter','Jupiter','Saturn'],'en')).toHaveLength(2)
  expect(periodContext(chart,['Jupiter'],'en')[0]).toContain('House')
  expect(periodContext({...chart,planets:[]},['Jupiter'],'en')).toEqual(['Jupiter'])
+})
+
+it.each(['bn','hi','en'] as const)('combines all selected dasha lords and actual house links, with balanced interpretations: %s',locale=>{
+ const fixture={...chart,ascendant:0,planets:[
+  {id:'Venus',longitude:100,degree:10,sign:3,house:4,retrograde:false},
+  {id:'Rahu',longitude:40,degree:10,sign:1,house:2,retrograde:false},
+  {id:'Saturn',longitude:190,degree:10,sign:6,house:7,retrograde:false},
+  {id:'Ketu',longitude:220,degree:10,sign:7,house:8,retrograde:false}
+ ]}
+ const copy=interpretationCopy[locale],maha=periodReading(fixture,'Venus',locale),antara=periodReading(fixture,'Rahu',locale,['Venus']),pratyantara=periodReading(fixture,'Saturn',locale,['Venus','Rahu'])
+ expect(maha).not.toEqual(antara);expect(antara).not.toEqual(pratyantara)
+ const positive=pratyantara.filter(row=>row[0]===copy.positive)
+ expect(positive.length).toBeGreaterThan(2)
+ expect(pratyantara.filter(row=>row[0]===copy.caution)).toHaveLength(positive.length)
+ const fourth=pratyantara.find(row=>row[0]===copy.house+' 4: '+copy.topics[3])!
+ expect(fourth.join(' ')).toContain(copy.relationOccupies)
+ expect(fourth.join(' ')).toContain(copy.relationAspects.replace('{from}','7'))
+ expect(fourth.join(' ')).toContain('10.0000°')
+ expect(fourth.join(' ')).not.toContain('undefined')
+ expect(pratyantara.find(row=>row[0]===copy.periodCombination)?.[1]).toContain(' → ')
+ const fifth=houseExplanation(fixture,5,locale)
+ expect(fifth.map(row=>row[0])).toEqual(expect.arrayContaining([copy.meaning,copy.positive,copy.caution]))
+})
+
+it('does not attribute a missing parent dasha lord to an actual natal house',()=>{
+ const partial={...chart,planets:chart.planets.filter(p=>p.id!=='Venus')}
+ const rows=periodReading(partial,'Saturn','en',['Venus'])
+ const relations=rows.flat().filter(value=>value.includes('Traditional links'))
+ expect(relations.length).toBeGreaterThan(0)
+ expect(relations.join(' ')).not.toContain('Venus (')
 })

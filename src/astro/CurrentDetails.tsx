@@ -5,6 +5,7 @@ import type {CurrentReading} from './currentReading'
 import {planetName,signNames,type ReportLocale} from './chartReport'
 import {extraCopy} from './extraCopy'
 import {houseExplanation,interpretationCopy} from './interpretation'
+import ReadingRows from './ReadingRows'
 import copy from './currentCopy.json'
 import {useCurrentReading,useEvaluationTime} from './useCurrentReading'
 
@@ -22,7 +23,7 @@ function HouseCurrent({reading,house,locale}:Readonly<{reading:CurrentReading;ho
  {favorable&&caution&&<p>{c.mixed}</p>}
  {!entry.periodLinks.length&&!entry.transitLinks.length&&<p>{c.empty}</p>}
  <h4>{c.guidance}</h4><p>{interpretationCopy[locale].houseFocus[house-1]}</p>
- <details><summary>{c.why}</summary>{houseExplanation(reading.natal,house,locale).map(row=><p key={JSON.stringify(row)}>{row.join(' · ')}</p>)}</details>
+ <details><summary>{c.why}</summary><ReadingRows rows={houseExplanation(reading.natal,house,locale)}/></details>
  </section>
 }
 export function CurrentResult({reading,timezone,house}:Readonly<{reading:CurrentReading;timezone:string;house?:number}>){

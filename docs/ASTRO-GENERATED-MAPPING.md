@@ -4,27 +4,27 @@ This is a deterministic source inventory, not a claim of 100% product testing. N
 
 ## Inventory
 
-- 284 tracked source/config/asset/governance/document files mapped to one explicit domain.
-- 201 static interactive JSX anchors (dynamic/runtime controls and native interactions require separate acceptance).
+- 288 tracked source/config/asset/governance/document files mapped to one explicit domain.
+- 200 static interactive JSX anchors (dynamic/runtime controls and native interactions require separate acceptance).
 - 9 static API string anchors; computed/template URLs require review against the contract.
 - 25 public configuration references.
-- 130 test files inventoried; 130 domain-linked by explicit reference and/or direct source anchors, 0 unlinked.
+- 132 test files inventoried; 132 domain-linked by explicit reference and/or direct source anchors, 0 unlinked.
 
 ## Domain mapping
 
 | Domain | Files | UI anchors | Linked test files | Safety contract |
 |---|---:|---:|---:|---|
 | shell-navigation | 15 | 24 | 20 | Public preview is not an authenticated route; private navigation requires verified identity. Verified per-user resumable route only on bare launch; explicit recovery/auth links preserved. |
-| locale-theme-visual | 36 | 4 | 61 | Three supported languages, responsive shared Universe hero and status bar contrast; static asset inventory is not pixel parity. Native phone acceptance is separate. |
+| locale-theme-visual | 36 | 4 | 62 | Three supported languages, responsive shared Universe hero and status bar contrast; static asset inventory is not pixel parity. Native phone acceptance is separate. |
 | central-auth-association | 16 | 33 | 38 | Central password and explicit Google exchange, same verified Auth subject and canonical receipt, explicit Astro association only, no AI grant or independent identity. Production issuer and actual signup require staging evidence. |
 | privacy-deletion-fence | 8 | 7 | 13 | Scoped deletion, authenticated status, account write fence, native-only local cleanup after actual completed receipt; no other app or identity erased. |
 | dream-analysis | 5 | 15 | 9 | Validated input, authenticated server response, explicit local save, cancellation and private history. |
-| birth-chart | 36 | 51 | 46 | Deterministic direct pinned JPL DE440s with browser SHA-256 verification, IAU 2006/2000A, reproducible civil-time and documented uncertainty, whole-sign and mean nodes. Independent finite matched-time tests; separate interpretation, actual birth/transit cache identity, report export. Chart-specific traditional house and selected nested-period readings; method provenance separately displayed, no guaranteed outcomes. Separate current personal evaluation and location/date Panchanga (sunrise boundaries, five limbs, source reference), same deterministic chart facts and classical Moon-relative transit context. No total strength or guaranteed result assertion. |
-| chat-attachments-voice | 10 | 25 | 35 | Bounded authenticated transport, attachments/voice, no pending write after logout or fence. |
+| birth-chart | 37 | 51 | 46 | Deterministic direct pinned JPL DE440s with browser SHA-256 verification, IAU 2006/2000A, reproducible civil-time and documented uncertainty, whole-sign and mean nodes. Independent finite matched-time tests; separate interpretation, actual birth/transit cache identity, report export. Chart-specific traditional house and selected nested-period readings; method provenance separately displayed, no guaranteed outcomes. Separate current personal evaluation and location/date Panchanga (sunrise boundaries, five limbs, source reference), same deterministic chart facts and classical Moon-relative transit context. No total strength or guaranteed result assertion. |
+| chat-attachments-voice | 12 | 24 | 36 | Bounded authenticated transport, attachments/voice, no pending write after logout or fence. |
 | ai-gateway-safety-report | 3 | 5 | 19 | Foundation server-only routing, validated receipts/report, explicit consent; actual moderator queue and provider acceptance separate. |
 | history-storage | 4 | 9 | 15 | IndexedDB same-user scope, retention, deletion explicit, no cross-account leakage. |
 | profile-family | 11 | 28 | 30 | Central common profile vs Astro birth slots; stable identity; local photo/profile and scoped writes. |
-| android-native | 58 | 0 | 9 | Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; capture allowed by default; physical device and signed publishing separately required. |
+| android-native | 59 | 0 | 11 | Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; capture allowed by default; physical device and signed publishing separately required. |
 | governance-build-release | 82 | 0 | 8 | Immutable CI pins, tracked dependency lock, build and source recovery, generated map drift check, living documents and fixtures. Approval before push/release; no secrets or data archive. |
 
 ## Cross-repository contract anchors

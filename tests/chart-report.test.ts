@@ -15,7 +15,9 @@ it('includes the complete birth inputs, all nine bodies, all twelve houses and m
   expect(report).toContainEqual([reportCopy[locale].note])
  }
  expect(reportCopy.bn.note).toContain('সর্বজনীন নির্ভুলতার নিশ্চয়তা নয়')
- expect(reportCopy.bn.note).toContain('AI ফলব্যাখ্যা এখনো সংযুক্ত নয়')
+ expect(reportCopy.bn.note).toContain('AI-এর কথোপকথন থেকে এই গণনার রিপোর্টটি আলাদা')
+ expect(reportCopy.en.note).toContain('separate from AI conversation')
+ expect(reportCopy.hi.note).toContain('AI बातचीत से अलग')
  expect(rows.filter(row=>/^([1-9]|1[0-2])$/.test(row[0]||'')).map(row=>row[0])).toEqual(Array.from({length:12},(_,i)=>String(i+1)))
 })
 it('produces an actual OpenXML workbook ZIP and treats all user text as literal cells',()=>{
