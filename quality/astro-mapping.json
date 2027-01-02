@@ -85,7 +85,7 @@
     {
       "path": "android/app/src/main/java/com/orbisaideveloper/astro/OrbisReportExport.java",
       "domain": "android-native",
-      "sha256": "bc72edbb95fafbd0ca11395f637903224910d67df94c51e219c10fbe013bbb44"
+      "sha256": "dd57e2825423a9f9d73fa1d388bc5fc45f260aaa063c4a4c57b85459a5088cb8"
     },
     {
       "path": "android/app/src/main/java/com/orbisaideveloper/astro/OrbisSpeechInput.java",
@@ -445,7 +445,7 @@
     {
       "path": "docs/PROJECT_STATUS.md",
       "domain": "governance-build-release",
-      "sha256": "dd875eaaadd829c413dac3fb31374a01c10bfc99f1ebe5b35fd9bc71b815c419"
+      "sha256": "c49a75dd927b1bb24c5108c76a8aaf7a14321fb864215713222e7aacd2dbd2e8"
     },
     {
       "path": "docs/QUALITY-GATES.md",
@@ -625,7 +625,7 @@
     {
       "path": "scripts/astro-android-coverage.sh",
       "domain": "governance-build-release",
-      "sha256": "58f8a116ccb7c90b4aa97112f8a240c21c4d43111f946c36937e82a3570aaeb1"
+      "sha256": "19197403abffc19cd01721e6131d9e09c063a887490ff8e47990581c2c9d08da"
     },
     {
       "path": "scripts/astro-mapping.mjs",
@@ -660,7 +660,7 @@
     {
       "path": "scripts/check-native-coverage.py",
       "domain": "governance-build-release",
-      "sha256": "61fb98740020596983849eea6e706ee92a672098f89120d5132cef36acae1d26"
+      "sha256": "12d34a659d411c72d185e36a03f92b6ce1a6520d1cbeebb04cf843644143cc05"
     },
     {
       "path": "scripts/maya-local-account.py",
@@ -4276,7 +4276,7 @@
     },
     {
       "path": "android/app/src/androidTest/java/com/orbisaideveloper/astro/ReportExportTest.java",
-      "sha256": "3cc82c0503e3bbf3cbdfd1b336a317e1c0fba075d056db065558da527d78854f",
+      "sha256": "8d127fc072ab8dc4e56eaa351b36ef8ea8045b33c1995234990b35296b78b02b",
       "explicitDomains": [
         "android-native"
       ],
@@ -6312,7 +6312,7 @@
     },
     {
       "path": "tests/test_native_coverage.py",
-      "sha256": "339479deaf8c77918a191af09baf03e56838912d1724e021767ae42ff1d43b0c",
+      "sha256": "7d75bc68a1c7e81dd6763965287117f42cb03b284a99d341b2cfb0785809d18e",
       "explicitDomains": [
         "governance-build-release"
       ],

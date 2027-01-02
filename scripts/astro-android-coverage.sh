@@ -44,8 +44,8 @@ unset fixture_pin
 # closed rather than substituting LCOV or constructing coverage counters.
 report='android/app/build/reports/coverage/androidTest/debug/connected/report.xml'
 [[ -s "$report" ]] || { echo 'Native JaCoCo XML missing' >&2; exit 1; }
-python3 scripts/check-native-coverage.py "$report"
 cp "$report" astro-ci-evidence/native-jacoco.xml
+python3 scripts/check-native-coverage.py "$report"
 classpath=android/app/build/reports/astro-sonar-java-libraries.txt
 [[ -s "$classpath" ]] || { echo 'Java analysis classpath missing' >&2; exit 1; }
 printf 'ASTRO_SONAR_JAVA_LIBRARIES=%s\n' "$(cat "$classpath")" >> "$GITHUB_ENV"

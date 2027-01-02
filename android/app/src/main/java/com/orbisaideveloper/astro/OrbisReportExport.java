@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.print.PrintAttributes;
 import android.print.PrintManager;
+import android.print.PrintJob;
 import android.util.Base64;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -120,9 +121,9 @@ public class OrbisReportExport extends Plugin {
         }
     }
 
-    void systemPrint(String name, android.print.PrintDocumentAdapter adapter) {
+    PrintJob systemPrint(String name, android.print.PrintDocumentAdapter adapter) {
         PrintManager manager = (PrintManager) getActivity().getSystemService(Context.PRINT_SERVICE);
-        java.util.Objects.requireNonNull(manager, "No print service").print(name, adapter, new PrintAttributes.Builder().build());
+        return java.util.Objects.requireNonNull(manager, "No print service").print(name, adapter, new PrintAttributes.Builder().build());
     }
 
     void clearPrint() {

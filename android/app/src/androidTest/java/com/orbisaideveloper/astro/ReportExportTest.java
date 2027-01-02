@@ -10,6 +10,9 @@ import android.os.ParcelFileDescriptor;
 import android.print.PageRange;
 import android.print.PrintAttributes;
 import android.print.PrintDocumentAdapter;
+import android.print.PrintJob;
+import android.print.PrintManager;
+import android.accessibilityservice.AccessibilityService;
 import androidx.activity.result.ActivityResult;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
@@ -115,6 +118,63 @@ public class ReportExportTest {
         }
     }
 
+    @Test public void openedStreamFailuresRejectAndClose() {
+        Uri uri = Uri.parse("content://fixture/report");
+        for (int failureMode : new int[]{0, 1, 2}) {
+            java.util.concurrent.atomic.AtomicBoolean closed = new java.util.concurrent.atomic.AtomicBoolean();
+            OrbisReportExport plugin = new OrbisReportExport() {
+                @Override OutputStream openFile(Uri target) {
+                    return new OutputStream() {
+                        @Override public void write(int value) throws IOException {
+                            if (failureMode != 1) throw new IOException("fixture write failure");
+                        }
+                        @Override public void close() throws IOException {
+                            closed.set(true);
+                            if (failureMode != 0) throw new IOException("fixture close failure");
+                        }
+                    };
+                }
+            };
+            Reply call = save();
+            plugin.saveResult(call, result(Activity.RESULT_OK, uri));
+            assertEquals("Report save failed", call.error);
+            assertNull(call.data);
+            assertTrue(closed.get());
+        }
+    }
+
+    @Test public void systemPrintCreatesAndCancelsRealJob() {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            scenario.onActivity(activity -> {
+                OrbisReportExport plugin = new OrbisReportExport() {
+                    @Override public AppCompatActivity getActivity() { return activity; }
+                };
+                PrintManager manager = (PrintManager) activity.getSystemService(Context.PRINT_SERVICE);
+                assertNotNull(manager);
+                String label = NAME + "-fixture-" + System.nanoTime();
+                PrintDocumentAdapter adapter = new PrintDocumentAdapter() {
+                    @Override public void onLayout(PrintAttributes previous, PrintAttributes next,
+                            CancellationSignal signal, LayoutResultCallback callback, Bundle extras) {
+                        callback.onLayoutCancelled();
+                    }
+                    @Override public void onWrite(PageRange[] pages, ParcelFileDescriptor file,
+                            CancellationSignal signal, WriteResultCallback callback) {
+                        callback.onWriteCancelled();
+                    }
+                };
+                // Call the actual Android print service. Cancel only this fresh fixture
+                // job; it never writes or sends any document to a printer.
+                PrintJob fixture = plugin.systemPrint(label, adapter);
+                assertNotNull("Android created the fixture print job", fixture);
+                assertEquals(label, fixture.getInfo().getLabel());
+                fixture.cancel();
+            });
+            // Dismiss only the system print chooser opened in this isolated emulator test.
+            InstrumentationRegistry.getInstrumentation().getUiAutomation()
+                .performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK);
+        }
+    }
+
     @Test public void isolatedPrintViewAndFailureRecovery() throws Exception {
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
             AtomicReference<OrbisReportExport> instance = new AtomicReference<>();
@@ -123,9 +183,10 @@ public class ReportExportTest {
             scenario.onActivity(activity -> {
                 OrbisReportExport plugin = new OrbisReportExport() {
                     @Override public AppCompatActivity getActivity() { return activity; }
-                    @Override void systemPrint(String name, PrintDocumentAdapter value) {
+                    @Override PrintJob systemPrint(String name, PrintDocumentAdapter value) {
                         assertEquals(NAME, name);
                         adapter.set(value);
+                        return null;
                     }
                 };
                 instance.set(plugin);
@@ -147,7 +208,7 @@ public class ReportExportTest {
                 instance.get().clearPrint();
                 OrbisReportExport broken = new OrbisReportExport() {
                     @Override public AppCompatActivity getActivity() { return activity; }
-                    @Override void systemPrint(String name, PrintDocumentAdapter value) { throw new IllegalStateException("fixture"); }
+                    @Override PrintJob systemPrint(String name, PrintDocumentAdapter value) { throw new IllegalStateException("fixture"); }
                 };
                 broken.print(failure);
             });
@@ -179,5 +240,15 @@ public class ReportExportTest {
         adapter.onWrite(null,null,null,null);
         adapter.onFinish();
         assertEquals(5,calls[0]);
+        PrintDocumentAdapter broken = new PrintDocumentAdapter() {
+            @Override public void onLayout(PrintAttributes oldAttrs, PrintAttributes newAttrs,
+                CancellationSignal signal, LayoutResultCallback callback, Bundle extras) { }
+            @Override public void onWrite(PageRange[] pages, ParcelFileDescriptor dest,
+                CancellationSignal signal, WriteResultCallback callback) { }
+            @Override public void onFinish() { throw new IllegalStateException("fixture finish failure"); }
+        };
+        ReportPrintAdapter failing = new ReportPrintAdapter(broken, () -> calls[0]++);
+        assertThrows(IllegalStateException.class, failing::onFinish);
+        assertEquals(6,calls[0]);
     }
 }

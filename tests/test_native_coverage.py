@@ -36,6 +36,15 @@ class NativeCoverageGateTest(unittest.TestCase):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(f'Native {counter} coverage below 100%', result.stderr)
 
+    def test_failure_identifies_exact_missed_lines_and_branches(self):
+        report = '<report><package name="com/example"><sourcefile name="Demo.java"><line nr="12" mi="3" ci="0" mb="0" cb="0"/><line nr="19" mi="1" ci="3" mb="1" cb="1"/><counter type="LINE" missed="1" covered="1"/><counter type="BRANCH" missed="1" covered="1"/></sourcefile></package></report>'
+        result = self.check_report(report)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('Native LINE coverage below 100%', result.stderr)
+        self.assertIn('lines=12', result.stderr)
+        self.assertIn('Native BRANCH coverage below 100%', result.stderr)
+        self.assertIn('lines=19', result.stderr)
+
     def test_missing_production_source_fails(self):
         result = self.check_report('<report/>')
         self.assertNotEqual(result.returncode, 0)
