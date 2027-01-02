@@ -102,3 +102,19 @@ Recovery uses resetPasswordForEmail with a same-origin callback and updateUser
 only after getUser verification. Generic failures do not disclose account
 existence. No password/token is printed or retained outside the existing SDK.
 A ten-second UI deadline does not cancel a provider request already in flight.
+
+### AA-D091 — Secure recovery instead of repeated sign-in (2 January 2027)
+
+The canonical public ORBIS ID serves as identity/display only; email/phone
+and password or validated Google proof remain required for fresh sign-in.
+Use the existing encrypted Android vault and Supabase/verified Central
+session. When a stored encrypted record requires recent device authentication,
+return a non-secret locked status, not missing session. Normal device unlock
+and explicit Retry re-read existing material; verified server identity and
+association are still mandatory, otherwise protected screens stay closed.
+The 5-minute recent-device-auth policy, key invalidation behavior, no
+plaintext fallback, and explicit sign-out are unchanged. Transient Central
+429/5xx/HTML rejection or browser connection failure shows safe stable
+diagnostics, no silent retries or credential changes. Form retains the
+typed email only until navigation/success, clears password, and permits OS
+autofill. Never store a password or rely on cached ID alone.

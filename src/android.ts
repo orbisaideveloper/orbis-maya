@@ -6,19 +6,27 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 
 export const android = Capacitor.getPlatform() === 'android'
 const vault = registerPlugin<{
-  access(options: {op: string; key: string; value?: string}): Promise<{value?: string}>
+  access(options: {op: string; key: string; value?: string}): Promise<{value?: string;locked?: boolean}>
 }>('SessionVault')
+
+const mainSessionKey='orbis-maya-auth-v1'
+let vaultLocked=false
+export function savedSessionLocked(){return vaultLocked}
 
 export const sessionStorageAdapter = {
   async getItem(key: string) {
     const result = await vault.access({op:'get', key})
+    if(key===mainSessionKey) vaultLocked=result.locked===true
+    if(result.locked===true) throw new Error('SESSION_DEVICE_LOCKED')
     return result.value ?? null
   },
   async setItem(key: string, value: string) {
     await vault.access({op:'set', key, value})
+    if(key===mainSessionKey) vaultLocked=false
   },
   async removeItem(key: string) {
     await vault.access({op:'remove', key})
+    if(key===mainSessionKey) vaultLocked=false
   },
 }
 

@@ -50,3 +50,11 @@
 
 .maya-shell:has(.universe-home) .dashboard-bottom-nav{padding-inline:14px}
 .dashboard-bottom-nav [aria-current='page']:first-child svg{fill:currentColor}
+
+/* Development workspace retains its controls and uses the same Universe identity. */
+.maya-shell.workspace-shell{background:#fff;color:#193b76;--ink:#193b76;--muted:#526789;--field:#f5f8fd;--field-ink:#193b76;--line:#d8e0ed;--surface:#fff}
+.maya-shell.workspace-shell::before{display:none}
+.workspace-shell>.app-header{background:#193b76 url('/art/universe/hero.webp') center top/cover no-repeat;color:#fff;padding:8px;border-radius:12px;min-height:64px}
+.workspace-shell>.app-header .icon-button{background:#193b76;color:#fff}
+
+.swatch-astral-gold{background-image:linear-gradient(#a7754438,#a7754438),url('/art/universe/hero.webp')}

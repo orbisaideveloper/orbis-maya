@@ -36,7 +36,7 @@ export default function AccountEntryForm({mode,busy,onSubmit,onMode,onRecover,st
     <div className="universe-account-content">
       <form ref={form} key={mode} noValidate onSubmit={onSubmit}>
         {signup&&<label>{t('name')}<input name="name" placeholder={words.namePlaceholder} autoComplete="name" maxLength={120} required disabled={busy}/></label>}
-        <label>{t('email')}<input name="email" placeholder="name@example.com" type="email" autoComplete="email" inputMode="email" maxLength={254} required disabled={busy}/></label>
+        <label>{t('email')}<input name="email" placeholder="name@example.com" type="email" autoComplete={signup?'email':'username'} inputMode="email" maxLength={254} required disabled={busy}/></label>
         <PasswordField name="password" placeholder={signup?words.newPasswordPlaceholder:words.passwordPlaceholder} label={t('password')} busy={busy} signup={signup} show={entry.show} hide={entry.hide}/>
         {signup&&<PasswordField name="confirmation" placeholder={words.confirmPlaceholder} label={t('confirmPassword')} busy={busy} signup show={words.confirmShow} hide={words.confirmHide}/>}
         {!signup&&<button type="button" className="universe-forgot" disabled={busy} onClick={onRecover}>{entry.forgot}</button>}

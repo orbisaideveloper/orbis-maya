@@ -1,4 +1,4 @@
-import { android, sessionStorageAdapter } from '../android'
+import { android, savedSessionLocked, sessionStorageAdapter } from '../android'
 import type { SupabaseClient, User } from '@supabase/supabase-js'
 import { useSyncExternalStore } from 'react'
 import { authClient } from './client'
@@ -31,7 +31,8 @@ async function installVerifiedSession(client:SupabaseClient,id:string,tokens:{ac
 }
 
 async function verifiedAuthState(client:SupabaseClient):Promise<AuthState>{
-  const {data,error}=await bounded(client.auth.getUser())
+  const {data,error}=await bounded(client.auth.getUser(),30_000)
+  if(savedSessionLocked())return {phase:'error',user:null}
   if(error&&error.name!=='AuthSessionMissingError'&&error.status!==401&&error.status!==403)return {phase:'error',user:null}
   const user=error?null:data.user
   return {phase:user?'signed-in':'signed-out',user}
@@ -61,7 +62,7 @@ export function createAuthStore(client: SupabaseClient | null) {
   const publish = (next: AuthState) => { state = next; listeners.forEach((listener) => listener()) }
 
   async function verify(resuming = false) {
-    if (!client || installing || loggingOut) return
+    if (!client || pending || installing || loggingOut) return
     const current = ++revision
     // A picker or share sheet also pauses Android. Keep the composer mounted
     // while the existing session is checked. Failure still closes protected routes.
@@ -80,7 +81,7 @@ export function createAuthStore(client: SupabaseClient | null) {
         if (installing || loggingOut) return
         ++revision
         clearTimeout(scheduled)
-        if (!session) publish({ phase: 'signed-out', user: null })
+        if (!session) publish({ phase: savedSessionLocked()?'error':'signed-out', user: null })
         else {
           const sameAccount=state.phase==='signed-in'&&session.user?.id===state.user?.id
           if(!sameAccount)publish({ phase: 'checking', user: null })

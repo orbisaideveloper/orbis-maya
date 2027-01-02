@@ -8,7 +8,7 @@ import WelcomeScreen from '../src/auth/WelcomeScreen'
 import {setLocale} from '../src/i18n'
 beforeEach(()=>{setLocale('en');window.history.replaceState(null,'','/#/account');mock.state={phase:'signed-out',user:null};mock.recovery.mockReset().mockResolvedValue(true);mock.reset.mockReset().mockResolvedValue(true);mock.submit.mockReset().mockResolvedValue('done');mock.verify.mockReset()})
 afterEach(()=>cleanup())
-it('calls verification from the account retry action',()=>{mock.state={phase:'error',user:null};render(<AccountScreen/>);fireEvent.click(screen.getByRole('button',{name:'Try again'}));expect(mock.verify).toHaveBeenCalledOnce()})
+it('calls verification from the account retry action',()=>{mock.state={phase:'error',user:null};render(<AccountScreen/>);fireEvent.click(screen.getByRole('button',{name:'Try again'}));expect(mock.verify).toHaveBeenCalledOnce();expect(screen.getByRole('alert')).toHaveTextContent('lock and unlock your phone')})
 it('leaves recovery and returns to account login',()=>{render(<AccountScreen/>);fireEvent.click(screen.getByRole('button',{name:'Forgot password?'}));fireEvent.click(screen.getByRole('button',{name:'Sign in',exact:true}));expect(screen.getByRole('button',{name:'Forgot password?'})).toBeInTheDocument();expect(location.hash).toBe('#/account')})
 it('prevents a second recovery request while the first is pending',async()=>{
  let finish!:(v:boolean)=>void;mock.recovery.mockReturnValue(new Promise<boolean>(r=>{finish=r}));const view=render(<AccountScreen/>);fireEvent.click(screen.getByRole('button',{name:'Forgot password?'}));const form=view.container.querySelector('form')!

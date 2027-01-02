@@ -20,7 +20,7 @@ export default defineConfig(async () => {
               background_color: '#4553a8',
               theme_color: '#4553a8',
               lang: 'bn',
-              icons: [{ src: '/brand/orbis-maya.png', sizes: '1254x1254', type: 'image/png', purpose: 'any' }],
+              icons: [{ src: '/brand/astro-kundli-icon.png', sizes: '512x512', type: 'image/png', purpose: 'any' }],
             },
           }),
         ]

@@ -28,6 +28,8 @@ if "application-label:'Astro Kundli'" not in output:
     raise SystemExit("Wrong public application label")
 if "uses-permission: name='android.permission.RECORD_AUDIO'" not in output:
     raise SystemExit("Microphone permission missing")
+if "uses-feature-not-required: name='android.hardware.microphone'" not in output or "uses-feature: name='android.hardware.microphone'" in output:
+    raise SystemExit("Microphone hardware must be optional")
 for line in output.splitlines():
     if line.startswith("uses-permission:") and line.split("'")[1] not in {
         "android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE",

@@ -16,7 +16,7 @@
         "src/auth/recovery.ts"
       ],
       "owner": "Existing Central identity; no second identity service",
-      "storage": "Central Auth; device session, Android Keystore-backed vault",
+      "storage": "Central Auth; device session, Android Keystore-backed vault (locked state distinct from absent; retry after device unlock; no key policy change)",
       "security": "Verified session, PKCE app-link callback, explicit recovery; no provider secrets",
       "acceptance": "Mocked local; actual Central issuer, signed app link and login pending"
     },
@@ -147,8 +147,25 @@
       ],
       "owner": "orbis-maya",
       "storage": "Device-local IndexedDB, local storage, Keystore-backed auth vault; no claim of SQLite migration",
-      "security": "HTTPS validated host, account-local namespace, no backup of sensitive secrets; cleanup after verified completion; screen capture default allowed without FLAG_SECURE; other WebView restrictions retained",
-      "acceptance": "Native activity asserts default capture on launch and recreation; actual phone capture pending; Play signing, genuine app link, real physical lifecycle and multi-tab web cleanup pending"
+      "security": "HTTPS validated host, account-local namespace, no backup of sensitive secrets; cleanup after verified completion; screen capture default allowed without FLAG_SECURE; microphone hardware optional, permission on explicit voice input, typed chat fallback; other WebView restrictions retained",
+      "acceptance": "Native activity asserts default capture on launch and recreation; actual phone capture pending; optional microphone merged manifest gated for signed/debug candidates; real device catalog and microphone/typed fallback acceptance pending; genuine app link, physical lifecycle and multi-tab web cleanup pending"
+    },
+    {
+      "id": "C11",
+      "boundary": "Selected report export",
+      "route": "Web clipboard/download/print/share or Android OrbisReportExport save/print bridge",
+      "clientSources": [
+        "src/astro/ChartReport.tsx",
+        "src/astro/reportSnapshot.ts",
+        "src/astro/reportNative.ts",
+        "src/astro/exportChart.ts",
+        "android/app/src/main/java/com/orbisaideveloper/astro/OrbisReportExport.java",
+        "android/app/src/main/java/com/orbisaideveloper/astro/ReportPrintAdapter.java"
+      ],
+      "owner": "orbis-maya",
+      "storage": "User selected document destination only; no server write",
+      "security": "Encoded report text; bounded payload, fixed MIME/name; no arbitrary path, network or script execution in print WebView",
+      "acceptance": "Selected report content, all action handlers, native bridge and actual phone system picker/print separate"
     }
   ]
 }

@@ -9,10 +9,14 @@ export class CentralGoogleLinkRequired extends Error {
   constructor(){super('CENTRAL_GOOGLE_LINK_REQUIRED')}
 }
 
-export type AuthIssueCode = GoogleExchangeIssue | 'AUTH-LOCAL'|'AUTH-CHALLENGE'|'AUTH-PICKER'|'AUTH-EXCHANGE'|'AUTH-VERIFY'|'AUTH-STORE'|'AUTH-TIMEOUT'|'AUTH-GOOGLE-CANCELLED'|'AUTH-GOOGLE-CONFIG'|'AUTH-GOOGLE-NO-ACCOUNT'
+export type AuthIssueCode = GoogleExchangeIssue | 'AUTH-LOCAL'|'AUTH-CHALLENGE'|'AUTH-PICKER'|'AUTH-EXCHANGE'|'AUTH-VERIFY'|'AUTH-STORE'|'AUTH-TIMEOUT'|'AUTH-SERVICE-BUSY'|'AUTH-SERVICE-UNAVAILABLE'|'AUTH-CONNECTION'|'AUTH-GOOGLE-CANCELLED'|'AUTH-GOOGLE-CONFIG'|'AUTH-GOOGLE-NO-ACCOUNT'
 export class CentralAuthIssue extends Error {
   readonly code:AuthIssueCode
   constructor(code:AuthIssueCode){super(code);this.code=code}
+}
+
+export function isServiceIssue(code:AuthIssueCode){
+  return ['AUTH-SERVICE-BUSY','AUTH-SERVICE-UNAVAILABLE','AUTH-CONNECTION','AUTH-TIMEOUT'].includes(code)
 }
 
 export const CENTRAL_REQUEST_TIMEOUT = 75_000
@@ -44,11 +48,16 @@ async function call(path:string, signal:AbortSignal, body?:unknown, token?:strin
     cache:'no-store',referrerPolicy:'no-referrer',method:body ? 'POST':'GET',
     headers:{...(body ? {'Content-Type':'application/json'} : {}),...(token ? {Authorization:'Bearer '+token}:{})},
     body:JSON.stringify(body),
+  }).catch((error:unknown)=>{
+    if(error instanceof TypeError)throw new CentralAuthIssue('AUTH-CONNECTION')
+    throw error
   })
   const raw = await response.text()
   requireValid(raw.length<=65536)
   if(response.status===200)return JSON.parse(raw)
   if(path==='google')googleFailure(raw)
+  if(response.status===429)throw new CentralAuthIssue('AUTH-SERVICE-BUSY')
+  if(response.status>=500||response.headers.get('content-type')?.includes('text/html'))throw new CentralAuthIssue('AUTH-SERVICE-UNAVAILABLE')
   throw new Error('CENTRAL_UNAVAILABLE')
 }
 

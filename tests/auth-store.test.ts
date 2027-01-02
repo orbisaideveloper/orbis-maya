@@ -106,7 +106,7 @@ describe('Authenticated device session', () => {
     const { store, api } = setup()
     api.getUser.mockReturnValue(new Promise(() => undefined))
     const request = store.verify()
-    await vi.advanceTimersByTimeAsync(10000); await request
+    await vi.advanceTimersByTimeAsync(30000); await request
     expect(store.getSnapshot().phase).toBe('error')
   })
   it.each(['login','signup'] as const)('verifies Central %s before installing SDK tokens',async mode=>{
@@ -155,6 +155,7 @@ describe('Authenticated device session', () => {
     const first=store.submit('login','one@example.com','password','')
     await vi.waitFor(()=>expect(request).toHaveBeenCalled())
     expect(await store.submit('login','two@example.com','password','')).toBe('failed')
+    await store.verify(true);expect(api.getUser).not.toHaveBeenCalled()
     await store.logout()
     release()
     expect(await first).toBe('failed')
@@ -283,4 +284,45 @@ it('keeps an already verified same-account SDK refresh mounted and closes it on 
  api.getUser.mockResolvedValue({data:{user:null},error:{name:'AuthApiError',status:401}})
  event({user});await vi.advanceTimersByTimeAsync(0)
  expect(store.getSnapshot().phase).toBe('signed-out');stop()
+})
+
+it.each([429,503,403])('diagnoses password service rejection %i without retry, password exposure or token installation',async status=>{
+ const {store,api}=setup()
+ const {request}=central()
+ request.mockResolvedValueOnce(new Response('<html>private edge details</html>',{status,headers:{'Content-Type':'text/html'}}))
+ expect(await store.submit('login','one@example.com','fixture','')).toBe('failed')
+ expect(store.getLastFailure()).toBe(status===429?'AUTH-SERVICE-BUSY':'AUTH-SERVICE-UNAVAILABLE')
+ expect(request).toHaveBeenCalledOnce()
+ expect(api.setSession).not.toHaveBeenCalled()
+ expect(api.signOut).not.toHaveBeenCalled()
+})
+it('allows a slow valid session restore within 30 seconds without reauthentication',async()=>{
+ vi.useFakeTimers()
+ try{
+  const {store,api,user}=setup()
+  api.getUser.mockImplementationOnce(()=>new Promise(resolve=>setTimeout(()=>resolve({data:{user},error:null}),18000)))
+  const restoring=store.verify()
+  await vi.advanceTimersByTimeAsync(10000)
+  expect(store.getSnapshot().phase).toBe('checking')
+  await vi.advanceTimersByTimeAsync(8000);await restoring
+  expect(store.getSnapshot()).toEqual({phase:'signed-in',user})
+  expect(api.signOut).not.toHaveBeenCalled()
+ }finally{vi.useRealTimers()}
+})
+it('retains a previously verified session on transient verification failure and requires successful retry before opening',async()=>{
+ const {store,api,user}=setup()
+ await store.verify();expect(store.getSnapshot().phase).toBe('signed-in')
+ api.getUser.mockResolvedValueOnce({data:{user:null},error:{name:'AuthApiError',status:429}})
+ await store.verify();expect(store.getSnapshot()).toEqual({phase:'error',user:null})
+ expect(api.signOut).not.toHaveBeenCalled()
+ await store.verify();expect(store.getSnapshot()).toEqual({phase:'signed-in',user})
+})
+
+it('distinguishes a browser connection/CORS failure without retrying the login',async()=>{
+ const {store,api}=setup(),{request}=central()
+ request.mockRejectedValueOnce(new TypeError('private edge connection detail'))
+ expect(await store.submit('login','one@example.com','fixture','')).toBe('failed')
+ expect(store.getLastFailure()).toBe('AUTH-CONNECTION')
+ expect(request).toHaveBeenCalledOnce()
+ expect(api.setSession).not.toHaveBeenCalled()
 })

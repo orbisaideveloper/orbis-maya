@@ -225,6 +225,8 @@ public class NativeCoverageTest {
                 ResultCall read = access(unavailable, FIXTURE_KEY, "get", null);
                 success(read);
                 assertFalse(read.result.has(VALUE));
+                assertEquals(!invalidated, read.result.optBoolean("locked", false));
+                assertEquals(!invalidated, prefs.contains(FIXTURE_KEY));
                 assertTrue(prefs.edit().putString(FIXTURE_KEY, "stale-ciphertext").commit());
                 success(access(unavailable, FIXTURE_KEY, "set", "active-session"));
                 assertFalse(prefs.contains(FIXTURE_KEY));

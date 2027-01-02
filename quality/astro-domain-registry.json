@@ -56,7 +56,7 @@
         "tests/universe-assets.test.ts",
         "tests/status-bar.test.ts"
       ],
-      "contract": "Three supported languages, responsive shared Universe hero and status bar contrast; static asset inventory is not pixel parity. Native phone acceptance is separate."
+      "contract": "Three supported languages, shared approved Universe art across screens and preview, compact install emblem, no retired public artwork, status bar contrast; static asset inventory is not pixel parity. Native phone acceptance is separate."
     },
     {
       "id": "central-auth-association",
@@ -75,7 +75,7 @@
         "e2e/maya-auth.spec.ts",
         "e2e/astro-privacy.spec.ts"
       ],
-      "contract": "Central password and explicit Google exchange, same verified Auth subject and canonical receipt, explicit Astro association only, no AI grant or independent identity. Production issuer and actual signup require staging evidence."
+      "contract": "Central password and explicit Google exchange, same verified Auth subject and canonical receipt, locked encrypted session distinct from absent, bounded verification and allowlisted transient errors, explicit Astro association only, no AI grant or independent identity. Production issuer and actual signup require staging evidence."
     },
     {
       "id": "privacy-deletion-fence",
@@ -144,9 +144,10 @@
         "tests/panchanga.test.ts",
         "tests/current-reading.test.ts",
         "tests/daily-screens.test.tsx",
-        "tests/current-reading-ui-boundaries.test.tsx"
+        "tests/current-reading-ui-boundaries.test.tsx",
+        "tests/report-native.test.ts"
       ],
-      "contract": "Deterministic direct pinned JPL DE440s with browser SHA-256 verification, IAU 2006/2000A, reproducible civil-time and documented uncertainty, whole-sign and mean nodes. Independent finite matched-time tests; separate interpretation, actual birth/transit cache identity, report export. Chart-specific traditional house and selected nested-period readings; method provenance separately displayed, no guaranteed outcomes. Separate current personal evaluation and location/date Panchanga (sunrise boundaries, five limbs, source reference), same deterministic chart facts and classical Moon-relative transit context. No total strength or guaranteed result assertion."
+      "contract": "Deterministic direct pinned JPL DE440s with browser SHA-256 verification, IAU 2006/2000A, reproducible civil-time and documented uncertainty, whole-sign and mean nodes. Independent finite matched-time tests; separate interpretation, actual birth/transit cache identity, report export. Chart-specific traditional house and selected nested-period readings; method provenance separately displayed, no guaranteed outcomes. Separate current personal evaluation and location/date Panchanga (sunrise boundaries, five limbs, source reference), same deterministic chart facts and classical Moon-relative transit context. No total strength or guaranteed result assertion. Report file contents follow the selected report, exact rendered transit instant and selected dasha details; no silent natal fallback."
     },
     {
       "id": "chat-attachments-voice",
@@ -241,9 +242,12 @@
         "android/app/src/androidTest/java/com/orbisaideveloper/astro/InstalledTest.java",
         "android/app/src/androidTest/java/com/orbisaideveloper/astro/GoogleIdentityTest.java",
         "android/app/src/androidTest/java/com/orbisaideveloper/astro/NativeCoverageTest.java",
-        "android/app/src/androidTest/java/com/orbisaideveloper/astro/SpeechInputTest.java"
+        "android/app/src/androidTest/java/com/orbisaideveloper/astro/SpeechInputTest.java",
+        "android/app/src/test/java/com/orbisaideveloper/astro/OrbisReportExportTest.java",
+        "android/app/src/androidTest/java/com/orbisaideveloper/astro/ReportExportTest.java",
+        "tests/report-native.test.ts"
       ],
-      "contract": "Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; capture allowed by default; physical device and signed publishing separately required."
+      "contract": "Package com.orbisaideveloper.astro; Keystore, app link, native lifecycle; capture allowed by default; microphone hardware optional, permission-on-demand and typed fallback; physical device and signed publishing separately required. Report file picker uses explicit destination and no storage permission; isolated offline WebView print."
     },
     {
       "id": "governance-build-release",

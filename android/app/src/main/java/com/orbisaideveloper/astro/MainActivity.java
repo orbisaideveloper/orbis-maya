@@ -8,6 +8,7 @@ import com.getcapacitor.Bridge;
 public class MainActivity extends BridgeActivity {
     @Override public void onCreate(Bundle state) {
         registerPlugin(SessionVault.class);
+        registerPlugin(OrbisReportExport.class);
         registerIdentity(BuildConfig.BUILD_TYPE, this::registerPlugin);
         super.onCreate(state);
         configureBridge(getBridge());

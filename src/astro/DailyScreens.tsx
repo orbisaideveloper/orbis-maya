@@ -48,7 +48,7 @@ export function BirthPanchanga({chart,timezone,location}:Readonly<{chart:BirthCh
   return ()=>{active=false}
  },[opened,at,location])
  const status=location&&sun&&moon&&weekday===undefined?extraCopy[locale].loading:extraCopy[locale].unavailable
- return <details onToggle={e=>setOpened(e.currentTarget.open)}><summary>{copy[locale].birthPanchang}</summary>{sun&&moon&&typeof weekday==='number'?<PanchangaTable limbs={panchangaAt({sun:sun.longitude,moon:moon.longitude})} at={at} timezone={timezone} weekdayAt={weekday}/>:<p>{status}</p>}</details>
+ return <details data-birth-panchanga-ready={sun&&moon&&typeof weekday==='number'?true:undefined} onToggle={e=>setOpened(e.currentTarget.open)}><summary>{copy[locale].birthPanchang}</summary>{sun&&moon&&typeof weekday==='number'?<PanchangaTable limbs={panchangaAt({sun:sun.longitude,moon:moon.longitude})} at={at} timezone={timezone} weekdayAt={weekday}/>:<p>{status}</p>}</details>
 }
 function CalendarView({calendar,location}:Readonly<{calendar:Calendar;location:BirthLocation}>){
  const locale=useLocale(),c=copy[locale],format=new Intl.DateTimeFormat(locale,{timeStyle:'short',timeZone:calendar.timezone})

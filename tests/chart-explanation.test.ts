@@ -28,6 +28,11 @@ it.each(['bn','en','hi'] as const)('keeps provenance in About, and contextual fa
  expect(periodReading({...chart,planets:[]},'Jupiter',locale).flat()).toContain(interpretationCopy[locale].missingPlacement)
  expect(periodReading(chart,'Rahu',locale).map(row=>row[0])).not.toContain(interpretationCopy[locale].owned)
 })
+it.each(['bn','hi','en'] as const)('builds a scoped single-house structured reading without unrelated house sections: %s',locale=>{
+ const selected=explanationRows(chart,locale,4)
+ expect(selected).toEqual([[interpretationCopy[locale].local],[],...houseExplanation(chart,4,locale)])
+ expect(selected).not.toEqual(explanationRows(chart,locale))
+})
 it('does not invent meanings for uncatalogued bodies or assign node house ownership',()=>{
  const fixture={...chart,planets:[...chart.planets,{id:'Unknown',longitude:0,sign:0,degree:0,house:1,retrograde:false}]}
  expect(houseExplanation(fixture,1,'en').flat().join(' ')).not.toContain('undefined')

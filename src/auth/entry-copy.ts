@@ -3,3 +3,12 @@ const bn={welcome:'স্বপ্ন ও জ্যোতিষের পথে,
 const en={welcome:'Explore dreams and astrology, with Maya beside you.',again:'Welcome back',intro:'Sign in to your Orbis account',create:'Create your Orbis account',identity:'One Orbis identity path — sign-in and service access are verified separately.',show:'Show password',hide:'Hide password',forgot:'Forgot password?',recover:'Recover password',send:'Send recovery email',sent:'If the account is eligible, a recovery email will arrive. Follow its link.',newPassword:'New password',savePassword:'Save password',passwordSaved:'Password saved.',resetLogin:'Open the recovery link from your email and retry.',preview:'Development preview',account:'Account',home:'Open dashboard'} satisfies Record<keyof typeof bn,string>
 const hi={welcome:'सपनों और ज्योतिष की राह पर, माया आपके साथ।',again:'फिर स्वागत है',intro:'अपने Orbis अकाउंट में साइन इन करें',create:'अपना Orbis अकाउंट बनाएँ',identity:'एक Orbis पहचान की राह — लॉगिन और सेवा की अनुमति अलग-अलग सत्यापित होगी।',show:'पासवर्ड दिखाएँ',hide:'पासवर्ड छिपाएँ',forgot:'पासवर्ड भूल गए?',recover:'पासवर्ड वापस पाएँ',send:'रिकवरी ईमेल भेजें',sent:'अकाउंट उपयुक्त होने पर रिकवरी ईमेल आएगी। उसकी लिंक खोलें।',newPassword:'नया पासवर्ड',savePassword:'पासवर्ड सहेजें',passwordSaved:'पासवर्ड सहेजा गया।',resetLogin:'ईमेल की रिकवरी लिंक खोलकर फिर कोशिश करें।',preview:'डेवलपमेंट प्रीव्यू',account:'अकाउंट',home:'डैशबोर्ड खोलें'} satisfies Record<keyof typeof bn,string>
 export function entryCopy(locale:Locale){return {bn,en,hi}[locale]}
+
+export function authRecoveryCopy(locale:Locale){
+ const words={
+  bn:{restore:"অ্যাকাউন্ট যাচাই করা যায়নি। সংযোগ পরীক্ষা করুন। Android ফোন হলে ফোন লক করে খুলে আবার চেষ্টা করুন।",busy:"লগইন পরিষেবা এখন পাওয়া যাচ্ছে না। সংযোগ দেখে একটু অপেক্ষা করে আবার চেষ্টা করুন। পাসওয়ার্ড বদলানোর দরকার নেই।"},
+  en:{restore:"Could not verify the session. Check your connection. On Android, lock and unlock your phone, then retry.",busy:"Sign-in service is temporarily unavailable. Check your connection, wait briefly and retry. No password change is needed."},
+  hi:{restore:"सत्र सत्यापित नहीं हुआ। कनेक्शन जाँचें। Android पर फ़ोन लॉक करके खोलें, फिर कोशिश करें।",busy:"साइन-इन सेवा अभी उपलब्ध नहीं है। कनेक्शन जाँचकर थोड़ी देर बाद फिर कोशिश करें। पासवर्ड बदलने की जरूरत नहीं।"},
+ }
+ return words[locale]
+}

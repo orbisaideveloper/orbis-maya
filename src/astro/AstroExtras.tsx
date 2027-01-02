@@ -33,7 +33,7 @@ function formatPeriod(p:DashaPeriod,locale:ReportLocale,timezone:string){
  return f.format(p.startMs)+' – '+f.format(p.endMs)
 }
 function PeriodButtons({periods,selected,onSelect,locale,timezone,detail}:Readonly<{periods:readonly DashaPeriod[];selected:number;onSelect:(index:number)=>void;locale:ReportLocale;timezone:string;detail:ReactNode}>){
- return <div className="astro-period-list">{periods.map((p,i)=><Fragment key={p.startMs}><button type="button" aria-pressed={selected===i} onClick={()=>onSelect(i)}><strong>{planetName(p.lord,locale)}</strong><small>{formatPeriod(p,locale,timezone)}</small></button>{selected===i&&detail}</Fragment>)}</div>
+ return <div className="astro-period-list">{periods.map((p,i)=><Fragment key={p.startMs}><button data-report-value type="button" aria-pressed={selected===i} onClick={()=>onSelect(i)}><strong>{planetName(p.lord,locale)}</strong><small>{formatPeriod(p,locale,timezone)}</small></button>{selected===i&&detail}</Fragment>)}</div>
 }
 function SelectedPeriod({chart,period,locale,level,timezone,parents}:Readonly<{chart:BirthChart;period:DashaPeriod;locale:ReportLocale;level:string;timezone:string;parents:readonly DashaPeriod['lord'][]}>){
  return <section className="astro-period-reading" aria-label={level}>
@@ -81,17 +81,18 @@ export function DivisionDetails({chart,locale}:Readonly<{chart:BirthChart;locale
 const utcLocation={label:'UTC',latitude:0,longitude:0,timezone:'UTC'}
 export function TransitDetails({chart,locale,profile}:Readonly<{chart:BirthChart;locale:ReportLocale;profile?:Profile}>){
  const c=extraCopy[locale],r=reportCopy[locale],instant=useEvaluationTime(),location=profile?.birthLocation??utcLocation
- const [result,setResult]=useState<BirthChart|null>(null),[attempt,setAttempt]=useState(0),[failed,setFailed]=useState(false)
+ const [state,setState]=useState<{instant:number;location:typeof location;result:BirthChart|null}|null>(null),[attempt,setAttempt]=useState(0)
+ const ready=state?.instant===instant&&state.location===location, result=ready?state.result:null,failed=ready&&!result
  useEffect(()=>{
   let active=true
   void import('./calculate').then(async({calculateSkyAt})=>{
    const next=await calculateSkyAt(instant,location)
-   if(active)setResult(next)
-  }).catch(()=>{if(active)setFailed(true)})
+   if(active)setState({instant,location,result:next})
+  }).catch(()=>{if(active)setState({instant,location,result:null})})
   return()=>{active=false}
  },[attempt,instant,location])
- if(failed)return <><p>{c.unavailable}</p><button type="button" onClick={()=>{setFailed(false);setAttempt(n=>n+1)}}>{c.retry}</button></>
- if(!result)return <output>{c.loading}</output>
+ if(failed)return <><p data-report-pending>{c.unavailable}</p><button type="button" onClick={()=>{setState(null);setAttempt(n=>n+1)}}>{c.retry}</button></>
+ if(!result)return <output data-report-pending>{c.loading}</output>
  const phase=saturnMoonPhase(chart,result),moon=chart.planets.find(p=>p.id==='Moon'),saturn=result.planets.find(p=>p.id==='Saturn')
  return <><p>{c.transitTime}: {result.utc}</p><h4>{c.sade}: {phase?c.phases[phase]:c.unavailable}</h4>{moon&&saturn&&<p>{planetName('Moon',locale)} ({signNames[locale][moon.sign]}) · {planetName('Saturn',locale)} ({signNames[locale][saturn.sign]})</p>}<div className="report-table"><table><thead><tr><th>{r.planet}</th><th>{r.sign}</th><th>{r.house}</th><th>{r.degree}</th></tr></thead><tbody>{transitHouses(chart,result).map(p=><tr key={p.id}><th scope="row">{planetName(p.id,locale)}</th><td>{signNames[locale][p.sign]}</td><td>{p.house}</td><td>{p.degree.toFixed(2)}°</td></tr>)}</tbody></table></div><p>{c.transitLimit}</p>
  {profile?.birthLocation&&moon&&<TransitCurrent chart={chart} sky={result} timezone={location.timezone}/>}</>

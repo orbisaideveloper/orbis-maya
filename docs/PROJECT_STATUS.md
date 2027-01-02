@@ -723,3 +723,41 @@ changed in this repair. Verify mapping and exact non-force Main push; monitor
 CI until green, then separately build the authorized signed Astro Internal
 AAB from the exact green SHA. Do not release to Closed/production or modify
 Admin, Khata, customer data or Sync v2.
+
+## AA-D089 — Universal artwork and optional microphone (local candidate)
+
+Exact last certified source Main 23dae5fec63f10f3292f6587c025c1abb3986002,
+tree 250c6cdd4292ef7d3d17ae48e2fc91df9bb3b90a, Quality #51 passed; V9
+(0.1.8, code 9) remains Internal Testing. V9 signed AAB 45,359,200 bytes;
+three legacy graphics compressed 7,183,819 bytes, large brand PNG 1,104,798.
+Local candidate removes those assets, reuses owner-approved Universe imagery,
+optimizes install identity artwork to 512 px, and declares microphone optional.
+Build/test and generated maps must be verified before an owner-approved push.
+Device catalog, real microphone availability, and next signed bundle size are
+separate hosted/physical gates. No change to JPL DE440s, accounting, Foundation
+or Admin, Sync v2, data or release. No remote mutation in this batch.
+
+## AA-D091 — Central login resilience (local candidate)
+
+Build on the verified AA-D089 artwork/optional-mic local source, retaining
+V9 Main as the remote parent. Owner requested reliable login before Main.
+Central live Admin accepts email/phone with password, not display ORB-U ID;
+never convert an identifier into an authentication credential. Preserve
+device-authenticated encrypted session and server verification. A locked
+Keystore record returns a distinct non-secret status; the SDK cannot mistake
+it for missing credentials and erase it. User unlocks device normally then
+retries; no key policy change, no automatic PIN prompt or new permission.
+30s bounded user verification, 75s association, no foreground verification
+during active sign-in. Rate-limited, unavailable and connection failures map
+to allowlisted local messages; no retry loop or remote response text.
+On failed password login retain only the typed identifier in the form,
+clear password/confirmation, support OS username autofill; no new stored
+identifier or password. Explicit Logout and actual revoked/missing session
+still require authentication. Central edge 429 observed from cloud, actual
+phone network cause not verified; no claim that client changes repair an
+upstream edge block. Native instrumentation, physical device, Main CI and
+release are separately required before publishing. Do not modify Admin,
+Foundation, Khata, database, credentials, Sync v2 or production configuration.
+
+### AA-D093 — page-correct reports (2027-01-02)
+Combined local batch builds on Main 23dae5fec63f10f3292f6587c025c1abb3986002 and verified AA-D091 local tree 623ecaf6083bf0176572104c19114beffb641f10. Per-section reports now capture the displayed calculated content (including selected dasha detail, dated transit table and current reading), not the full natal export. Full natal report retains its richer deterministic rows. Transit data pending/failure cannot silently export the prior instant. All six report actions use the same capture; Android document creation uses the user-selected destination, print uses an isolated no-network/no-script WebView and system print adapter. No provider, identity, database, Admin, Khata or Sync v2 change. Local, hosted and real device verification are distinct; no signed release in this batch.

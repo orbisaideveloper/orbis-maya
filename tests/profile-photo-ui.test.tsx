@@ -10,7 +10,7 @@ beforeEach(()=>{setLocale('bn');photo.scope='user:a';photo.value='';vi.clearAllM
 afterEach(()=>cleanup())
 function select(){fireEvent.change(screen.getByLabelText('প্রোফাইল ছবি'),{target:{files:[new File(['x'],'photo.jpg',{type:'image/jpeg'})]}})}
 it('uses the emblem until a valid photo is saved',async()=>{
- const view=render(<ProfilePhoto/>);expect(view.container.querySelector('img')).toHaveAttribute('src','/brand/orbis-maya.png');select()
+ const view=render(<ProfilePhoto/>);expect(view.container.querySelector('img')).toHaveAttribute('src','/art/welcome-zodiac.svg');select()
  await waitFor(()=>expect(photo.save).toHaveBeenCalledWith('user:a',jpeg));expect(screen.getByLabelText('প্রোফাইল ছবি')).toBeEnabled()
 })
 it('keeps the upload disabled without an account scope and ignores cancelled selections',()=>{

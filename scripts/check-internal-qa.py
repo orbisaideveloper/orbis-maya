@@ -32,6 +32,8 @@ def manifest_check(path, live=False, expected_code=None, expected_name=None):
     require('com.google.android.gms.permission.AD_ID' not in permissions, 'advertising permission')
     require(('android.permission.INTERNET' in permissions) == live, 'incorrect network permission for candidate mode')
     require(('android.permission.RECORD_AUDIO' in permissions) == live, 'incorrect microphone permission for candidate mode')
+    microphones = [item for item in root.findall('uses-feature') if item.get(ANDROID + 'name') == 'android.hardware.microphone']
+    require(len(microphones) == 1 and microphones[0].get(ANDROID + 'required') == 'false', 'microphone hardware must be optional')
     aliases = [item for item in app.findall('activity-alias') if item.get(ANDROID + 'name', '').endswith('.AuthReturn')]
     require(len(aliases) == 1 and aliases[0].get(ANDROID + 'enabled') == 'false', 'auth link enabled or missing')
     return code

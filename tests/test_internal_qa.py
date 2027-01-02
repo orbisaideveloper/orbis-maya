@@ -15,7 +15,7 @@ release_spec = importlib.util.spec_from_file_location('release_version', pathlib
 release = importlib.util.module_from_spec(release_spec)
 release_spec.loader.exec_module(release)
 
-MANIFEST = '''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.orbisaideveloper.astro" android:versionCode="1"><application android:allowBackup="false" android:usesCleartextTraffic="false"><activity-alias android:name=".AuthReturn" android:enabled="false"/></application></manifest>'''
+MANIFEST = '''<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.orbisaideveloper.astro" android:versionCode="1"><uses-feature android:name="android.hardware.microphone" android:required="false"/><application android:allowBackup="false" android:usesCleartextTraffic="false"><activity-alias android:name=".AuthReturn" android:enabled="false"/></application></manifest>'''
 
 class InternalQa(unittest.TestCase):
     def test_live_maya_gateway_guard_agrees_with_signed_workflow_and_offline_policy(self):
@@ -69,7 +69,8 @@ class InternalQa(unittest.TestCase):
             properties.write_text(valid)
             badging = ("package: name='com.orbisaideveloper.astro' versionCode='5' versionName='0.1.4' "
                        "targetSdkVersion:'36' application-debuggable application-label:'Astro Kundli'\n"
-                       "uses-permission: name='android.permission.RECORD_AUDIO'")
+                       "uses-permission: name='android.permission.RECORD_AUDIO'\n"
+                       "uses-feature-not-required: name='android.hardware.microphone'")
             with mock.patch.dict(os.environ, {'ANDROID_HOME': str(root)}), \
                  mock.patch('subprocess.check_output', return_value=badging), \
                  mock.patch('subprocess.run') as verify:
@@ -183,6 +184,20 @@ class InternalQa(unittest.TestCase):
                 path.write_text(mutation)
                 with self.assertRaises(ValueError):
                     qa.manifest_check(path, live=True)
+
+    def test_microphone_hardware_is_optional_for_both_candidate_modes(self):
+        root = pathlib.Path(__file__).resolve().parents[1]
+        source = qa.ET.parse(root / 'android/app/src/main/AndroidManifest.xml').getroot()
+        feature = source.find("uses-feature[@{http://schemas.android.com/apk/res/android}name='android.hardware.microphone']")
+        self.assertIsNotNone(feature)
+        self.assertEqual(feature.get(qa.ANDROID + 'required'), 'false')
+        optional = '<uses-feature android:name="android.hardware.microphone" android:required="false"/>'
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / 'manifest.xml'
+            for replacement in ['', optional.replace('false', 'true'), optional + optional]:
+                path.write_text(MANIFEST.replace(optional, replacement))
+                with self.assertRaisesRegex(ValueError, 'microphone hardware must be optional'):
+                    qa.manifest_check(path)
 
     def test_payload_parity(self):
         with tempfile.TemporaryDirectory() as d:

@@ -1,8 +1,9 @@
 import {expect,it,vi,beforeEach,afterEach} from 'vitest'
 import {render,fireEvent,screen,waitFor,cleanup} from '@testing-library/react'
 import type {SupabaseClient} from '@supabase/supabase-js'
-import {sessionStorageAdapter as storage, connectAndroid,customerOrigin,redirectFor} from '../src/android'
+import {sessionStorageAdapter as storage, connectAndroid,customerOrigin,redirectFor,savedSessionLocked} from '../src/android'
 import {createAuthClient} from '../src/auth/client'
+import {createAuthStore} from '../src/auth/store'
 import {createClient} from '@supabase/supabase-js'
 import {setLocale} from '../src/i18n'
 import ChatTools from '../src/chat/ChatTools'
@@ -140,4 +141,43 @@ it('evicts only native auth records on revocation failure without reporting succ
  expect(await store.logout()).toBe('failed')
  expect(store.getSnapshot()).toEqual({phase:'error',user:null})
  expect(api.access.mock.calls.map(([arg])=>arg.key)).toEqual(['orbis-maya-auth-v1','orbis-maya-auth-v1-user','orbis-maya-auth-v1-code-verifier'])
+})
+
+it('distinguishes locked ciphertext from missing credentials and retries only after device unlock',async()=>{
+ const key='orbis-maya-auth-v1'
+ api.access.mockResolvedValueOnce({locked:true})
+ await expect(storage.getItem(key)).rejects.toThrow('SESSION_DEVICE_LOCKED')
+ expect(savedSessionLocked()).toBe(true)
+ const user={id:'owner'}
+ let callback: (event:string,session:object|null)=>void=()=>{}
+ const auth={
+  getUser:vi.fn().mockResolvedValue({data:{user:null},error:{name:'AuthSessionMissingError'}}),
+  onAuthStateChange:vi.fn(cb=>{callback=cb;return {data:{subscription:{unsubscribe:vi.fn()}}}}),
+  signOut:vi.fn(),
+ }
+ const store=createAuthStore({auth} as unknown as SupabaseClient)
+ const unsubscribe=store.subscribe(vi.fn())
+ callback('INITIAL_SESSION',null)
+ expect(store.getSnapshot()).toEqual({phase:'error',user:null})
+ await store.verify()
+ expect(store.getSnapshot()).toEqual({phase:'error',user:null})
+ expect(auth.signOut).not.toHaveBeenCalled()
+ expect(api.access).not.toHaveBeenCalledWith({op:'remove',key})
+ api.access.mockResolvedValueOnce({value:'encrypted-bridge-fixture'})
+ expect(await storage.getItem(key)).toBe('encrypted-bridge-fixture')
+ expect(savedSessionLocked()).toBe(false)
+ auth.getUser.mockResolvedValue({data:{user},error:null})
+ await store.verify()
+ expect(store.getSnapshot()).toEqual({phase:'signed-in',user})
+ unsubscribe()
+ api.access.mockResolvedValueOnce({locked:true})
+ await expect(storage.getItem(key)).rejects.toThrow('SESSION_DEVICE_LOCKED')
+ api.access.mockResolvedValueOnce({})
+ await storage.removeItem(key)
+ expect(savedSessionLocked()).toBe(false)
+ api.access.mockResolvedValueOnce({locked:true})
+ await expect(storage.getItem(key)).rejects.toThrow('SESSION_DEVICE_LOCKED')
+ api.access.mockResolvedValueOnce({})
+ await storage.setItem(key,'fixture')
+ expect(savedSessionLocked()).toBe(false)
 })

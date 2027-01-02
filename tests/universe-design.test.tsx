@@ -39,4 +39,10 @@ it('never advertises Palmistry as available in any supported language',()=>{
  for(const locale of ['bn','en','hi'] as const)expect(homeCopy(locale).palmBody).not.toBe('')
 })
 
-it('keeps the legacy reusable orb artwork accessibility and fallback icon intact',()=>{const view=render(<Artwork name="orb"/>);const art=view.container.querySelector('.art-orb');expect(art).toHaveAttribute('aria-hidden','true');expect(art?.querySelector('.illustration')).toHaveStyle({backgroundPosition:'66.66666666666667% 100%'});expect(art?.querySelector('.plain-icon svg path')).toHaveAttribute('d','M6 3h12v19l-6-4-6 4Z')})
+it('uses the approved Universe orb artwork and keeps the accessible fallback icon',()=>{const view=render(<Artwork name="orb"/>);const art=view.container.querySelector('.art-orb');expect(art).toHaveAttribute('aria-hidden','true');expect(art?.querySelector('.illustration')).toHaveAttribute('src','/art/universe/hero.webp');expect(art?.querySelector('.plain-icon svg path')).toHaveAttribute('d','M6 3h12v19l-6-4-6 4Z')})
+
+it.each([['dream','dream'],['astro','astro'],['chat','maya'],['saved','saved'],['today','today'],['settings','account'],['orb','hero'],['planet','astro']] as const)('maps %s to the approved %s Universe image',(name,file)=>{
+ const view=render(<Artwork name={name}/>)
+ expect(view.container.querySelector('.illustration')).toHaveAttribute('src',`/art/universe/${file}.webp`)
+ expect(view.container.querySelector('.illustration')).toHaveAttribute('alt','')
+})

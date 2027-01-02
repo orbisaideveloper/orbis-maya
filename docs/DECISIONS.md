@@ -279,3 +279,14 @@ certificate, integrity and exact binary manifest verification stay mandatory.
 
 ## AA-D078 — Current daily guidance versus Panchanga
 Owner approved 2027-01-02: do not combine daily personal birth-chart analysis and general Panchanga. Reuse the universe theme and one computed context for current reading, house/transit view and future Ask Maya discussion; date/time and location are explicit, past saved results remain historical. Actual JPL astronomy is primary, classical explanations are interpretive and cite defined rules. Existing auth, private storage, Foundation-only AI routing and independent green-source Android signing remain unchanged. Full certification and separate Internal release evidence recorded independently.
+
+## D-033 — Universal artwork cleanup and optional microphone (2 January 2027 IST)
+
+Owner requested all old UI graphics be replaced by the approved Universe visual
+family; old full-size PNGs and unused public SVGs must not ship. Keep existing
+theme preference keys and all feature routes, including recovery, guest and
+design workspace. Browser/PWA identity uses a compact version of the existing
+approved mark; Android launcher, package, authentication and security remain
+unchanged. RECORD_AUDIO remains opt-in; declare microphone hardware optional so
+text-only use does not require a microphone. No ephemeris, chart computation,
+AI contract, user data, version, hosted service or release changes.

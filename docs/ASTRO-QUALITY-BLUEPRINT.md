@@ -1,5 +1,20 @@
 # Orbis Astro — living quality and architecture blueprint
 
+## Current continuation (2027-01-02)
+
+Exact V9 Main 23dae5fec63f10f3292f6587c025c1abb3986002, Quality #51
+green, signed 0.1.8 code9 Internal. AA-D089 owner-authorized local-only
+candidate: optional hardware microphone and shared Universe artwork throughout;
+remove obsolete packaged assets and preserve verified JPL ephemeris, identity,
+and AI boundaries. Generated mapping is the current exact local inventory.
+AA-D091 extends the local candidate with a locked-session recovery signal,
+fail-closed Central error diagnostics, bounded session/association verification,
+username autofill and no password or extra account persistence. The direct
+ORB-U display ID remains an identifier, never a login credential.
+Physical Android compatibility, real user acceptance, hosted CI for the next
+source, and separate release authorization remain outstanding. Historical
+bootstrap details below are retained as evidence, not current release status.
+
 ## Scope and status
 
 This is the first **local candidate** for an Astro-specific, fail-closed quality system.

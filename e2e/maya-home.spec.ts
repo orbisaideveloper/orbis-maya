@@ -47,7 +47,9 @@ test('Astro Kundli welcome and account fit mobile without product navigation',as
     await expect(page.getByRole('navigation')).toHaveCount(0)
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
     await page.goto('/#/account')
-    await expect(page.locator('.entry-brand img')).toHaveAttribute('src','/brand/orbis-maya.png')
+    await expect(page.locator('.universe-account-hero')).toHaveCount(1)
+    await expect(page.locator('.entry-brand img')).toHaveCount(0)
+    expect(await page.locator('.maya-shell').evaluate(shell=>Math.round(shell.getBoundingClientRect().width))).toBe(Math.min(size.width,540))
     await expect(page.getByRole('navigation')).toHaveCount(0)
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true)
   }
@@ -66,4 +68,21 @@ test('guest examples stay distinct from signed-in routes and do not make AI requ
  expect(external.filter(url=>/supabase|onrender|api\/maya|customer\//i.test(url))).toEqual([])
  await page.goto('/#/history')
  await expect(page.locator('.account-screen')).toBeVisible()
+})
+
+test('Universe artwork replaces every legacy theme and account route without old graphics requests',async({page})=>{
+ const retired:string[]=[]
+ page.on('request',request=>{if(/astral-(blue|gold)\.png|maya-features\.png|orbis-maya\.png/.test(request.url()))retired.push(request.url())})
+ await page.goto('/?maya-design=1#/settings')
+ for(const name of ['Astral Blue','Astral Gold','Plain Light']){
+  await page.getByRole('button',{name,exact:true}).click()
+  await expect(page.locator('.astro-universe-header')).toHaveCSS('background-image',/art\/universe\/hero\.webp/)
+ }
+ await page.goto('/#/account')
+ await expect(page.locator('.universe-account-hero')).toHaveCSS('background-image',/art\/universe\/account\.webp/)
+ await expect(page.locator('.maya-shell')).toHaveCSS('padding-left','0px')
+ await expect(page.locator('.maya-shell')).toHaveCSS('padding-right','0px')
+ await expect(page.locator('.entry-brand img')).toHaveCount(0)
+ await expect(page.getByRole('heading',{name:'ORBIS account',level:1})).toBeVisible()
+ expect(retired).toEqual([])
 })

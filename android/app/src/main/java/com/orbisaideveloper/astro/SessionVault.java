@@ -135,9 +135,6 @@ public class SessionVault extends Plugin {
             String value = openRecord(name, encrypted);
             memory.put(name, value);
             return value;
-        } catch (UserNotAuthenticatedException unavailable) {
-            // No app-imposed unlock prompt. The user may sign in again or unlock the device normally.
-            return null;
         } catch (KeyPermanentlyInvalidatedException invalidated) {
             invalidateVault(prefs);
             return null;
@@ -186,6 +183,11 @@ public class SessionVault extends Plugin {
             } else {
                 throw new IllegalArgumentException();
             }
+            call.resolve(result);
+        } catch (UserNotAuthenticatedException locked) {
+            // The encrypted record exists but recent OS authentication is required.
+            // Do not return a missing session: the SDK could remove the ciphertext.
+            result.put("locked", true);
             call.resolve(result);
         } catch (GeneralSecurityException | java.io.IOException | RuntimeException failure) {
             call.reject("Secure session storage unavailable");

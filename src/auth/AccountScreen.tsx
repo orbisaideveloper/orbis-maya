@@ -10,13 +10,19 @@ import { CommonAccountProfile } from '../profile/CommonAccountProfile'
 import { useState } from 'react'
 import { text, useLocale } from '../i18n'
 import { authStore, useAuth } from './store'
+import { isServiceIssue } from './central'
 import { ui } from '../design/copy'
 import Icon from '../design/Icon'
-import { entryCopy } from './entry-copy'
+import { authRecoveryCopy, entryCopy } from './entry-copy'
 import { requestRecovery,resetPassword } from './recovery'
 
 function formText(value: FormDataEntryValue | null) {
   return typeof value === 'string' ? value : ''
+}
+
+function clearCredentials(form:HTMLFormElement,failed:boolean){
+  if(!failed){form.reset();return}
+  for(const input of form.querySelectorAll<HTMLInputElement>('input[name=password],input[name=confirmation]'))input.value=''
 }
 
 type EntryMessage='authFailed'|'confirmEmail'|'validation'|null
@@ -24,7 +30,10 @@ function EntryStatus({message}:Readonly<{message:EntryMessage}>) {
   const locale=useLocale()
   if(!message)return null
   if(message==='confirmEmail')return <output>{text(locale,message)}</output>
-  return <p role="alert">{text(locale,message)} {message==='authFailed'&&<small>({authStore.getLastFailure()})</small>}</p>
+  if(message==='validation')return <p role="alert">{text(locale,message)}</p>
+  const issue=authStore.getLastFailure()
+  const service=isServiceIssue(issue)
+  return <p role="alert">{service?authRecoveryCopy(locale).busy:text(locale,message)} <small>({issue})</small></p>
 }
 
 export default function AccountScreen({reset=false,privacyOnly=false}:Readonly<{reset?:boolean;privacyOnly?:boolean}>) {
@@ -58,7 +67,7 @@ export default function AccountScreen({reset=false,privacyOnly=false}:Readonly<{
     setMessage(null)
     setLogoutFailed(false)
     const outcome = await authStore.submit(mode, email, password, name)
-    element.reset()
+    clearCredentials(element,outcome==='failed')
     setBusy(false)
     const failureMessage=outcome === 'confirm'?'confirmEmail':'authFailed'
     setMessage(outcome === 'done'?null:failureMessage)
@@ -101,7 +110,7 @@ export default function AccountScreen({reset=false,privacyOnly=false}:Readonly<{
   function accountContent() {
     if (auth.phase === 'unconfigured') return <output>{t('unconfigured')}</output>
     if (auth.phase === 'checking') return <output>{t('checking')}</output>
-    if (auth.phase === 'error') return <div role="alert"><p>{t('authFailed')}</p><button type="button" onClick={() => { void authStore.verify() }}>{t('retry')}</button></div>
+    if (auth.phase === 'error') return <div role="alert"><p>{authRecoveryCopy(locale).restore}</p><button type="button" onClick={() => { void authStore.verify() }}>{t('retry')}</button></div>
     if(reset||recover)return recoveryContent()
     if (auth.phase === 'signed-in') return <>
       <p>{t('signedIn')}</p><p className="account-email">{auth.user!.email}</p>
@@ -116,9 +125,10 @@ export default function AccountScreen({reset=false,privacyOnly=false}:Readonly<{
     mode={mode} busy={busy} onSubmit={event=>{void submit(event)}} onMode={value=>{setMode(value);setMessage(null)}}
     onRecover={()=>{setMessage(null);setRecover(true);setVisible(false)}}
     status={<EntryStatus message={message}/>}/>
-  return <section className="account-screen" aria-labelledby="account-title">
-    <a className="icon-button entry-back" href="#/welcome" aria-label={t('back')}><Icon name="back"/></a>
-    <div className="entry-brand"><img src="/brand/orbis-maya.png" alt=""/><strong>{copy.title}</strong></div>
+  return <section className="account-screen universe-account universe-account-fallback" aria-labelledby="account-title">
+    <div className="universe-account-hero" aria-hidden="true"/>
+    <a className="entry-back universe-account-back" href="#/welcome" aria-label={t('back')}><Icon name="back"/></a>
+    <div className="universe-account-title"><strong>{copy.title}</strong></div>
     <p className="entry-welcome">{entry.again}</p>
     <div className="glass account-crystal">
     <h1 id="account-title">{t('accountTitle')}</h1>

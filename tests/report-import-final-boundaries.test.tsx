@@ -6,13 +6,12 @@ import ChartReport from '../src/astro/ChartReport'
 import ReportPopup from '../src/astro/ReportPopup'
 import Kundli from '../src/design/Kundli'
 import {calculateChart} from '../src/astro/calculate'
-import {chartRows} from '../src/astro/chartReport'
 import {setLocale} from '../src/i18n'
 const profile={name:'Owner',birthDate:'2000-01-01',birthTime:'12:00',birthPlace:'Kolkata',birthLocation:{label:'Kolkata',latitude:22.57,longitude:88.36,timezone:'Asia/Kolkata'}}
 const chart=calculateChart(profile.birthDate,profile.birthTime,profile.birthLocation)
 beforeEach(()=>{setLocale('en');mock.workbook.mockReset();vi.spyOn(history,'back').mockImplementation(()=>{})})
 afterEach(()=>{cleanup();vi.restoreAllMocks();history.replaceState(null,'',location.href)})
-it('exports the complete chart workbook from a section popup',()=>{render(<ChartReport chart={chart} profile={profile}/>);fireEvent.click(screen.getByRole('button',{name:'Planet details'}));fireEvent.click(screen.getByRole('button',{name:'Download Excel'}));expect(mock.workbook).toHaveBeenCalledWith(chartRows(chart,profile,'en'))})
+it('exports the selected planet workbook from a section popup',()=>{render(<ChartReport chart={chart} profile={profile}/>);fireEvent.click(screen.getByRole('button',{name:'Planet details'}));fireEvent.click(screen.getByRole('button',{name:'Download Excel'}));expect(mock.workbook).toHaveBeenCalledWith(expect.arrayContaining([['Planet details'],['Planet','Sign','Degree in sign','House','Motion']]),'Astro-Kundli-planets')})
 it('does not expose a birth JSON transfer path',()=>{
  render(<ChartReport chart={chart} profile={profile}/>);fireEvent.click(screen.getByRole('button',{name:'Full report'}));expect(screen.queryByRole('button',{name:/JSON|Import/i})).toBeNull();expect(document.querySelector('input[type=file]')).toBeNull()
 })

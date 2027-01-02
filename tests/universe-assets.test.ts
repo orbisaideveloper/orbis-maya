@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { expect, it } from 'vitest'
 // These digests originate from the exact owner-approved HTML V2 embedded artwork.
 const assets = {
@@ -16,4 +16,18 @@ const assets = {
 } as const
 it('keeps every approved Universe art asset byte-identical',()=>{
   for(const [path,digest] of Object.entries(assets))expect(createHash('sha256').update(readFileSync(path)).digest('hex'),path).toBe(digest)
+})
+
+it('ships only the approved Universe artwork and a compact 512px install icon',()=>{
+  const retired=['public/art/astral-blue.png','public/art/astral-gold.png','public/art/maya-features.png','public/brand/orbis-maya.png','public/favicon.svg','public/icons.svg','public/maya-astral.svg']
+  for(const path of retired)expect(existsSync(path),path).toBe(false)
+  const source=readdirSync('src',{recursive:true,withFileTypes:true})
+    .filter(entry=>entry.isFile()).map(entry=>readFileSync(entry.parentPath+'/'+entry.name,'utf8')).join('\n')
+  for(const path of retired)expect(source).not.toContain(path.replace('public',''))
+  const image=readFileSync('public/brand/astro-kundli-icon.png')
+  expect([image.readUInt32BE(16),image.readUInt32BE(20)]).toEqual([512,512])
+  expect(statSync('public/brand/astro-kundli-icon.png').size).toBeLessThan(300_000)
+  expect(readFileSync('index.html','utf8')).toContain('/brand/astro-kundli-icon.png')
+  expect(readFileSync('vite.config.ts','utf8')).toContain("sizes: '512x512'")
+  expect(Object.keys(assets).reduce((size,path)=>size+statSync(path).size,0)).toBeLessThan(750_000)
 })

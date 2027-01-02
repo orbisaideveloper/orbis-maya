@@ -3,7 +3,9 @@ import {readFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import cascadeBaseline from './fixtures/cascade-baseline.spec'
 const legacyBaseline=JSON.parse(readFileSync(resolve('e2e/fixtures/sonar-style-baseline.json'),'utf8')) as Record<string,string>
-// AA-D079 replaces the obsolete purple public feature shell with the owner-requested Universe header and white surface. The new feature-shell contract is asserted in maya-layout.spec.ts and the signed-in user journey in maya-auth.spec.ts. Keep exact legacy comparisons for the unchanged workspace and account routes.
+// AA-D089 replaces the remaining legacy artwork with the same Universe asset.
+// Compare legacy layout/typography exactly, translating only the explicitly approved asset URLs;
+// the independent new art contract checks the actual rendered paths and dimensions.
 for(const legacy of [true,false])test(legacy?'CSS consolidation preserves mobile geometry, theme colours and typography on all preview pages':'Cascade layers preserve the published layout and styling without priority flags',async({page})=>{
  const baseline:Record<string,string>=legacy?legacyBaseline:cascadeBaseline
  test.setTimeout(600000)
@@ -58,7 +60,12 @@ for(const legacy of [true,false])test(legacy?'CSS consolidation preserves mobile
     for(const original of styles){
      const id=original.dataset.viteDevId??''
      const key=Object.keys(baseline).find(key=>id.endsWith('/'+key))
-     const style=doc.createElement('style');style.textContent=old&&key?baseline[key]:original.textContent;doc.head.append(style)
+     const style=doc.createElement('style');style.textContent=old&&key?baseline[key].replaceAll('/art/astral-blue.png','/art/universe/hero.webp').replaceAll('/art/astral-gold.png','/art/universe/hero.webp'):original.textContent;doc.head.append(style)
+    }
+    if(old){
+     // New account fallback intentionally uses the same full-width entry frame
+     // as sign-in. Historical priority CSS otherwise forces obsolete 12px gutters and a 520px cap.
+     const approvedEntry=doc.createElement('style');approvedEntry.textContent='.maya-shell.entry-shell:has(.universe-account-fallback){padding-inline:0!important;width:min(100%,540px)!important}';doc.head.append(approvedEntry)
     }
     doc.body.innerHTML=html
     await doc.fonts.ready

@@ -2,8 +2,9 @@ import { registerPlugin } from '@capacitor/core'
 import { useEffect, useRef, useState } from 'react'
 import { android } from '../android'
 import { text, useLocale } from '../i18n'
-import { CentralAuthIssue, centralConfigured, type AuthIssueCode } from './central'
+import { CentralAuthIssue, isServiceIssue,centralConfigured, type AuthIssueCode } from './central'
 import { authStore } from './store'
+import { authRecoveryCopy } from './entry-copy'
 
 interface IdentityServices {
   initialize(input: { client_id: string; nonce: string; callback: (response: { credential?: string }) => void }): void
@@ -116,7 +117,7 @@ export function GoogleAccountButton({linkId,onLinked}:Readonly<{linkId?:string;o
     </button>
     <div ref={target}/>
     {status==='link-required'&&<output>{linkNotice[locale]}</output>}
-    {status==='failed'&&<output>{text(locale,'authFailed')} <small>({failure})</small></output>}
+    {status==='failed'&&<output>{isServiceIssue(failure)?authRecoveryCopy(locale).busy:text(locale,'authFailed')} <small>({failure})</small></output>}
     {linkId&&status==='done'&&!onLinked&&<output>{labels[locale][2]}</output>}
   </>
 }

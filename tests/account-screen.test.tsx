@@ -6,9 +6,9 @@ import { setLocale } from '../src/i18n'
 
 const mocked = vi.hoisted(() => ({
   state: { phase: 'signed-out', user: null } as { phase: string; user: { id: string; email: string } | null },
-  submit: vi.fn(), logout: vi.fn(), verify: vi.fn(),
+  submit: vi.fn(), logout: vi.fn(), verify: vi.fn(), getLastFailure:vi.fn(),
 }))
-vi.mock('../src/auth/store', () => ({ useAuth: () => mocked.state, authStore: { submit: mocked.submit, logout: mocked.logout, verify: mocked.verify, getLastFailure:()=>'AUTH-EXCHANGE' } }))
+vi.mock('../src/auth/store', () => ({ useAuth: () => mocked.state, authStore: { submit: mocked.submit, logout: mocked.logout, verify: mocked.verify, getLastFailure:mocked.getLastFailure } }))
 const fill = (label: string, value: string) => fireEvent.change(screen.getByLabelText(label), { target: { value } })
 function send() { fireEvent.submit(screen.getByLabelText('ইমেইল').closest('form')!) }
 function signup() { fireEvent.click(screen.getByRole('button', { name: 'অ্যাকাউন্ট তৈরি করুন' })) }
@@ -18,6 +18,7 @@ beforeEach(() => {
   mocked.submit.mockReset().mockResolvedValue('done')
   mocked.logout.mockReset().mockResolvedValue('done')
   mocked.verify.mockReset()
+  mocked.getLastFailure.mockReset().mockReturnValue('AUTH-EXCHANGE')
 })
 afterEach(cleanup)
 
@@ -71,6 +72,17 @@ describe('Account UI', () => {
     mocked.submit.mockResolvedValue('failed')
     render(<AccountScreen />); fill('ইমেইল', 'user@example.com'); fill('পাসওয়ার্ড', 'password'); await act(async()=>send())
     expect(await screen.findByRole('alert')).toHaveTextContent('অ্যাকাউন্ট যাচাই করা যায়নি')
+    expect(screen.getByLabelText('ইমেইল')).toHaveValue('user@example.com')
+    expect(screen.getByLabelText('ইমেইল')).toHaveAttribute('autocomplete','username')
+    expect(screen.getByLabelText('পাসওয়ার্ড')).toHaveValue('')
+  })
+  it('clearly distinguishes a service outage from incorrect credentials',async()=>{
+    mocked.submit.mockResolvedValue('failed')
+    mocked.getLastFailure.mockReturnValue('AUTH-SERVICE-BUSY')
+    render(<AccountScreen/>);fill('ইমেইল','user@example.com');fill('পাসওয়ার্ড','fixture');await act(async()=>send())
+    expect(screen.getByRole('alert')).toHaveTextContent('পাসওয়ার্ড বদলানোর দরকার নেই')
+    expect(screen.getByRole('alert')).toHaveTextContent('AUTH-SERVICE-BUSY')
+    expect(screen.getByLabelText('পাসওয়ার্ড')).toHaveValue('')
   })
   it('handles signup confirmation and clears form data when switching modes', async () => {
     mocked.submit.mockResolvedValue('confirm')

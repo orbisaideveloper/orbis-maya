@@ -13,7 +13,7 @@ export function useAstroAssociation(userId:string|undefined,skip:boolean){
  useEffect(()=>{
   if(!active||!userId)return
   const controller=new AbortController()
-  const timer=setTimeout(()=>controller.abort(),20000)
+  const timer=setTimeout(()=>controller.abort(),75000)
   void ensureAstroAssociation(userId,controller.signal).then(value=>{
    if(!controller.signal.aborted)setState({id:userId,value})
   }).catch(()=>{if(!controller.signal.aborted)setState({id:userId,value:'error'})}).finally(()=>clearTimeout(timer))

@@ -50,3 +50,13 @@ Sonar, coverage, test, Android and mapping requirements remain independent.
   update the editable draft; Send is disabled while listening. Only explicit
   user Send activates the existing chat request. Browser speech mocks do not
   imply physical Android microphone support; validate on a real device.
+
+- AA-D089 (2 Jan 2027): remove three legacy Astral/sprite PNGs and unused SVGs
+  from shipped public assets. The shared approved Universe art is used in theme
+  swatches, preview illustrations, guest fallback, workspace and recovery/account
+  states; retained preference keys preserve user settings. Use the approved
+  zodiac mark for small interior placeholders, no company logo on entry screens.
+  A 512×512 derivative of the approved ORBIS install emblem remains only for
+  browser/PWA identity; existing Android launcher identity is unchanged.
+  Approved Universe assets and JPL ephemeris are byte-identical. Microphone
+  hardware optional, permission still requested only for explicit voice input.

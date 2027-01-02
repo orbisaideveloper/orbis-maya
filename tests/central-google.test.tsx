@@ -8,7 +8,7 @@ import {createAuthStore} from '../src/auth/store'
 import type {SupabaseClient} from '@supabase/supabase-js'
 
 const bridge=vi.hoisted(()=>({choose:vi.fn(),cancel:vi.fn(),removeItem:vi.fn(),native:true,authenticate:vi.fn(),getLastFailure:vi.fn()}))
-vi.mock('../src/android',()=>({sessionStorageAdapter:bridge,get android(){return bridge.native}}))
+vi.mock('../src/android',()=>({sessionStorageAdapter:bridge,savedSessionLocked:()=>false,get android(){return bridge.native}}))
 vi.mock('@capacitor/core',()=>({registerPlugin:(name:string)=>name==='OrbisGoogleIdentity'?bridge:null}))
 vi.mock('../src/auth/store',async importOriginal=>({
   ...await importOriginal<typeof import('../src/auth/store')>(),authStore:bridge,
@@ -32,6 +32,7 @@ function setup(link=false,problem=''){
   bridge.getLastFailure.mockImplementation(store.getLastFailure)
   const request=vi.fn(async(url:string,init:RequestInit)=>{
     expect(init.headers).toEqual(expect.objectContaining(link?{Authorization:'Bearer '+(url.endsWith('session')&&auth.getUser.mock.calls.length>1?accessToken:'original')}:{}))
+    if(url.endsWith('challenge')&&problem==='edge-blocked')return new Response('<html>private edge detail</html>',{status:429,headers:{'Content-Type':'text/html'}})
     if(url.endsWith('challenge'))return Response.json({clientId,nonce,nonceDigest:problem==='nonce'?'0'.repeat(64):nonceDigest})
     if(url.endsWith('session'))return Response.json(receipt)
     expect(JSON.parse(String(init.body))).toEqual({nonce,idToken:'google-proof'})
@@ -341,4 +342,14 @@ it('ignores a rejected status from an unmounted account',async()=>{
   unmount()
   await act(async()=>reject(new Error('old request')))
   expect(screen.queryByRole('status')).toBeNull()
+})
+
+it('reports Central challenge rate limiting rather than invoking Google picker again',async()=>{
+ const {auth,request}=setup(false,'edge-blocked')
+ const output=await screen.findByRole('status')
+ expect(output).toHaveTextContent('AUTH-SERVICE-BUSY')
+ expect(output).not.toHaveTextContent('private edge detail')
+ expect(bridge.choose).not.toHaveBeenCalled()
+ expect(request).toHaveBeenCalledOnce()
+ expect(auth.setSession).not.toHaveBeenCalled()
 })

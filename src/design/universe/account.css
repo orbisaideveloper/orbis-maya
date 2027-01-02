@@ -36,3 +36,8 @@
 @media(max-height:680px){.universe-account-title{padding-top:150px}.universe-account-signup .universe-account-title{padding-top:120px}}
 
 .universe-google>button::before{content:'G';position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#4285f4;font-size:19px;font-weight:850}
+
+/* Recovery, signed-in account and unavailable states share the same entry art. */
+.universe-account-fallback .universe-account-title{padding-top:clamp(100px,22dvh,180px)}
+.universe-account-fallback .account-crystal{background:#fff;color:#193b76;border:1px solid #d8e0ed;box-shadow:none;backdrop-filter:none}
+.universe-account-fallback .entry-welcome{color:#193b76;text-shadow:none}

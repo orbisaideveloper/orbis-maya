@@ -10,7 +10,7 @@ export default defineConfig({
     {
       name: 'mobile-chromium',
       testMatch: '**/maya-home.spec.ts',
-      grepInvert: /five functional cards and disabled Palmistry|Home stays 2×3/,
+      grepInvert: /five functional cards and disabled Palmistry|Home stays 2×3|Universe artwork replaces/,
       use: {
         ...devices['Pixel 7'],
         baseURL: 'http://127.0.0.1:4173',
@@ -19,7 +19,7 @@ export default defineConfig({
     {
       name: 'mobile-design',
       testMatch: '**/maya-home.spec.ts',
-      grep: /five functional cards and disabled Palmistry|Home stays 2×3/,
+      grep: /five functional cards and disabled Palmistry|Home stays 2×3|Universe artwork replaces/,
       use: { ...devices['Pixel 7'], baseURL: 'http://127.0.0.1:4175' },
     },
     {

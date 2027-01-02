@@ -1,4 +1,5 @@
 import {expect,test} from '@playwright/test'
+import {readFile} from 'node:fs/promises'
 for(const height of [620,780]){
  test(`keeps header and navigation inside a ${height}px mobile viewport`,async({page})=>{
   await page.setViewportSize({width:360,height});await page.goto('/?maya-design=1#/');
@@ -185,4 +186,25 @@ test('Universe header and white surface replace the legacy public shell in every
    }
   }
  }
+})
+
+test('downloads the current transit report rather than natal data',async({page})=>{
+ await page.goto('/?maya-design=1#/astro')
+ await page.locator('.astro-panel button[type=submit]').click()
+ const picker=page.locator('.astro-universe-hero .lang-toggle')
+ await picker.click();await page.getByRole('button',{name:'English',exact:true}).click()
+ await page.locator('.report-heading-list button').nth(5).click()
+ const report=page.getByRole('dialog',{name:'Transits & Sade Sati'})
+ const time=report.getByText(/Transit time \(UTC\):/)
+ await expect(time).toBeVisible({timeout:15000})
+ const downloadPromise=page.waitForEvent('download')
+ await report.getByRole('button',{name:'Save report',exact:true}).click()
+ const download=await downloadPromise
+ expect(download.suggestedFilename()).toBe('Astro-Kundli-transits.txt')
+ const file=await download.path()
+ const text=await readFile(file!,'utf8')
+ expect(text).toContain(await time.innerText())
+ const cells=await report.locator('table tbody tr').first().locator('th,td').allTextContents()
+ expect(text).toContain(cells.join(' | '))
+ expect(text).not.toContain('Full birth-chart report')
 })
